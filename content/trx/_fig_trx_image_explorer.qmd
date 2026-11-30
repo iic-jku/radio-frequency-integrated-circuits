@@ -115,8 +115,10 @@ Interactive image rejection with illustrative values: (a) RF spectrum and image-
   ];
   // One rounding for slider values, typed values and every value the figure prints
   const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.step < 1 ? 1 : 0));
-  const pos = (c, v) => c.vals ? c.vals.reduce((b, x, i) => Math.abs(Math.log(x / v)) < Math.abs(Math.log(c.vals[b] / v)) ? i : b, 0) : v;
-  const fromPos = (c, p) => c.vals ? c.vals[p] : snap(c, p);
+  // A typed f_IF off the list puts the thumb on the list value below it, so a step up gives the next value above. A step down from
+  // such a value gives the one the thumb sits on, so that no key press skips a value or gets stuck at the end.
+  const pos = (c, v) => c.vals ? c.vals.reduce((b, x, i) => x <= v ? i : b, 0) : v;
+  const fromPos = (c, p, v) => !c.vals ? snap(c, p) : p === pos(c, v) - 1 && c.vals[p + 1] !== v ? c.vals[p + 1] : c.vals[p];
   const st = {fif: 50, eps: 10, dphi: 5, high: false, n: 3, raw: false};
   const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
   const r1 = x => isFinite(x) ? Number(x.toFixed(1)) : x;    // dB values as printed
@@ -302,11 +304,11 @@ Interactive image rejection with illustrative values: (a) RF spectrum and image-
   function update(ev) {
     const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
     if (c) {
-      if (src.type === "range") st[c.k] = fromPos(c, +src.value);
+      if (src.type === "range") st[c.k] = fromPos(c, +src.value, st[c.k]);
       else if (Number.isFinite(parseFloat(src.value))) st[c.k] = snap(c, parseFloat(src.value));
       else return;
       if (src.type === "range") input(c.k, "number").value = st[c.k];
-      else input(c.k, "range").value = pos(c, st[c.k]);
+      if (src.type !== "range" || c.vals) input(c.k, "range").value = pos(c, st[c.k]);
     }
     for (const c of sliders) input(c.k, "range").setAttribute("aria-valuetext", `${num(st[c.k], c.step < 1 ? 1 : 0)}${c.unit}`);
     for (const b of root.querySelectorAll("button[data-inj]")) b.setAttribute("aria-pressed", String((b.dataset.inj === "high") === st.high));
@@ -343,13 +345,13 @@ Interactive image rejection with illustrative values: (a) RF spectrum and image-
 
 ::: {.content-hidden when-format="revealjs"}
 ::: {.irx-legend}
-The chapter gives no frequency plan, so the figure uses an illustrative one: a 2 MHz channel at $f_\mathrm{RF} = 2440\,\text{MHz}$, an interferer 20 dB stronger at $f_\mathrm{image} = f_\mathrm{RF} \pm 2 f_\mathrm{IF}$ ($f_\mathrm{LO} = f_\mathrm{RF} \mp f_\mathrm{IF}$ for low-side and high-side injection), and as image-reject filter a Butterworth band-pass with $n$ resonators (low-pass prototype of order $n$) and 100 MHz bandwidth around $f_\mathrm{RF}$. Its attenuation is $10 \log_{10}(1 + \Omega^{2n})$ in dB with $\Omega = (f/f_\mathrm{RF} - f_\mathrm{RF}/f)\, f_\mathrm{RF}/100\,\text{MHz}$ [@Zverev_Filter_Synthesis], limited to an illustrative floor of 60 dB, as real filters level off at some tens of dB. Levels are relative to the wanted channel.
+The chapter gives no frequency plan, so the figure uses an illustrative one: a 2 MHz channel at $f_\mathrm{RF} = 2440\,\text{MHz}$, an interferer 20 dB stronger at the image frequency, with $f_\mathrm{LO} = f_\mathrm{RF} \mp f_\mathrm{IF}$ and $f_\mathrm{image} = f_\mathrm{RF} \mp 2 f_\mathrm{IF}$ (upper sign: low-side injection), and as image-reject filter a Butterworth band-pass with $n$ resonators (low-pass prototype of order $n$) and 100 MHz bandwidth around $f_\mathrm{RF}$. Its attenuation is $10 \log_{10}(1 + \Omega^{2n})$ in dB with $\Omega = (f/f_\mathrm{RF} - f_\mathrm{RF}/f)\, f_\mathrm{RF}/100\,\text{MHz}$ [@Zverev_Filter_Synthesis], limited to an illustrative floor of 60 dB, as real filters level off at some tens of dB. Levels are relative to the wanted channel.
 
 Panel (a) shows the wanted channel (blue), the image interferer (orange), the LO (arrow, height not to scale), and the filter (gray). The axis switches between fixed spans, so the filter stays put while the image walks out of its passband as $f_\mathrm{IF}$ grows. The dashed outline is the image after the filter, the number next to it the filter rejection.
 
 Panel (b) zooms into $\pm 2\,\text{MHz}$ around $f_\mathrm{IF}$ after a quadrature mixer (Hartley, Weaver, or a low-IF receiver with complex filtering), where wanted channel and image land on the same frequency. The dashed outline is the image after the filter alone, as a single mixer would deliver it, the orange area what remains after the IRR of @eq-irr-definition. The arrows on the right take the image from its level at RF (dotted) down by the filter rejection (gray) and the IRR (orange), and the bracket on the left is the signal-to-image ratio (S/I), added up from the printed values. The remaining image hits the wanted symbols as an error of $10^{-(\mathrm{S/I})/20}$ in EVM. The slopes of the tops show the spectral inversion, of the image with low-side and of the wanted channel with high-side injection.
 
-Panel (c) shows a direct-conversion receiver ($f_\mathrm{IF} = 0$), where the image of the signal is the signal itself, mirrored, without the interferer of (b). With the I path as reference and the gain $1 + \epsilon$ and the phase error $\Delta \varphi$ in the Q path, $s = I + jQ$ is received as $y_\mathrm{I} = I$ and $y_\mathrm{Q} = (1+\epsilon)(Q \cos\Delta\varphi - I \sin\Delta\varphi)$, so $y = \mu s + \nu s^*$ with $\mu = [1 + (1+\epsilon)\, e^{-j\Delta\varphi}]/2$ and $\nu = [1 - (1+\epsilon)\, e^{j\Delta\varphi}]/2$, and $|\mu|^2/|\nu|^2$ equals the IRR of @eq-irr-definition. In the receiver of (b), $\nu s^*$ falls at $-f_\mathrm{IF}$ and is filtered away, and the interferer takes its place. Blue circles mark the ideal symbols, black dots the received ones, and orange lines the error vectors. "Equalized" divides by $\mu$, the common gain and rotation that an equalizer removes, so each error vector is $(\nu/\mu)\, s^*$ and @eq-evm-definition gives $\text{EVM} = |\nu/\mu| = \text{IRR}^{-1/2}$. "As received" keeps the common gain and rotation in the EVM. Because $\nu \neq 0$, $\epsilon$ alone turns the square into a rectangle and $\Delta \varphi$ alone shears it into a parallelogram, while $\mu$ alone would only scale and turn it.
+Panel (c) shows a direct-conversion receiver ($f_\mathrm{IF} = 0$), where the image of the signal is the signal itself, mirrored, without the interferer of (b). With the I path as reference and the gain $1 + \epsilon$ and the phase error $\Delta \varphi$ in the Q path, $s = I + jQ$ is received as $y_\mathrm{I} = I$ and $y_\mathrm{Q} = (1+\epsilon)(Q \cos\Delta\varphi - I \sin\Delta\varphi)$, so $y = \mu s + \nu s^*$ with $\mu = [1 + (1+\epsilon)\, e^{-j\Delta\varphi}]/2$ and $\nu = [1 - (1+\epsilon)\, e^{j\Delta\varphi}]/2$, and $|\mu|^2/|\nu|^2$ equals the IRR of @eq-irr-definition. In the receiver of (b), $\nu s^*$ falls at $-f_\mathrm{IF}$ and is filtered away, and the interferer takes its place. Blue circles mark the ideal symbols on a dashed square inside the dotted unit circle, black dots the received ones joined by the black outline, and orange lines the error vectors. "Equalized" divides by $\mu$, the common gain and rotation that an equalizer removes, so each error vector is $(\nu/\mu)\, s^*$ and @eq-evm-definition gives $\text{EVM} = |\nu/\mu| = \text{IRR}^{-1/2}$. "As received" keeps the common gain and rotation in the EVM. Because $\nu \neq 0$, $\epsilon$ alone turns the square into a rectangle and $\Delta \varphi$ alone shears it into a parallelogram, while $\mu$ alone would only scale and turn it.
 :::
 :::
 :::
