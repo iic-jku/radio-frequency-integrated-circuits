@@ -1,0 +1,355 @@
+::: {.content-hidden}
+Copyright (C) 2025-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-trx-image-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-trx-image-explorer { padding: 0; background: none; }
+#img-root { text-align: left; container-type: inline-size; }
+#img-root .img-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "rf" "if" "const" "readout"; }
+#img-root .img-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#img-root .img-controls label, #img-root .img-bl { margin: 0; }
+#img-root .img-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#img-root .img-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#img-root .img-btns button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#img-root .img-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
+#img-root .img-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#img-root .img-rf { grid-area: rf; overflow-x: auto; }
+#img-root .img-if { grid-area: if; overflow-x: auto; }
+#img-root .img-rf svg, #img-root .img-if svg { min-width: 480px; }
+#img-root .img-const { grid-area: const; width: 100%; max-width: 340px; }
+#img-root .img-readout { grid-area: readout; font-size: 0.9em; }
+#img-root .img-readout p { margin: 0 0 0.3em; }
+#img-root .img-nw { white-space: nowrap; }
+#img-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#img-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#img-root i + sub, #img-root i + sup, #img-root .img-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#img-root .img-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#img-root .img-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (min-width: 600px) {
+  #img-root .img-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls controls" "rf rf" "if if" "const readout"; }
+}
+/* Wide container (the slide): spectra and readout left, controls and constellation right */
+@container (min-width: 960px) {
+  #img-root .img-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "rf controls" "if const" "readout const"; align-items: start; }
+  #img-root .img-const { max-width: 330px; justify-self: center; }
+}
+@container (max-width: 575.98px) {
+  #img-root .img-controls { grid-template-columns: 1fr 5.5em; }
+  #img-root .img-controls label, #img-root .img-bl { grid-column: 1 / -1; margin-top: 0.3em; }
+  #img-root .img-btns { grid-column: 1 / -1; }
+}
+/* The legend under the figure is book-only (speaker notes in the deck) */
+.img-legend { font-size: 0.9em; }
+.reveal #img-root { font-size: 17px; }
+.reveal #img-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #img-root .img-grid { row-gap: 0.3em; }
+.reveal #img-root .img-rf svg, .reveal #img-root .img-if svg { min-width: 0; }
+.reveal #img-root input, .reveal #img-root button { font-size: 16px; }
+.reveal #img-root .img-readout p { margin-bottom: 0.15em; }
+</style>
+```
+
+::: {#fig-trx-image-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="img-root">
+<div class="img-grid">
+<div class="img-controls"></div>
+<div class="img-rf"></div>
+<div class="img-if"></div>
+<div class="img-const"></div>
+<div class="img-readout"></div>
+</div>
+<p class="img-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive image rejection with illustrative values: (a) RF spectrum and image-reject filter, (b) IF after the quadrature mixer, and (c) QPSK constellation, with IRR from @eq-irr-definition and EVM from @eq-evm-definition.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Illustrative frequency plan, the chapter gives none: a 2 MHz channel at 2440 MHz, an image interferer 20 dB above it,
+  // and a Butterworth band-pass of 100 MHz bandwidth around f_RF as image-reject filter
+  const FRF = 2440, BW = 2, PIM = 20, FB = 100, TILT = 3;   // MHz, MHz, dB, MHz, dB (half the slope of a channel top)
+  const SPAN_RF = 3.2, SPAN_IF = 2;                          // half spans: 3.2 f_IF around f_RF, 2 MHz around f_IF
+  const LTOP = 40, LBOT = -80;                               // level axes in dB
+  const NPOS = 1000;                                         // positions of the logarithmic f_IF slider
+  const root = document.getElementById("img-root");
+  const TH = "\u202f", MINUS = "\u2212";                    // narrow no-break space before a unit, real minus sign
+  const sliders = [
+    {k: "fif", label: "IF <i>f</i><sub>IF</sub> (MHz)", aria: "IF in MHz", unit: " MHz", lo: 2, hi: 500, step: 1, log: true},
+    {k: "eps", label: "Amplitude mismatch <i>ϵ</i> (%)", aria: "Amplitude mismatch in percent", unit: " %", lo: -30, hi: 30, step: 0.1},
+    {k: "dphi", label: "Phase mismatch <span class=\"img-tm\">Δ</span><i>φ</i> (°)", aria: "Phase mismatch in degrees", unit: "°", lo: -30, hi: 30, step: 0.1}
+  ];
+  // One rounding for slider values, typed values and every value the figure prints
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.step < 1 ? 1 : 0));
+  const pos = (c, v) => c.log ? Math.round(NPOS * Math.log(v / c.lo) / Math.log(c.hi / c.lo)) : v;
+  const fromPos = (c, p) => snap(c, c.log ? c.lo * Math.pow(c.hi / c.lo, p / NPOS) : p);
+  const st = {fif: 50, eps: 10, dphi: 5, high: false, n: 3, raw: false};
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
+  const r1 = x => isFinite(x) ? Number(x.toFixed(1)) : x;    // dB values as printed
+  const dB = x => isFinite(x) ? `${num(x, 1)}${TH}dB` : "∞";
+
+  // Complex numbers {re, im}
+  const cx = (re, im) => ({re, im});
+  const cadd = (a, b) => cx(a.re + b.re, a.im + b.im), csub = (a, b) => cx(a.re - b.re, a.im - b.im);
+  const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+  const conj = a => cx(a.re, -a.im), abs2 = a => a.re * a.re + a.im * a.im;
+  const QPSK = [cx(1, 1), cx(-1, 1), cx(-1, -1), cx(1, -1)].map(z => cx(z.re / Math.SQRT2, z.im / Math.SQRT2));
+  // eq-evm-definition over the four symbols
+  const evm = pts => Math.sqrt(pts.reduce((a, y, i) => a + abs2(csub(QPSK[i], y)), 0) / QPSK.reduce((a, z) => a + abs2(z), 0));
+
+  // Attenuation in dB of an n-th order Butterworth band-pass with the -3 dB bandwidth FB around FRF (low-pass to band-pass mapping)
+  const atten = (f, n) => { const w = (f / FRF - FRF / f) * FRF / FB; return 10 * Math.log10(1 + Math.pow(w * w, n)); };
+  function model(s) {
+    const sg = s.high ? 1 : -1, flo = FRF + sg * s.fif, fim = FRF + 2 * sg * s.fif;
+    const g = 1 + s.eps / 100, ph = s.dphi * Math.PI / 180, c = Math.cos(ph);
+    // eq-irr-definition, exact and for small errors (Infinity without mismatch)
+    const irr = (1 + g * g + 2 * g * c) / (1 + g * g - 2 * g * c), irrA = 4 / (Math.pow(s.eps / 100, 2) + ph * ph);
+    // I path as reference, Q path with gain g and phase error ph: y_I = I, y_Q = g (Q cos ph - I sin ph), i.e., y = mu s + nu s*
+    const mu = cx((1 + g * c) / 2, -g * Math.sin(ph) / 2), nu = cx((1 - g * c) / 2, -g * Math.sin(ph) / 2);
+    const rx = QPSK.map(z => cadd(cmul(mu, z), cmul(nu, conj(z)))), eq = rx.map(y => cdiv(y, mu));
+    const A = r1(atten(fim, s.n)), irrDb = r1(10 * Math.log10(irr));
+    // Derived from the printed values, so that the printed sum adds up
+    return {flo, fim, A, irrDb, irrAdb: r1(10 * Math.log10(irrA)), ratioDb: r1(10 * Math.log10(abs2(mu) / abs2(nu))),
+      sir: isFinite(irrDb) ? r1(A + irrDb - PIM) : Infinity, rx, eq, evmRx: evm(rx), evmEq: evm(eq)};
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b3540f", GRID = "#e6e6e6", DARK = "#595959", FS = 14;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, halo) =>
+    `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" fill="${col || "black"}" font-size="${FS}"` +
+    (halo ? ` stroke="white" stroke-width="4" paint-order="stroke"` : "") + `>${s}</text>`;
+  const poly = (p, col, w, extra) => `<polyline points="${p.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${extra || ""}/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, sym: a symbol with an upright subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  // A vertical arrow from ya to yb with its head at yb, left out when shorter than the head
+  const arrow = (x, ya, yb, col) => Math.abs(yb - ya) < 9 ? "" : line(x, ya, x, yb - Math.sign(yb - ya) * 6, col, 1.6) +
+    `<polygon points="${f1(x - 4)},${f1(yb - Math.sign(yb - ya) * 8)} ${f1(x + 4)},${f1(yb - Math.sign(yb - ya) * 8)} ${f1(x)},${f1(yb)}" fill="${col}"/>`;
+  // A channel of bandwidth BW at fc with the level L at its center and its top sloped by 2 TILT (dir 1: high at the lower edge),
+  // at least minW wide
+  function chan(fc, L, dir, xf, yl, yb, minW, attrs) {
+    let xa = xf(fc - BW / 2), xb = xf(fc + BW / 2);
+    if (xb - xa < minW) { const c = (xa + xb) / 2; xa = c - minW / 2; xb = c + minW / 2; }
+    return {xa, xb, svg: `<polygon points="${f1(xa)},${f1(yb)} ${f1(xa)},${f1(yl(L + dir * TILT))} ${f1(xb)},${f1(yl(L - dir * TILT))} ${f1(xb)},${f1(yb)}" ${attrs}/>`};
+  }
+  // Frame, level grid every 20 dB and frequency ticks (step >= minStep, labels clear of the axis title at the right)
+  function axes(X0, X1, Y0, Y1, xf, yl, fa, fb, minStep, id) {
+    let s = `<defs><clipPath id="${id}"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    for (let L = LBOT; L <= LTOP; L += 20) s += line(X0, yl(L), X1, yl(L), GRID) + text(X0 - 6, yl(L) + 5, (L < 0 ? MINUS : "") + Math.abs(L), "end");
+    const e = Math.floor(Math.log10(minStep)), step = [1, 2, 5, 10].map(c => c * Math.pow(10, e)).find(v => v >= minStep * (1 - 1e-9));
+    for (let k = Math.ceil(fa / step); k * step <= fb; k++) {
+      const x = xf(k * step);
+      if (x >= X0 + 18 && x <= X1 - 72) s += line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 18, String(Number((k * step).toPrecision(6))));
+    }
+    s += text(X1, Y1 + 18, `${mi("f")} (MHz)`, "end") + text(0, 0, "level (dB)", "middle").replace("<text", `<text transform="translate(14 ${f1((Y0 + Y1) / 2)}) rotate(-90)"`);
+    return s;
+  }
+  const frame = (X0, X1, Y0, Y1) => `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+  const fill = (col, op) => `fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="1.4"`;
+  const dashed = col => `fill="none" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 3"`;
+
+  const DESC_RF = "Spectrum at the receiver input on a linear frequency axis that spans 3.2 times the IF on each side of the wanted channel: " +
+    "the wanted channel in blue, the image interferer in orange, the LO as a black arrow, and the response of the image-reject filter as a gray curve, " +
+    "with the image after the filter as a dashed outline and an arrow for the filter rejection.";
+  const DESC_IF = "Band of 2 MHz on each side of the IF after the quadrature mixer: the wanted channel in blue, the image after the filter as a dashed orange outline, " +
+    "and the image that remains after the image rejection of the mixer in orange. Arrows on the right show the filter rejection and the IRR, " +
+    "a bracket on the left the signal-to-image ratio.";
+  const DESC_C = "QPSK constellation with I to the right and Q upward: the ideal symbols as blue circles on a dashed square, the received symbols as black dots " +
+    "joined by a black outline, and orange error vectors from each ideal to its received symbol.";
+
+  function drawRF(m, s) {
+    const W = 600, H = 192, X0 = 52, X1 = 588, Y0 = 26, Y1 = 166, sg = s.high ? 1 : -1;
+    const fa = FRF - SPAN_RF * s.fif, fb = FRF + SPAN_RF * s.fif;
+    const xf = f => X0 + (f - fa) / (fb - fa) * (X1 - X0), yl = L => Y0 + (LTOP - L) / (LTOP - LBOT) * (Y1 - Y0);
+    let o = text(4, 13, "(a) RF input and image-reject filter", "start") + axes(X0, X1, Y0, Y1, xf, yl, fa, fb, 72 * (fb - fa) / (X1 - X0), "img-clip-a");
+    const want = chan(FRF, 0, 1, xf, yl, Y1, 6, fill(BLUE, 0.3)), img = chan(m.fim, PIM, 1, xf, yl, Y1, 6, fill(ORANGE, 0.3));
+    const imgF = chan(m.fim, PIM - m.A, 1, xf, yl, Y1, 6, dashed(ORANGE));
+    const curve = Array.from({length: 401}, (_, i) => { const f = fa + (fb - fa) * i / 400; return [xf(f), Math.min(yl(-atten(f, s.n)), Y1 + 2)]; });
+    const xlo = xf(m.flo), yTip = yl(36);
+    o += `<g clip-path="url(#img-clip-a)">${want.svg}${img.svg}${imgF.svg}${poly(curve, DARK, 1.6)}</g>` +
+         line(xlo, Y1, xlo, yTip + 7, "black", 1.6) + `<polygon points="${f1(xlo - 4.5)},${f1(yTip + 9)} ${f1(xlo + 4.5)},${f1(yTip + 9)} ${f1(xlo)},${f1(yTip)}" fill="black"/>`;
+    const xi = xf(m.fim), yA = Math.min(yl(PIM - m.A), Y1);
+    o += arrow(xi, yl(PIM), yA, DARK) + frame(X0, X1, Y0, Y1);
+    // Labels: the channels above their tops, f_LO beside the arrow tip on the side of the wanted channel, the rejection beside the
+    // image on the outer side and below the image label, the filter on the free side above the highest point of the curve under it
+    const yImg = yl(PIM + TILT) - 6;
+    o += text(xf(FRF), yl(TILT) - 6, "wanted", "middle", BLUE, true) + text(xi, yImg, "image", "middle", ORANGE, true) +
+         text(xlo - sg * 9, yTip + 12, sym("f", "LO"), sg < 0 ? "start" : "end", "black", true);
+    const yRej = Math.min(Math.max((yl(PIM) + yA) / 2 + 5, yImg + 17), Y1 - 4);
+    o += text(sg < 0 ? img.xa - 5 : img.xb + 5, yRej, `${m.A > 0 ? MINUS : ""}${dB(m.A)}`, sg < 0 ? "end" : "start", DARK, true);
+    const lab = `filter, ${mi("n")} = ${s.n}`, xIn = sg < 0 ? X1 - 76 : X0 + 76;
+    const yF = Math.min(Math.max(yl(-atten(fa + (xIn - X0) / (X1 - X0) * (fb - fa), s.n)) - 6, Y0 + 16), Y1 - 5);
+    o += text(sg < 0 ? X1 - 4 : X0 + 4, yF, lab, sg < 0 ? "end" : "start", DARK, true);
+    return svg(W, H, `RF spectrum: wanted channel at ${FRF} MHz, LO at ${Math.round(m.flo)} MHz, image at ${Math.round(m.fim)} MHz, filter rejection at the image ${dB(m.A)}`, DESC_RF, o);
+  }
+
+  function drawIF(m, s) {
+    const W = 600, H = 192, X0 = 52, X1 = 588, Y0 = 26, Y1 = 166;
+    const fa = s.fif - SPAN_IF, fb = s.fif + SPAN_IF;
+    const xf = f => X0 + (f - fa) / (fb - fa) * (X1 - X0), yl = L => Y0 + (LTOP - L) / (LTOP - LBOT) * (Y1 - Y0);
+    const yc = L => Math.min(yl(L), Y1);                     // clamped to the bottom of the plot
+    // High-side injection inverts the wanted channel, the image is always the mirror of the wanted channel
+    const dW = s.high ? -1 : 1, Lres = isFinite(m.irrDb) ? PIM - m.A - m.irrDb : -Infinity;
+    let o = text(4, 13, "(b) IF: wanted (blue) and image (orange) at the same frequency", "start") + axes(X0, X1, Y0, Y1, xf, yl, fa, fb, 0.5, "img-clip-b");
+    o += `<g clip-path="url(#img-clip-b)">${chan(s.fif, 0, dW, xf, yl, Y1, 0, fill(BLUE, 0.3)).svg}${chan(s.fif, PIM - m.A, -dW, xf, yl, Y1, 0, dashed(ORANGE)).svg}` +
+         (isFinite(Lres) ? chan(s.fif, Lres, -dW, xf, yl, Y1, 0, fill(ORANGE, 0.45)).svg : "") + `</g>`;
+    // Right: the image level at RF (dotted), minus the filter rejection, minus the IRR. Left: the signal-to-image ratio.
+    const xr = xf(s.fif + 1.15), y20 = yl(PIM), yF = yc(PIM - m.A), yR = yc(Lres);
+    o += line(xr - 10, y20, xr + 10, y20, "black", 1.2, "2 2") + arrow(xr, y20, yF, DARK) + arrow(xr, yF, yR, ORANGE);
+    const xs = xf(s.fif - 1.15), y0 = yl(0);
+    o += line(xs, y0, xs, yR, "black", 1.2) + line(xs - 4, y0, xs + 4, y0, "black", 1.2) + line(xs - 4, yR, xs + 4, yR, "black", 1.2) + frame(X0, X1, Y0, Y1);
+    // Two labels on the right keep 17 px apart, inside the plot
+    const lim = y => Math.min(Math.max(y, Y0 + 15), Y1 - 4);
+    let ya = lim((y20 + yF) / 2 + 5), yb = lim((yF + yR) / 2 + 5);
+    if (yb - ya < 17) { const c = (ya + yb) / 2; ya = c - 8.5; yb = c + 8.5; if (ya < Y0 + 15) { ya = Y0 + 15; yb = ya + 17; } if (yb > Y1 - 4) { yb = Y1 - 4; ya = yb - 17; } }
+    o += text(xr + 14, ya, `filter ${dB(m.A)}`, "start", DARK, true) + text(xr + 14, yb, `IRR ${dB(m.irrDb)}`, "start", ORANGE, true) +
+         text(xs - 8, lim((y0 + yR) / 2 + 5), `S/I ${dB(m.sir)}`, "end", "black", true);
+    return svg(W, H, `IF spectrum around ${s.fif} MHz: image ${dB(m.A)} below its RF level after the filter and a further ${dB(m.irrDb)} after the mixer, ` +
+      `signal-to-image ratio ${dB(m.sir)}${s.high ? ", wanted channel spectrally inverted" : ""}`, DESC_IF, o);
+  }
+
+  function drawConst(m, s) {
+    const W = 300, H = 290, X0 = 44, X1 = 290, Y0 = 22, Y1 = 268, R = 1.5;
+    const xm = (X0 + X1) / 2, ym = (Y0 + Y1) / 2, k = (X1 - X0) / (2 * R), P = z => [xm + z.re * k, ym - z.im * k];
+    const pts = s.raw ? m.rx : m.eq, ring = a => [...a, a[0]].map(P);
+    let o = text(4, 15, "(c) QPSK constellation", "start");
+    for (const v of [-1, 1]) o += line(xm + v * k, Y0, xm + v * k, Y1, GRID) + line(X0, ym - v * k, X1, ym - v * k, GRID);
+    o += line(X0, ym, X1, ym, "#a6a6a6") + line(xm, Y0, xm, Y1, "#a6a6a6") +
+         `<circle cx="${f1(xm)}" cy="${f1(ym)}" r="${f1(k)}" fill="none" stroke="#a6a6a6" stroke-dasharray="2 3"/>` +
+         poly(ring(QPSK), "#8c8c8c", 1.2, ` stroke-dasharray="5 3"`) + poly(ring(pts), "black", 1.2);
+    QPSK.forEach((z, i) => { const [xa, ya] = P(z), [xb, yb] = P(pts[i]); o += line(xa, ya, xb, yb, ORANGE, 2); });
+    o += QPSK.map(z => { const [x, y] = P(z); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="none" stroke="${BLUE}" stroke-width="2"/>`; }).join("") +
+         pts.map(z => { const [x, y] = P(z); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="black"/>`; }).join("") + frame(X0, X1, Y0, Y1);
+    for (const v of [-1, 0, 1]) { const l = (v < 0 ? MINUS : "") + Math.abs(v); o += text(xm + v * k, Y1 + 18, l) + text(X0 - 6, ym - v * k + 5, l, "end"); }
+    o += text(X1, Y1 + 18, "I", "end") + text(X0 - 6, Y0 + 12, "Q", "end");
+    const e = s.raw ? m.evmRx : m.evmEq;
+    return svg(W, H, `QPSK constellation ${s.raw ? "as received" : "with the common gain and rotation removed"}, EVM ${num(100 * e, 2)} percent`, DESC_C, o);
+  }
+
+  function readout(m, s) {
+    const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, tm = t => `<span class="img-tm">${t}</span>`, nw = t => `<span class="img-nw">${t}</span>`;
+    const pct = e => `${num(100 * e, 2)}${TH}%`, evdB = e => e > 0 ? `${num(20 * Math.log10(e), 1)}${TH}dB` : `${MINUS}∞`;
+    return `<p>${sub("f", "LO")} = ${Math.round(m.flo)}${TH}MHz (${s.high ? "high" : "low"}-side), ${sub("f", "image")} = ${Math.round(m.fim)}${TH}MHz, ` +
+      `filter rejection at ${sub("f", "image")}: <b>${dB(m.A)}</b></p>` +
+      `<p>IRR = <b>${dB(m.irrDb)}</b> (small-error approximation ${dB(m.irrAdb)}), ${nw(`${tm("|")}<i>μ</i>${tm("|<sup>2</sup>/|")}<i>ν</i>${tm("|<sup>2</sup>")} = ${dB(m.ratioDb)}`)}</p>` +
+      `<p>Signal-to-image ratio at the IF: ${dB(m.A)} + ${dB(m.irrDb)} ${MINUS} ${PIM}${TH}dB = <b>${dB(m.sir)}</b></p>` +
+      `<p>EVM with <i>μ</i> removed: ${nw(`${tm("|")}<i>ν</i>${tm("/")}<i>μ</i>${tm("|")}`)} = <b>${pct(m.evmEq)}</b> (${evdB(m.evmEq)}), as received: ${pct(m.evmRx)}</p>`;
+  }
+
+  // Controls: the state holds the values, a range input shows its position (logarithmic for f_IF)
+  const box = root.querySelector(".img-controls");
+  const group = (attr, items) => `<div class="img-btns" role="group" ${attr}>` +
+    items.map(([k, v, t]) => `<button type="button" data-${k}="${v}" aria-pressed="false">${t}</button>`).join("") + `</div>`;
+  const btns = (id, label, items) => `<span class="img-bl" id="img-${id}-l">${label}</span>` + group(`aria-labelledby="img-${id}-l"`, items);
+  const slider = c => `<label for="img-${c.k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="img-${c.k}" data-k="${c.k}" min="${c.log ? 0 : c.lo}" max="${c.log ? NPOS : c.hi}" step="${c.log ? 1 : c.step}" value="${pos(c, st[c.k])}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${st[c.k]}" aria-label="${c.aria}">`;
+  box.innerHTML = slider(sliders[0]) + btns("inj", "LO injection", [["inj", "low", "low-side"], ["inj", "high", "high-side"]]) +
+    btns("ord", "Filter order <i>n</i>", [1, 2, 3, 4, 5].map(n => ["ord", n, String(n)])) + slider(sliders[1]) + slider(sliders[2]) +
+    btns("view", "Constellation", [["view", "eq", "<i>μ</i> removed"], ["view", "raw", "as received"]]);
+  const ctl = k => sliders.find(c => c.k === k);
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
+    if (c) {
+      if (src.type === "range") st[c.k] = fromPos(c, +src.value);
+      else if (Number.isFinite(parseFloat(src.value))) st[c.k] = snap(c, parseFloat(src.value));
+      else return;
+      if (src.type === "range") input(c.k, "number").value = st[c.k];
+      else input(c.k, "range").value = pos(c, st[c.k]);
+    }
+    for (const c of sliders) input(c.k, "range").setAttribute("aria-valuetext", `${num(st[c.k], c.step < 1 ? 1 : 0)}${c.unit}`);
+    for (const b of root.querySelectorAll("button[data-inj]")) b.setAttribute("aria-pressed", String((b.dataset.inj === "high") === st.high));
+    for (const b of root.querySelectorAll("button[data-ord]")) b.setAttribute("aria-pressed", String(+b.dataset.ord === st.n));
+    for (const b of root.querySelectorAll("button[data-view]")) b.setAttribute("aria-pressed", String((b.dataset.view === "raw") === st.raw));
+    const m = model(st);
+    root.querySelector(".img-rf").innerHTML = drawRF(m, st);
+    root.querySelector(".img-if").innerHTML = drawIF(m, st);
+    root.querySelector(".img-const").innerHTML = drawConst(m, st);
+    root.querySelector(".img-readout").innerHTML = readout(m, st);
+    root.querySelector(".img-live").textContent = `IF ${st.fif} MHz, ${st.high ? "high" : "low"}-side: image at ${Math.round(m.fim)} MHz, filter rejection ${dB(m.A)}, ` +
+      `IRR ${dB(m.irrDb)}, signal-to-image ratio ${dB(m.sir)}, EVM ${num(100 * m.evmEq, 2)} percent.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = st[ev.target.dataset.k]; });
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.inj) st.high = b.dataset.inj === "high";
+    if (b.dataset.ord) st.n = +b.dataset.ord;
+    if (b.dataset.view) st.raw = b.dataset.view === "raw";
+    update();
+  });
+  // The inputs and buttons handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && NAV.includes(ev.key)) || (ev.target.tagName === "BUTTON" && [" ", "Enter"].includes(ev.key))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.img-legend}
+The chapter gives no frequency plan, so the figure uses an illustrative one: a wanted channel of 2 MHz bandwidth at $f_\mathrm{RF} = 2440\,\text{MHz}$, an interferer of the same bandwidth at $f_\mathrm{image} = f_\mathrm{RF} \pm 2 f_\mathrm{IF}$ that is 20 dB stronger, and as image-reject filter a Butterworth band-pass of order $n$ with a $-3\,\text{dB}$ bandwidth of 100 MHz centered on $f_\mathrm{RF}$ ($Q = 24.4$). Its attenuation in dB is $10 \log_{10}(1 + \Omega^{2n})$ with $\Omega = (f/f_\mathrm{RF} - f_\mathrm{RF}/f)\, f_\mathrm{RF}/100\,\text{MHz}$, the usual low-pass to band-pass mapping [@Zverev_Filter_Synthesis]. Low-side injection sets $f_\mathrm{LO} = f_\mathrm{RF} - f_\mathrm{IF}$, high-side injection $f_\mathrm{LO} = f_\mathrm{RF} + f_\mathrm{IF}$. All levels are relative to the wanted channel. The sliders start at the illustrative values $f_\mathrm{IF} = 50\,\text{MHz}$, $\epsilon = 10\,\%$, and $\Delta \varphi = 5^\circ$.
+
+Panel (a) shows the receiver input on a linear axis of $\pm 3.2 f_\mathrm{IF}$ around $f_\mathrm{RF}$, so the LO and the image keep their place while the filter response (gray) narrows as $f_\mathrm{IF}$ grows. The wanted channel is blue, the image interferer orange, and the LO a black arrow whose height is not to scale. The channel tops slope by 6 dB, and a channel narrower than 6 px is drawn 6 px wide. The dashed outline is the image after the filter, and the arrow with the number next to it is the filter rejection at $f_\mathrm{image}$.
+
+Panel (b) zooms into $\pm 2\,\text{MHz}$ around $f_\mathrm{IF}$ at the output of a quadrature mixer (a Hartley or Weaver image-reject mixer, or a low-IF receiver with complex filtering), where wanted channel and image land on the same frequency. The dashed outline is the image after the filter alone, as a single mixer would deliver it, and the orange area is what remains after the image rejection of the mixer. On the right, the dotted mark is the image level at RF, the gray arrow the filter rejection, and the orange arrow the IRR from the exact form of @eq-irr-definition. The bracket on the left is the signal-to-image ratio (S/I) at the IF, the filter rejection plus the IRR minus the 20 dB head start of the image, added up from the rounded values as printed. With low-side injection the image arrives spectrally inverted, with high-side injection the wanted channel, as the slopes of the tops show. An arrow that would leave a plot ends at its edge.
+
+Panel (c) takes the I path as reference and gives the Q path the gain $1 + \epsilon$ and the phase error $\Delta \varphi$, so a symbol $s = I + jQ$ is received as $y_\mathrm{I} = I$ and $y_\mathrm{Q} = (1+\epsilon)(Q \cos\Delta\varphi - I \sin\Delta\varphi)$, that is $y = \mu s + \nu s^*$ with $\mu = [1 + (1+\epsilon)\, e^{-j\Delta\varphi}]/2$ and $\nu = [1 - (1+\epsilon)\, e^{j\Delta\varphi}]/2$. Then $|\mu|^2/|\nu|^2$ is exactly the IRR of @eq-irr-definition, and $\nu s^*$ is the mirror image of the signal. The blue circles are the ideal QPSK symbols on a dashed square, the black dots the received symbols, and the orange lines the error vectors. With "$\mu$ removed", the received symbols are divided by $\mu$, the common gain and rotation that an equalizer takes out (for QPSK also the least-squares fit), so every error vector is $(\nu/\mu)\, s^*$ and @eq-evm-definition over the four symbols gives $\text{EVM} = |\nu/\mu| = \text{IRR}^{-1/2}$, or $\text{EVM}|_\mathrm{dB} = -\text{IRR}|_\mathrm{dB}$. "As received" shows $y$ itself, whose EVM also contains the common gain and rotation. Because $\epsilon$ and $\Delta \varphi$ act on Q only, they change the shape of the constellation: $\epsilon$ alone turns the square into a rectangle and $\Delta \varphi$ alone shears it into a parallelogram, while $\mu$ alone would only scale and turn it.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-trx-image-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-trx-image-explorer>.
+
+Interactive image rejection of a receiver, with sliders for the IF, the LO side, the filter order, and the amplitude and phase mismatch, showing the RF and IF spectra and the QPSK constellation with IRR and EVM.
+:::
+:::

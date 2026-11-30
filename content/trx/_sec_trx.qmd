@@ -401,6 +401,10 @@ $$
 \text{SNR}|_\mathrm{dB} \approx -20 \cdot \log_{10}(\text{EVM}) = -\text{EVM}|_\mathrm{dB}.
 $$
 
+@fig-trx-image-explorer brings the image problem of the super-heterodyne and low-IF receivers together with the I/Q imbalance. We can choose the IF and the side of the LO, see where the image lands and how much the image-reject filter removes, and then set $\epsilon$ and $\Delta \varphi$ to watch the IRR of the quadrature mixer add to the filter rejection while the same mismatch distorts the QPSK constellation and sets its EVM.
+
+{{< include /content/trx/_fig_trx_image_explorer.qmd >}}
+
 In order to make the I/Q mismatch sufficiently small, the following techniques can be used:
 
 ::: {.content-hidden when-format="revealjs"}
