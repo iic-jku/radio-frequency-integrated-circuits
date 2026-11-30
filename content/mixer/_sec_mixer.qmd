@@ -151,6 +151,10 @@ A detailed treatment, including the dependence on $N$ and the duty cycle as well
 
 {{< include /content/mixer/_fig_tank_bandpass.qmd >}}
 
+In @fig-npath-explorer, you can watch the four capacitors of @fig-npath-filter charge up in slow motion while the LO closes one switch after the other, move the input frequency around $f_\mathrm{LO}$, and change $C$ to see the bandwidth follow $1/C$ while the center stays at $f_\mathrm{LO}$. The figure also compares the exact response of the switched circuit with @eq-npath-impedance.
+
+{{< include /content/mixer/_fig_npath_explorer.qmd >}}
+
 ## LO Generation {#sec-mixer-lo}
 
 As you have seen in @sec-trx-mod-demod, for complex-valued modulation schemes (like QPSK, QAM, OFDM, and so on) we need to generate quadrature LO signals (i.e., two LO signals with a 90° phase shift). There are many ways to generate such signals, and we will now study a few of them.
