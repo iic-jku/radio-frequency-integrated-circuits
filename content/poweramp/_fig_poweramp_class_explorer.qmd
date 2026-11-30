@@ -109,7 +109,7 @@ Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as 
   // Normalized units: V_DD = 1, g_m = 1, and the largest drive V_in,max = 1, so currents are in units of g_m V_in,max and
   // powers in units of V_DD g_m V_in,max. The gate sees v_GS - V_th = b + a sin(wt) with the bias b and the drive a.
   const controls = [
-    {k: "b", label: "Gate bias <i>V</i><sub>GS</sub> − <i>V</i><sub>th</sub>", plain: "Gate bias VGS minus Vth", lo: -0.9, hi: 1.2, v: 0.25},
+    {k: "b", label: "Gate bias <i>V</i><sub>GS</sub> <span class=\"pac-tm\">−</span> <i>V</i><sub>th</sub>", plain: "Gate bias VGS minus Vth", lo: -0.9, hi: 1.2, v: 0.25},
     {k: "a", label: "Drive amplitude <i>V</i><sub>in</sub>", plain: "Drive amplitude Vin", lo: 0, hi: 1, v: 1}
   ];
   const state = {b: 0.25, a: 1};
@@ -141,12 +141,13 @@ Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as 
       gain: cls === "off" ? 0 : a > 0 ? p.i1 / a : 1,  // I_1 / V_in in units of g_m, the small-signal g_m of Class A at a = 0
       bo: p.i1 > 0 ? 20 * Math.log10(p.i1 / full.i1) : -Infinity, pkFull: full.pk};
   }
-  // Three significant digits for currents, voltages and powers, so that the printed numbers reproduce eta also in deep Class C
+  // Three significant digits for currents, voltages and powers, so that the printed numbers reproduce eta also in deep Class C,
+  // below 1e-3 always as m × 10^e, so that neighboring rows share one format (plain: for the screen reader)
   const sig = (x, plain) => {
     if (x === 0) return "0";
-    if (Math.abs(x) >= 1e-5) return x.toPrecision(3);
+    if (Math.abs(x) >= 1e-3) return x.toPrecision(3);
     const [m, e] = x.toExponential(2).split("e");
-    return plain ? `${m}e${e}` : `${m}${TH}×${TH}10<sup>${e.replace("-", MINUS)}</sup>`;
+    return plain ? `${m} times 10 to the minus ${-e}` : `${m}${TH}×${TH}10<sup>${e.replace("-", MINUS)}</sup>`;
   };
   // The textbook curves at full swing (V_1 = V_DD) and a bias of at most the drive, against the conduction angle al in rad
   const etaFull = al => al < 1e-9 ? 1 : (al - Math.sin(al)) / (4 * (Math.sin(al / 2) - al / 2 * Math.cos(al / 2)));
@@ -182,7 +183,7 @@ Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as 
   const DESC_CURVES = "Drain efficiency in percent and output power relative to a Class-A PA with the same peak current, " +
     "both at full swing against the conduction angle from 0 to 360 degrees, with the regions of Class C, B, AB, and A above, " +
     "dots for the present setting, and dotted paths that the dots follow as the drive goes from zero to full at the present bias.";
-  const DESC_AMAM = "Drain voltage amplitude relative to the supply against the drive amplitude at the present bias, " +
+  const DESC_AMAM = "Drain swing relative to the supply against the drive amplitude at the present bias, " +
     "with a dashed straight line from the origin to the value at full drive and a dot at the present drive.";
 
   function drawWave(c) {
@@ -232,7 +233,7 @@ Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as 
     s += text(4, 14, "(a)", "start") + entry(40, 14, "solid", "black", `gate voltage ${sym("v", "GS")} ${mr("−")} ${sym("V", "th")}`) +
       entry(262, 14, "dash", DARK, "threshold") + entry(372, 14, "band", BAND, "transistor conducts");
     s += entry(40, 130, "solid", BLUE, `drain current ${sym("i", "D")}`) +
-      entry(196, 130, "dash", ORANGE, `fundamental ${sym("I", "dc")} + ${sym("I", "1")} ${mr("sin")} ${mi("ωt")}`) + entry(470, 130, "dots", DARK, sym("I", "dc"));
+      entry(196, 130, "dash", ORANGE, `fundamental ${sym("I", "dc")} ${mr("+")} ${sym("I", "1")} ${mr("sin")} ${mi("ωt")}`) + entry(470, 130, "dots", DARK, sym("I", "dc"));
     s += entry(40, 258, "solid", GREEN, `drain voltage ${sym("v", "DS")}`) + entry(206, 258, "dash", DARK, sym("V", "DD"));
     const aria = `Waveforms over two RF periods at a gate bias of ${num(c.b, 2)} and a drive of ${num(c.a, 2)}: ` +
       (c.cls === "off" ? "the transistor does not conduct" : `the transistor conducts for ${num(ad, 1)} degrees per period, peak drain current ${sig(c.pk, 1)}, drain swing ${sig(c.v1, 1)} around VDD`);
@@ -289,10 +290,10 @@ Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as 
     }
     s += frame(X0, Y0, X1, Y1) + line(x(0), y(0), x(1), y(1), DARK, 1.5, "6 4");
     s += poly(path.map(q => [x(q.a), y(q.v1)]), ORANGE, 2.2) + dot(x(c.a), y(c.v1), ORANGE);
-    s += text(4, 14, "(d) output versus drive", "start") + entry(4, 31, "solid", ORANGE, `${sym("V", "1")}${mr("/")}${sym("V", "DD")}`) +
+    s += text(4, 14, "(d) drain swing versus drive", "start") + entry(4, 31, "solid", ORANGE, `${sym("V", "1")}${mr("/")}${sym("V", "DD")}`) +
       entry(118, 31, "dash", DARK, "straight line");
     s += text((X0 + X1) / 2, 206, `drive ${sym("V", "in")}`, "middle", "black");
-    return svg(W, H, `Drain voltage amplitude against the drive at a gate bias of ${num(c.b, 2)}: V1/VDD = ${sig(c.v1, 1)} at a drive of ${num(c.a, 2)}`, DESC_AMAM, s);
+    return svg(W, H, `Drain swing against the drive at a gate bias of ${num(c.b, 2)}: V1/VDD = ${sig(c.v1, 1)} at a drive of ${num(c.a, 2)}`, DESC_AMAM, s);
   }
 
   const sub = (s, t) => `<i>${s}</i><sub>${t}</sub>`;
@@ -364,9 +365,9 @@ The figure models $M_1$ of @fig-poweramp-basic as an ideal transconductance, $i_
 
 The gate voltage exceeds $\Vth$ during the conduction angle $\alpha = 2 \arccos[-(\VGS - \Vth)/V_\mathrm{in}]$, or $360^\circ$ for $\VGS - \Vth \geq V_\mathrm{in}$ (Class A). Below Class A, the truncated sine has $I_\mathrm{dc} = \gm V_\mathrm{in} [\sin(\alpha/2) - (\alpha/2) \cos(\alpha/2)] / \pi$, $I_1 = \gm V_\mathrm{in} (\alpha - \sin\alpha) / (2\pi)$, and the peak $I_\mathrm{pk} = \gm (\VGS - \Vth + V_\mathrm{in})$. With $P_\mathrm{out} = V_1 I_1 / 2$ and $P_\mathrm{dc} = \VDD I_\mathrm{dc}$, the drain efficiency at full swing is $\eta = (\alpha - \sin\alpha) / (4 [\sin(\alpha/2) - (\alpha/2) \cos(\alpha/2)])$, which gives $50\,\%$ at $360^\circ$, $\pi/4 = 78.5\,\%$ at $180^\circ$, and $100\,\%$ for $\alpha \to 0$.
 
-Panel (a) shows two RF periods of $v_\mathrm{GS} - \Vth$ with the threshold dashed, of $i_\mathrm{D}$ (blue) with $I_\mathrm{dc}$ (dotted) and the fundamental $I_\mathrm{dc} + I_1 \sin \omega t$ (orange, dashed), and of $v_\mathrm{DS}$ (green) around $\VDD$ (dashed). The shading marks where the transistor conducts, and the current axis scales with the peak current at full drive of the present bias.
+Panel (a) shows two RF periods of $v_\mathrm{GS} - \Vth$ with the threshold dashed, of $i_\mathrm{D}$ (blue) with $I_\mathrm{dc}$ (dotted) and the fundamental $I_\mathrm{dc} + I_1 \sin \omega t$ (orange, dashed), and of $v_\mathrm{DS}$ (green) around $\VDD$ (dashed). The shading marks where the transistor conducts, the arrow on the second pulse marks $\alpha$, and the current axis scales with the peak current at full drive of the present bias.
 
-Panel (b) shows $\eta$ (blue) and $P_\mathrm{out}$ (orange) at full swing against $\alpha$, the latter relative to a Class-A PA with the same peak current, $P_\mathrm{A} = \VDD I_\mathrm{pk} / 4$, so that $P_\mathrm{out}/P_\mathrm{A} = (\alpha - \sin\alpha) / (\pi [1 - \cos(\alpha/2)])$. At the same drive, Class B gives half the $P_\mathrm{out}$ of Class A into twice the load, and for the same peak current it gives the same $P_\mathrm{out}$. The dots mark the present setting, with $P_\mathrm{A}$ taken at the peak current of full drive, and the dotted paths show where they move as the drive goes from zero to full. At full drive, the dots sit on the curves, in Class A only at $\VGS - \Vth = V_\mathrm{in,max}$. In back-off, the power dot falls with $(V_1/\VDD)^2$, and in Class B the efficiency dot falls with $V_1/\VDD$.
+Panel (b) shows $\eta$ (blue) and $P_\mathrm{out}$ (orange) at full swing against $\alpha$, the latter relative to a Class-A PA with the same peak current, $P_\mathrm{A} = \VDD I_\mathrm{pk} / 4$, so that $P_\mathrm{out}/P_\mathrm{A} = (\alpha - \sin\alpha) / (\pi [1 - \cos(\alpha/2)])$. At the same drive, Class B gives half the $P_\mathrm{out}$ of Class A into twice the load, and for the same peak current it gives the same $P_\mathrm{out}$. The dots mark the present setting, whose class is set in bold above the plot, with $P_\mathrm{A}$ taken at the peak current of full drive, and the dotted paths show where they move as the drive goes from zero to full. At full drive, the dots sit on the curves, in Class A only at $\VGS - \Vth = V_\mathrm{in,max}$. In back-off, the power dot falls with $(V_1/\VDD)^2$, and in Class B the efficiency dot falls with $V_1/\VDD$.
 
 Panel (d) shows $V_1/\VDD$ against the drive at the present bias, with a dashed straight line to its value of 1 at full drive. At $\VGS = \Vth$ and at $\VGS - \Vth \geq V_\mathrm{in,max}$, the curve lies on the line. In Class AB, it lies above the line, as the gain $I_1/V_\mathrm{in}$ falls from $\gm$ toward $\gm/2$ with the drive, and in Class C below it, as the gain rises from zero: the AM/AM conversion of @sec-poweramp-nonlinearity. The model turns the transistor on abruptly at $\Vth$. With the gradual turn-on of a real transistor, the gain at a Class-B bias rises with the drive, which is the crossover distortion of the Class B bullet above, and a small quiescent current as in Class AB reduces it, which is the ranking of @tbl-poweramp-classes.
 :::
