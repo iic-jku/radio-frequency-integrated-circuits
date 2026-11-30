@@ -1,0 +1,322 @@
+::: {.content-hidden}
+Copyright (C) 2025-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-cascade-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-cascade-explorer { padding: 0; background: none; }
+#cas-root { text-align: left; container-type: inline-size; }
+/* Two stacks, chain and controls, then table and trade-off plot: side by side on a wide container, one below the other otherwise */
+#cas-root .cas-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#cas-root .cas-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+#cas-root .cas-chain { overflow-x: auto; max-width: 640px; }
+#cas-root .cas-chain svg { min-width: 480px; }
+#cas-root .cas-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.2em 0.8em; align-items: center; font-size: 0.9em; }
+#cas-root .cas-controls label { margin: 0; }
+#cas-root .cas-controls .cas-gs { margin-top: 0.5em; }
+#cas-root .cas-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#cas-root .cas-readout { font-size: 0.9em; }
+#cas-root .cas-trade { overflow-x: auto; max-width: 640px; }
+#cas-root .cas-trade svg { min-width: 440px; }
+#cas-root .cas-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
+#cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.5em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: left; vertical-align: top; }
+#cas-root .cas-table th { font-weight: 600; }
+#cas-root .cas-table td:first-child { white-space: nowrap; }
+#cas-root .cas-table tr:last-child td { border-bottom: none; border-top: 2px solid rgba(128, 128, 128, 0.6); }
+#cas-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#cas-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#cas-root i + sub, #cas-root .cas-tm + sub, #cas-root .cas-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#cas-root .cas-tm { font-weight: normal; font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#cas-root .cas-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #cas-root .cas-controls { grid-template-columns: 1fr 5.5em; }
+  #cas-root .cas-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+  #cas-root .cas-readout { font-size: 0.85em; }
+  #cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.3em; }
+}
+/* Wide container (the slide): chain and controls left, table and trade-off plot right */
+@container (min-width: 1000px) {
+  #cas-root .cas-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #cas-root .cas-chain, #cas-root .cas-trade { max-width: none; }
+}
+/* The legend under the figure is book-only (speaker notes in the deck) */
+.cas-legend { font-size: 0.9em; }
+.reveal #cas-root { font-size: 18px; }
+.reveal #cas-root i { font-style: italic; }
+.reveal #cas-root .cas-col { gap: 0.3em; }
+.reveal #cas-root .cas-table { font-size: 1em; }
+.reveal #cas-root .cas-table th, .reveal #cas-root .cas-table td { padding: 0.1em 0.4em; }
+</style>
+```
+
+::: {#fig-cascade-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="cas-root">
+<div class="cas-grid">
+<div class="cas-col"><div class="cas-chain"></div><div class="cas-controls"></div></div>
+<div class="cas-col"><div class="cas-readout"></div><div class="cas-trade"></div></div>
+</div>
+<p class="cas-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end loss, LNA, and RFIC) by @eq-friis and @eq-iip3-cascade, with illustrative IIP3 values.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("cas-root");
+  const TH = "\u202f", MINUS = "\u2212";   // a narrow no-break space before units, a real minus sign
+  const GMAX = 30;                         // LNA gain range of the slider and of the trade-off plot (dB)
+  // Symbols in HTML: italic (F, G, L) or upright (NF, IIP3, parentheses) in the TeX fonts, with an upright subscript
+  const hi = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
+  const ht = (s, sub) => `<span class="cas-tm">${s}</span>` + (sub ? `<sub>${sub}</sub>` : "");
+  // Loss, NF and gain of the LNA, NF of the RFIC from nte-fp6-nf. The book gives no IIP3 for this chain: illustrative values.
+  const controls = [
+    {k: "L", label: `Loss ${hi("L")} (dB)`, name: "Front-end loss L", unit: "dB", lo: 0, hi: 6, step: 0.1, v: 2.6},
+    {k: "NF1", label: `${ht("NF", "LNA")} (dB)`, name: "LNA noise figure", unit: "dB", lo: 0, hi: 6, step: 0.1, v: 1, gs: true},
+    {k: "G", label: `LNA gain ${hi("G")} (dB)`, name: "LNA gain G", unit: "dB", lo: 0, hi: GMAX, step: 0.5, v: 18},
+    {k: "IP1", label: `${ht("IIP3", "LNA")} (dBm)`, name: "LNA IIP3", unit: "dBm", lo: -20, hi: 10, step: 0.5, v: -7},
+    {k: "NF2", label: `${ht("NF", "RFIC")} (dB)`, name: "RFIC noise figure", unit: "dB", lo: 0, hi: 15, step: 0.1, v: 6, gs: true},
+    {k: "IP2", label: `${ht("IIP3", "RFIC")} (dBm)`, name: "RFIC IIP3", unit: "dBm", lo: -20, hi: 20, step: 0.5, v: 4}
+  ];
+  // One rounding for slider values, typed values and every value the figure prints
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(1));
+  const state = Object.fromEntries(controls.map(c => [c.k, c.v]));
+
+  const lin = db => Math.pow(10, db / 10), dB = x => 10 * Math.log10(x);
+  // The loss is block 1 with F = L and gain 1/L, matched and perfectly linear, the LNA block 2, the RFIC block 3.
+  // n: the three terms of F_total - 1 (eq-friis), r: the terms of 1/IIP3_total in 1/mW (eq-iip3-cascade), ref: each IIP3
+  // referred to the chain input in dBm, the terms of eq-iip3-cascade-simple. The gain 1/L raises both by L.
+  function chain(p) {
+    const L = lin(p.L), F1 = lin(p.NF1), G = lin(p.G), F2 = lin(p.NF2), I1 = lin(p.IP1), I2 = lin(p.IP2);
+    const n = [L - 1, L * (F1 - 1), L * (F2 - 1) / G], r = [0, 1 / (L * I1), G / (L * I2)];
+    const F = 1 + n[0] + n[1] + n[2], ref = [Infinity, p.IP1 + p.L, p.IP2 - p.G + p.L];
+    return {L, F1, G, F2, I1, I2, n, r, F, NF: dB(F), IIP3: -dB(r[1] + r[2]), IIP3s: Math.min(ref[1], ref[2]), ref};
+  }
+
+  // Linear values with three significant digits, IIP3 in µW or mW
+  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace("-", MINUS);
+  const p3 = v => v >= 999.5 ? String(Math.round(v)) : v.toPrecision(3);
+  const mW = v => v >= 0.9995 ? `${p3(v)}${TH}mW` : `${p3(v * 1000)}${TH}µW`;
+  const pct = (a, t) => t > 0 ? Math.round(100 * a / t) : 0;
+  const shares = m => {
+    const nt = m.n[0] + m.n[1] + m.n[2], rt = m.r[1] + m.r[2];
+    return {noise: m.n.map(v => pct(v, nt)), lin: m.r.map(v => pct(v, rt))};
+  };
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b35900", GRAY = "#808080", GRID = "#e6e6e6", DARK = "#595959";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col || "black"}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || 14}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const poly = (p, col, w, dash) => `<polyline points="${p.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const arrow = (xa, xb, y) => line(xa, y, xb - 7, y) + `<polygon points="${xb},${y} ${xb - 8},${y - 4} ${xb - 8},${y + 4}" fill="black"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, NF, IIP3), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub, up) => `${up ? mr(s) : mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+
+  const DESC_CHAIN = "A receive chain from the antenna through the front-end loss, the LNA and the RFIC, with the noise factor, gain and IIP3 " +
+    "of each stage in linear units below its block, and for each stage a blue bar for its share of the total noise factor minus one " +
+    "and an orange bar for its share of the inverse total IIP3, both with the share in percent above the bar.";
+  const DESC_TRADE = "Top: the total noise figure in dB over the LNA gain from 0 to 30 dB. Bottom: the total IIP3 in dBm over the LNA gain, " +
+    "a solid line for the sum in linear units and a dashed line for the minimum in dBm. A dashed vertical line and dots mark the gain of the slider.";
+
+  function drawChain(m, sh) {
+    const W = 560, H = 256, cx = [130, 300, 470], BT = 12, BB = 54, YM = 33, YB = 246, HB = 80;
+    let s = "";
+    // Antenna, blocks and the arrows between them
+    s += line(24, YM, 24, 16) + `<polygon points="14,6 34,6 24,17" fill="none" stroke="black" stroke-width="1.2"/>`;
+    s += arrow(24, cx[0] - 60, YM) + arrow(cx[0] + 60, cx[1] - 60, YM) + arrow(cx[1] + 60, cx[2] - 60, YM) + arrow(cx[2] + 60, W - 4, YM);
+    ["Front-end loss", "LNA", "RFIC"].forEach((name, i) => {
+      s += `<rect x="${cx[i] - 60}" y="${BT}" width="120" height="${BB - BT}" fill="#f0f0f0" stroke="black" stroke-width="1.2"/>` + text(cx[i], YM + 5, name);
+    });
+    // The values that enter eq-friis and eq-iip3-cascade, in linear units
+    const vals = [
+      [`${mi("F")} = ${mi("L")} = ${p3(m.L)}`, `gain ${mr("1/")}${mi("L")} = ${p3(1 / m.L)}`, "perfectly linear"],
+      [`${sym("F", "LNA")} = ${p3(m.F1)}`, `${mi("G")} = ${p3(m.G)}`, `${sym("IIP3", "LNA", true)} = ${mW(m.I1)}`],
+      [`${sym("F", "RFIC")} = ${p3(m.F2)}`, `${sym("IIP3", "RFIC", true)} = ${mW(m.I2)}`]
+    ];
+    vals.forEach((v, i) => v.forEach((t, j) => { s += text(cx[i], 76 + 18 * j, t); }));
+    // Legend of the bars, then two bars per stage with the share above each bar
+    s += `<rect x="40" y="127" width="12" height="12" fill="${BLUE}"/>` + text(58, 138, `noise: share of ${sym("F", "total")} − 1`, "start", "black", 13);
+    s += `<rect x="290" y="127" width="12" height="12" fill="${ORANGE}"/>` + text(308, 138, `linearity: share of ${mr("1/")}${sym("IIP3", "total", true)}`, "start", "black", 13);
+    s += line(40, YB, W - 20, YB, DARK);
+    cx.forEach((x, i) => {
+      [[sh.noise[i], x - 39, BLUE], [sh.lin[i], x + 5, ORANGE]].forEach(([v, x0, col]) => {
+        const h = HB * v / 100;
+        if (h > 0) s += `<rect x="${x0}" y="${f1(YB - h)}" width="34" height="${f1(h)}" fill="${col}"/>`;
+        s += text(x0 + 17, YB - h - 5, `${v}${TH}%`, "middle", col, 13);
+      });
+    });
+    const aria = `Receive chain of front-end loss, LNA and RFIC. Share of the noise: ${sh.noise.join(", ")} percent. ` +
+      `Share of the IIP3: ${sh.lin.join(", ")} percent.`;
+    return svg(W, H, aria, DESC_CHAIN, s);
+  }
+
+  // Axis from lo to hi with at most five steps of 0.5, 1, 2, 5, 10 or 20
+  function axis(lo, hi) {
+    if (hi - lo < 1) hi = lo + 1;
+    const step = [0.5, 1, 2, 5, 10, 20].find(st => Math.ceil(hi / st - 1e-9) - Math.floor(lo / st + 1e-9) <= 5);
+    return {lo: Math.floor(lo / step + 1e-9) * step, hi: Math.ceil(hi / step - 1e-9) * step, step};
+  }
+
+  function drawTrade(p, m) {
+    const W = 520, H = 308, X0 = 48, X1 = 506, PAN = [{t: 30, b: 130}, {t: 168, b: 268}];
+    const xg = g => X0 + g / GMAX * (X1 - X0);
+    const pts = Array.from({length: 10 * GMAX + 1}, (_, i) => { const c = chain({...p, G: i / 10}); return [i / 10, c.NF, c.IIP3, c.IIP3s]; });
+    const ax = [axis(Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[1]))),
+                axis(Math.min(...pts.map(q => q[2])), Math.max(...pts.map(q => q[3])))];
+    const ys = (k, v) => PAN[k].b - (v - ax[k].lo) / (ax[k].hi - ax[k].lo) * (PAN[k].b - PAN[k].t);
+    let s = "";
+    s += text(4, PAN[0].t - 12, `${sym("NF", "total", true)} (dB)`, "start", "black", 14);
+    s += text(4, PAN[1].t - 12, `${sym("IIP3", "total", true)} (dBm)`, "start", "black", 14);
+    s += line(X1 - 192, PAN[1].t - 17, X1 - 172, PAN[1].t - 17, ORANGE, 2) + text(X1 - 166, PAN[1].t - 12, "linear sum", "start", "black", 13);
+    s += line(X1 - 82, PAN[1].t - 17, X1 - 62, PAN[1].t - 17, GRAY, 2, "5 3") + text(X1 - 56, PAN[1].t - 12, "min form", "start", "black", 13);
+    for (let k = 0; k < 2; k++) {
+      for (let v = ax[k].lo; v <= ax[k].hi + 1e-9; v += ax[k].step) {
+        s += line(X0, ys(k, v), X1, ys(k, v), GRID) + text(X0 - 6, ys(k, v) + 4.5, fx(v, ax[k].step < 1 ? 1 : 0), "end", "black", 13);
+      }
+      for (let g = 0; g <= GMAX; g += 5) s += line(xg(g), PAN[k].t, xg(g), PAN[k].b, GRID);
+    }
+    for (let g = 0; g <= GMAX; g += 5) s += line(xg(g), PAN[1].b, xg(g), PAN[1].b + 4) + text(xg(g), PAN[1].b + 18, String(g), "middle", "black", 13);
+    s += text((X0 + X1) / 2, H - 4, `LNA gain ${mi("G")} (dB)`, "middle", "black", 14);
+    const cNF = pts.map(q => [xg(q[0]), ys(0, q[1])]), cIP = pts.map(q => [xg(q[0]), ys(1, q[2])]), cS = pts.map(q => [xg(q[0]), ys(1, q[3])]);
+    s += poly(cS, GRAY, 2, "5 3") + poly(cIP, ORANGE, 2.2) + poly(cNF, BLUE, 2.2);
+    for (const P of PAN) s += `<rect x="${X0}" y="${P.t}" width="${X1 - X0}" height="${P.b - P.t}" fill="none" stroke="black"/>`;
+    // The gain of the slider: a dashed line in both panels, dots on the curves, the values next to the dots
+    const x = xg(p.G), yN = ys(0, m.NF), yI = ys(1, m.IIP3), yS = ys(1, m.IIP3s);
+    for (const P of PAN) s += line(x, P.t, x, P.b, DARK, 1.2, "4 3");
+    s += `<circle cx="${f1(x)}" cy="${f1(yS)}" r="4" fill="white" stroke="${GRAY}" stroke-width="2"/>`;
+    s += `<circle cx="${f1(x)}" cy="${f1(yN)}" r="4.5" fill="${BLUE}"/><circle cx="${f1(x)}" cy="${f1(yI)}" r="4.5" fill="${ORANGE}"/>`;
+    s += valueLabel(x, yN, `${fx(m.NF, 2)}${TH}dB`, PAN[0], cNF, BLUE, X0, X1);
+    s += valueLabel(x, yI, `${fx(m.IIP3, 2)}${TH}dBm`, PAN[1], [...cIP, ...cS, [x, yS]], ORANGE, X0, X1);
+    const aria = `Total noise figure and IIP3 over the LNA gain from 0 to ${GMAX} dB. At the gain of ${fx(p.G, 1)} dB, ` +
+      `the noise figure is ${fx(m.NF, 2)} dB and the IIP3 ${fx(m.IIP3, 2)} dBm`;
+    return svg(W, H, aria, DESC_TRADE, s);
+  }
+  // A value next to its dot: the nearest candidate place whose box (estimated at 7.4 px per character) stays inside the panel
+  // and clear of the curve points in avoid. The boxes start 8 px beside the dot, so they never cross the dashed line.
+  const OFFS = [];
+  for (const dx of [8, 30, 60, 100]) for (const dy of [-7, 17, -20, 30, -33, 43, -46, 56]) OFFS.push([dx, dy], [-dx, dy]);
+  OFFS.sort((a, b) => Math.hypot(a[0], a[1] - 4) - Math.hypot(b[0], b[1] - 4));
+  function valueLabel(x, y, str, pan, avoid, col, X0, X1) {
+    const w = str.length * 7.4;
+    for (const [dx, dy] of OFFS) {
+      const x0 = dx > 0 ? x + dx : x + dx - w, b = [x0 - 2, y + dy - 13, x0 + w + 2, y + dy + 5];
+      if (b[0] < X0 + 1 || b[2] > X1 - 1 || b[1] < pan.t + 1 || b[3] > pan.b - 1) continue;
+      if (avoid.some(([px, py]) => px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3])) continue;
+      return text(x + dx, y + dy, str, dx > 0 ? "start" : "end", col, 13, true);
+    }
+    return text(x > (X0 + X1) / 2 ? x - 8 : x + 8, Math.min(Math.max(y - 7, pan.t + 14), pan.b - 4), str, x > (X0 + X1) / 2 ? "end" : "start", col, 13, true);
+  }
+
+  function readout(m) {
+    const row = (a, b, c) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+    const par = s => `<span class="cas-tm">(</span>${s}<span class="cas-tm">)</span>`, sl = `<span class="cas-tm">/</span>`;
+    const dbm = v => `${fx(v, 2)}${TH}dBm`;
+    return `<table class="table table-sm cas-table">
+      <thead><tr><th>Stage</th><th>Term of ${hi("F", "total")} − 1</th><th>IIP3 referred to the input</th></tr></thead>
+      <tbody>` +
+      row("Front-end loss", `${hi("L")} − 1 = ${p3(m.n[0])}`, "∞ (linear)") +
+      row("LNA", `${hi("L")}${par(`${hi("F", "LNA")} − 1`)} = ${p3(m.n[1])}`, `${ht("IIP3", "LNA")} + ${hi("L")} = ${dbm(m.ref[1])}`) +
+      row("RFIC", `${hi("L")}${par(`${hi("F", "RFIC")} − 1`)}${sl}${hi("G")} = ${p3(m.n[2])}`, `${ht("IIP3", "RFIC")} − ${hi("G")} + ${hi("L")} = ${dbm(m.ref[2])}`) +
+      row("Chain", `${hi("F", "total")} = ${p3(m.F)}, ${ht("NF", "total")} = <b>${fx(m.NF, 2)}${TH}dB</b>`,
+          `${ht("IIP3", "total")} = <b>${dbm(m.IIP3)}</b>, min form ${dbm(m.IIP3s)}`) +
+      `</tbody></table>`;
+  }
+
+  // The range input and the number input of a parameter mirror each other through the state
+  const box = root.querySelector(".cas-controls");
+  box.innerHTML = controls.map(c =>
+    `<label for="cas-${c.k}"${c.gs ? ` class="cas-gs"` : ""}>${c.label}</label>` +
+    `<input type="range" class="form-range" id="cas-${c.k}" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${c.name} in ${c.unit}">`
+  ).join("");
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && controls.find(q => q.k === src.dataset.k);
+    if (c) {
+      if (!Number.isFinite(parseFloat(src.value))) return;
+      state[c.k] = snap(c, parseFloat(src.value));
+      input(c.k, src.type === "range" ? "number" : "range").value = state[c.k];
+    }
+    for (const q of controls) input(q.k, "range").setAttribute("aria-valuetext", `${fx(state[q.k], 1)} ${q.unit}`);
+    const m = chain(state), sh = shares(m);
+    root.querySelector(".cas-chain").innerHTML = drawChain(m, sh);
+    root.querySelector(".cas-trade").innerHTML = drawTrade(state, m);
+    root.querySelector(".cas-readout").innerHTML = readout(m);
+    root.querySelector(".cas-live").textContent = `Noise figure ${fx(m.NF, 2)} dB, IIP3 ${fx(m.IIP3, 2)} dBm, min form ${fx(m.IIP3s, 2)} dBm. ` +
+      `Share of the noise: loss ${sh.noise[0]}, LNA ${sh.noise[1]}, RFIC ${sh.noise[2]} percent. Share of the IIP3: LNA ${sh.lin[1]}, RFIC ${sh.lin[2]} percent.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k]; });
+  // The inputs handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.target.tagName === "INPUT" &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"].includes(ev.key)) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.cas-legend}
+The chain is the one of @nte-fp6-nf: a passive front-end loss $L$ (diplexer, antenna switch, and filter), the LNA with its noise figure, gain $G$, and $\text{IIP3}_\text{LNA}$, and the RFIC with its noise figure and $\text{IIP3}_\text{RFIC}$, the latter referred to the input of the RFIC. The sliders set these values in dB and dBm, and the blocks show them in linear units, as @eq-friis and @eq-iip3-cascade need them. The loss is treated as matched and perfectly linear, so it has the noise factor $F = L$, the gain $1/L$, and an infinite IIP3. The gain of the RFIC does not enter, as the RFIC is the last stage. The sliders start at the values of @nte-fp6-nf, where the chain has a noise figure of 3.8 dB. The book gives no IIP3 values for this chain: $\text{IIP3}_\text{LNA} = -7\,\text{dBm}$ and $\text{IIP3}_\text{RFIC} = 4\,\text{dBm}$ are illustrative.
+
+With the loss as the first block, @eq-friis gives $F_\mathrm{total} = L + L (F_\mathrm{LNA} - 1) + L (F_\mathrm{RFIC} - 1)/G$, and @eq-iip3-cascade gives $1/\text{IIP3}_\text{total} = 1/(L\,\text{IIP3}_\text{LNA}) + G/(L\,\text{IIP3}_\text{RFIC})$. In dB, the loss thus adds $L$ to the noise figure of the rest of the chain, and it raises the IIP3 of the rest of the chain, referred to the chain input, by the same $L$. The bars show the share of each stage in $F_\mathrm{total} - 1$ (blue) and in $1/\text{IIP3}_\text{total}$ (orange), rounded to 1 %. The table lists the three terms of $F_\mathrm{total} - 1$ and the IIP3 of each stage referred to the chain input, which are the terms of @eq-iip3-cascade-simple. Their minimum is the "min form" of $\text{IIP3}_\text{total}$.
+
+The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: $\text{NF}_\text{total}$ on top (blue), and $\text{IIP3}_\text{total}$ below, by @eq-iip3-cascade ("linear sum", orange) and by @eq-iip3-cascade-simple ("min form", gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-cascade-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-cascade-explorer>.
+
+Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf, with sliders for the front-end loss, the noise figure, gain, and IIP3 of the LNA, and the noise figure and IIP3 of the RFIC, the share of each stage in the noise and in the IIP3, and both totals over the LNA gain.
+:::
+:::

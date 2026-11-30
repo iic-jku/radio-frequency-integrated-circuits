@@ -511,6 +511,10 @@ where $F_i$ and $G_i$ are the noise factor and power gain of the $i$-th block, r
 
 Here we also see a trade-off between noise and linearity, as shown by @eq-iip3-cascade and @eq-friis. For low noise, we should try to maximize $G_1$, however, this will affect linearity (IIP3) in a negative way. As in many other situations in RF design, we have to find a good compromise between conflicting requirements.
 
+In @fig-cascade-explorer we can set the front-end loss, the LNA, and the RFIC of the receive chain of @nte-fp6-nf and see which stage dominates the noise figure and which the IIP3. The plot over the LNA gain shows the trade-off: more gain lowers the noise figure of the chain, but also its IIP3.
+
+{{< include /content/fundamentals/_fig_cascade_explorer.qmd >}}
+
 ### Sensitivity {#sec-sensitivity}
 
 In RF receivers, we often want to know the minimum input signal power that can be detected with a certain SNR. This minimum input signal power is called the **sensitivity** of the receiver. The sensitivity can be calculated as
