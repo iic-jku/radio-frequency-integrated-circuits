@@ -269,7 +269,7 @@ The reciprocal mixing scenario described in @nte-reciprocal-mixing is visualized
 
 {{< include /content/oscillator/_fig_reciprocal_mixing.qmd >}}
 
-In @fig-reciprocal-mixing-explorer we turn @nte-reciprocal-mixing into a budget that we can change: the wanted signal, the interferer and its offset, the channel bandwidth, the LO phase noise and its floor, and the noise figure all move the SNR against the 10 dB the demodulator needs. The figure also integrates the phase noise over the channel, which shows that the spot value of @eq-reciprocal-mixing-noise underestimates $P_\mathrm{RM}$ once the interferer comes close to the channel.
+In @fig-reciprocal-mixing-explorer we turn @nte-reciprocal-mixing into a budget that we can change: the desired signal, the interferer and its offset, the channel bandwidth, the LO phase noise and its floor, and the noise figure all move the SNR against the 10 dB the demodulator needs. The figure also integrates the phase noise over the channel, which shows that the spot value of @eq-reciprocal-mixing-noise underestimates $P_\mathrm{RM}$ once the interferer comes close to the channel.
 
 {{< include /content/oscillator/_fig_reciprocal_mixing_explorer.qmd >}}
 
