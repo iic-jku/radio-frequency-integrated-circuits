@@ -35,6 +35,7 @@ limitations under the License.
 #cas-root .cas-chain svg { min-width: 480px; }
 #cas-root .cas-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.2em 0.8em; align-items: center; font-size: 0.9em; }
 #cas-root .cas-controls label { margin: 0; }
+/* A gap before the LNA and the RFIC: on the label, the slider and the number box of the row, on the label alone when it has a row of its own */
 #cas-root .cas-controls .cas-gs { margin-top: 0.5em; }
 #cas-root .cas-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
 #cas-root .cas-readout { font-size: 0.9em; }
@@ -43,21 +44,23 @@ limitations under the License.
 #cas-root .cas-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
 #cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.5em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: left; vertical-align: top; }
 #cas-root .cas-table th { font-weight: 600; }
-#cas-root .cas-table td:first-child { white-space: nowrap; }
+#cas-root .cas-table td:first-child, #cas-root .cas-nw { white-space: nowrap; }
 #cas-root .cas-table tr:last-child td { border-bottom: none; border-top: 2px solid rgba(128, 128, 128, 0.6); }
 #cas-root svg text { font-family: Arial, Helvetica, sans-serif; }
 /* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
 /* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
 #cas-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
-#cas-root i + sub, #cas-root .cas-tm + sub, #cas-root .cas-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
-#cas-root .cas-tm { font-weight: normal; font-size: 1.1em; }
+#cas-root i + sub, #cas-root .cas-tm + sub, #cas-root .cas-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#cas-root .cas-tm { font-size: 1.1em; }
 /* Bootstrap's visually-hidden is missing in the reveal.js deck */
 #cas-root .cas-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @container (max-width: 575.98px) {
   #cas-root .cas-controls { grid-template-columns: 1fr 5.5em; }
   #cas-root .cas-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
-  #cas-root .cas-readout { font-size: 0.85em; }
-  #cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.3em; }
+  #cas-root .cas-controls input.cas-gs { margin-top: 0; }
+  #cas-root .cas-table td:first-child { white-space: normal; }
+  #cas-root .cas-readout { font-size: 0.8em; }
+  #cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.25em; }
 }
 /* Wide container (the slide): chain and controls left, table and trade-off plot right */
 @container (min-width: 1000px) {
@@ -69,7 +72,6 @@ limitations under the License.
 .reveal #cas-root { font-size: 18px; }
 .reveal #cas-root i { font-style: italic; }
 .reveal #cas-root .cas-col { gap: 0.3em; }
-.reveal #cas-root .cas-table { font-size: 1em; }
 .reveal #cas-root .cas-table th, .reveal #cas-root .cas-table td { padding: 0.1em 0.4em; }
 </style>
 ```
@@ -129,11 +131,16 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
   const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace("-", MINUS);
   const p3 = v => v >= 999.5 ? String(Math.round(v)) : v.toPrecision(3);
   const mW = v => v >= 0.9995 ? `${p3(v)}${TH}mW` : `${p3(v * 1000)}${TH}µW`;
-  const pct = (a, t) => t > 0 ? Math.round(100 * a / t) : 0;
-  const shares = m => {
-    const nt = m.n[0] + m.n[1] + m.n[2], rt = m.r[1] + m.r[2];
-    return {noise: m.n.map(v => pct(v, nt)), lin: m.r.map(v => pct(v, rt))};
-  };
+  // Shares in whole percent by largest remainders, so that each group of bars adds up to 100 %
+  function pct(v) {
+    const t = v.reduce((a, b) => a + b, 0);
+    if (!(t > 0)) return v.map(() => 0);
+    const raw = v.map(x => 100 * x / t), out = raw.map(Math.floor);
+    const rest = 100 - out.reduce((a, b) => a + b, 0);
+    raw.map((x, i) => [x - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => out[i]++);
+    return out;
+  }
+  const shares = m => ({noise: pct(m.n), lin: pct(m.r)});
 
   // SVG helpers
   const BLUE = "#3c5f92", ORANGE = "#b35900", GRAY = "#808080", GRID = "#e6e6e6", DARK = "#595959";
@@ -195,19 +202,31 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
     return svg(W, H, aria, DESC_CHAIN, s);
   }
 
-  // Axis from lo to hi with at most five steps of 0.5, 1, 2, 5, 10 or 20
-  function axis(lo, hi) {
-    if (hi - lo < 1) hi = lo + 1;
+  // Axis of panel k over the curves from lo to hi, padded so that no curve runs along the frame, with at most five steps of 0.5, 1,
+  // 2, 5, 10 or 20. A panel keeps its range while the curves stay inside and fill at least 40 % of it, so the axes stand still
+  // during a drag. Curves that leave it widen it to cover both, unless they would then fill less than 40 % (a new range is at
+  // least half filled).
+  const kept = [null, null];
+  const nice = (lo, hi) => {
     const step = [0.5, 1, 2, 5, 10, 20].find(st => Math.ceil(hi / st - 1e-9) - Math.floor(lo / st + 1e-9) <= 5);
     return {lo: Math.floor(lo / step + 1e-9) * step, hi: Math.ceil(hi / step - 1e-9) * step, step};
+  };
+  function axis(k, lo, hi) {
+    const pad = Math.max(0.05 * (hi - lo), 0.2);
+    lo -= pad; hi += pad;
+    if (hi - lo < 1) { const c = (lo + hi) / 2; lo = c - 0.5; hi = c + 0.5; }
+    const a = kept[k], fills = b => hi - lo >= 0.4 * (b.hi - b.lo);
+    if (!a || !fills(a)) kept[k] = nice(lo, hi);
+    else if (lo < a.lo || hi > a.hi) { const b = nice(Math.min(lo, a.lo), Math.max(hi, a.hi)); kept[k] = fills(b) ? b : nice(lo, hi); }
+    return kept[k];
   }
 
   function drawTrade(p, m) {
     const W = 520, H = 308, X0 = 48, X1 = 506, PAN = [{t: 30, b: 130}, {t: 168, b: 268}];
     const xg = g => X0 + g / GMAX * (X1 - X0);
     const pts = Array.from({length: 10 * GMAX + 1}, (_, i) => { const c = chain({...p, G: i / 10}); return [i / 10, c.NF, c.IIP3, c.IIP3s]; });
-    const ax = [axis(Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[1]))),
-                axis(Math.min(...pts.map(q => q[2])), Math.max(...pts.map(q => q[3])))];
+    const ax = [axis(0, Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[1]))),
+                axis(1, Math.min(...pts.map(q => q[2])), Math.max(...pts.map(q => q[3])))];
     const ys = (k, v) => PAN[k].b - (v - ax[k].lo) / (ax[k].hi - ax[k].lo) * (PAN[k].b - PAN[k].t);
     let s = "";
     s += text(4, PAN[0].t - 12, `${sym("NF", "total", true)} (dB)`, "start", "black", 14);
@@ -233,7 +252,7 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
     s += valueLabel(x, yN, `${fx(m.NF, 2)}${TH}dB`, PAN[0], cNF, BLUE, X0, X1);
     s += valueLabel(x, yI, `${fx(m.IIP3, 2)}${TH}dBm`, PAN[1], [...cIP, ...cS, [x, yS]], ORANGE, X0, X1);
     const aria = `Total noise figure and IIP3 over the LNA gain from 0 to ${GMAX} dB. At the gain of ${fx(p.G, 1)} dB, ` +
-      `the noise figure is ${fx(m.NF, 2)} dB and the IIP3 ${fx(m.IIP3, 2)} dBm`;
+      `the noise figure is ${fx(m.NF, 2)} dB and the IIP3 ${fx(m.IIP3, 2)} dBm.`;
     return svg(W, H, aria, DESC_TRADE, s);
   }
   // A value next to its dot: the nearest candidate place whose box (estimated at 7.4 px per character) stays inside the panel
@@ -256,24 +275,27 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
     const row = (a, b, c) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
     const par = s => `<span class="cas-tm">(</span>${s}<span class="cas-tm">)</span>`, sl = `<span class="cas-tm">/</span>`;
     const dbm = v => `${fx(v, 2)}${TH}dBm`;
+    // A narrow cell breaks only before "=" or after a comma, never inside a formula
+    const nw = s => `<span class="cas-nw">${s}</span>`, eq = (f, v) => `${nw(f)} ${nw(`= ${v}`)}`;
     return `<table class="table table-sm cas-table">
-      <thead><tr><th>Stage</th><th>Term of ${hi("F", "total")} − 1</th><th>IIP3 referred to the input</th></tr></thead>
+      <thead><tr><th>Stage</th><th>Term of ${hi("F", "total")} − 1 (linear)</th><th>IIP3 at the input (${hi("L")}, ${hi("G")} in dB)</th></tr></thead>
       <tbody>` +
-      row("Front-end loss", `${hi("L")} − 1 = ${p3(m.n[0])}`, "∞ (linear)") +
-      row("LNA", `${hi("L")}${par(`${hi("F", "LNA")} − 1`)} = ${p3(m.n[1])}`, `${ht("IIP3", "LNA")} + ${hi("L")} = ${dbm(m.ref[1])}`) +
-      row("RFIC", `${hi("L")}${par(`${hi("F", "RFIC")} − 1`)}${sl}${hi("G")} = ${p3(m.n[2])}`, `${ht("IIP3", "RFIC")} − ${hi("G")} + ${hi("L")} = ${dbm(m.ref[2])}`) +
-      row("Chain", `${hi("F", "total")} = ${p3(m.F)}, ${ht("NF", "total")} = <b>${fx(m.NF, 2)}${TH}dB</b>`,
-          `${ht("IIP3", "total")} = <b>${dbm(m.IIP3)}</b>, min form ${dbm(m.IIP3s)}`) +
+      row("Front-end loss", eq(`${hi("L")} − 1`, p3(m.n[0])), "∞ (linear)") +
+      row("LNA", eq(`${hi("L")}${par(`${hi("F", "LNA")} − 1`)}`, p3(m.n[1])), eq(`${ht("IIP3", "LNA")} + ${hi("L")}`, dbm(m.ref[1]))) +
+      row("RFIC", eq(`${hi("L")}${par(`${hi("F", "RFIC")} − 1`)}${sl}${hi("G")}`, p3(m.n[2])), eq(`${ht("IIP3", "RFIC")} − ${hi("G")} + ${hi("L")}`, dbm(m.ref[2]))) +
+      row("Chain", `${nw(`${hi("F", "total")} = ${p3(m.F)},`)} ${nw(`${ht("NF", "total")} = <b>${fx(m.NF, 2)}${TH}dB</b>`)}`,
+          `${nw(`${ht("IIP3", "total")} = <b>${dbm(m.IIP3)}</b>,`)} ${nw(`min form ${dbm(m.IIP3s)}`)}`) +
       `</tbody></table>`;
   }
 
   // The range input and the number input of a parameter mirror each other through the state
   const box = root.querySelector(".cas-controls");
-  box.innerHTML = controls.map(c =>
-    `<label for="cas-${c.k}"${c.gs ? ` class="cas-gs"` : ""}>${c.label}</label>` +
-    `<input type="range" class="form-range" id="cas-${c.k}" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}">` +
-    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${c.name} in ${c.unit}">`
-  ).join("");
+  box.innerHTML = controls.map(c => {
+    const gs = c.gs ? " cas-gs" : "", attr = `data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${c.name} in ${c.unit}"`;
+    return `<label for="cas-${c.k}"${c.gs ? ` class="cas-gs"` : ""}>${c.label}</label>` +
+      `<input type="range" class="form-range${gs}" id="cas-${c.k}" ${attr}>` +
+      `<input type="number" class="form-control form-control-sm${gs}" ${attr}>`;
+  }).join("");
   const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
   function update(ev) {
     const src = ev && ev.target, c = src && controls.find(q => q.k === src.dataset.k);
@@ -306,7 +328,7 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
 ::: {.cas-legend}
 The chain is the one of @nte-fp6-nf: a passive front-end loss $L$ (diplexer, antenna switch, and filter), the LNA with its noise figure, gain $G$, and $\text{IIP3}_\text{LNA}$, and the RFIC with its noise figure and $\text{IIP3}_\text{RFIC}$, the latter referred to the input of the RFIC. The sliders set these values in dB and dBm, and the blocks show them in linear units, as @eq-friis and @eq-iip3-cascade need them. The loss is treated as matched and perfectly linear, so it has the noise factor $F = L$, the gain $1/L$, and an infinite IIP3. The gain of the RFIC does not enter, as the RFIC is the last stage. The sliders start at the values of @nte-fp6-nf, where the chain has a noise figure of 3.8 dB. The book gives no IIP3 values for this chain: $\text{IIP3}_\text{LNA} = -7\,\text{dBm}$ and $\text{IIP3}_\text{RFIC} = 4\,\text{dBm}$ are illustrative.
 
-With the loss as the first block, @eq-friis gives $F_\mathrm{total} = L + L (F_\mathrm{LNA} - 1) + L (F_\mathrm{RFIC} - 1)/G$, and @eq-iip3-cascade gives $1/\text{IIP3}_\text{total} = 1/(L\,\text{IIP3}_\text{LNA}) + G/(L\,\text{IIP3}_\text{RFIC})$. In dB, the loss thus adds $L$ to the noise figure of the rest of the chain, and it raises the IIP3 of the rest of the chain, referred to the chain input, by the same $L$. The bars show the share of each stage in $F_\mathrm{total} - 1$ (blue) and in $1/\text{IIP3}_\text{total}$ (orange), rounded to 1 %. The table lists the three terms of $F_\mathrm{total} - 1$ and the IIP3 of each stage referred to the chain input, which are the terms of @eq-iip3-cascade-simple. Their minimum is the "min form" of $\text{IIP3}_\text{total}$.
+With the loss as the first block, @eq-friis gives $F_\mathrm{total} = L + L (F_\mathrm{LNA} - 1) + L (F_\mathrm{RFIC} - 1)/G$, and @eq-iip3-cascade gives $1/\text{IIP3}_\text{total} = 1/(L\,\text{IIP3}_\text{LNA}) + G/(L\,\text{IIP3}_\text{RFIC})$. In dB, the loss thus adds $L$ to the noise figure of the rest of the chain, and it raises the IIP3 of the rest of the chain, referred to the chain input, by the same $L$. The bars show the share of each stage in $F_\mathrm{total} - 1$ (blue) and in $1/\text{IIP3}_\text{total}$ (orange), rounded to whole percent so that each group adds up to 100 %. The table lists the three terms of $F_\mathrm{total} - 1$ in linear units and the IIP3 of each stage referred to the chain input, with $L$ and $G$ in dB, which are the terms of @eq-iip3-cascade-simple. Their minimum is the "min form" of $\text{IIP3}_\text{total}$.
 
 The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: $\text{NF}_\text{total}$ on top (blue), and $\text{IIP3}_\text{total}$ below, by @eq-iip3-cascade ("linear sum", orange) and by @eq-iip3-cascade-simple ("min form", gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.
 :::
