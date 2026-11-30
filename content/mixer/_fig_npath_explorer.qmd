@@ -58,7 +58,8 @@ limitations under the License.
 }
 @media (prefers-reduced-motion: reduce) { #npf-root .btn { transition: none; } }
 body.quarto-dark #npf-root .btn-outline-secondary { color: #adb5bd; border-color: #adb5bd; }
-body.quarto-dark #npf-root .btn-outline-secondary.active { color: #002b36; background: #adb5bd; }
+/* the pressed toggle, also in the deck, where the Bootstrap button styles are missing */
+#npf-root .npf-wide[aria-pressed="true"], body.quarto-dark #npf-root .npf-wide[aria-pressed="true"] { color: #fff; background: #2f5f9e; border: 1px solid #2f5f9e; }
 .reveal #npf-root { font-size: 18px; }
 .reveal #npf-root i { font-style: italic; }
 .reveal #npf-root .npf-controls { margin-bottom: 0.2em; row-gap: 0.15em; }
@@ -103,7 +104,7 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
   const controls = [
     {k: "df", label: `Offset <span class="npf-tm">Δ</span><i>f</i> (MHz)`, lo: -100, hi: 100, step: 1, d: 0, v: 0},
     {k: "C", label: "Capacitance <i>C</i> (pF)", lo: 5, hi: 100, step: 1, d: 0, v: 20},
-    {k: "rsw", label: "On-resistance <i>R</i><sub>sw</sub> (Ω)", lo: 0, hi: 20, step: 1, d: 0, v: 5},
+    {k: "rsw", label: "Switch resistance <i>R</i><sub>sw</sub> (Ω)", lo: 0, hi: 20, step: 1, d: 0, v: 5},
     {k: "t", label: "Time <i>t</i> (ns)", lo: 0, hi: TEND, step: 0.05, d: 2, v: TEND}
   ];
   const ctl = k => controls.find(c => c.k === k);
@@ -144,15 +145,18 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
     return {z: cabs(z), h: cabs(cdiv(z, cadd(cx(RS), z)))};
   }
   const db = h => 20 * Math.log10(h);
-  // -3 dB width of |Z_in| around f_LO, bisection on each side of the peak at f_LO
-  function bwExact(m) {
-    const z0 = exact(m, FLO).z, lvl = z0 / Math.SQRT2, edge = s => {
+  // -3 dB width of a magnitude g(df) around f_LO: the first crossing on each side of df = 0, found by doubling, then bisection
+  function width(g) {
+    const lvl = g(0) / Math.SQRT2, edge = s => {
       let a = 0, b = s * 1e6;
-      while (exact(m, FLO + b).z > lvl) { a = b; b *= 2; }
-      for (let i = 0; i < 50; i++) { const c = (a + b) / 2; if (exact(m, FLO + c).z > lvl) a = c; else b = c; }
+      while (Math.abs(b) < 0.5 * FLO && g(b) > lvl) { a = b; b *= 2; }
+      for (let i = 0; i < 50; i++) { const c = (a + b) / 2; if (g(c) > lvl) a = c; else b = c; }
       return (a + b) / 2;
     };
-    return {z0, bw: edge(1) - edge(-1)};
+    return edge(1) - edge(-1);
+  }
+  function widths(m) {
+    return {z0: exact(m, FLO).z, bw: width(d => exact(m, FLO + d).z), bwH: width(d => exact(m, FLO + d).h), bwHa: width(d => approx(m, d).h)};
   }
 
   // The transient from rest, exact per quarter period: v_C(t0 + h) = v_C(t0) e^{-h/tau} + Re{e^{j(ωt0 - φ0)} (e^{jωh} - e^{-h/tau})/(1 + jωtau)}
@@ -162,7 +166,8 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
     const starts = [], v = [0, 0, 0, 0];
     for (let i = 0; i <= nw; i++) { starts.push(v.slice()); v[i % NP] = charge(v[i % NP], i * Q4, Q4); }
     const at = t => {
-      const i = Math.min(Math.floor(t / Q4 + 1e-9), nw), k = i % NP, vc = starts[i].slice();
+      // the end of the window belongs to its last quarter, as in the band of (b)
+      const i = Math.min(Math.floor(t / Q4 + 1e-9), nw - 1), k = i % NP, vc = starts[i].slice();
       vc[k] = charge(vc[k], i * Q4, t - i * Q4);
       const vin = Math.cos(w * t - PH0);
       return {t, k, vc, vin, vrf: (m.rsw * vin + RS * vc[k]) / m.R};
@@ -287,7 +292,7 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
 
   // (c) |Z_in| and |V_RF/V_in| against the offset from f_LO, or over the wide span from dc
   const GC = (() => {
-    const X0 = 56, X1 = PC.w - 14, YZ = 50, hz = 103, YH = 50 + 103 + 14, hh = 103;
+    const X0 = 56, X1 = PC.w - 14, YZ = 50, hz = 100, YH = 50 + 100 + 20, hh = 100;
     return {X0, X1, YZ, hz, YH, hh, yz: z => YZ + (1 - Math.min(Math.max(z, 0), 1.05 * ZMAX) / ZMAX) * hz,
             yh: d => YH + Math.min(Math.max(d, 1.05 * DBMIN), 0) / DBMIN * hh};
   })();
@@ -314,17 +319,13 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
     o += text(16, YZ + hz / 2, `${mr("|")}${sym("Z", "in")}${mr("|")} (Ω)`, "middle", "black", 13, ` transform="rotate(-90 16 ${yc(YZ, hz)})"`);
     o += text(16, YH + hh / 2, `${mr("|")}${sym("V", "RF")}${mr("/")}${sym("V", "in")}${mr("|")} (dB)`, "middle", "black", 13, ` transform="rotate(-90 16 ${yc(YH, hh)})"`);
     o += line(X0, yz(m.rsw + m.RBB), X1, yz(m.rsw + m.RBB), GRAY, 1.4, "2 3");
-    // exact curves. The wide span takes the extremes within each pixel column, so that peaks narrower than a pixel keep their height.
+    // exact curves. The wide span samples four points per pixel and adds the harmonics of f_LO, so that peaks narrower than a pixel keep their height.
     const ez = [], eh = [], az = [], ah = [];
     if (wide) {
-      const step = FWIDE * FLO / (X1 - X0);
-      for (let px = 0; px < X1 - X0; px++) {
-        const fa = Math.max(px * step, 1e6), fb = (px + 1) * step, fs = [fa, (fa + fb) / 2, fb];
-        for (let g = Math.ceil(fa / FLO); g * FLO <= fb; g++) fs.push(g * FLO);
-        const v = fs.map(f => exact(m, f)), zs = v.map(e => e.z), hs = v.map(e => db(e.h));
-        ez.push([X0 + px, yz(Math.max(...zs))], [X0 + px, yz(Math.min(...zs))]);
-        eh.push([X0 + px, yh(Math.max(...hs))], [X0 + px, yh(Math.min(...hs))]);
-      }
+      const step = FWIDE * FLO / (X1 - X0) / 4, fs = [];
+      for (let i = 1; i * step <= FWIDE * FLO; i++) fs.push(i * step);
+      for (let g = 1; g * FLO < FWIDE * FLO; g++) fs.push(g * FLO);
+      for (const f of fs.sort((a, b) => a - b)) { const e = exact(m, f); ez.push([xc(f), yz(e.z)]); eh.push([xc(f), yh(db(e.h))]); }
     } else {
       for (let i = 0; i <= 800; i++) {
         const df = -1e8 + i * 2.5e5, e = exact(m, FLO + df), a = approx(m, df);
@@ -353,7 +354,7 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
   function rebuild() {
     m = model(cur);
     sim = transient(m, cur.df);
-    info = Object.assign(bwExact(m), {e: exact(m, FLO + cur.df * 1e6), a: approx(m, cur.df * 1e6)});
+    info = Object.assign(widths(m), {e: exact(m, FLO + cur.df * 1e6), a: approx(m, cur.df * 1e6)});
     diagram.innerHTML = `<svg viewBox="0 0 ${W} ${HT}" role="img" style="max-width: ${W}px;"><desc>${desc}</desc>` +
       `${rect(0, 0, W, HT, "white")}${panelA()}${panelB(m, sim)}${panelC(m)}</svg>`;
     svg = diagram.querySelector("svg");
@@ -366,7 +367,7 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
     dA.innerHTML = dynA(s);
     clipR.setAttribute("width", f1(x - GB.X0));
     dB.innerHTML = line(x, GB.YA, x, GB.YA + GB.hs, RED, 1.5) + line(x, GB.YB, x, GB.YB + GB.hs, RED, 1.5);
-    svg.setAttribute("aria-label", `Input at the LO frequency plus ${num(cur.df, 0)} MHz, C ${cur.C} pF, Rsw ${cur.rsw} ohm. At t = ${num(t, 2)} ns, switch LO${PHASE[s.k]} is on, ` +
+    svg.setAttribute("aria-label", `Input offset ${num(cur.df, 0)} MHz from the LO frequency, C ${cur.C} pF, Rsw ${cur.rsw} ohm. At t = ${num(t, 2)} ns, switch LO${PHASE[s.k]} is on, ` +
       `capacitor voltages ${s.vc.map(v => num(v, 2)).join(", ")} V. |Zin| ${num(info.e.z, 1)} ohm, |VRF/Vin| ${num(db(info.e.h), 2)} dB.`);
     return s;
   }
@@ -377,21 +378,21 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
     const row = (h, a, b) => `<tr><th scope="row">${h}</th><td>${a}</td><td>${b}</td></tr>`;
     // a value and its unit never part on narrow screens
     const q = (x, d, u) => `<span class="npf-nw">${num(x, d)}${U}${u}</span>`;
-    const tau = NP * m.tau, bwH = 1 / (Math.PI * NP * m.R * m.C);
+    const tau = NP * m.tau;
     return `<table class="table table-sm"><thead><tr><th></th><th>exact</th><th>approximation</th></tr></thead><tbody>` +
       row(`${Z} at ${fin}`, q(info.e.z, 1, "Ω"), q(info.a.z, 1, "Ω")) +
       row(`${H} at ${fin}`, q(db(info.e.h), 2, "dB"), q(db(info.a.h), 2, "dB")) +
       row(`${Z} at ${sub("f", "LO")}`, q(info.z0, 1, "Ω"), `${sub("R", "sw")} + ${sub("R", "BB")} = ${q(m.rsw + m.RBB, 1, "Ω")}`) +
       row(`−3${U}dB bandwidth of ${Z}`, q(info.bw / 1e6, 2, "MHz"), `1${tm("/(")}<i>π</i>${sub("R", "BB")}${sub("C", "BB")}${tm(")")} = ${q(1 / (Math.PI * m.RBB * m.CBB) / 1e6, 2, "MHz")}`) +
+      row(`−3${U}dB bandwidth of ${H}`, q(info.bwH / 1e6, 2, "MHz"), q(info.bwHa / 1e6, 2, "MHz")) +
       `</tbody></table><p>${sub("R", "BB")} = 8${tm("(")}${sub("R", "s")} + ${sub("R", "sw")}${tm(")/(")}<i>π</i><sup>2</sup> − 8${tm(")")} = ${num(m.RBB, 1)}${U}Ω and ` +
-      `${sub("C", "BB")} = <i>π</i><sup>2</sup><i>C</i>${tm("/2")} = ${num(m.CBB * 1e12, 1)}${U}pF. The voltage transfer has the wider −3${U}dB bandwidth ` +
-      `1${tm("/(4")}<i>π</i>${tm("(")}${sub("R", "s")} + ${sub("R", "sw")}${tm(")")}<i>C</i>${tm(")")} = ${num(bwH / 1e6, 1)}${U}MHz, ` +
-      `and the capacitors charge with the time constant 4${tm("(")}${sub("R", "s")} + ${sub("R", "sw")}${tm(")")}<i>C</i> = ${num(tau, 2)}${U}ns. ` +
+      `${sub("C", "BB")} = <i>π</i><sup>2</sup><i>C</i>${tm("/2")} = ${num(m.CBB * 1e12, 1)}${U}pF. ` +
+      `The capacitors charge with the time constant 4${tm("(")}${sub("R", "s")} + ${sub("R", "sw")}${tm(")")}<i>C</i> = ${num(tau, 2)}${U}ns. ` +
       `Fixed values: ${sub("f", "LO")} = 1${U}GHz, ${sub("R", "s")} = 50${U}Ω, input amplitude 1${U}V.</p>`;
   }
 
   function announce(s) {
-    live.textContent = `Input at the LO frequency plus ${num(cur.df, 0)} MHz: |Zin| ${num(info.e.z, 1)} ohm, approximation ${num(info.a.z, 1)} ohm, ` +
+    live.textContent = `Input offset ${num(cur.df, 0)} MHz from the LO frequency: |Zin| ${num(info.e.z, 1)} ohm, approximation ${num(info.a.z, 1)} ohm, ` +
       `|VRF/Vin| ${num(db(info.e.h), 2)} dB. Peak ${num(info.z0, 1)} ohm, bandwidth of |Zin| ${num(info.bw / 1e6, 2)} MHz. ` +
       `At ${num(s.t, 2)} ns switch LO${PHASE[s.k]} is on.`;
   }
@@ -430,7 +431,7 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
   function advance(ts) {
     // a slide left behind stays in place with transition none, so the observer below does not see it go
     if (deck && !root.closest("section").classList.contains("present")) { stopPlay(); return; }
-    tc = Math.min(TEND, tc + Math.max(0, ts - last) / 1000 * SPEED);
+    tc = Math.min(TEND, tc + Math.min(100, Math.max(0, ts - last)) / 1000 * SPEED);   // at most 100 ms per frame
     last = ts;
     const t = snap(ctl("t"), tc), s = t !== cur.t ? setTime(t) : null;
     if (tc >= TEND) { stopPlay(); announce(s || sim.at(cur.t)); return; }
@@ -454,7 +455,6 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
   function setWide(on) {
     wide = on;
     wideBtn.setAttribute("aria-pressed", String(on));
-    wideBtn.classList.toggle("active", on);
     rebuild();
   }
   wideBtn.addEventListener("click", () => { setWide(!wide); announce(moment(cur.t)); });
@@ -476,13 +476,13 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
 
 ::: {.content-hidden when-format="revealjs"}
 ::: {.npf-legend}
-The values are illustrative, since the chapter gives none: $f_\mathrm{LO} = 1\,\text{GHz}$, so that one LO period takes $1\,\text{ns}$, $R_\mathrm{s} = 50\,\Omega$, and an input $v_\mathrm{in}$ with an amplitude of $1\,\text{V}$. The four LO phases are ideal and non-overlapping with a duty cycle of 25%, so exactly one switch is on at any time, as the resistance $R_\mathrm{sw}$, and the other three are open. During its quarter of the LO period, a capacitor charges through $R_\mathrm{s} + R_\mathrm{sw}$, and the RF node sits at $v_\mathrm{RF} = (R_\mathrm{sw} v_\mathrm{in} + R_\mathrm{s} v_\mathrm{C})/(R_\mathrm{s} + R_\mathrm{sw})$. Each quarter period is therefore a closed-form $RC$ charge, from which the figure computes the waveforms from rest and, from the periodic steady state of one LO period, the response at the input frequency, both exactly for this ideal circuit.
+The values are illustrative, since the chapter gives none: $f_\mathrm{LO} = 1\,\text{GHz}$, so that one LO period takes $1\,\text{ns}$, $R_\mathrm{s} = 50\,\Omega$, and the input $v_\mathrm{in} = 1\,\text{V} \cdot \cos(2 \pi f t - \pi/8)$, whose phase lets the four capacitors settle at four different voltages. The four LO phases are ideal and non-overlapping with a duty cycle of 25%, so exactly one switch is on at any time, as the resistance $R_\mathrm{sw}$, and the other three are open. During its quarter of the LO period, a capacitor charges through $R_\mathrm{s} + R_\mathrm{sw}$, and the RF node sits at $v_\mathrm{RF} = (R_\mathrm{sw} v_\mathrm{in} + R_\mathrm{s} v_\mathrm{C})/(R_\mathrm{s} + R_\mathrm{sw})$. Each quarter period is therefore a closed-form $RC$ charge, from which the figure computes the waveforms from rest and, from the periodic steady state of one LO period, the response at the input frequency, both exactly for this ideal circuit.
 
 Panel (a) shows the circuit at the time $t$ of the slider, with the closed switch in the color of its path and a bar with the present voltage of each capacitor. Panel (b) shows $v_\mathrm{in}$ (gray) and $v_\mathrm{RF}$ (black) on top, a band in the color of the switch that is on, and the four capacitor voltages below, from rest up to the red cursor at $t$, with the labels at the values after $20\,\text{ns}$. The dotted line marks the time constant $4 (R_\mathrm{s} + R_\mathrm{sw}) C$, with which the capacitors charge, if it falls inside the window. Play runs $1\,\text{ns}$ per second. Panel (c) shows the magnitude of the RF-port impedance $Z_\mathrm{in}$, the ratio of voltage and current at the input frequency, and of the voltage transfer $V_\mathrm{RF}/V_\mathrm{in}$ against the offset $\Delta f$ of the input from $f_\mathrm{LO}$, exact (black) and from @eq-npath-impedance (blue, dashed), with the dotted line at the peak $R_\mathrm{sw} + R_\mathrm{BB}$ and the red line and dots at the input of (b).
 
-The circuit of @fig-npath-filter has no resistor at baseband. The staircase $v_\mathrm{RF}$ holds harmonics of the LO frequency, which drive current into $R_\mathrm{s}$, and this loss acts as the shunt resistance $R_\mathrm{BB}$ [@Ghaffari.2011]. Around $f_\mathrm{LO}$, the exact response follows @eq-npath-impedance with $R_\mathrm{BB} = 8 (R_\mathrm{s} + R_\mathrm{sw})/(\pi^2 - 8) \approx 4.28 (R_\mathrm{s} + R_\mathrm{sw})$ in parallel with $C_\mathrm{BB} = \pi^2 C/2 \approx 4.93\,C$, which the dashed curves use, so the peak depends on the source resistance as well. The bandwidth of $|Z_\mathrm{in}|$ is then $1/(\pi R_\mathrm{BB} C_\mathrm{BB})$, while the voltage transfer from the source, loaded by $R_\mathrm{s}$, has a bandwidth $\pi^2/(\pi^2 - 8) \approx 5.3$ times wider, both proportional to $1/C$. For small $C$, the exact curves lean slightly toward higher frequencies. Far from $f_\mathrm{LO}$, $|Z_\mathrm{in}|$ approaches $R_\mathrm{sw}$, and the voltage transfer $R_\mathrm{sw}/(R_\mathrm{s} + R_\mathrm{sw})$.
+The circuit of @fig-npath-filter has no resistor at baseband: the harmonics of the staircase $v_\mathrm{RF}$ drive current into $R_\mathrm{s}$, and this loss acts as $R_\mathrm{BB}$ [@Ghaffari.2011]. The values of $R_\mathrm{BB}$ and $C_\mathrm{BB}$ in the readout follow from the analysis of the switched circuit. With them, @eq-npath-impedance matches the exact curves around $f_\mathrm{LO}$, and the peak depends on $R_\mathrm{s}$ as well. For small $R_\mathrm{sw}$, the voltage transfer is about $\pi^2/(\pi^2 - 8) \approx 5.3$ times wider than $|Z_\mathrm{in}|$, both widths scale with $1/C$, and for small $C$ the exact curves lean toward higher frequencies.
 
-Wide span shows the exact response from dc to $6.5\,f_\mathrm{LO}$, where @eq-npath-impedance does not apply. Since the four capacitors are grounded, the filter also passes dc and responds near $2 f_\mathrm{LO}$, $3 f_\mathrm{LO}$, $5 f_\mathrm{LO}$, and $6 f_\mathrm{LO}$, but not near $4 f_\mathrm{LO}$, the comb that gave the first such filters their name [@Lepage.1953].
+Wide span shows the exact response from dc to $6.5\,f_\mathrm{LO}$, where @eq-npath-impedance does not apply. Since the four capacitors are grounded, the filter also passes dc and responds near $2 f_\mathrm{LO}$, $3 f_\mathrm{LO}$, $5 f_\mathrm{LO}$, and $6 f_\mathrm{LO}$, but not near $4 f_\mathrm{LO}$, which is why the first such filters were called comb filters [@Lepage.1953].
 :::
 :::
 :::
@@ -491,6 +491,6 @@ Wide span shows the exact response from dc to $6.5\,f_\mathrm{LO}$, where @eq-np
 ::: {#fig-npath-explorer}
 The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-npath-explorer>.
 
-Interactive four-path filter of @fig-npath-filter with illustrative values, with sliders for the input offset from $f_\mathrm{LO}$, the capacitance, and the switch resistance, showing the rotating capacitor voltages, the waveforms from rest, and the response around $f_\mathrm{LO}$ against @eq-npath-impedance.
+Interactive four-path filter of @fig-npath-filter with illustrative values, with sliders for the input offset from $f_\mathrm{LO}$, the capacitance, and the switch resistance, showing the rotating switch and the capacitor voltages, the waveforms from rest, and the response around $f_\mathrm{LO}$ against @eq-npath-impedance.
 :::
 :::
