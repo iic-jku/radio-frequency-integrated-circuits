@@ -32,9 +32,10 @@ limitations under the License.
 #tt-root .tt-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
 #tt-root .tt-controls label { margin: 0; }
 #tt-root .tt-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
-#tt-root .tt-spec { grid-area: spec; overflow-x: auto; max-width: 500px; }
-#tt-root .tt-spec svg { min-width: 400px; }
-#tt-root .tt-sweep { grid-area: sweep; overflow-x: auto; max-width: 640px; }
+/* stacked panels centered in the column, like the book's other figures */
+#tt-root .tt-spec { grid-area: spec; overflow-x: auto; width: 100%; max-width: 500px; margin-inline: auto; }
+#tt-root .tt-spec svg { min-width: 320px; }
+#tt-root .tt-sweep { grid-area: sweep; overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
 #tt-root .tt-sweep svg { min-width: 500px; }
 #tt-root .tt-readout { grid-area: readout; display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; }
 #tt-root .tt-readout > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
@@ -110,14 +111,15 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
   const slopeF = p => { const a2 = amp(p) ** 2; return (A1 + 6.75 * A3 * a2) / (A1 + 2.25 * A3 * a2); };
   const root = document.getElementById("tt-root");
 
-  // One rounding for every printed value. The lab quantities are formed from the rounded output powers, so the printed
-  // numbers add up exactly.
+  // One rounding for every printed value
   const r2 = x => Math.round(x * 100) / 100;
   const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", "−");
   const U = "\u202f";                                                                      // narrow no-break space before a unit
   const q = (x, d, u) => num(x, d) + U + u;
   function calc(p) {
-    const pf = r2(fund(p)), p3 = r2(im3(p)), dp = r2(pf - p3), g = r2(pf - p), est = r2(p + dp / 2), tru = r2(IIP3);
+    const pf = r2(fund(p)), p3 = r2(im3(p)), dp = r2(pf - p3), g = r2(pf - p), tru = r2(IIP3);
+    // The estimate from the unrounded powers, rounded once. The verdict compares the two printed values.
+    const est = r2(p + (fund(p) - im3(p)) / 2);
     // IM3 referred to the input with the measured gain g: p - pin3 = dp, so eq-iip3 gives the same estimate
     return {p, pf, p3, dp, g, pin3: r2(p3 - g), est, tru, err: r2(est - tru), sf: r2(slopeF(p))};
   }
@@ -136,7 +138,7 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
     const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
     return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
   };
-  const dot = (x, y, col, r) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r || 4.5}" fill="${col}" stroke="white" stroke-width="1.5"/>`;
+  const dot = (x, y, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="${col}" stroke="white" stroke-width="1.5"/>`;
   // A line with arrowheads at both ends
   function arrow2(xa, ya, xb, yb, col) {
     const L = Math.hypot(xb - xa, yb - ya), ux = (xb - xa) / L, uy = (yb - ya) / L;
@@ -217,10 +219,10 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
     let s = text(4, 18, "(b) power sweep per tone", "start", "black", FS) + levelAxis(X0, X1);
     for (let p = PLO; p <= 0; p += 10) s += line(xw(p), Y0, xw(p), Y1, GRID) + line(xw(p), Y1, xw(p), Y1 + 4, "black") + text(xw(p), Y1 + 19, num(p, 0), "middle", "black", FT);
     s += text((X0 + X1) / 2, Y1 + 46, `input power per tone ${sym("P", "in")} (dBm)`, "middle", "black", FS);
-    // Extrapolations with slopes 1 and 3, the slope-3 line up to where it leaves the top
-    const pTop = IIP3 + (PTOP - OIP3) / 3;
+    // Extrapolations with slopes 1 and 3, the slope-3 line up to the right end of the axis or the top, whichever comes first
+    const pEnd = Math.min(IIP3 + (PTOP - OIP3) / 3, PX1);
     s += poly(track([[xw(PLO), yv(PLO + G0)], [xw(PX1), yv(PX1 + G0)]], pts), BLUE, 1.5, "7 4");
-    s += poly(track([[xw(PLO), yv(OIP3 + 3 * (PLO - IIP3))], [xw(pTop), yv(PTOP)]], pts), ORANGE, 1.5, "7 4");
+    s += poly(track([[xw(PLO), yv(OIP3 + 3 * (PLO - IIP3))], [xw(pEnd), yv(OIP3 + 3 * (pEnd - IIP3))]], pts), ORANGE, 1.5, "7 4");
     // IIP3 and OIP3, and the single-tone P1dB 9.6 dB below the IIP3 (eq-iip3-approx)
     const xi = xw(IIP3), yo = yv(OIP3), x1 = xw(P1DB), yB = Y1 - 32;
     s += poly(track([[X0, yo], [xi, yo], [xi, Y1]], pts), DARK, 1.2, "2 3") + line(x1, Y1, x1, yB - 14, DARK, 1.2, "2 3") + arrow2(x1, yB, xi, yB, DARK);
@@ -243,7 +245,7 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
     s += text(xe - 10, yo - 9, estL, "end", DARK, FS, true);
     boxes.push(boxOf(xe - 10, yo - 9, "end", 84));
     // Curve labels: the fundamental above or below its curve, the IM3 product below right or above left of its curve
-    const fr = [X0 + 2, Y0 + 2, X1 - 2, Y1 - 2], wF = 150, wI = 96, cf = [], ci = [];
+    const fr = [X0 + 2, Y0 + 2, X1 - 2, Y1 - 2], wF = 80, wI = 30, cf = [], ci = [];
     for (let p = -38; p <= -22; p += 0.5) {
       cf.push([Math.abs(p + 36), xw(p), yv(fund(Math.min(p + wF / kx, PMAX))) - 10, "start", wF], [30 + Math.abs(p + 36), xw(p), yv(fund(p)) + 22, "start", wF]);
     }
@@ -251,7 +253,7 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
       ci.push([Math.abs(p + 28), xw(p), yv(im3(p)) + 22, "start", wI], [30 + Math.abs(p + 28), xw(p + wI / kx), yv(im3(p + wI / kx)) - 10, "end", wI]);
     }
     const lf = place(cf, pts, boxes, fr), li = place(ci, pts, boxes, fr);
-    s += text(lf[1], lf[2], "fundamental (1 dB/dB)", lf[3], BLUE, FS, true) + text(li[1], li[2], "IM3 (3 dB/dB)", li[3], ORANGE, FS, true);
+    s += text(lf[1], lf[2], "fundamental", lf[3], BLUE, FS, true) + text(li[1], li[2], "IM3", li[3], ORANGE, FS, true);
     s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
     return svg(W, `Power sweep per tone with the operating point at ${num(c.p, 1)} dBm: lines of slope 1 and 3 through the measured points meet at ` +
       `${num(c.est, 2)} dBm, the true IIP3 is ${num(c.tru, 2)} dBm`, DESC_SWEEP, s);
@@ -259,13 +261,13 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
 
   function readout(c) {
     const pin = `<i>P</i><sub>in</sub>`, dP = `<span class="tt-tm">Δ</span><i class="tt-ic">P</i>`;
-    const off = c.err < 0 ? `${q(-c.err, 2, "dB")} low` : c.err > 0 ? `${q(c.err, 2, "dB")} high` : "equal to 0.01 dB";
+    // The estimate lies below the true IIP3 by 10 log(1 - 9/4 |a3/a1| A^2) and prints as -0.37 dBm or lower, so err < 0 throughout
     const rows = [
       ["Output per tone", `fundamental ${q(c.pf, 2, "dBm")}, IM3 ${q(c.p3, 2, "dBm")}`],
       [`${dP} at the output`, q(c.dp, 2, "dB")],
       [`Gain <i>G</i> of a tone`, `${q(c.g, 2, "dB")}, small signal ${q(G0, 2, "dB")}`],
       [`IM3 at the input, <i>P</i><sub>IM3</sub>`, `${q(c.pin3, 2, "dBm")}, referred with <i>G</i>`],
-      [`IIP3 = ${pin} + ${dP}<span class="tt-tm">/2</span>`, `${q(c.est, 2, "dBm")}, true ${q(c.tru, 2, "dBm")}, ${off}`],
+      [`IIP3 = ${pin} + ${dP}<span class="tt-tm">/2</span>`, `${q(c.est, 2, "dBm")}, true ${q(c.tru, 2, "dBm")}, ${q(-c.err, 2, "dB")} low`],
       ["Local slopes", `fundamental ${num(c.sf, 2)}, IM3 ${num(3, 2)} (dB/dB)`]
     ];
     return rows.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
@@ -311,9 +313,9 @@ The slider sets the input power $P_\mathrm{in}$ of each of two equal tones, $A_1
 
 Panel (a) shows the four output tones near $\omega_1$ and $\omega_2$, the fundamentals (blue) and the IM3 products at $2\omega_1 - \omega_2$ and $2\omega_2 - \omega_1$ (orange), with their levels and the distance $\Delta P$ between a fundamental and the IM3 product next to it. The frequency axis is not to scale. The IM3 products at $2\omega_1 + \omega_2$ and $2\omega_2 + \omega_1$ and the third harmonics lie far outside this window.
 
-Panel (b) repeats @fig-im3-power-sweep: the fundamental (blue) and one IM3 product (orange) against the input power per tone, their extrapolations with slopes of 1 and 3 dB/dB (dashed), which meet at IIP3 and OIP3 (black dot), and the single-tone $P_\mathrm{1dB}$ of @fig-1db-compression-point, $9.6\,\text{dB}$ below the IIP3 as in @eq-iip3-approx. The dashed vertical line and the two dots mark the operating point. A line of slope 1 through the measured fundamental (dotted) meets the line of slope 3 through the measured IM3 product at $P_\mathrm{in} + \Delta P/2$ (circle). Since the IM3 product of this model rises with $A^3$, its slope is 3 at every input power, and the line of slope 3 through the measured point is its extrapolation itself. In the side-by-side layout, both panels share the level axis.
+Panel (b) repeats @fig-im3-power-sweep in other colors: the fundamental (blue) and one IM3 product (orange) against the input power per tone, their extrapolations with slopes of 1 and 3 dB/dB (dashed), which meet at IIP3 and OIP3 (black dot), and the single-tone $P_\mathrm{1dB}$ of @fig-1db-compression-point, $9.6\,\text{dB}$ below the IIP3 as in @eq-iip3-approx. With two tones, the compression term of the fundamental is three times as large, $\frac{9}{4}$ instead of $\frac{3}{4}$, so it loses $1\,\text{dB}$ already at $-14.8\,\text{dBm}$ per tone and is $3.4\,\text{dB}$ down at the single-tone $P_\mathrm{1dB}$. The dashed vertical line and the two dots mark the operating point. A line of slope 1 through the measured fundamental (dotted) meets the line of slope 3 through the measured IM3 product at $P_\mathrm{in} + \Delta P/2$ (circle). Since the IM3 product of this model rises with $A^3$, its slope is 3 at every input power, and the line of slope 3 through the measured point is its extrapolation itself. In the side-by-side layout, both panels share the level axis.
 
-The readout takes $\Delta P$ at the output, as a spectrum analyzer shows it. Referred to the input with the gain $G$ of a tone measured at the operating point, the output power of the fundamental minus $P_\mathrm{in}$, the IM3 product lies at $P_\mathrm{IM3} = P_\mathrm{IM3,out} - G$, so $P_\mathrm{in} - P_\mathrm{IM3} = \Delta P$ and @eq-iip3 becomes $\text{IIP3} = P_\mathrm{in} + \Delta P/2$. The true IIP3 of @eq-iip3-amplitude is $-0.36\,\text{dBm}$, the $-0.4\,\text{dBm}$ of the text. The local slopes are the derivatives of the output powers in dB/dB. The estimate is exact only while the fundamental rises with slope 1. As the fundamental compresses, $G$ falls below the small-signal $20\,\text{dB}$, and in this model the estimate falls below the true IIP3 by exactly half of that gain compression. Referring the IM3 product with the small-signal gain instead would return the true IIP3 at every input power here, because the IM3 slope stays at 3. In this model, the drift therefore shows only in the slope of the fundamental.
+The readout takes $\Delta P$ at the output, as a spectrum analyzer shows it. Referred to the input with the gain $G$ of a tone measured at the operating point, the output power of the fundamental minus $P_\mathrm{in}$, the IM3 product lies at $P_\mathrm{IM3} = P_\mathrm{IM3,out} - G$, so $P_\mathrm{in} - P_\mathrm{IM3} = \Delta P$ and @eq-iip3 becomes $\text{IIP3} = P_\mathrm{in} + \Delta P/2$. The true IIP3 of @eq-iip3-amplitude is $-0.36\,\text{dBm}$, the $-0.4\,\text{dBm}$ of the text. The local slopes are the derivatives of the output powers in dB/dB. The estimate approaches the true IIP3 as the slope of the fundamental approaches 1. As the fundamental compresses, $G$ falls below the small-signal $20\,\text{dB}$, and in this model the estimate falls below the true IIP3 by exactly half of that gain compression. Referring the IM3 product with the small-signal gain instead would return the true IIP3 at every input power in this model.
 :::
 :::
 :::
