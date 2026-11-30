@@ -260,6 +260,10 @@ $$
 \text{IIP3}|_\mathrm{dBm} \approx P_\mathrm{1dB}|_\mathrm{dBm} + 9.6\,\text{dB}.
 $$ {#eq-iip3-approx}
 
+In @fig-two-tone-explorer we run the two-tone test on the device of @fig-im3-power-sweep and evaluate it as in the lab: the output spectrum gives the distance $\Delta P$ between a fundamental and an IM3 product, @eq-iip3 turns it into an IIP3 estimate, and the local slopes of both curves show where this estimate holds.
+
+{{< include /content/fundamentals/_fig_two_tone_explorer.qmd >}}
+
 ::: {.callout-note}
 ## Further Information: The AST Linearity Test
 ::: {.content-hidden when-format="revealjs"}
