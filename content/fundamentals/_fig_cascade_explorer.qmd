@@ -203,8 +203,9 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
 
   // Axis of panel k over the curves from lo to hi, padded so that no curve runs along the frame, with at most five steps of 0.5, 1,
   // 2, 5, 10, 20 or 50. While a slider is dragged (hold), a panel keeps its range and widens it with 50 % headroom when a curve
-  // leaves it, so the axes rarely move. A released slider or a typed value fits the axes to the curves again.
-  const kept = [null, null];
+  // leaves it, so the axes rarely move. A released slider or a typed value fits the axes to the curves again. The noise figure
+  // axis starts at 0 dB at the lowest, so a noiseless chain draws its curve on the bottom frame.
+  const kept = [null, null], MIN = [0, -Infinity];
   const nice = (lo, hi) => {
     const step = [0.5, 1, 2, 5, 10, 20, 50].find(st => Math.ceil(hi / st - 1e-9) - Math.floor(lo / st + 1e-9) <= 5) || 100;
     return {lo: Math.floor(lo / step + 1e-9) * step, hi: Math.ceil(hi / step - 1e-9) * step, step};
@@ -213,11 +214,12 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
     const pad = Math.max(0.05 * (hi - lo), 0.2);
     lo -= pad; hi += pad;
     if (hi - lo < 1) { const c = (lo + hi) / 2; lo = c - 0.5; hi = c + 0.5; }
+    if (lo < MIN[k]) { hi += MIN[k] - lo; lo = MIN[k]; }
     const a = kept[k];
     if (!hold || !a) kept[k] = nice(lo, hi);
     else if (lo < a.lo || hi > a.hi) {
       const l = Math.min(lo, a.lo), h = Math.max(hi, a.hi), r = 0.5 * (h - l);
-      kept[k] = nice(lo < a.lo ? l - r : l, hi > a.hi ? h + r : h);
+      kept[k] = nice(lo < a.lo ? Math.max(l - r, MIN[k]) : l, hi > a.hi ? h + r : h);
     }
     return kept[k];
   }
@@ -243,8 +245,8 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
     for (let g = 0; g <= GMAX; g += 5) s += line(xg(g), PAN[1].b, xg(g), PAN[1].b + 4) + text(xg(g), PAN[1].b + 18, String(g), "middle", "black", 13);
     s += text((X0 + X1) / 2, H - 4, `LNA gain ${mi("G")} (dB)`, "middle", "black", 14);
     const cNF = pts.map(q => [xg(q[0]), ys(0, q[1])]), cIP = pts.map(q => [xg(q[0]), ys(1, q[2])]), cS = pts.map(q => [xg(q[0]), ys(1, q[3])]);
-    s += poly(cS, GRAY, 2, "5 3") + poly(cIP, ORANGE, 2.2) + poly(cNF, BLUE, 2.2);
     for (const P of PAN) s += `<rect x="${X0}" y="${P.t}" width="${X1 - X0}" height="${P.b - P.t}" fill="none" stroke="black"/>`;
+    s += poly(cS, GRAY, 2, "5 3") + poly(cIP, ORANGE, 2.2) + poly(cNF, BLUE, 2.2);
     // The gain of the slider: a dashed line in both panels, dots on the curves, the values next to the dots
     const x = xg(p.G), yN = ys(0, m.NF), yI = ys(1, m.IIP3), yS = ys(1, m.IIP3s);
     for (const P of PAN) s += line(x, P.t, x, P.b, DARK, 1.2, "4 3");
@@ -335,7 +337,7 @@ The chain is the one of @nte-fp6-nf: a passive front-end loss $L$ (diplexer, ant
 
 With the loss as the first block, @eq-friis gives $F_\mathrm{total} = L + L (F_\mathrm{LNA} - 1) + L (F_\mathrm{RFIC} - 1)/G$, and @eq-iip3-cascade gives $1/\text{IIP3}_\text{total} = 1/(L\,\text{IIP3}_\text{LNA}) + G/(L\,\text{IIP3}_\text{RFIC})$. In dB, the loss thus adds $L$ to the noise figure of the rest of the chain, and it raises the IIP3 of the rest of the chain, referred to the chain input, by the same $L$. The bars show the share of each stage in $F_\mathrm{total} - 1$ (blue) and in $1/\text{IIP3}_\text{total}$ (orange), rounded to whole percent so that each group adds up to 100 %. The table lists the three terms of $F_\mathrm{total} - 1$ in linear units and the IIP3 of each stage referred to the chain input, with $L$ and $G$ in dB, which are the terms of @eq-iip3-cascade-simple. Their minimum is the "min form" of $\text{IIP3}_\text{total}$.
 
-The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: $\text{NF}_\text{total}$ on top (blue), and $\text{IIP3}_\text{total}$ below, by @eq-iip3-cascade ("linear sum", orange) and by @eq-iip3-cascade-simple ("min form", gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. While a slider is dragged, both axes keep their range and only widen when a curve leaves it, and they fit the curves again when the slider is released. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.
+The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: $\text{NF}_\text{total}$ on top (blue), and $\text{IIP3}_\text{total}$ below, by @eq-iip3-cascade ("linear sum", orange) and by @eq-iip3-cascade-simple ("min form", gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. While a slider is dragged, both axes keep their range and only widen when a curve leaves it, and they fit the curves again when the slider is released. With the arrow keys they fit at every step, as each key press also releases the slider. The noise figure axis never goes below 0 dB. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.
 :::
 :::
 :::
