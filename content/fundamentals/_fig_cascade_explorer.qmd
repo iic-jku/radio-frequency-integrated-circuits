@@ -38,7 +38,7 @@ limitations under the License.
 /* A gap before the LNA and the RFIC: on the label, the slider and the number box of the row, on the label alone when it has a row of its own */
 #cas-root .cas-controls .cas-gs { margin-top: 0.5em; }
 #cas-root .cas-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
-#cas-root .cas-readout { font-size: 0.9em; }
+#cas-root .cas-readout { font-size: 0.9em; overflow-x: auto; }
 #cas-root .cas-trade { overflow-x: auto; max-width: 640px; }
 #cas-root .cas-trade svg { min-width: 440px; }
 #cas-root .cas-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
@@ -58,7 +58,6 @@ limitations under the License.
   #cas-root .cas-controls { grid-template-columns: 1fr 5.5em; }
   #cas-root .cas-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
   #cas-root .cas-controls input.cas-gs { margin-top: 0; }
-  #cas-root .cas-table td:first-child { white-space: normal; }
   #cas-root .cas-readout { font-size: 0.8em; }
   #cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.25em; }
 }
@@ -203,30 +202,32 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
   }
 
   // Axis of panel k over the curves from lo to hi, padded so that no curve runs along the frame, with at most five steps of 0.5, 1,
-  // 2, 5, 10 or 20. A panel keeps its range while the curves stay inside and fill at least 40 % of it, so the axes stand still
-  // during a drag. Curves that leave it widen it to cover both, unless they would then fill less than 40 % (a new range is at
-  // least half filled).
+  // 2, 5, 10, 20 or 50. While a slider is dragged (hold), a panel keeps its range and widens it with 50 % headroom when a curve
+  // leaves it, so the axes rarely move. A released slider or a typed value fits the axes to the curves again.
   const kept = [null, null];
   const nice = (lo, hi) => {
-    const step = [0.5, 1, 2, 5, 10, 20].find(st => Math.ceil(hi / st - 1e-9) - Math.floor(lo / st + 1e-9) <= 5);
+    const step = [0.5, 1, 2, 5, 10, 20, 50].find(st => Math.ceil(hi / st - 1e-9) - Math.floor(lo / st + 1e-9) <= 5) || 100;
     return {lo: Math.floor(lo / step + 1e-9) * step, hi: Math.ceil(hi / step - 1e-9) * step, step};
   };
-  function axis(k, lo, hi) {
+  function axis(k, lo, hi, hold) {
     const pad = Math.max(0.05 * (hi - lo), 0.2);
     lo -= pad; hi += pad;
     if (hi - lo < 1) { const c = (lo + hi) / 2; lo = c - 0.5; hi = c + 0.5; }
-    const a = kept[k], fills = b => hi - lo >= 0.4 * (b.hi - b.lo);
-    if (!a || !fills(a)) kept[k] = nice(lo, hi);
-    else if (lo < a.lo || hi > a.hi) { const b = nice(Math.min(lo, a.lo), Math.max(hi, a.hi)); kept[k] = fills(b) ? b : nice(lo, hi); }
+    const a = kept[k];
+    if (!hold || !a) kept[k] = nice(lo, hi);
+    else if (lo < a.lo || hi > a.hi) {
+      const l = Math.min(lo, a.lo), h = Math.max(hi, a.hi), r = 0.5 * (h - l);
+      kept[k] = nice(lo < a.lo ? l - r : l, hi > a.hi ? h + r : h);
+    }
     return kept[k];
   }
 
-  function drawTrade(p, m) {
+  function drawTrade(p, m, hold) {
     const W = 520, H = 308, X0 = 48, X1 = 506, PAN = [{t: 30, b: 130}, {t: 168, b: 268}];
     const xg = g => X0 + g / GMAX * (X1 - X0);
     const pts = Array.from({length: 10 * GMAX + 1}, (_, i) => { const c = chain({...p, G: i / 10}); return [i / 10, c.NF, c.IIP3, c.IIP3s]; });
-    const ax = [axis(0, Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[1]))),
-                axis(1, Math.min(...pts.map(q => q[2])), Math.max(...pts.map(q => q[3])))];
+    const ax = [axis(0, Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[1])), hold),
+                axis(1, Math.min(...pts.map(q => q[2])), Math.max(...pts.map(q => q[3])), hold)];
     const ys = (k, v) => PAN[k].b - (v - ax[k].lo) / (ax[k].hi - ax[k].lo) * (PAN[k].b - PAN[k].t);
     let s = "";
     s += text(4, PAN[0].t - 12, `${sym("NF", "total", true)} (dB)`, "start", "black", 14);
@@ -278,9 +279,9 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
     // A narrow cell breaks only before "=" or after a comma, never inside a formula
     const nw = s => `<span class="cas-nw">${s}</span>`, eq = (f, v) => `${nw(f)} ${nw(`= ${v}`)}`;
     return `<table class="table table-sm cas-table">
-      <thead><tr><th>Stage</th><th>Term of ${hi("F", "total")} − 1 (linear)</th><th>IIP3 at the input (${hi("L")}, ${hi("G")} in dB)</th></tr></thead>
+      <thead><tr><th>Stage</th><th>Term of ${hi("F", "total")} − 1 (linear units)</th><th>IIP3 at the input (${hi("L")}, ${hi("G")} in dB)</th></tr></thead>
       <tbody>` +
-      row("Front-end loss", eq(`${hi("L")} − 1`, p3(m.n[0])), "∞ (linear)") +
+      row("Loss", eq(`${hi("L")} − 1`, p3(m.n[0])), "∞ (no distortion)") +
       row("LNA", eq(`${hi("L")}${par(`${hi("F", "LNA")} − 1`)}`, p3(m.n[1])), eq(`${ht("IIP3", "LNA")} + ${hi("L")}`, dbm(m.ref[1]))) +
       row("RFIC", eq(`${hi("L")}${par(`${hi("F", "RFIC")} − 1`)}${sl}${hi("G")}`, p3(m.n[2])), eq(`${ht("IIP3", "RFIC")} − ${hi("G")} + ${hi("L")}`, dbm(m.ref[2]))) +
       row("Chain", `${nw(`${hi("F", "total")} = ${p3(m.F)},`)} ${nw(`${ht("NF", "total")} = <b>${fx(m.NF, 2)}${TH}dB</b>`)}`,
@@ -307,13 +308,17 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
     for (const q of controls) input(q.k, "range").setAttribute("aria-valuetext", `${fx(state[q.k], 1)} ${q.unit}`);
     const m = chain(state), sh = shares(m);
     root.querySelector(".cas-chain").innerHTML = drawChain(m, sh);
-    root.querySelector(".cas-trade").innerHTML = drawTrade(state, m);
+    root.querySelector(".cas-trade").innerHTML = drawTrade(state, m, !!ev && ev.type === "input");
     root.querySelector(".cas-readout").innerHTML = readout(m);
     root.querySelector(".cas-live").textContent = `Noise figure ${fx(m.NF, 2)} dB, IIP3 ${fx(m.IIP3, 2)} dBm, min form ${fx(m.IIP3s, 2)} dBm. ` +
       `Share of the noise: loss ${sh.noise[0]}, LNA ${sh.noise[1]}, RFIC ${sh.noise[2]} percent. Share of the IIP3: LNA ${sh.lin[1]}, RFIC ${sh.lin[2]} percent.`;
   }
   box.addEventListener("input", update);
-  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k]; });
+  // A released slider or a committed number box ends the hold of the axes
+  box.addEventListener("change", ev => {
+    if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k];
+    update();
+  });
   // The inputs handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
   root.addEventListener("keydown", ev => {
     if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.target.tagName === "INPUT" &&
@@ -330,7 +335,7 @@ The chain is the one of @nte-fp6-nf: a passive front-end loss $L$ (diplexer, ant
 
 With the loss as the first block, @eq-friis gives $F_\mathrm{total} = L + L (F_\mathrm{LNA} - 1) + L (F_\mathrm{RFIC} - 1)/G$, and @eq-iip3-cascade gives $1/\text{IIP3}_\text{total} = 1/(L\,\text{IIP3}_\text{LNA}) + G/(L\,\text{IIP3}_\text{RFIC})$. In dB, the loss thus adds $L$ to the noise figure of the rest of the chain, and it raises the IIP3 of the rest of the chain, referred to the chain input, by the same $L$. The bars show the share of each stage in $F_\mathrm{total} - 1$ (blue) and in $1/\text{IIP3}_\text{total}$ (orange), rounded to whole percent so that each group adds up to 100 %. The table lists the three terms of $F_\mathrm{total} - 1$ in linear units and the IIP3 of each stage referred to the chain input, with $L$ and $G$ in dB, which are the terms of @eq-iip3-cascade-simple. Their minimum is the "min form" of $\text{IIP3}_\text{total}$.
 
-The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: $\text{NF}_\text{total}$ on top (blue), and $\text{IIP3}_\text{total}$ below, by @eq-iip3-cascade ("linear sum", orange) and by @eq-iip3-cascade-simple ("min form", gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.
+The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: $\text{NF}_\text{total}$ on top (blue), and $\text{IIP3}_\text{total}$ below, by @eq-iip3-cascade ("linear sum", orange) and by @eq-iip3-cascade-simple ("min form", gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. While a slider is dragged, both axes keep their range and only widen when a curve leaves it, and they fit the curves again when the slider is released. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.
 :::
 :::
 :::
