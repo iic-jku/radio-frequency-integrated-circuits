@@ -76,6 +76,7 @@ body.quarto-dark #rcm-root .rcm-viol { color: #f08a80; }
 .reveal #rcm-root { font-size: 17px; }
 .reveal #rcm-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #rcm-root .rcm-readout p { margin-bottom: 0.2em; }
+.reveal #rcm-root .rcm-text { min-height: 4.6em; }   /* room for the note on a held offset, so the button and caption stay put */
 </style>
 ```
 
@@ -191,7 +192,7 @@ Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after d
   const DESC_A = "Baseband spectrum after zero-IF down-conversion, power spectral density in dBm/Hz over frequency in MHz, with the LO at 0: " +
     "the desired signal as a blue box that fills the channel of bandwidth B, the interferer as an orange arrow at the offset Δf with the LO phase noise " +
     "around it as an orange curve, the part of that curve inside the channel hatched, a dashed line across the channel at the phase noise at Δf, " +
-    "and the thermal noise of the receiver as a gray line. A narrow channel is repeated, stretched in frequency, in a box above it.";
+    "and the thermal noise of the receiver as a gray line. A channel too narrow to show is repeated in a box above it, stretched in frequency, with dB labels of its own.";
   const DESC_B = "Powers in the channel on a dBm scale, one row each: the desired signal, the reciprocal-mixing noise from the spot value and from the integral, " +
     "the thermal noise and the total noise, a dashed line at the desired signal minus the minimum SNR, and the SNR as a bar from the total noise to the desired signal.";
 
@@ -254,26 +255,41 @@ Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after d
                  [xL - 2, Math.min(yW, ySpot) - 2, xR + 2, Y1], [X0, yT - 1, X1, yT + 1]];
     g += topI ? text(xT + 8, yP + 11, "interferer", "start", ORANGE, true) : text(xT, yP - 8, "interferer", "middle", ORANGE, true);
 
-    // Zoom on the channel when it is narrower than 24 px: the same dB scale, the frequency stretched to -B ... B
+    // Zoom on the channel when it is too narrow to show: the frequency stretched to -B ... B, the same dB per division as the main
+    // plot but shifted in level, so the box has dB labels of its own
     if (xR - xL < 24) {
-      const IX0 = X0 + 12, IX1 = X0 + 192, IY0 = Y0 + 28, IY1 = Y0 + 136, span = (IY1 - IY0) / (Y1 - Y0) * (VMAX - VMIN);
+      const IX0 = X0 + 48, IX1 = X0 + 208, IY0 = Y0 + 28, IY1 = Y0 + 136, span = (IY1 - IY0) / (Y1 - Y0) * (VMAX - VMIN);
       // window of the inset: the desired signal and the skirt near its top, never outside the range of the main plot
       const vTop = Math.min(Math.max(Math.min(Math.max(wPsd, skirt(s.b)) + 6, skirt(half) + span - 6), VMIN + span), VMAX);
-      const xi = f => IX0 + (f / s.b + 1) / 2 * (IX1 - IX0), yi = v => Math.min(Math.max(IY0 + (vTop - v) / span * (IY1 - IY0), IY0), IY1);
+      const yr = v => IY0 + (vTop - v) / span * (IY1 - IY0), yi = v => Math.min(Math.max(yr(v), IY0), IY1);
+      const xi = f => IX0 + (f / s.b + 1) / 2 * (IX1 - IX0);
       const ih = [[xi(-half), IY1]], isk = [];
       for (let k = 0; k <= 24; k++) ih.push([xi(-half + k / 24 * s.b), yi(skirt(-half + k / 24 * s.b))]);
       for (let k = 0; k <= 60; k++) isk.push([xi(-s.b + k / 30 * s.b), yi(skirt(-s.b + k / 30 * s.b))]);
       ih.push([xi(half), IY1]);
       const pl = p => p.map(q => f1(q[0]) + "," + f1(q[1])).join(" ");
+      let grid = "", ticks = "", brk = "";
+      for (let v = Math.ceil((vTop - span) / 20) * 20; v <= vTop; v += 20) {
+        const y = yr(v);
+        if (y < IY0 + 6 || y > IY1 - 6) continue;
+        grid += line(IX0, y, IX1, y, GRID);
+        ticks += line(IX0 - 4, y, IX0, y, "black") + tag(IX0 - 6, y + 5, num(v, 0), "end", "black", tw(num(v, 0)));
+      }
+      // a zigzag across the desired signal when it reaches above the box
+      if (yr(wPsd) < IY0) {
+        const zz = [];
+        for (let x = xi(-half), k = 0; x <= xi(half) + 1e-9; x += 5, k++) zz.push([x, IY0 + 7 + (k % 2 ? -2.5 : 2.5)]);
+        brk = `<polyline class="rcm-break" points="${pl(zz)}" fill="none" stroke="${BLUE}" stroke-width="1.5"/>`;
+      }
       g += `<defs><clipPath id="rcm-clip-i"><rect x="${IX0}" y="${IY0}" width="${IX1 - IX0}" height="${IY1 - IY0}"/></clipPath></defs>` +
            `<rect x="${IX0}" y="${IY0}" width="${IX1 - IX0}" height="${IY1 - IY0}" fill="white"/>` +
-           `<g clip-path="url(#rcm-clip-i)"><rect x="${f1(xi(-half))}" y="${f1(yi(wPsd))}" width="${f1(xi(half) - xi(-half))}" height="${f1(IY1 - yi(wPsd))}" fill="${LBLUE}"/>` +
+           `<g clip-path="url(#rcm-clip-i)">${grid}<rect x="${f1(xi(-half))}" y="${f1(yi(wPsd))}" width="${f1(xi(half) - xi(-half))}" height="${f1(IY1 - yi(wPsd))}" fill="${LBLUE}"/>` +
            line(xi(-half), yi(wPsd), xi(half), yi(wPsd), BLUE, 2) + `<polygon points="${pl(ih)}" fill="url(#rcm-hatch)"/>` +
            line(xi(-half), yi(skirt(0)), xi(half), yi(skirt(0)), "black", 1.5, "4 3") +
            line(xi(-half), IY0, xi(-half), IY1, LGRAY, 1, "3 3") + line(xi(half), IY0, xi(half), IY1, LGRAY, 1, "3 3") +
-           `<polyline points="${pl(isk)}" fill="none" stroke="${ORANGE}" stroke-width="1.8"/>` + line(IX0, yi(KT + s.nf), IX1, yi(KT + s.nf), GRAY, 1.8) + `</g>` +
-           `<rect x="${IX0}" y="${IY0}" width="${IX1 - IX0}" height="${IY1 - IY0}" fill="none" stroke="black"/>` + text(IX0, IY0 - 6, "zoom on the channel", "start");
-      obs.push([IX0 - 2, IY0 - 20, IX1 + 2, IY1 + 2]);
+           `<polyline points="${pl(isk)}" fill="none" stroke="${ORANGE}" stroke-width="1.8"/>` + line(IX0, yi(KT + s.nf), IX1, yi(KT + s.nf), GRAY, 1.8) + brk + `</g>` +
+           `<rect x="${IX0}" y="${IY0}" width="${IX1 - IX0}" height="${IY1 - IY0}" fill="none" stroke="black"/>` + text(IX0, IY0 - 6, "zoom on the channel", "start", "black", true) + ticks;
+      obs.push([IX0 - 42, IY0 - 20, IX1 + 2, IY1 + 2]);
     }
 
     // Direct labels of the skirt and the thermal noise at the first free place, otherwise in the legend
@@ -324,7 +340,7 @@ Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after d
     const xLim = xd(s.ps - SNRMIN);
     g += line(xLim, 44, xLim, YA, DARK, 1.5, "5 4") + text(xLim, 38, `${sym("P", "sens")} − ${SNRM}`, "middle", DARK, true);
     // A value beside its dot, on the side that keeps clear of the dashed line when there is room, and on a white box in any case
-    const cross = (a, b) => xLim > a - 3 && xLim < b + 3;
+    const cross = (a, b) => xLim > a - 8 && xLim < b + 8;
     const rows = [["desired signal", s.ps, BLUE, 1], [`${sym("P", "RM")}, spot value`, m.spot, ORANGE, 0], [`${sym("P", "RM")}, integral`, m.exact, ORANGE, 1],
                   ["thermal noise", m.th, GRAY, 1], ["total noise", m.tot, "black", 1]];
     rows.forEach(([name, v, c, filled], i) => {
@@ -381,7 +397,7 @@ Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after d
     }
     for (const c of controls) input(c.k, "range").setAttribute("aria-valuetext", `${state[c.k]} ${c.unit}`);
     const m = model(state);
-    root.querySelector(".rcm-spectrum").innerHTML = drawSpectrum(state, m) + `<p class="rcm-hint">The spectrum scrolls sideways.</p>`;
+    root.querySelector(".rcm-spectrum").innerHTML = drawSpectrum(state, m) + `<p class="rcm-hint">Scroll the spectrum right for the interferer.</p>`;
     root.querySelector(".rcm-budget").innerHTML = drawBudget(state, m);
     root.querySelector(".rcm-text").innerHTML = readout(m, held);
     root.querySelector(".rcm-live").textContent = (`SNR ${num(m.snr, 1)} dB, ` + (m.ok ? `${num(m.margin, 1)} dB margin` : `${num(-m.margin, 1)} dB short`) +
@@ -408,7 +424,7 @@ Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after d
 
 ::: {.content-hidden when-format="revealjs"}
 ::: {.rcm-legend}
-Panel (a) shows the spectrum after zero-IF down-conversion, with the LO at $f = 0$, and all levels in the figure are referred to the receiver input. The desired signal (blue box) fills the channel of bandwidth $B$ with its power $P_\mathrm{sens}$ spread evenly, so its power spectral density is $P_\mathrm{sens} - 10 \log_{10}(B/\text{Hz})$. The interferer (orange arrow) is a tone at the offset $\Delta f$, drawn at its power in dBm, which is its reading in a resolution bandwidth of 1 Hz. Mixing with the LO puts a copy of the LO phase noise, scaled by $P_\mathrm{interferer}$, around it (orange curve), and the part inside the channel (hatched) is $P_\mathrm{RM}$. The dashed line marks $P_\mathrm{interferer} + \phn[\Delta f]$, the value that @eq-reciprocal-mixing-noise assumes across the whole channel, and the gray line the thermal noise $-174\,\text{dBm/Hz} + \text{NF}$ of @eq-sensitivity-dbm. The frequency axis switches to the next span of 1, 2, or 5 times a power of ten when $\Delta f$ or $B$ no longer fits. A channel narrower than 24 px is repeated in a box above it, stretched in frequency from $-B$ to $B$ on the same dB scale.
+Panel (a) shows the spectrum after zero-IF down-conversion, with the LO at $f = 0$, and all levels in the figure are referred to the receiver input. The desired signal (blue box) fills the channel of bandwidth $B$ with its power $P_\mathrm{sens}$ spread evenly, so its power spectral density is $P_\mathrm{sens} - 10 \log_{10}(B/\text{Hz})$. The interferer (orange arrow) is a tone at the offset $\Delta f$, drawn at its power in dBm, which is its reading in a resolution bandwidth of 1 Hz. Mixing with the LO puts a copy of the LO phase noise, scaled by $P_\mathrm{interferer}$, around it (orange curve), and the part inside the channel (hatched) is $P_\mathrm{RM}$. The dashed line marks $P_\mathrm{interferer} + \phn[\Delta f]$, the value that @eq-reciprocal-mixing-noise assumes across the whole channel, and the gray line the thermal noise $-174\,\text{dBm/Hz} + \text{NF}$ of @eq-sensitivity-dbm. The frequency axis switches to the next span of 1, 2, or 5 times a power of ten when $\Delta f$ or $B$ no longer fits. A channel too narrow to show is repeated in a box above it, stretched in frequency from $-B$ to $B$. The box has dB labels of its own, with the same dB per division as the main plot but shifted in level, and a zigzag marks a desired signal that reaches above the box.
 
 Panel (b) shows the powers in the channel: $P_\mathrm{sens}$, $P_\mathrm{RM}$ from @eq-reciprocal-mixing-noise (open circle) and from the integral (dot), the thermal noise $-174\,\text{dBm/Hz} + \text{NF} + 10 \log_{10}(B/\text{Hz})$, and the sum of both noise powers. The dashed line marks $P_\mathrm{sens} - \text{SNR}_\mathrm{min}$, the highest noise power that still gives $\text{SNR}_\mathrm{min}$, with $\text{SNR}_\mathrm{min} = 10\,\text{dB}$ as in @nte-reciprocal-mixing. The bar is the SNR, green when it reaches $\text{SNR}_\mathrm{min}$ and red below. A triangle at the end of the scale stands for a value outside it.
 
@@ -418,7 +434,7 @@ $$
 P_\mathrm{RM} = P_\mathrm{interferer} \left( \frac{\mathcal{L}_2 f_0^2 B}{\Delta f^2 - B^2/4} + \mathcal{L}_\infty B \right),
 $$
 
-so the $1/f^2$ part exceeds the spot value of @eq-reciprocal-mixing-noise by the factor $\Delta f^2/(\Delta f^2 - B^2/4)$: 0.12 dB in the example, 1.25 dB for an interferer one channel away ($\Delta f = B$), and 5.1 dB at the smallest offset the figure allows, $\Delta f = 0.6\,B$, with the interferer $0.1\,B$ outside the channel edge. The model leaves out the $1/f^3$ region and the flattening close to the carrier, the modulation of the interferer, and the phase noise around the desired signal itself.
+so the $1/f^2$ part exceeds the spot value of @eq-reciprocal-mixing-noise by the factor $\Delta f^2/(\Delta f^2 - B^2/4)$: 0.12 dB in the example, 1.25 dB for an interferer one channel away ($\Delta f = B$), and about 5.1 dB at the smallest offset the figure allows, $\Delta f = 0.6\,B$, with the interferer $0.1\,B$ outside the channel edge. The model leaves out the $1/f^3$ region and the flattening close to the carrier, the modulation of the interferer, and the phase noise around the desired signal itself.
 
 The figure starts from the values of @nte-reciprocal-mixing: $P_\mathrm{sens} = -70\,\text{dBm}$, $P_\mathrm{interferer} = -43\,\text{dBm}$ at $\Delta f = 3\,\text{MHz}$, $B = 1\,\text{MHz}$, and the $-100\,\text{dBc/Hz}$ at 3 MHz that the example derives, so @eq-reciprocal-mixing-noise gives $P_\mathrm{RM} = -83\,\text{dBm}$. The floor of $-160\,\text{dBc/Hz}$ is the one of @fig-phase-noise-spectrum, whereas @fig-reciprocal-mixing cuts its curves off at an absolute $-160\,\text{dBm}$. The noise figure of 7 dB is illustrative. The 3 dB margin of the example then shrinks to 2.9 dB, by 0.12 dB from the integral and 0.02 dB from the thermal noise.
 :::
