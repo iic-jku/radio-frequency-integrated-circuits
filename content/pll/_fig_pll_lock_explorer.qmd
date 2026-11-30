@@ -1,0 +1,476 @@
+::: {.content-hidden}
+Copyright (C) 2025-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-pll-lock-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-pll-lock-explorer { padding: 0; background: none; }
+#pll-root { text-align: left; container-type: inline-size; }
+#pll-root .pll-controls { display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#pll-root .pll-controls label { margin: 0; }
+#pll-root .pll-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#pll-root .pll-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.8em; margin: 0.4em 0; font-size: 0.9em; }
+#pll-root .pll-buttons .btn { padding: 0.1em 0.6em; }
+#pll-root .pll-diagram { overflow-x: auto; }
+#pll-root .pll-diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
+#pll-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#pll-root .pll-readout { font-size: 0.9em; margin-top: 0.4em; }
+#pll-root .pll-readout p { margin: 0 0 0.3em; }
+#pll-root .pll-ok { color: #4a7a2c; }
+#pll-root .pll-bad { color: #b85450; }
+body.quarto-dark #pll-root .pll-ok { color: #93c572; }
+body.quarto-dark #pll-root .pll-bad { color: #f08a80; }
+body.quarto-dark #pll-root .pll-buttons .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+#pll-root .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#pll-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#pll-root i + sub, #pll-root .pll-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#pll-root .pll-tm { font-weight: normal; font-size: 1.1em; }
+/* two slider rows side by side where the figure is wide, one label per row on a phone */
+@container (min-width: 900px) {
+  #pll-root .pll-controls { grid-template-columns: max-content minmax(6em, 1fr) 5em max-content minmax(6em, 1fr) 5em; }
+}
+@container (max-width: 520px) {
+  #pll-root .pll-controls { grid-template-columns: minmax(6em, 1fr) 5.5em; }
+  #pll-root .pll-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+}
+/* the legend below the caption is book only (speaker notes in the deck) */
+.pll-legend { font-size: 0.9em; }
+.reveal #pll-root { font-size: 17px; }
+.reveal #pll-root i { font-style: italic; }
+.reveal #pll-root .pll-diagram svg { min-width: 0; }
+.reveal #pll-root input, .reveal #pll-root button { font-size: 16px; }
+.reveal #pll-root .pll-buttons { margin: 0.2em 0; }
+/* the deck has no Bootstrap: outline buttons, the pressed detector filled */
+.reveal #pll-root .pll-buttons .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #pll-root .pll-buttons .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+.reveal #pll-root .pll-fixed { display: none; }
+@media (prefers-reduced-motion: reduce) { #pll-root * { transition: none !important; } }
+</style>
+```
+
+::: {#fig-pll-lock-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="pll-root">
+<div class="pll-controls"></div>
+<div class="pll-buttons"></div>
+<div class="pll-diagram"></div>
+<div class="pll-readout"></div>
+<p class="pll-live visually-hidden" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a channel change, simulated edge by edge with $f_\mathrm{ref} = 40\,\text{MHz}$ and a start at $f_\mathrm{out} = 2.4\,\text{GHz}$ as in @sec-pll-tdc and illustrative loop values: (a) edges at the cursor, (b) divided frequency against the linear model of @eq-cp-pll-transfer-function.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("pll-root");
+  // f_ref and f_out = N f_ref = 2.4 GHz as in sec-pll-tdc. I_CP and K_VCO are illustrative, the transient does not depend on them.
+  const FREF = 40e6, T = 1 / FREF, N0 = 60, ICP = 50e-6, KVCO = 200e6;
+  const PLAY_S = 10, TOL = 0.01;         // seconds of playback for the plotted time, settling band as a fraction of the step
+  const controls = {
+    fn: {label: `Natural frequency <i>f</i><sub>n</sub> (MHz)`, lo: 0.1, hi: 2, step: 0.05, d: 2, v: 0.3},
+    zeta: {label: `Damping factor <i>ζ</i>`, lo: 0.3, hi: 1.5, step: 0.05, d: 2, v: 0.8},
+    df: {label: `Channel step <span class="pll-tm">Δ</span><i>f</i><sub>out</sub> (MHz)`, lo: 40, hi: 400, step: 40, d: 0, v: 160},
+    t: {label: `Time <i>t</i> (µs)`, lo: 0, hi: 1, step: 0.01, d: 2, v: 0}
+  };
+  const cur = {fn: 0.3, zeta: 0.8, df: 160, t: 0, pd: "pfd"};
+  // one rounding for slider values, typed values and every printed number
+  const num = (x, d) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
+  const snap = (c, x) => +(Math.round(Math.min(Math.max(x, c.lo), c.hi) / c.step) * c.step).toFixed(c.d);
+  const U = "\u2009";
+  const us = x => x <= 0 ? "0" : num(x * 1e6, Math.max(0, 2 - Math.floor(Math.log10(x * 1e6) + 1e-9)));   // 3 digits
+
+  // Event-driven simulation of the loop of fig-pll-pfd-cp without C3. Between two edges the charge-pump current is constant, so
+  // V_C ramps (eq-cp-voltage-change), the VCO frequency is linear in t and the divided phase quadratic: each edge solves a quadratic.
+  function simulate(p, pd) {
+    const dN = Math.round(p.df * 1e6 / FREF), N1 = N0 + dN, xor = pd === "xor";
+    const wn = 2 * Math.PI * p.fn * 1e6, Kr = 2 * Math.PI * KVCO;
+    // detector gain in A/rad: I_CP/(2π) as in eq-cp-transfer-function, for the XOR the slope 2 I_CP/π of its average current
+    const KPD = xor ? 2 * ICP / Math.PI : ICP / (2 * Math.PI);
+    const C = KPD * Kr / (N1 * wn * wn);                   // eq-cp-pll-natural-frequency
+    const R = 2 * p.zeta / Math.sqrt(KPD * Kr * C / N1);    // eq-cp-pll-damping-factor
+    const o = {xor, N1, dfDiv: FREF * dN / N1, tMax: 40 / (p.fn * 1e6), divT: [], divL: [], cpT: [], cpS: [], cT: [], cE: [], cF: [], slips: []};
+    let t, th, vc = 0, up = 0, dn = 0, s = 0, refHi = true, divHi, kRef, kDiv, N = N0, recE = false, rec = false, lastRise = -1, eLast = 0.25;
+    const sign = () => xor ? (refHi !== divHi ? 1 : -1) : up - dn;
+    function run(t1) {
+      while (t < t1) {
+        const a = N0 * FREF + KVCO * (vc + R * ICP * s), b = KVCO * ICP * s / C;   // VCO frequency a + b (t' - t)
+        const tRef = kRef * T / 2, D = N * (kDiv / 2 - th);
+        let tau;
+        if (b === 0) tau = a > 0 ? D / a : Infinity;
+        else { const q = a * a + 2 * b * D; tau = q < 0 ? Infinity : 2 * D / (a + Math.sqrt(q)); }
+        const tDiv = t + tau, tn = Math.min(tRef, tDiv, t1), dt = tn - t;
+        th += (a * dt + b * dt * dt / 2) / N;
+        vc += ICP * s * dt / C;
+        t = tn;
+        if (tn === tDiv) {
+          th = kDiv / 2; kDiv++; divHi = !divHi;
+          if (recE) { o.divT.push(t); o.divL.push(divHi); }
+          if (divHi) {
+            // a feedback edge while DOWN is still high, or (below) a reference edge while UP is high, is lost: a cycle slip
+            if (!xor) { if (dn && rec) o.slips.push(t); dn = 1; }
+            if (rec && lastRise > -1e-15) { o.cT.push((lastRise + t) / 2); o.cE.push(t); o.cF.push(1 / (t - lastRise)); }
+            lastRise = t;
+            // XOR: a slip is a pass of the phase error through the unstable point of the folded characteristic, 3/4 cycle
+            const e = t / T - th;
+            if (xor && rec && Math.floor(e - 0.75) !== Math.floor(eLast - 0.75)) o.slips.push(t);
+            eLast = e;
+          }
+        }
+        if (tn === tRef) {
+          kRef++; refHi = !refHi;
+          if (!xor && refHi) { if (up && rec) o.slips.push(t); up = 1; }
+        }
+        if (tn !== tDiv && tn !== tRef) break;
+        if (up && dn) up = dn = 0;              // ideal reset, no delay
+        const s2 = sign();
+        if (s2 !== s) { s = s2; if (recE) { o.cpT.push(t); o.cpS.push(s); } }
+      }
+    }
+    // locked before t = 0 at N0: the PFD with coincident edges, the XOR at quadrature after a pre-roll into its periodic state
+    const slow = p.zeta < 1 ? p.zeta * wn : wn * (p.zeta - Math.sqrt(p.zeta * p.zeta - 1));   // slowest decay of the loop
+    const P = xor ? Math.min(6000, Math.ceil(12 / (slow * T))) : 3;
+    t = -P * T; kRef = -2 * P + 1;
+    if (xor) { th = -P - 0.25; divHi = false; kDiv = -2 * P; } else { th = -P; divHi = true; kDiv = -2 * P + 1; }
+    s = sign();
+    run(-2 * T);
+    recE = true; o.divT.push(t); o.divL.push(divHi); o.cpT.push(t); o.cpS.push(s);
+    run(0);
+    N = N1; rec = true;
+    run(o.tMax);
+    // settled: every period of f_fb after ts within TOL of the step, for at least 4/f_n before the end of the run
+    let last = -1;
+    o.cF.forEach((f, i) => { if (Math.abs(f - FREF) > TOL * o.dfDiv) last = i; });
+    o.ts = last < 0 ? 0 : o.cE[last];
+    if (o.ts > o.tMax - 4 / (p.fn * 1e6)) o.ts = Infinity;
+    const tl = o.cE[o.cE.length - 1];
+    o.lockDeg = (tl / T - Math.round(tl / T)) * 360;     // the last f_fb edge after the nearest f_ref edge
+    return o;
+  }
+
+  // step response of H(s)/N of eq-cp-pll-transfer-function: y = 1 - exp(-ζωn t) (cos ωd t - ζωn/ωd sin ωd t), and its analogues
+  function ylin(p, t) {
+    const wn = 2 * Math.PI * p.fn * 1e6, z = p.zeta, sg = z * wn;
+    if (Math.abs(z - 1) < 1e-9) return 1 - Math.exp(-wn * t) * (1 - wn * t);
+    const w = wn * Math.sqrt(Math.abs(1 - z * z));
+    return z < 1 ? 1 - Math.exp(-sg * t) * (Math.cos(w * t) - sg / w * Math.sin(w * t))
+      : 1 - Math.exp(-sg * t) * (Math.cosh(w * t) - sg / w * Math.sinh(w * t));
+  }
+  function linSettle(p, tMax) {
+    const n = 4000, out = k => Math.abs(1 - ylin(p, k * tMax / n)) > TOL;
+    let k = n; while (k > 0 && !out(k)) k--;
+    let lo = k * tMax / n, hi = (k + 1) * tMax / n;
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (Math.abs(1 - ylin(p, m)) > TOL) lo = m; else hi = m; }
+    return hi;
+  }
+  const NICE = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  const niceUp = x => { const p = 10 ** Math.floor(Math.log10(x)); return NICE.find(m => m * p >= x * (1 - 1e-12)) * p; };
+  function ticks(lo, hi, n) {
+    const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)), m = [1, 2, 2.5, 5, 10].find(x => x * p >= raw * (1 - 1e-12));
+    const st = m * p, d = Math.max(0, -Math.floor(Math.log10(st) + 1e-9) + (m === 2.5 ? 1 : 0));
+    const out = [];
+    for (let k = Math.ceil(lo / st - 1e-9); k * st <= hi + 1e-12 * Math.abs(hi); k++) out.push(k * st);
+    return {out, d};
+  }
+  const bs = (a, x) => { let lo = 0, hi = a.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (a[m] <= x) lo = m; else hi = m - 1; } return lo; };
+
+  // SVG helpers
+  const deck = root.closest(".reveal") !== null, FS = deck ? 1.2 : 1;
+  const P2 = pts => pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ");
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${P2(pts)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, extra) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "start"}" fill="${col || "black"}" font-size="${((size || 12) * FS).toFixed(1)}"${extra || ""}>${s}</text>`;
+  const tri = (x, y, col) => `<polygon points="${P2([[x, y - 8], [x - 4.5, y], [x + 4.5, y]])}" fill="${col}"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. sym: a symbol with an upright subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const BLUE = "#2f5f9e", GREEN = "#3d7a2b", ORANGE = "#a35400", RED = "#b85450", GRAY = "#5f5f5f", LGRAY = "#8c8c8c";
+
+  // Layout: panels stacked in the book, side by side on a slide
+  const W = deck ? 1240 : 760, HT = deck ? 330 : 478;
+  const A = deck ? {x: 0, y: 0, X0: 104, X1: 436, Y: [70, 128, 186, 244], amp: 28, Yb: 290}
+    : {x: 0, y: 0, X0: 96, X1: 748, Y: [50, 82, 114, 146], amp: 20, Yb: 168};
+  const B = deck ? {x: 452, y: 0, X0: 70, X1: 728, Y0: 60, Y1: 274} : {x: 0, y: 182, X0: 64, X1: 702, Y0: 52, Y1: 250};
+  const frame = (x0, y0, x1, y1) => `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="${LGRAY}" stroke-width="1"/>`;
+  const title = (tag, s) => text(8, 18, `<tspan font-weight="bold">${tag}</tspan> ${s}`, "start", "black", 13);
+
+  let sim, Wt, lo, hi;                    // simulation, plotted time, f_fb axis range
+  const bx = t => B.X0 + (t + 0.08 * Wt) / (1.08 * Wt) * (B.X1 - B.X0);
+  const by = f => B.Y1 - (f - lo) / (hi - lo) * (B.Y1 - B.Y0);
+
+  // a digital waveform from its transition times and levels, between x0 and x1
+  function wave(tt, lv, x0, x1, X, y, amp) {
+    let i = bs(tt, x0), l = lv[i];
+    const pts = [[X(x0), l ? y - amp : y]];
+    for (i++; i < tt.length && tt[i] < x1; i++) {
+      if (lv[i] === l) continue;
+      pts.push([X(tt[i]), l ? y - amp : y]); l = lv[i]; pts.push([X(tt[i]), l ? y - amp : y]);
+    }
+    pts.push([X(x1), l ? y - amp : y]);
+    return pts;
+  }
+
+  // Panel (a): three reference periods around the cursor, triggered on the rising edges of f_ref
+  function panelA(tc) {
+    const k = Math.floor(tc / T + 1e-9), x0 = (k - 0.5) * T, x1 = x0 + 3 * T;
+    const X = t => A.X0 + (t - x0) / (3 * T) * (A.X1 - A.X0);
+    let o = title("(a)", `Edges at ${mi("t")} = ${num(cur.t, controls.t.d)}${U}µs`);
+    for (let j = 0; j < 3; j++) o += line(X((k + j) * T), A.Y[0] - A.amp - 8, X((k + j) * T), A.Y[3] + 6, LGRAY, 1, "2 3");
+    const names = [sym("f", "ref"), sym("f", "fb"), sim.xor ? "XOR = UP" : "UP", "DOWN"];
+    names.forEach((n, i) => { o += text(8, A.Y[i] - A.amp / 2 + 5, n, "start", ["black", BLUE, GREEN, ORANGE][i], 13); });
+    const refT = [], refL = [];
+    for (let j = 2 * k - 2; j <= 2 * k + 6; j++) { refT.push(j * T / 2); refL.push(j % 2 === 0); }
+    o += poly(wave(refT, refL, x0, x1, X, A.Y[0], A.amp), "black", 1.8);
+    o += poly(wave(sim.divT, sim.divL, x0, x1, X, A.Y[1], A.amp), BLUE, 1.8);
+    o += poly(wave(sim.cpT, sim.cpS.map(v => v > 0), x0, x1, X, A.Y[2], A.amp), GREEN, 1.8);
+    o += poly(wave(sim.cpT, sim.cpS.map(v => v < 0), x0, x1, X, A.Y[3], A.amp), ORANGE, 1.8);
+    const xa = X((k + 1) * T), xb = X((k + 2) * T), yb = A.Yb;
+    o += line(xa, yb - 12, xa, yb - 4, "black", 1) + line(xb, yb - 12, xb, yb - 4, "black", 1) + line(xa, yb - 8, xb, yb - 8, "black", 1);
+    o += text((xa + xb) / 2, yb + 8, `${sym("T", "ref")} = 25${U}ns`, "middle", "black", 12);
+    return o;
+  }
+
+  function panelB() {
+    const p = cur, x = sim, iEnd = bs(x.cT, Wt);
+    const f0 = FREF * N0 / x.N1, L = [];
+    for (let k = 0; k <= 600; k++) { const t = k / 600 * Wt; L.push([t, f0 + x.dfDiv * ylin(p, t)]); }
+    lo = Math.min(f0, ...L.map(q => q[1])); hi = Math.max(FREF, ...L.map(q => q[1]));
+    for (let i = 0; i <= iEnd; i++) { lo = Math.min(lo, x.cF[i]); hi = Math.max(hi, x.cF[i]); }
+    const pad = 0.08 * (hi - lo); lo -= pad; hi += pad;
+    let o = title("(b)", `Divided frequency after the channel change, ${sim.xor ? "XOR" : "PFD"}`);
+    // legend row above the plot
+    let lx = B.X0;
+    const item = (draw, s, w) => { const r = draw(lx) + text(lx + 34, 40, s, "start", "black", 12); lx += (34 + w) * FS; return r; };
+    o += item(q => line(q, 36, q + 26, 36, "black", 2), `${sym("f", "fb")} per period, simulated`, 168);
+    o += item(q => line(q, 36, q + 26, 36, GRAY, 1.6, "6 4"), "linear model", 96);
+    o += item(q => line(q + 13, 30, q + 13, 42, RED, 2), "cycle slip", 80);
+    o += item(q => tri(q + 6, 41, "black") + tri(q + 20, 41, GRAY), `settled (1${U}%)`, 80);
+    o += frame(B.X0, B.Y0, B.X1, B.Y1);
+    const xt = ticks(0, Wt * 1e6, deck ? 6 : 7);
+    for (const v of xt.out) o += line(bx(v * 1e-6), B.Y1, bx(v * 1e-6), B.Y1 + 4, "black", 1) + text(bx(v * 1e-6), B.Y1 + 17, num(v, xt.d), "middle", "black", 11);
+    o += text((B.X0 + B.X1) / 2, B.Y1 + 36, `${mi("t")} (µs)`, "middle");
+    const yt = ticks(lo / 1e6, hi / 1e6, 5);
+    for (const v of yt.out) o += line(B.X0 - 4, by(v * 1e6), B.X0, by(v * 1e6), "black", 1) + text(B.X0 - 7, by(v * 1e6) + 4, num(v, yt.d), "end", "black", 11);
+    const yc = (B.Y0 + B.Y1) / 2;
+    o += text(16, yc, `${sym("f", "fb")} (MHz)`, "middle", "black", 12, ` transform="rotate(-90 16 ${yc})"`);
+    o += line(B.X0, by(FREF), B.X1, by(FREF), LGRAY, 1.4) + text(B.X1 + 6, by(FREF) + 5, sym("f", "ref"), "start", GRAY, 13);
+    o += poly([[bx(-0.08 * Wt), by(FREF)], [bx(0), by(FREF)], [bx(0), by(f0)]].concat(L.map(q => [bx(q[0]), by(q[1])])), GRAY, 1.6, "6 4");
+    // the simulated f_fb, one point per period, thinned to its extremes per pixel column where the periods crowd
+    const pts = [[bx(-0.08 * Wt), by(FREF)], [bx(0), by(FREF)]], thin = iEnd > 2 * (B.X1 - B.X0);
+    let col = null, mn = 0, mx = 0;
+    const flush = () => { if (col !== null) { pts.push([col, by(mx)]); if (mn !== mx) pts.push([col, by(mn)]); } };
+    for (let i = 0; i <= iEnd; i++) {
+      const c = Math.round(bx(x.cT[i]) * 2) / 2, f = x.cF[i];
+      if (!thin) pts.push([bx(x.cT[i]), by(f)]);
+      else if (c !== col) { flush(); col = c; mn = mx = f; } else { mn = Math.min(mn, f); mx = Math.max(mx, f); }
+    }
+    flush();
+    o += `<clipPath id="pll-clip"><rect x="${B.X0}" y="${B.Y0}" width="${B.X1 - B.X0}" height="${B.Y1 - B.Y0}"/></clipPath>`;
+    o += `<g clip-path="url(#pll-clip)">${poly(pts, "black", 1.8)}</g>`;
+    for (const ts of x.slips) if (ts <= Wt) o += line(bx(ts), B.Y0, bx(ts), B.Y0 + 9, RED, 1.5);
+    if (isFinite(x.ts) && x.ts <= Wt) o += tri(bx(x.ts), B.Y1, "black");
+    if (x.tsLin <= Wt) o += tri(bx(x.tsLin), B.Y1, GRAY);
+    return o;
+  }
+
+  const desc = "Two panels. Panel a shows three reference periods around the cursor time, triggered on the rising edges of the reference: " +
+    "the reference signal, the divided VCO signal, and the UP and DOWN signals that switch the charge pump. " +
+    "Panel b plots the divided frequency, averaged over each of its periods, against time after the channel change, with the reference frequency, " +
+    "the step response of the linear model, red ticks at cycle slips, triangles at the settling times, and a red cursor at the present time.";
+  const diagram = root.querySelector(".pll-diagram"), readoutEl = root.querySelector(".pll-readout"), live = root.querySelector(".pll-live");
+  let svg, dA, dB;
+
+  function rebuild() {
+    sim = simulate(cur, cur.pd);
+    sim.tsLin = linSettle(cur, sim.tMax);
+    Wt = isFinite(sim.ts) ? Math.min(niceUp(1.25 * Math.max(sim.ts, sim.tsLin)), sim.tMax) : sim.tMax;
+    const c = controls.t, e = Math.floor(Math.log10(Wt * 1e6) + 1e-9);
+    c.hi = +(Wt * 1e6).toPrecision(6); c.d = Math.max(0, 2 - e); c.step = 10 ** -c.d;
+    diagram.innerHTML = `<svg viewBox="0 0 ${W} ${HT}" role="img" style="max-width: ${W}px;"><desc>${desc}</desc>` +
+      `<rect x="0" y="0" width="${W}" height="${HT}" fill="white"/><g id="pll-dyn-a" transform="translate(${A.x},${A.y})"></g>` +
+      `<g transform="translate(${B.x},${B.y})">${panelB()}<g id="pll-dyn-b"></g></g></svg>`;
+    svg = diagram.querySelector("svg");
+    [dA, dB] = ["a", "b"].map(k => root.querySelector("#pll-dyn-" + k));
+    for (const el of box.querySelectorAll(`input[data-k="t"]`)) { el.max = c.hi; el.step = c.step; }
+    readoutEl.innerHTML = readout();
+  }
+
+  // f_fb at tc on the drawn line: from f_ref at t = 0 to the first period, then between the midpoints of the periods
+  function fAt(tc) {
+    const x = sim, n = x.cT.length;
+    if (tc <= x.cT[0]) return FREF + (x.cF[0] - FREF) * Math.max(tc, 0) / x.cT[0];
+    const i = bs(x.cT, tc);
+    return i >= n - 1 ? x.cF[n - 1] : x.cF[i] + (x.cF[i + 1] - x.cF[i]) * (tc - x.cT[i]) / (x.cT[i + 1] - x.cT[i]);
+  }
+  // the parts of the drawing that move with the cursor
+  function moment(tc) {
+    const f = fAt(tc);
+    dA.innerHTML = panelA(tc);
+    dB.innerHTML = line(bx(tc), B.Y0, bx(tc), B.Y1, RED, 1.5) + `<circle cx="${bx(tc).toFixed(1)}" cy="${by(f).toFixed(1)}" r="4.5" fill="${RED}"/>`;
+    return f;
+  }
+  const setAria = (tc, f) => svg.setAttribute("aria-label", `${cur.pd.toUpperCase()} loop after a channel step of ${num(cur.df, 0)} MHz: ` +
+    `at t = ${num(cur.t, controls.t.d)} µs the divided frequency is ${num(f / 1e6, 3)} MHz against the reference of 40 MHz, ${sim.slips.filter(s => s <= tc).length} cycle slips so far.`);
+
+  function verdict() {
+    const x = sim;
+    return isFinite(x.ts) ? `settled within 1${U}% of the step after <span class="pll-ok">${us(x.ts)}${U}µs</span>`
+      : `<span class="pll-bad">not settled within the plotted ${us(Wt)}${U}µs</span>`;
+  }
+  function readout() {
+    const x = sim, sub = (l, s) => `<i>${l}</i><sub>${s}</sub>`, n = x.slips.filter(s => s <= Wt).length;
+    const lock = isFinite(x.ts) ? `, locked with the ${sub("f", "fb")} edges ${num(x.lockDeg, 0)}° after the ${sub("f", "ref")} edges` : "";
+    return `<p><b>${x.xor ? "XOR" : "PFD"} loop:</b> ${verdict()}, ${n} cycle slip${n === 1 ? "" : "s"}${lock}. ` +
+      `<b>Linear model:</b> settled after ${us(x.tsLin)}${U}µs.</p>` +
+      `<p class="pll-fixed">Fixed values: ${sub("f", "ref")} = 40${U}MHz, <i>N</i> = ${N0} → ${x.N1}, so ${sub("f", "out")} = ${num(N0 * 40, 0)} → ${num(x.N1 * 40, 0)}${U}MHz, ` +
+      `and ${sub("f", "fb")} drops to ${sub("f", "ref")}${U}<span class="pll-tm">·</span>${U}${N0}<span class="pll-tm">/</span>${x.N1} = ${num(FREF * N0 / x.N1 / 1e6, 3)}${U}MHz at <i>t</i> = 0. ` +
+      `${sub("I", "CP")} = ${num(ICP * 1e6, 0)}${U}µA and ${sub("K", "VCO")} = ${num(KVCO / 1e6, 0)}${U}MHz/V are illustrative.</p>`;
+  }
+  function announce(tc, f) {
+    const x = sim, n = x.slips.filter(s => s <= Wt).length;
+    live.textContent = `${x.xor ? "XOR" : "PFD"} loop, step ${num(cur.df, 0)} MHz: ` +
+      (isFinite(x.ts) ? `settled after ${us(x.ts)} µs` : `not settled within ${us(Wt)} µs`) + `, ${n} cycle slips, linear model ${us(x.tsLin)} µs. ` +
+      `At ${num(cur.t, controls.t.d)} µs the divided frequency is ${num(f / 1e6, 3)} MHz.`;
+  }
+
+  // controls: the range inputs hold the values, each number input mirrors its range input
+  const box = root.querySelector(".pll-controls"), btns = root.querySelector(".pll-buttons");
+  box.innerHTML = Object.entries(controls).map(([k, c]) =>
+    `<label for="pll-${k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="pll-${k}" data-k="${k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v.toFixed(c.d)}" aria-label="${c.label.replace(/<[^>]+>/g, "")}">`).join("");
+  btns.innerHTML = `<span role="group" aria-label="Phase detector">` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary active" data-pd="pfd" aria-pressed="true">PFD</button> ` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary" data-pd="xor" aria-pressed="false">XOR</button></span>` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary pll-play" aria-pressed="false">Play</button>` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary pll-reset">Reset</button>`;
+  const play = btns.querySelector(".pll-play");
+
+  // tc: the cursor time in s, continuous during playback, shown with the rounding of the time slider
+  let tc = 0, raf = 0, last = 0, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, held = false;
+  function setTime(t, quiet) {
+    tc = Math.min(Math.max(t, 0), Wt);
+    const c = controls.t, v = snap(c, tc * 1e6);
+    cur.t = v;
+    for (const el of box.querySelectorAll(`input[data-k="t"]`)) el.value = v.toFixed(c.d);
+    const f = moment(tc);
+    if (!quiet) { setAria(tc, f); announce(tc, f); }
+  }
+  function stopPlay() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0; play.textContent = "Play"; play.setAttribute("aria-pressed", "false");
+  }
+  function startPlay() {
+    if (tc >= Wt) tc = 0;
+    play.textContent = "Pause"; play.setAttribute("aria-pressed", "true");
+    last = performance.now();
+    if (!raf) raf = requestAnimationFrame(advance);
+  }
+  function advance(ts) {
+    const t = tc + Math.max(0, ts - last) / 1000 * Wt / PLAY_S;
+    last = ts;
+    if (t >= Wt) { stopPlay(); setTime(Wt); return; }
+    setTime(t, true);
+    raf = requestAnimationFrame(advance);
+  }
+  box.addEventListener("input", ev => {
+    const el = ev.target, k = el.dataset.k, x = parseFloat(el.value);
+    if (!k || !Number.isFinite(x)) return;
+    const c = controls[k], v = snap(c, x);
+    for (const o of box.querySelectorAll(`input[data-k="${k}"]`)) if (o !== el) o.value = v.toFixed(c.d);
+    if (k === "t") { stopPlay(); auto = false; setTime(v * 1e-6); return; }
+    cur[k] = v;
+    const frac = Wt ? tc / Wt : 0;          // the cursor keeps its place in the plotted time
+    rebuild();
+    setTime(frac * Wt);
+  });
+  box.addEventListener("change", ev => {
+    const el = ev.target;
+    if (el.type === "number") el.value = cur[el.dataset.k].toFixed(controls[el.dataset.k].d);
+  });
+  btns.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.pd) {
+      cur.pd = b.dataset.pd;
+      for (const o of btns.querySelectorAll("[data-pd]")) { const on = o === b; o.classList.toggle("active", on); o.setAttribute("aria-pressed", String(on)); }
+      const frac = tc / Wt;
+      rebuild(); setTime(frac * Wt);
+    } else if (b === play) {
+      auto = false;
+      if (raf) { stopPlay(); setTime(tc); } else startPlay();
+    } else { setTime(0); }
+  });
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space and Enter stay with the buttons
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  // Play starts by itself the first time the figure is on screen (not under reduced motion), and pauses off screen
+  new IntersectionObserver(es => {
+    const visible = es[es.length - 1].isIntersecting;
+    if (!visible && raf) { held = true; stopPlay(); }
+    else if (visible && (held || auto)) { held = false; auto = false; startPlay(); }
+  }, {threshold: 0.3}).observe(root);
+
+  rebuild();
+  setTime(0);
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.pll-legend}
+At $t = 0$, the channel changes from $N = 60$ to $N = 60 + \Delta f_\mathrm{out}/f_\mathrm{ref}$ after the loop was locked. The figure simulates the loop of @fig-pll-pfd-cp without $C_3$ edge by edge: between two edges of $f_\mathrm{ref}$ or $f_\mathrm{fb}$, the charge-pump current is constant, so the voltage on $C_\mathrm{int}$ ramps as in @eq-cp-voltage-change, $R_\mathrm{int}$ adds $R_\mathrm{int} I_\mathrm{CP}$ to the control voltage while a current flows, the VCO frequency follows the control voltage linearly, and the divided phase is a quadratic function of time, from which the next edge follows exactly. The PFD resets without delay, and $f_\mathrm{ref}$ and $f_\mathrm{fb}$ have a duty cycle of 50 %, as the XOR requires. The sliders set $f_\mathrm{n} = \omega_\mathrm{n}/(2\pi)$ and $\zeta$ for the new $N$, and the figure computes $C_\mathrm{int}$ and $R_\mathrm{int}$ from @eq-cp-pll-natural-frequency and @eq-cp-pll-damping-factor with the illustrative values $I_\mathrm{CP} = 50\,\mu\text{A}$ and $K_\mathrm{VCO} = 200\,\text{MHz/V}$. The transient depends only on $f_\mathrm{n}$, $\zeta$, $f_\mathrm{ref}$, and the two values of $N$, not on $I_\mathrm{CP}$ and $K_\mathrm{VCO}$ themselves.
+
+With the XOR, the charge pump sources $I_\mathrm{CP}$ while the XOR output is high and sinks it while the output is low, so its average current $I_\mathrm{CP} (2 \Delta\varphi/\pi - 1)$ for $0 \le \Delta\varphi \le \pi$ rises with $2 I_\mathrm{CP}/\pi$ instead of the $I_\mathrm{CP}/(2\pi)$ of the PFD in @eq-cp-transfer-function. The figure puts this gain into both equations, which makes $C_\mathrm{int}$ four times larger and $R_\mathrm{int}$ four times smaller, so both loops have the same $f_\mathrm{n}$, $\zeta$, and linear model and differ only in the phase detector. The average current is zero at $\Delta\varphi = 90^\circ$, so the XOR loop locks with $f_\mathrm{fb}$ a quarter period behind $f_\mathrm{ref}$. For a small step, it locks without a slip. For a larger step, the phase error runs past $270^\circ$, where the average current turns negative, and the loop slips a cycle. Each slip shows up as one wobble of $f_\mathrm{fb}$, the frequency creeps up only slowly from slip to slip, and the loop locks much later than the linear model, or not within the plotted time. With the PFD, a reference edge that arrives while UP is still high is lost (as is a feedback edge while DOWN is high), and the loop slips a cycle as well. UP then shrinks from almost a full period to a short pulse, and $f_\mathrm{fb}$ falls back by the share of $R_\mathrm{int}$, but DOWN does not turn on, and the voltage on $C_\mathrm{int}$ keeps rising. Over the slider ranges, the smallest step that makes the PFD loop slip is at least twice the smallest step that makes the XOR loop slip.
+
+Panel (a) shows three reference periods around the cursor, triggered on the rising edges of $f_\mathrm{ref}$ (dotted lines), with $f_\mathrm{ref}$, the divided VCO signal $f_\mathrm{fb}$, and the UP and DOWN signals that switch the charge pump. With the XOR, UP is the XOR output and DOWN its inverse. Panel (b) shows $f_\mathrm{fb}$ averaged over each of its periods (black), $f_\mathrm{ref}$ (gray), and the response of @eq-cp-pll-transfer-function to the same frequency step (dashed). Red ticks at the top mark the cycle slips, and triangles the times after which $f_\mathrm{fb}$ (black) and the linear model (gray) stay within 1 % of the step. The red line is the cursor, which Play runs through the plotted time in 10 s, starting by itself when the figure first comes into view, and Reset sets it back to $t = 0$. The time axis ends at 1.25 times the later of the two settling times, rounded up, or at $40/f_\mathrm{n}$ if the loop has not settled by then. The linear model assumes $f_\mathrm{n} \ll f_\mathrm{ref}$. Toward the top of the $f_\mathrm{n}$ range, where the loop bandwidth approaches $f_\mathrm{ref}/10$, the simulated values depart visibly from the dashed curve.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-pll-lock-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-pll-lock-explorer>.
+
+Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a channel change, with sliders for $f_\mathrm{n}$, $\zeta$, and the channel step and a switch between PFD and XOR phase detector, showing the edges at the cursor and the divided frequency against the linear model of @eq-cp-pll-transfer-function.
+:::
+:::
