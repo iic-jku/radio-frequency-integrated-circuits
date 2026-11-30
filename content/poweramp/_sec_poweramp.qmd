@@ -113,6 +113,10 @@ Power amplifiers can be classified into different [classes](https://en.wikipedia
 - **Class G, H**: multiple or adaptive supply ("**envelope tracking**"); AB + G/H is state of the art in mobile PAs
 :::
 
+In @fig-poweramp-class-explorer, the gate bias relative to $\Vth$ and the drive amplitude of an idealized PA set the conduction angle, so Class A, AB, B, and C appear as one continuum. Moving the bias trades drain efficiency against output power and linearity, and lowering the drive at a fixed bias shows the efficiency falling in back-off and the gain of Class AB and C changing with the amplitude.
+
+{{< include /content/poweramp/_fig_poweramp_class_explorer.qmd >}}
+
 ## PA Stability and Neutralization {#sec-poweramp-stability}
 
 Looking at the basic PA circuit in @fig-poweramp-basic, it becomes apparent that a PA can easily become unstable due to the high gain and large signal swings involved. The Miller capacitance $C_\mathrm{m}$ between the gate and drain of the transistor creates a feedback path that can lead to oscillations, as shown in @fig-poweramp-miller. Additionally, parasitic capacitances and inductances in the layout and packaging can exacerbate the problem.
