@@ -269,6 +269,10 @@ The reciprocal mixing scenario described in @nte-reciprocal-mixing is visualized
 
 {{< include /content/oscillator/_fig_reciprocal_mixing.qmd >}}
 
+In @fig-reciprocal-mixing-explorer we turn @nte-reciprocal-mixing into a budget that we can change: the wanted signal, the interferer and its offset, the channel bandwidth, the LO phase noise and its floor, and the noise figure all move the SNR against the 10 dB the demodulator needs. The figure also integrates the phase noise over the channel, which shows that the spot value of @eq-reciprocal-mixing-noise underestimates $P_\mathrm{RM}$ once the interferer comes close to the channel.
+
+{{< include /content/oscillator/_fig_reciprocal_mixing_explorer.qmd >}}
+
 ## Single-Ended Oscillators {#sec-single-ended-oscillators}
 
 Single-ended oscillators are commonly used in RF applications due to their simplicity and ease of integration, especially in quartz oscillators. A negative resistance is implemented using a single transistor amplifier as is shown in @fig-neg-r-single-ended. The transistor is configured with two capacitors $C_1$ and $C_2$ to provide a phase-shifted feedback path.
