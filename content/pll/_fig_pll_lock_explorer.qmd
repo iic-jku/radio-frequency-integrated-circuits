@@ -33,13 +33,15 @@ limitations under the License.
 #pll-root .pll-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
 #pll-root .pll-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.8em; margin: 0.4em 0; font-size: 0.9em; }
 #pll-root .pll-buttons .btn { padding: 0.1em 0.6em; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#pll-root .pll-buttons .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
 #pll-root .pll-diagram { overflow-x: auto; }
 #pll-root .pll-diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
 #pll-root svg text { font-family: Arial, Helvetica, sans-serif; }
 #pll-root .pll-readout { font-size: 0.9em; margin-top: 0.4em; }
 #pll-root .pll-readout p { margin: 0 0 0.3em; }
 #pll-root .pll-ok { color: #4a7a2c; }
-#pll-root .pll-bad { color: #b85450; }
+#pll-root .pll-bad { color: #b04a46; }
 body.quarto-dark #pll-root .pll-ok { color: #93c572; }
 body.quarto-dark #pll-root .pll-bad { color: #f08a80; }
 body.quarto-dark #pll-root .pll-buttons .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
@@ -168,6 +170,8 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
     run(0);
     N = N1; rec = true;
     run(o.tMax);
+    rec = false;
+    run(o.tMax + 3 * T);                    // edges only, for the timing view at the end of the plotted time
     // settled: every period of f_fb after ts within TOL of the step, for at least 4/f_n before the end of the run
     let last = -1;
     o.cF.forEach((f, i) => { if (Math.abs(f - FREF) > TOL * o.dfDiv) last = i; });
@@ -219,7 +223,7 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
   const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
   const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
   const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
-  const BLUE = "#2f5f9e", GREEN = "#3d7a2b", ORANGE = "#a35400", RED = "#b85450", GRAY = "#5f5f5f", LGRAY = "#8c8c8c";
+  const BLUE = "#2f5f9e", GREEN = "#3d7a2b", ORANGE = "#a35400", RED = "#b04a46", GRAY = "#5f5f5f", LGRAY = "#8c8c8c", CURSOR = "#4d4d4d";
 
   // Layout: panels stacked in the book, side by side on a slide
   const W = deck ? 1240 : 760, HT = deck ? 330 : 478;
@@ -273,13 +277,14 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
     for (let i = 0; i <= iEnd; i++) { lo = Math.min(lo, x.cF[i]); hi = Math.max(hi, x.cF[i]); }
     const pad = 0.08 * (hi - lo); lo -= pad; hi += pad;
     let o = title("(b)", `Divided frequency after the channel change, ${sim.xor ? "XOR" : "PFD"}`);
-    // legend row above the plot
+    // legend row above the plot, w: the width of the text at size 12
     let lx = B.X0;
-    const item = (draw, s, w) => { const r = draw(lx) + text(lx + 34, 40, s, "start", "black", 12); lx += (34 + w) * FS; return r; };
-    o += item(q => line(q, 36, q + 26, 36, "black", 2), `${sym("f", "fb")} per period, simulated`, 168);
-    o += item(q => line(q, 36, q + 26, 36, GRAY, 1.6, "6 4"), "linear model", 96);
-    o += item(q => line(q + 13, 30, q + 13, 42, RED, 2), "cycle slip", 80);
-    o += item(q => tri(q + 6, 41, "black") + tri(q + 20, 41, GRAY), `settled (1${U}%)`, 80);
+    const item = (draw, s, w) => { const r = draw(lx) + text(lx + 34, 40, s, "start", "black", 12); lx += (48 + w) * FS; return r; };
+    o += item(q => line(q, 36, q + 26, 36, "black", 2), `simulated ${sym("f", "fb")}`, 80);
+    o += item(q => line(q, 36, q + 26, 36, GRAY, 1.6, "6 4"), "linear model", 72);
+    o += item(q => line(q + 13, 30, q + 13, 42, RED, 2), "cycle slip", 58);
+    o += item(q => tri(q + 6, 41, "black") + tri(q + 20, 41, GRAY), `settled (1${U}%)`, 72);
+    o += item(q => line(q + 13, 28, q + 13, 44, CURSOR, 1.5) + `<circle cx="${q + 13}" cy="36" r="4" fill="white" stroke="${CURSOR}" stroke-width="2"/>`, "cursor", 40);
     o += frame(B.X0, B.Y0, B.X1, B.Y1);
     const xt = ticks(0, Wt * 1e6, deck ? 6 : 7);
     for (const v of xt.out) o += line(bx(v * 1e-6), B.Y1, bx(v * 1e-6), B.Y1 + 4, "black", 1) + text(bx(v * 1e-6), B.Y1 + 17, num(v, xt.d), "middle", "black", 11);
@@ -302,16 +307,21 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
     flush();
     o += `<clipPath id="pll-clip"><rect x="${B.X0}" y="${B.Y0}" width="${B.X1 - B.X0}" height="${B.Y1 - B.Y0}"/></clipPath>`;
     o += `<g clip-path="url(#pll-clip)">${poly(pts, "black", 1.8)}</g>`;
-    for (const ts of x.slips) if (ts <= Wt) o += line(bx(ts), B.Y0, bx(ts), B.Y0 + 9, RED, 1.5);
-    if (isFinite(x.ts) && x.ts <= Wt) o += tri(bx(x.ts), B.Y1, "black");
-    if (x.tsLin <= Wt) o += tri(bx(x.tsLin), B.Y1, GRAY);
+    // one tick per 3 px for the slips, so hundreds of them stay a comb and a cheap drawing
+    const bins = new Map();
+    for (const ts of x.slips) if (ts <= Wt && !bins.has(Math.round(bx(ts) / 3))) bins.set(Math.round(bx(ts) / 3), bx(ts));
+    for (const xs of bins.values()) o += line(xs, B.Y0, xs, B.Y0 + 9, RED, 1.5);
+    // settling triangles, the one of the simulation on top of the linear one where they would touch
+    const xl = x.tsLin <= Wt ? bx(x.tsLin) : null, xsim = isFinite(x.ts) && x.ts <= Wt ? bx(x.ts) : null;
+    if (xl !== null) o += tri(xl, B.Y1, GRAY);
+    if (xsim !== null) o += tri(xsim, xl !== null && Math.abs(xsim - xl) < 10 ? B.Y1 - 9 : B.Y1, "black");
     return o;
   }
 
   const desc = "Two panels. Panel a shows three reference periods around the cursor time, triggered on the rising edges of the reference: " +
     "the reference signal, the divided VCO signal, and the UP and DOWN signals that switch the charge pump. " +
     "Panel b plots the divided frequency, averaged over each of its periods, against time after the channel change, with the reference frequency, " +
-    "the step response of the linear model, red ticks at cycle slips, triangles at the settling times, and a red cursor at the present time.";
+    "the step response of the linear model, red ticks at cycle slips, triangles at the settling times, and a dark gray cursor at the present time.";
   const diagram = root.querySelector(".pll-diagram"), readoutEl = root.querySelector(".pll-readout"), live = root.querySelector(".pll-live");
   let svg, dA, dB;
 
@@ -320,7 +330,9 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
     sim.tsLin = linSettle(cur, sim.tMax);
     Wt = isFinite(sim.ts) ? Math.min(niceUp(1.25 * Math.max(sim.ts, sim.tsLin)), sim.tMax) : sim.tMax;
     const c = controls.t, e = Math.floor(Math.log10(Wt * 1e6) + 1e-9);
-    c.hi = +(Wt * 1e6).toPrecision(6); c.d = Math.max(0, 2 - e); c.step = 10 ** -c.d;
+    c.d = Math.max(0, 2 - e); c.step = 10 ** -c.d;
+    // the plotted time ends on a step of the time slider, so the end of playback is a slider value
+    c.hi = +(Math.floor(Wt * 1e6 / c.step + 1e-9) * c.step).toFixed(c.d); Wt = c.hi * 1e-6;
     diagram.innerHTML = `<svg viewBox="0 0 ${W} ${HT}" role="img" style="max-width: ${W}px;"><desc>${desc}</desc>` +
       `<rect x="0" y="0" width="${W}" height="${HT}" fill="white"/><g id="pll-dyn-a" transform="translate(${A.x},${A.y})"></g>` +
       `<g transform="translate(${B.x},${B.y})">${panelB()}<g id="pll-dyn-b"></g></g></svg>`;
@@ -341,7 +353,7 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
   function moment(tc) {
     const f = fAt(tc);
     dA.innerHTML = panelA(tc);
-    dB.innerHTML = line(bx(tc), B.Y0, bx(tc), B.Y1, RED, 1.5) + `<circle cx="${bx(tc).toFixed(1)}" cy="${by(f).toFixed(1)}" r="4.5" fill="${RED}"/>`;
+    dB.innerHTML = line(bx(tc), B.Y0, bx(tc), B.Y1, CURSOR, 1.5) + `<circle cx="${bx(tc).toFixed(1)}" cy="${by(f).toFixed(1)}" r="4.5" fill="white" stroke="${CURSOR}" stroke-width="2"/>`;
     return f;
   }
   const setAria = (tc, f) => svg.setAttribute("aria-label", `${cur.pd.toUpperCase()} loop after a channel step of ${num(cur.df, 0)} MHz: ` +
@@ -383,11 +395,12 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
 
   // tc: the cursor time in s, continuous during playback, shown with the rounding of the time slider
   let tc = 0, raf = 0, last = 0, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, held = false;
-  function setTime(t, quiet) {
+  // src: the input the reader is typing in, which keeps its text until change
+  function setTime(t, quiet, src) {
     tc = Math.min(Math.max(t, 0), Wt);
     const c = controls.t, v = snap(c, tc * 1e6);
     cur.t = v;
-    for (const el of box.querySelectorAll(`input[data-k="t"]`)) el.value = v.toFixed(c.d);
+    for (const el of box.querySelectorAll(`input[data-k="t"]`)) if (el !== src) el.value = v.toFixed(c.d);
     const f = moment(tc);
     if (!quiet) { setAria(tc, f); announce(tc, f); }
   }
@@ -402,7 +415,7 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
     if (!raf) raf = requestAnimationFrame(advance);
   }
   function advance(ts) {
-    const t = tc + Math.max(0, ts - last) / 1000 * Wt / PLAY_S;
+    const t = tc + Math.min(Math.max(0, ts - last), 100) / 1000 * Wt / PLAY_S;   // no jump after a hidden tab
     last = ts;
     if (t >= Wt) { stopPlay(); setTime(Wt); return; }
     setTime(t, true);
@@ -413,7 +426,7 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
     if (!k || !Number.isFinite(x)) return;
     const c = controls[k], v = snap(c, x);
     for (const o of box.querySelectorAll(`input[data-k="${k}"]`)) if (o !== el) o.value = v.toFixed(c.d);
-    if (k === "t") { stopPlay(); auto = false; setTime(v * 1e-6); return; }
+    if (k === "t") { stopPlay(); auto = false; setTime(v * 1e-6, false, el); return; }
     cur[k] = v;
     const frac = Wt ? tc / Wt : 0;          // the cursor keeps its place in the plotted time
     rebuild();
@@ -444,11 +457,18 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
     else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
   });
   // Play starts by itself the first time the figure is on screen (not under reduced motion), and pauses off screen
-  new IntersectionObserver(es => {
-    const visible = es[es.length - 1].isIntersecting;
+  function seen(visible) {
     if (!visible && raf) { held = true; stopPlay(); }
     else if (visible && (held || auto)) { held = false; auto = false; startPlay(); }
-  }, {threshold: 0.3}).observe(root);
+  }
+  // reveal.js lays out the slides near the present one at opacity 0, so in the deck only the present slide counts. Its class
+  // is watched directly: Reveal.on() before Reveal.initialize() is queued and would miss a deck opened on this slide.
+  const sec = deck ? root.closest("section") : null;
+  if (sec) {
+    let present = false;
+    new MutationObserver(() => { const p = sec.classList.contains("present"); if (p !== present) { present = p; seen(p); } })
+      .observe(sec, {attributes: true, attributeFilter: ["class"]});
+  } else new IntersectionObserver(es => seen(es[es.length - 1].isIntersecting), {threshold: 0.3}).observe(root);
 
   rebuild();
   setTime(0);
@@ -458,11 +478,11 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
 
 ::: {.content-hidden when-format="revealjs"}
 ::: {.pll-legend}
-At $t = 0$, the channel changes from $N = 60$ to $N = 60 + \Delta f_\mathrm{out}/f_\mathrm{ref}$ after the loop was locked. The figure simulates the loop of @fig-pll-pfd-cp without $C_3$ edge by edge: between two edges of $f_\mathrm{ref}$ or $f_\mathrm{fb}$, the charge-pump current is constant, so the voltage on $C_\mathrm{int}$ ramps as in @eq-cp-voltage-change, $R_\mathrm{int}$ adds $R_\mathrm{int} I_\mathrm{CP}$ to the control voltage while a current flows, the VCO frequency follows the control voltage linearly, and the divided phase is a quadratic function of time, from which the next edge follows exactly. The PFD resets without delay, and $f_\mathrm{ref}$ and $f_\mathrm{fb}$ have a duty cycle of 50 %, as the XOR requires. The sliders set $f_\mathrm{n} = \omega_\mathrm{n}/(2\pi)$ and $\zeta$ for the new $N$, and the figure computes $C_\mathrm{int}$ and $R_\mathrm{int}$ from @eq-cp-pll-natural-frequency and @eq-cp-pll-damping-factor with the illustrative values $I_\mathrm{CP} = 50\,\mu\text{A}$ and $K_\mathrm{VCO} = 200\,\text{MHz/V}$. The transient depends only on $f_\mathrm{n}$, $\zeta$, $f_\mathrm{ref}$, and the two values of $N$, not on $I_\mathrm{CP}$ and $K_\mathrm{VCO}$ themselves.
+At $t = 0$, the channel changes from $N = 60$ to $N = 60 + \Delta f_\mathrm{out}/f_\mathrm{ref}$ after the loop was locked. The figure simulates the loop of @fig-pll-pfd-cp without $C_3$ edge by edge: between two edges, the charge-pump current is constant, so the voltage on $C_\mathrm{int}$ ramps as in @eq-cp-voltage-change, $R_\mathrm{int}$ adds $R_\mathrm{int} I_\mathrm{CP}$ while a current flows, and the divided phase of the linearly tuned VCO is a quadratic function of time, from which the next edge follows exactly. The PFD resets without delay, $f_\mathrm{ref}$ and $f_\mathrm{fb}$ have a duty cycle of 50 %, and the charge pump and the VCO have no voltage or frequency limits. The sliders set $f_\mathrm{n} = \omega_\mathrm{n}/(2\pi)$ and $\zeta$ for the new $N$, and @eq-cp-pll-natural-frequency and @eq-cp-pll-damping-factor give $C_\mathrm{int}$ and $R_\mathrm{int}$ for the illustrative values $I_\mathrm{CP} = 50\,\mu\text{A}$ and $K_\mathrm{VCO} = 200\,\text{MHz/V}$, which drop out of the transient.
 
-With the XOR, the charge pump sources $I_\mathrm{CP}$ while the XOR output is high and sinks it while the output is low, so its average current $I_\mathrm{CP} (2 \Delta\varphi/\pi - 1)$ for $0 \le \Delta\varphi \le \pi$ rises with $2 I_\mathrm{CP}/\pi$ instead of the $I_\mathrm{CP}/(2\pi)$ of the PFD in @eq-cp-transfer-function. The figure puts this gain into both equations, which makes $C_\mathrm{int}$ four times larger and $R_\mathrm{int}$ four times smaller, so both loops have the same $f_\mathrm{n}$, $\zeta$, and linear model and differ only in the phase detector. The average current is zero at $\Delta\varphi = 90^\circ$, so the XOR loop locks with $f_\mathrm{fb}$ a quarter period behind $f_\mathrm{ref}$. For a small step, it locks without a slip. For a larger step, the phase error runs past $270^\circ$, where the average current turns negative, and the loop slips a cycle. Each slip shows up as one wobble of $f_\mathrm{fb}$, the frequency creeps up only slowly from slip to slip, and the loop locks much later than the linear model, or not within the plotted time. With the PFD, a reference edge that arrives while UP is still high is lost (as is a feedback edge while DOWN is high), and the loop slips a cycle as well. UP then shrinks from almost a full period to a short pulse, and $f_\mathrm{fb}$ falls back by the share of $R_\mathrm{int}$, but DOWN does not turn on, and the voltage on $C_\mathrm{int}$ keeps rising. Over the slider ranges, the smallest step that makes the PFD loop slip is at least twice the smallest step that makes the XOR loop slip.
+With the XOR, the charge pump sources $I_\mathrm{CP}$ while the XOR output is high and sinks it while the output is low. The average current $I_\mathrm{CP} (2 \Delta\varphi/\pi - 1)$ for $0 \le \Delta\varphi \le \pi$ rises with $2 I_\mathrm{CP}/\pi$ instead of the $I_\mathrm{CP}/(2\pi)$ of the PFD in @eq-cp-transfer-function. The figure puts this gain into both equations, which makes $C_\mathrm{int}$ four times larger and $R_\mathrm{int}$ four times smaller, so both loops share $f_\mathrm{n}$, $\zeta$, and the linear model. The average current is zero at $\Delta\varphi = 90^\circ$, where the XOR loop locks. Unless $f_\mathrm{n}$ is low, a small step locks without a slip. For a larger step, the phase error runs past $270^\circ$, where the average current turns negative, and the loop slips a cycle, seen as one wobble of $f_\mathrm{fb}$. With the integrator of the charge pump, this XOR loop is Type-II and eventually pulls in after any step, unlike the Type-I loop with the first-order low-pass of @sec-pll-basic-architecture, whose lock range is limited. A large step still takes much longer than in the linear model, often longer than the plotted time. With the PFD, a reference edge that arrives while UP is still high (or a feedback edge while DOWN is high) is lost, and the loop slips a cycle as well, but DOWN does not turn on, and the voltage on $C_\mathrm{int}$ keeps rising. Over the slider ranges, the smallest step that makes the PFD loop slip is at least twice the one that makes the XOR loop slip.
 
-Panel (a) shows three reference periods around the cursor, triggered on the rising edges of $f_\mathrm{ref}$ (dotted lines), with $f_\mathrm{ref}$, the divided VCO signal $f_\mathrm{fb}$, and the UP and DOWN signals that switch the charge pump. With the XOR, UP is the XOR output and DOWN its inverse. Panel (b) shows $f_\mathrm{fb}$ averaged over each of its periods (black), $f_\mathrm{ref}$ (gray), and the response of @eq-cp-pll-transfer-function to the same frequency step (dashed). Red ticks at the top mark the cycle slips, and triangles the times after which $f_\mathrm{fb}$ (black) and the linear model (gray) stay within 1 % of the step. The red line is the cursor, which Play runs through the plotted time in 10 s, starting by itself when the figure first comes into view, and Reset sets it back to $t = 0$. The time axis ends at 1.25 times the later of the two settling times, rounded up, or at $40/f_\mathrm{n}$ if the loop has not settled by then. The linear model assumes $f_\mathrm{n} \ll f_\mathrm{ref}$. Toward the top of the $f_\mathrm{n}$ range, where the loop bandwidth approaches $f_\mathrm{ref}/10$, the simulated values depart visibly from the dashed curve.
+Panel (a) shows three reference periods around the cursor, triggered on the rising edges of $f_\mathrm{ref}$ (dotted lines), with the UP and DOWN signals that switch the charge pump, which for the XOR are its output and the inverse. Panel (b) shows $f_\mathrm{fb}$ averaged over each of its periods (black), $f_\mathrm{ref}$ (gray), and the response of @eq-cp-pll-transfer-function to the same step (dashed), with red ticks at the cycle slips and triangles at the times after which $f_\mathrm{fb}$ (black) and the linear model (gray) stay within 1 % of the step. Play runs the cursor through the plotted time in 10 s, by itself when the figure first comes into view. The time axis ends at 1.25 times the later settling time or at $40/f_\mathrm{n}$. The linear model assumes $f_\mathrm{n} \ll f_\mathrm{ref}$. At the top of the $f_\mathrm{n}$ range, the 3 dB bandwidth of the loop lies between $f_\mathrm{ref}/12$ ($\zeta = 0.3$) and $f_\mathrm{ref}/6$ ($\zeta = 1.5$), around and past the $f_\mathrm{ref}/10$ of @sec-pll-basic-architecture, and the simulation departs visibly from the dashed curve.
 :::
 :::
 :::
