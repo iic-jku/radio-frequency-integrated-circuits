@@ -67,7 +67,7 @@ With $f_\mathrm{RF} = f_\mathrm{LO}$, $v_\mathrm{I}$ and $v_\mathrm{Q}$ are the 
 
 ### Layout and Die Photo
 
-@fig-sparx-chip shows the layout of SPARX next to a microscope photo of the fabricated die, both in the same orientation. Every block of @fig-sparx-block can be found in both.
+@fig-sparx-chip shows the layout of SPARX next to a microscope photo of the fabricated die, both in the same orientation. Every block of @fig-sparx-block can be found.
 
 ::: {#fig-sparx-chip layout-ncol=2}
 ![](content/intro/sparx/sparx160_layout.png){fig-alt="Layout of SPARX with labeled pads, band-pass filter, Wilkinson power divider, three branch-line couplers, termination resistor, and four power detectors."}
@@ -79,7 +79,7 @@ Layout (left) and die photo (right) of the 160 GHz SPARX receiver (1 × 1.4 mm²
 
 ::: {.content-hidden when-format="revealjs"}
 - **Pads.** The pad groups on the left and on the right are ground-signal-ground (GSG) pads for the LO and the RF input. They are contacted with RF probes on a wafer prober, since a bond wire of 1 mm length (about 1 nH) would have a reactance of about 1 k$\Omega$ at 160 GHz. The pads at the top and at the bottom carry the supply (VDD, VSS) and the detector outputs (OUT, REF), which are low-frequency signals, so they are bonded to a printed circuit board (PCB).
-- **Transmission lines.** All RF connections and passive structures are microstrip lines in the topmost, 3 µm thick metal layer (TopMetal2) above a ground plane in a lower metal layer (Metal5), which also shields the signals from the lossy silicon substrate. The width of a line sets its characteristic impedance (7.2 µm for $50\,\Omega$), and its length sets the phase shift. Besides these structures, the die is covered by metal fill, small metal squares that the fabrication process requires for a uniform metal density, visible as the fine grid in the photo.
+- **Transmission lines.** All RF connections and passive structures are microstrip lines in the topmost metal layer (TopMetal2) above a ground plane in a lower metal layer (Metal5), which also shields the signals from the lossy silicon substrate. The width of a line sets its characteristic impedance (7.2 µm for $50\,\Omega$), and its length sets the phase shift. Besides these structures, the die is covered by metal fill, small metal squares that the fabrication process requires for a uniform metal density, visible as the fine grid in the photo.
 - **Band-pass filter (BPF).** The folded lines between the LO pad and the center form a third-order hairpin coupled-line filter with a Butterworth response. Its three half-wavelength resonators are folded into a U shape (a hairpin) to save area, and they couple to each other through the narrow gaps between the parallel lines [@Cristal.1972; @Hong_Microstrip_Filters]. The filter passes the LO and rejects signals outside its passband.
 - **Wilkinson power divider (WPD).** In the center, two quarter-wavelength lines with an impedance of $\sqrt{2} Z_0 = 70.7\,\Omega$ (2.5 µm wide) split the LO into two in-phase halves [@Wilkinson.1960]. The usual isolation resistor between the two outputs is left out. Both outputs see matched, symmetric loads, so it would carry no current, and at 160 GHz a resistor with its connections is no longer small compared to the wavelength.
 - **Branch-line couplers (BLC).** The three large squares are 90° hybrid couplers as in @fig-branch-line-coupler. Each side is a quarter wavelength long, two opposite sides have $Z_0/\sqrt{2} = 35.4\,\Omega$ (12.5 µm wide) and the other two $Z_0 = 50\,\Omega$ [@Pozar_RF]. At 160 GHz the free-space wavelength is 1.9 mm, and in the oxide of the metal stack it is about half of that, so a quarter wavelength is only about 0.24 mm (see also @nte-wavelength-calculation). This is why such couplers fit on a chip at all. The three couplers sit corner to corner to keep the connections between them short.
@@ -111,7 +111,7 @@ All tools and the open-source IHP PDK run in the IIC-OSIC-TOOLS container, and o
 
 ::: {.callout-note}
 ## Further Information: SPARX
-The [SPARX repository](https://github.com/iic-jku/SG13CMOS_SPARX) and its [documentation](https://iic-jku.github.io/SG13CMOS_SPARX/) explain every block and every step of the flow with its results, and the design is published in [@Dorrer.2026a]. The principle and the theory of six-port receivers are covered in [@Koelpin.2010; @Hentschel.2005; @Mailand.2018].
+The [SPARX repository](https://github.com/iic-jku/SG13CMOS_SPARX) and its [documentation](https://iic-jku.github.io/SG13CMOS_SPARX/) explain every block and every step of the flow with its results, and the design is published in [@Dorrer.2026a]. The principle and the theory of six-port receivers are covered in [@Koelpin.2010, @Hentschel.2005, and @Mailand.2018].
 :::
 
 ## Wireless Transmission {#sec-intro-wireless}
