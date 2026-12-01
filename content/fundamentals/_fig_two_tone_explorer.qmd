@@ -87,7 +87,7 @@ limitations under the License.
 </div>
 ```
 
-Interactive two-tone test of the memoryless third-order model of @fig-1db-compression-point and @fig-im3-power-sweep ($\alpha_1 = 10$, $\alpha_3 = -145\,\mathrm{V^{-2}}$, $50\,\Omega$): (a) output spectrum at the selected input power per tone, (b) power sweep with the operating point, and the IIP3 estimate of @eq-iip3 against the true IIP3 of @eq-iip3-amplitude.
+Interactive two-tone test of the memoryless third-order model of @fig-1db-compression-point and @fig-im3-power-sweep ($\alpha_1 = 10$, $\alpha_3 = -145\,\mathrm{V^{-2}}$, $50\,\Omega$): (a) output spectrum at the selected input power per tone, (b) power sweep with the operating point, and the lab estimate $P_\mathrm{in} + \Delta P/2$ against the true IIP3 of @eq-iip3-amplitude.
 :::
 
 ```{=html}
@@ -120,8 +120,8 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
     const pf = r2(fund(p)), p3 = r2(im3(p)), dp = r2(pf - p3), g = r2(pf - p), tru = r2(IIP3);
     // The estimate from the unrounded powers, rounded once. The verdict compares the two printed values.
     const est = r2(p + (fund(p) - im3(p)) / 2);
-    // IM3 referred to the input with the measured gain g: p - pin3 = dp, so eq-iip3 gives the same estimate
-    return {p, pf, p3, dp, g, pin3: r2(p3 - g), est, tru, err: r2(est - tru), sf: r2(slopeF(p))};
+    // P_IM3 of eq-iip3: the IM3 output referred to the input with the small-signal gain, which gives the true IIP3 in this model
+    return {p, pf, p3, dp, g, pin3: r2(p3 - G0), est, tru, err: r2(est - tru), sf: r2(slopeF(p))};
   }
 
   // SVG helpers. Both panels share the height and the level axis, from -110 to 40 dBm.
@@ -266,7 +266,7 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
       ["Output per tone", `fundamental ${q(c.pf, 2, "dBm")}, IM3 ${q(c.p3, 2, "dBm")}`],
       [`${dP} at the output`, q(c.dp, 2, "dB")],
       [`Gain <i>G</i> of a tone`, `${q(c.g, 2, "dB")}, small signal ${q(G0, 2, "dB")}`],
-      [`IM3 at the input, <i>P</i><sub>IM3</sub>`, `${q(c.pin3, 2, "dBm")}, referred with <i>G</i>`],
+      [`IM3 at the input, <i>P</i><sub>IM3</sub>`, `${q(c.pin3, 2, "dBm")}, with the small-signal gain`],
       [`IIP3 = ${pin} + ${dP}<span class="tt-tm">/2</span>`, `${q(c.est, 2, "dBm")}, true ${q(c.tru, 2, "dBm")}, ${q(-c.err, 2, "dB")} low`],
       ["Local slopes", `fundamental ${num(c.sf, 2)}, IM3 ${num(3, 2)} (dB/dB)`]
     ];
@@ -315,7 +315,7 @@ Panel (a) shows the four output tones near $\omega_1$ and $\omega_2$, the fundam
 
 Panel (b) repeats @fig-im3-power-sweep in other colors: the fundamental (blue) and one IM3 product (orange) against the input power per tone, their extrapolations with slopes of 1 and 3 dB/dB (dashed), which meet at IIP3 and OIP3 (black dot), and the single-tone $P_\mathrm{1dB}$ of @fig-1db-compression-point, $9.6\,\text{dB}$ below the IIP3 as in @eq-iip3-approx. With two tones, the compression term of the fundamental is three times as large, $\frac{9}{4}$ instead of $\frac{3}{4}$, so it loses $1\,\text{dB}$ already at $-14.8\,\text{dBm}$ per tone and is $3.4\,\text{dB}$ down at the single-tone $P_\mathrm{1dB}$. The dashed vertical line and the two dots mark the operating point. A line of slope 1 through the measured fundamental (dotted) meets the line of slope 3 through the measured IM3 product at $P_\mathrm{in} + \Delta P/2$ (circle). Since the IM3 product of this model rises with $A^3$, its slope is 3 at every input power, and the line of slope 3 through the measured point is its extrapolation itself. In the side-by-side layout, both panels share the level axis.
 
-The readout takes $\Delta P$ at the output, as a spectrum analyzer shows it. Referred to the input with the gain $G$ of a tone measured at the operating point, the output power of the fundamental minus $P_\mathrm{in}$, the IM3 product lies at $P_\mathrm{IM3} = P_\mathrm{IM3,out} - G$, so $P_\mathrm{in} - P_\mathrm{IM3} = \Delta P$ and @eq-iip3 becomes $\text{IIP3} = P_\mathrm{in} + \Delta P/2$. The true IIP3 of @eq-iip3-amplitude is $-0.36\,\text{dBm}$, the $-0.4\,\text{dBm}$ of the text. The local slopes are the derivatives of the output powers in dB/dB. The estimate approaches the true IIP3 as the slope of the fundamental approaches 1. As the fundamental compresses, $G$ falls below the small-signal $20\,\text{dB}$, and in this model the estimate falls below the true IIP3 by exactly half of that gain compression. Referring the IM3 product with the small-signal gain instead would return the true IIP3 at every input power in this model.
+The readout takes $\Delta P$ at the output, as a spectrum analyzer shows it, and the gain $G$ as the output power of the fundamental minus $P_\mathrm{in}$. $P_\mathrm{IM3}$ is referred to the input with the small-signal gain of $20\,\text{dB}$ as in the text, so in this model @eq-iip3 returns the true IIP3 of @eq-iip3-amplitude, $-0.36\,\text{dBm}$ (the $-0.4\,\text{dBm}$ of the text), at every input power. The lab estimate $P_\mathrm{in} + \Delta P/2$ lies below it by half the gain compression, $(20\,\text{dB} - G)/2$. The local slopes are the derivatives of the output powers in dB/dB.
 :::
 :::
 :::
@@ -324,6 +324,6 @@ The readout takes $\Delta P$ at the output, as a spectrum analyzer shows it. Ref
 ::: {#fig-two-tone-explorer}
 The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-two-tone-explorer>.
 
-Interactive two-tone test of the model of @fig-im3-power-sweep, with a slider for the input power per tone, the output spectrum with the distance $\Delta P$ between a fundamental and an IM3 product, the power sweep with the operating point, and the IIP3 estimate of @eq-iip3 against the true IIP3 of @eq-iip3-amplitude.
+Interactive two-tone test of the model of @fig-im3-power-sweep, with a slider for the input power per tone, the output spectrum with the distance $\Delta P$ between a fundamental and an IM3 product, the power sweep with the operating point, and the lab estimate $P_\mathrm{in} + \Delta P/2$ against the true IIP3 of @eq-iip3-amplitude.
 :::
 :::
