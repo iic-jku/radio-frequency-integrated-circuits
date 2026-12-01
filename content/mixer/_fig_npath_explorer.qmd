@@ -69,8 +69,6 @@ body.quarto-dark #npf-root .btn-outline-secondary { color: #adb5bd; border-color
 .reveal #npf-root .npf-readout table { font-size: 1em; margin: 0; flex: none; }
 .reveal #npf-root .npf-readout th, .reveal #npf-root .npf-readout td { padding: 0.05em 0.5em; }
 .reveal #npf-root .npf-readout p { flex: 1 1 0; }
-/* the legend below the caption is book only (speaker notes in the deck) */
-.npf-legend { font-size: 0.9em; }
 </style>
 ```
 
@@ -476,7 +474,6 @@ Interactive four-path filter of @fig-npath-filter with illustrative values: (a) 
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.npf-legend}
 The values are illustrative, since the chapter gives none: $f_\mathrm{LO} = 1\,\text{GHz}$, so that one LO period takes $1\,\text{ns}$, $R_\mathrm{s} = 50\,\Omega$, and the input $v_\mathrm{in} = 1\,\text{V} \cdot \cos(2 \pi f t - \pi/8)$, whose phase lets the four capacitors settle at four different voltages. The four LO phases are ideal and non-overlapping with a duty cycle of 25%, so exactly one switch is on at any time, as the resistance $R_\mathrm{sw}$, and the other three are open. During its quarter of the LO period, a capacitor charges through $R_\mathrm{s} + R_\mathrm{sw}$, and the RF node sits at $v_\mathrm{RF} = (R_\mathrm{sw} v_\mathrm{in} + R_\mathrm{s} v_\mathrm{C})/(R_\mathrm{s} + R_\mathrm{sw})$. Each quarter period is therefore a closed-form $RC$ charge, from which the figure computes the waveforms from rest and, from the periodic steady state of one LO period, the response at the input frequency, both exactly for this ideal circuit.
 
 Panel (a) shows the circuit at the time $t$ of the slider, with the closed switch in the color of its path and a bar with the present voltage of each capacitor. Panel (b) shows $v_\mathrm{in}$ (gray) and $v_\mathrm{RF}$ (black) on top, a band in the color of the switch that is on, and the four capacitor voltages below, from rest up to the red cursor at $t$, with the labels at the values after $20\,\text{ns}$. The dotted line marks the time constant $4 (R_\mathrm{s} + R_\mathrm{sw}) C$, with which the capacitors charge, if it falls inside the window. Play runs $1\,\text{ns}$ per second. Panel (c) shows the magnitude of the RF-port impedance $Z_\mathrm{in}$, the ratio of voltage and current at the input frequency, and of the voltage transfer $V_\mathrm{RF}/V_\mathrm{in}$ against the offset $\Delta f$ of the input from $f_\mathrm{LO}$, exact (black) and from @eq-npath-impedance (blue, dashed), with the dotted line at the peak $R_\mathrm{sw} + R_\mathrm{BB}$ and the red line and dots at the input of (b). The approximate bandwidth of $|V_\mathrm{RF}/V_\mathrm{in}|$ in the readout is the $-3\,\text{dB}$ width of @eq-npath-impedance loaded by $R_\mathrm{s}$.
@@ -484,7 +481,6 @@ Panel (a) shows the circuit at the time $t$ of the slider, with the closed switc
 With $R_\mathrm{BB}$ and $C_\mathrm{BB}$ of the text, the dashed curves of @eq-npath-impedance match the exact ones around $f_\mathrm{LO}$. For small $R_\mathrm{sw}$, the voltage transfer is about $\pi^2/(\pi^2 - 8) \approx 5.3$ times wider than $|Z_\mathrm{in}|$, both widths scale with $1/C$, and for small $C$ the exact curves lean toward higher frequencies.
 
 Wide span shows the exact response from dc to $6.5\,f_\mathrm{LO}$, where @eq-npath-impedance does not apply. Since the four capacitors are grounded, the filter also passes dc and responds near $2 f_\mathrm{LO}$, $3 f_\mathrm{LO}$, $5 f_\mathrm{LO}$, and $6 f_\mathrm{LO}$, but not near $4 f_\mathrm{LO}$, which is why the first such filters were called comb filters [@Lepage.1953].
-:::
 :::
 :::
 
