@@ -64,8 +64,6 @@ limitations under the License.
 @container (min-width: 1000px) {
   #pac-root .pac-grid { grid-template-columns: minmax(0, 33fr) minmax(0, 30fr); }
 }
-/* The legend under the figure is book-only (speaker notes in the deck) */
-.pac-legend { font-size: 0.9em; }
 .reveal #pac-root { font-size: 17px; }
 .reveal #pac-root i { font-style: italic; }
 .reveal #pac-root .pac-grid { row-gap: 0.3em; }
@@ -360,7 +358,6 @@ Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as 
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.pac-legend}
 The figure models $M_1$ of @fig-poweramp-basic as an ideal transconductance, $i_\mathrm{D} = \gm (v_\mathrm{GS} - \Vth)$ above the threshold and zero below, with $v_\mathrm{GS} = \VGS + V_\mathrm{in} \sin \omega t$. The RF choke carries the dc current, and an ideal tuned load $R_\mathrm{L}$ shorts every harmonic, so $v_\mathrm{DS} = \VDD - V_1 \sin \omega t$ with $V_1 = I_1 R_\mathrm{L}$, and with no knee voltage $v_\mathrm{DS}$ may swing down to zero. All values are normalized with $\VDD = \gm = V_\mathrm{in,max} = 1$. For each gate bias, $R_\mathrm{L} = \VDD / I_1$ at full drive, so the swing reaches $\VDD$ at $V_\mathrm{in,max}$ and stays below it at a lower drive (back-off).
 
 The gate voltage exceeds $\Vth$ during the conduction angle $\alpha = 2 \arccos[-(\VGS - \Vth)/V_\mathrm{in}]$, or $360^\circ$ for $\VGS - \Vth \geq V_\mathrm{in}$ (Class A). Below Class A, the truncated sine has $I_\mathrm{dc} = \gm V_\mathrm{in} [\sin(\alpha/2) - (\alpha/2) \cos(\alpha/2)] / \pi$, $I_1 = \gm V_\mathrm{in} (\alpha - \sin\alpha) / (2\pi)$, and the peak $I_\mathrm{pk} = \gm (\VGS - \Vth + V_\mathrm{in})$. With $P_\mathrm{out} = V_1 I_1 / 2$ and $P_\mathrm{dc} = \VDD I_\mathrm{dc}$, the drain efficiency at full swing is $\eta = (\alpha - \sin\alpha) / (4 [\sin(\alpha/2) - (\alpha/2) \cos(\alpha/2)])$, which gives $50\,\%$ at $360^\circ$, $\pi/4 = 78.5\,\%$ at $180^\circ$, and $100\,\%$ for $\alpha \to 0$.
@@ -370,7 +367,6 @@ Panel (a) shows two RF periods of $v_\mathrm{GS} - \Vth$ with the threshold dash
 Panel (b) shows $\eta$ (blue) and $P_\mathrm{out}$ (orange) at full swing against $\alpha$, the latter relative to a Class-A PA with the same peak current, $P_\mathrm{A} = \VDD I_\mathrm{pk} / 4$, so that $P_\mathrm{out}/P_\mathrm{A} = (\alpha - \sin\alpha) / (\pi [1 - \cos(\alpha/2)])$. At the same drive, Class B gives half the $P_\mathrm{out}$ of Class A into twice the load, and for the same peak current it gives the same $P_\mathrm{out}$. The dots mark the present setting, whose class is set in bold above the plot, with $P_\mathrm{A}$ taken at the peak current of full drive, and the dotted paths show where they move as the drive goes from zero to full. At full drive, the dots sit on the curves, in Class A only at $\VGS - \Vth = V_\mathrm{in,max}$. In back-off, the power dot falls with $(V_1/\VDD)^2$, and in Class B the efficiency dot falls with $V_1/\VDD$.
 
 Panel (d) shows $V_1/\VDD$ against the drive at the present bias, with a dashed straight line to its value of 1 at full drive. At $\VGS = \Vth$ and at $\VGS - \Vth \geq V_\mathrm{in,max}$, the curve lies on the line. In Class AB, it lies above the line, as the gain $I_1/V_\mathrm{in}$ falls from $\gm$ toward $\gm/2$ with the drive, and in Class C below it, as the gain rises from zero: the AM/AM conversion of @sec-poweramp-nonlinearity. The model turns the transistor on abruptly at $\Vth$. With the gradual turn-on of a real transistor, the gain at a Class-B bias rises with the drive, which is the crossover distortion of the Class B bullet above, and a small quiescent current as in Class AB reduces it, which is the ranking of @tbl-poweramp-classes.
-:::
 :::
 :::
 
