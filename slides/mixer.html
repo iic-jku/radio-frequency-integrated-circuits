@@ -393,7 +393,7 @@ s_\mathrm{out}(t) = \frac{2}{\pi} \cos(\omega_\mathrm{in} t \pm \omega_\mathrm{L
 \tag{52}\]</span></span></p>
 <aside class="notes">
 <p>The balanced structure changes the switching function from one toggling between 0 and 1 into one toggling between <span class="math inline">\(-1\)</span> and <span class="math inline">\(+1\)</span>. The Fourier series of the latter has twice the fundamental amplitude, so the conversion gain doubles from <span class="math inline">\(1/\pi\)</span> to <span class="math inline">\(2/\pi\)</span>, i.e., we gain 6 dB compared to the unbalanced mixer of <a href="#/eq-mixer-single-output" class="quarto-xref">Equation&nbsp;51</a>:</p>
-<p>The factor <span class="math inline">\(2/\pi\)</span> corresponds to a conversion loss of 3.9 dB, which is the best an ideal balanced passive mixer can do with a 50 % duty-cycle LO driving a resistive load. A four-phase passive mixer with 25 % duty-cycle LO signals (see <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;57</a>) driving a capacitive (sampling) baseband load can do better and reaches <span class="math inline">\(2\sqrt{2}/\pi\)</span>, i.e., a conversion loss of only 0.9 dB.</p>
+<p>The factor <span class="math inline">\(2/\pi\)</span> corresponds to a conversion loss of 3.9 dB, which is the best an ideal balanced passive mixer can do with a 50 % duty-cycle LO driving a resistive load. A four-phase passive mixer with 25 % duty-cycle LO signals (see <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;58</a>) driving a capacitive (sampling) baseband load can do better and reaches <span class="math inline">\(2\sqrt{2}/\pi\)</span>, i.e., a conversion loss of only 0.9 dB.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -536,7 +536,8 @@ Z_\mathrm{in}(\omega_\mathrm{LO} + \Delta \omega) \approx R_\mathrm{sw} + Z_\mat
 <aside class="notes">
 <p>The key observation to make is that a switch that is opened and closed at a certain frequency (the LO frequency) can be seen as a time-variant resistor. This time-variant resistor converts impedance seen at one end to the other end, and also changes the frequency of this apparent impedance. In other words, if we connect grounded capacitors at one end of the mixer switches and look into the other end, we see a <strong>bandpass filter centered at the LO</strong> frequency! In this way we can build bandpass filters (and also bandstop filters <span class="citation" data-cites="Vazny.2010">(<a href="#/references" role="doc-biblioref" onclick="">Vazny et al. 2010</a>)</span>) at very high frequencies which are precisely centered (without component variations) around <span class="math inline">\(\omega_\mathrm{LO}\)</span>.</p>
 <p>The reason this works is the <strong>transparency</strong> of the passive mixer: the impedance connected to the baseband side of the switches appears at the RF port, frequency-shifted to <span class="math inline">\(\pm \omega_\mathrm{LO}\)</span>. If the baseband load is a first-order <span class="math inline">\(RC\)</span> section with impedance <span class="math inline">\(Z_\mathrm{BB}(\Delta \omega)\)</span>, then the RF-port impedance around the LO is simply</p>
-<p>i.e., a <em>first-order</em> bandpass centered exactly at <span class="math inline">\(\omega_\mathrm{LO}\)</span>, sitting on top of the series switch resistance <span class="math inline">\(R_\mathrm{sw}\)</span>. This is shown in <a href="#/fig-tank-bandpass" class="quarto-xref">Figure&nbsp;52</a>. Two properties follow directly from <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a> and make the N-path filter so attractive:</p>
+<p>i.e., a <em>first-order</em> bandpass centered exactly at <span class="math inline">\(\omega_\mathrm{LO}\)</span>, sitting on top of the series switch resistance <span class="math inline">\(R_\mathrm{sw}\)</span>. This is shown in <a href="#/fig-tank-bandpass" class="quarto-xref">Figure&nbsp;52</a>.</p>
+<p>For the circuit of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;51</a>, with only capacitors behind the switches, <span class="math inline">\(R_\mathrm{BB}\)</span> is not a component. The switching puts harmonics of the LO frequency on the RF port, which drive current through the closed switch into the resistance <span class="math inline">\(R_\mathrm{s}\)</span> of the source, and this loss acts as the shunt resistance <span class="math inline">\(R_\mathrm{BB} = 8 (R_\mathrm{s} + R_\mathrm{sw})/(\pi^2 - 8) \approx 4.3 (R_\mathrm{s} + R_\mathrm{sw})\)</span>. The four path capacitors <span class="math inline">\(C\)</span> act as the baseband capacitance <span class="math inline">\(C_\mathrm{BB} = \pi^2 C/2 \approx 4.9\,C\)</span>, so the <span class="math inline">\(-3\,\text{dB}\)</span> bandwidth of <span class="math inline">\(|Z_\mathrm{in}|\)</span> is <span class="math inline">\(\mathrm{BW} = 1/(\pi R_\mathrm{BB} C_\mathrm{BB})\)</span>. Two properties follow directly from <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a> and make the N-path filter so attractive:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -553,7 +554,7 @@ Z_\mathrm{in}(\omega_\mathrm{LO} + \Delta \omega) \approx R_\mathrm{sw} + Z_\mat
 <h3>N-Path Filter</h3>
 <ul>
 <li>The <strong>peak impedance</strong> is <span class="math inline">\(R_\mathrm{sw} + R_\mathrm{BB}\)</span>, where <span class="math inline">\(R_\mathrm{BB}\)</span> is the effective shunt resistance at baseband. The switch resistance therefore sets the floor of what is achievable — low-<span class="math inline">\(R_\mathrm{sw}\)</span> switches are essential.</li>
-<li>The <strong>bandwidth is inversely proportional to the capacitance</strong>, <span class="math inline">\(\mathrm{BW} \propto 1/C\)</span>, while the center frequency is set solely by <span class="math inline">\(\omega_\mathrm{LO}\)</span>. This gives us a filter whose center frequency and bandwidth are independently and precisely programmable — something no passive <span class="math inline">\(LC\)</span> filter can offer. The resulting effective <span class="math inline">\(Q = \omega_\mathrm{LO}/\mathrm{BW}\)</span> can easily reach several hundreds.</li>
+<li>The <strong>bandwidth is inversely proportional to the capacitance</strong>, <span class="math inline">\(\mathrm{BW} \propto 1/C\)</span>, while the center frequency is set solely by <span class="math inline">\(\omega_\mathrm{LO}\)</span>. This gives us a filter whose center frequency and bandwidth are independently and precisely programmable, which no passive <span class="math inline">\(LC\)</span> filter can offer. The resulting effective <span class="math inline">\(Q = f_\mathrm{LO}/\mathrm{BW}\)</span> can easily reach several hundreds.</li>
 </ul>
 <aside class="notes">
 <p>A detailed treatment, including the dependence on <span class="math inline">\(N\)</span> and the duty cycle as well as the folding of the higher harmonics, can be found in <span class="citation" data-cites="Ghaffari.2011">(<a href="#/references" role="doc-biblioref" onclick="">Ghaffari et al. 2011</a>)</span>.</p>
@@ -586,7 +587,480 @@ Figure&nbsp;52: Input impedance of an N-path filter, obtained by frequency-trans
 </div>
 </div>
 <aside class="notes">
-Input impedance of an N-path filter, obtained by frequency-translating the first-order baseband <span class="math inline">\(RC\)</span> impedance to <span class="math inline">\(\pm f_\mathrm{LO}\)</span> and adding the series switch resistance. Doubling the path capacitance halves the bandwidth, while the peak impedance stays at <span class="math inline">\(R_\mathrm{sw} + R_\mathrm{BB}\)</span>.
+Input impedance of an N-path filter, obtained by frequency-translating the first-order baseband <span class="math inline">\(RC\)</span> impedance to <span class="math inline">\(\pm f_\mathrm{LO}\)</span> and adding the series switch resistance. The <span class="math inline">\(C_\mathrm{BB}\)</span> of the annotation is the baseband capacitance (<span class="math inline">\(\pi^2 C/2\)</span> for four paths with the path capacitance <span class="math inline">\(C\)</span>). Doubling the path capacitance halves the bandwidth, while the peak impedance stays at <span class="math inline">\(R_\mathrm{sw} + R_\mathrm{BB}\)</span>.
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>N-Path Filter</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-npath-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-npath-explorer { padding: 0; background: none; }
+#npf-root { text-align: left; container-type: inline-size; }
+#npf-root .npf-controls { display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; margin-bottom: 0.5em; }
+#npf-root .npf-controls label { margin: 0; }
+#npf-root .npf-controls input[type=number] { padding: 0.1em 0.3em; }
+#npf-root .npf-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5em; }
+#npf-root .npf-buttons .btn { padding: 0.1em 0.6em; }
+#npf-root .npf-diagram { overflow-x: auto; }
+#npf-root .npf-diagram svg { display: block; width: 100%; height: auto; min-width: 600px; }
+#npf-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#npf-root .npf-readout { font-size: 0.9em; margin-top: 0.5em; }
+#npf-root .npf-readout table { width: auto; margin-bottom: 0.4em; }
+#npf-root .npf-readout th, #npf-root .npf-readout td { padding: 0.15em 0.6em; }
+#npf-root .npf-nw { white-space: nowrap; }
+#npf-root .npf-readout p { margin: 0; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#npf-root .npf-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#npf-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#npf-root i + sub, #npf-root i + sup, #npf-root .npf-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#npf-root .npf-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+#npf-root th i + sub { font-weight: normal; }
+@container (min-width: 700px) {
+  #npf-root .npf-controls { grid-template-columns: max-content minmax(6em, 1fr) 5em max-content minmax(6em, 1fr) 5em; }
+}
+@container (max-width: 520px) {
+  #npf-root .npf-controls { grid-template-columns: minmax(6em, 1fr) 5em; }
+  #npf-root .npf-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+}
+@media (prefers-reduced-motion: reduce) { #npf-root .btn { transition: none; } }
+body.quarto-dark #npf-root .btn-outline-secondary { color: #adb5bd; border-color: #adb5bd; }
+/* the pressed toggle, also in the deck, where the Bootstrap button styles are missing */
+#npf-root .npf-wide[aria-pressed="true"], body.quarto-dark #npf-root .npf-wide[aria-pressed="true"] { color: #fff; background: #2f5f9e; border: 1px solid #2f5f9e; }
+.reveal #npf-root { font-size: 18px; }
+.reveal #npf-root i { font-style: italic; }
+.reveal #npf-root .npf-controls { margin-bottom: 0.2em; row-gap: 0.15em; }
+.reveal #npf-root .npf-diagram svg { min-width: 0; }
+.reveal #npf-root input, .reveal #npf-root button { font-size: 16px; }
+.reveal #npf-root .npf-readout { display: flex; gap: 1.2em; align-items: flex-start; margin-top: 0.2em; }
+.reveal #npf-root .npf-readout table { font-size: 1em; margin: 0; flex: none; }
+.reveal #npf-root .npf-readout th, .reveal #npf-root .npf-readout td { padding: 0.05em 0.5em; }
+.reveal #npf-root .npf-readout p { flex: 1 1 0; }
+</style>
+<div id="fig-npath-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-npath-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="npf-root">
+<div class="npf-controls"></div>
+<div class="npf-diagram"></div>
+<div class="npf-readout"></div>
+<p class="npf-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-npath-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;53: Interactive four-path filter of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;51</a> with illustrative values: (a) switches and capacitor voltages, (b) waveforms from rest, and (c) response around <span class="math inline">\(f_\mathrm{LO}\)</span>, computed exactly and with <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("npf-root");
+  // Illustrative values, the chapter gives none. With f_LO = 1 GHz one LO period is 1 ns, so times are in ns.
+  const FLO = 1e9, RS = 50, NP = 4, TP = 1, Q4 = TP / NP, TEND = 20;
+  const PH0 = Math.PI / 8;               // input phase: the four capacitors settle at four different voltages
+  const G = (Math.sin(Math.PI / NP) / (Math.PI / NP)) ** 2;   // 8/π², fundamental of the held samples of the input
+  const SPEED = 1;                       // ns of the transient per second of Play
+  const ZMAX = 350, DBMIN = -40, FWIDE = 6.5;
+  const controls = [
+    {k: "df", label: `Offset <span class="npf-tm">Δ</span><i>f</i> (MHz)`, lo: -100, hi: 100, step: 1, d: 0, v: 0},
+    {k: "C", label: "Capacitance <i>C</i> (pF)", lo: 5, hi: 100, step: 1, d: 0, v: 20},
+    {k: "rsw", label: "Switch resistance <i>R</i><sub>sw</sub> (Ω)", lo: 0, hi: 20, step: 1, d: 0, v: 5},
+    {k: "t", label: "Time <i>t</i> (ns)", lo: 0, hi: TEND, step: 0.05, d: 2, v: TEND}
+  ];
+  const ctl = k => controls.find(c => c.k === k);
+  // one rounding for slider values, typed values and every printed number
+  const snap = (c, x) => +(Math.round(Math.min(Math.max(x, c.lo), c.hi) / c.step) * c.step).toFixed(c.d);
+  const num = (x, d) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
+  const U = "\u2009";
+  const cur = Object.fromEntries(controls.map(c => [c.k, c.v]));
+  let wide = false;
+
+  // Complex numbers {re, im}
+  const cx = (re, im = 0) => ({re, im});
+  const cadd = (a, b) => cx(a.re + b.re, a.im + b.im), csub = (a, b) => cx(a.re - b.re, a.im - b.im);
+  const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cdiv = (a, b) => { const q = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / q, (a.im * b.re - a.re * b.im) / q); };
+  const cexp = th => cx(Math.cos(th), Math.sin(th)), csc = (a, s) => cx(a.re * s, a.im * s), cabs = a => Math.hypot(a.re, a.im);
+
+  // One switch is on at any time. Its capacitor charges through R = R_s + R_sw with tau = R C, the other three hold,
+  // and the RF node sits at v_RF = (R_sw v_in + R_s v_C)/R.
+  function model(p) {
+    const R = RS + p.rsw, C = p.C * 1e-12;
+    // eq-npath-impedance for this circuit: harmonics of v_RF drive current into R_s, which acts as R_BB [Ghaffari 2011]
+    return {rsw: p.rsw, R, C, tau: R * C * 1e9, RBB: G * R / (1 - G), CBB: NP * C / G};
+  }
+  // V_RF/V_in at the input frequency f (Hz) in the periodic steady state for an input e^{j2πft}. LO period n maps the voltage
+  // of each capacitor from x to a x + b e^{jωnT}, so x = b/(e^{jωT} - a) at the start of period 0, and v_RF e^{-jωt} is averaged over it.
+  function H0(m, f) {
+    const w = 2 * Math.PI * f * 1e-9, a = Math.exp(-Q4 / m.tau), jw = cx(1, w * m.tau);
+    const x = cdiv(cdiv(csub(cexp(w * Q4), cx(a)), jw), csub(cexp(w * TP), cx(a)));
+    const i1 = cdiv(csub(cx(1), csc(cexp(-w * Q4), a)), cx(1 / m.tau, w));
+    const win = cadd(cmul(x, i1), cdiv(csub(cx(Q4), i1), jw));
+    return cadd(cx(m.rsw / m.R), csc(win, RS / m.R * NP / TP));
+  }
+  const zOf = h => cdiv(csc(h, RS), csub(cx(1), h));
+  function exact(m, f) { const h = H0(m, f); return {z: cabs(zOf(h)), h: cabs(h)}; }
+  function approx(m, df) {
+    const z = cadd(cx(m.rsw), cdiv(cx(m.RBB), cx(1, 2 * Math.PI * df * m.RBB * m.CBB)));
+    return {z: cabs(z), h: cabs(cdiv(z, cadd(cx(RS), z)))};
+  }
+  const db = h => 20 * Math.log10(h);
+  // -3 dB width of a magnitude g(df) around f_LO: the first crossing on each side of df = 0, found by doubling, then bisection
+  function width(g) {
+    const lvl = g(0) / Math.SQRT2, edge = s => {
+      let a = 0, b = s * 1e6;
+      while (Math.abs(b) < 0.5 * FLO && g(b) > lvl) { a = b; b *= 2; }
+      for (let i = 0; i < 50; i++) { const c = (a + b) / 2; if (g(c) > lvl) a = c; else b = c; }
+      return (a + b) / 2;
+    };
+    return edge(1) - edge(-1);
+  }
+  function widths(m) {
+    return {z0: exact(m, FLO).z, bw: width(d => exact(m, FLO + d).z), bwH: width(d => exact(m, FLO + d).h), bwHa: width(d => approx(m, d).h)};
+  }
+
+  // The transient from rest, exact per quarter period: v_C(t0 + h) = v_C(t0) e^{-h/tau} + Re{e^{j(ωt0 - φ0)} (e^{jωh} - e^{-h/tau})/(1 + jωtau)}
+  function transient(m, df) {
+    const w = 2 * Math.PI * (FLO + df * 1e6) * 1e-9, jw = cx(1, w * m.tau), nw = Math.round(TEND / Q4);
+    const charge = (v0, t0, h) => v0 * Math.exp(-h / m.tau) + cmul(cexp(w * t0 - PH0), cdiv(csub(cexp(w * h), cx(Math.exp(-h / m.tau))), jw)).re;
+    const starts = [], v = [0, 0, 0, 0];
+    for (let i = 0; i <= nw; i++) { starts.push(v.slice()); v[i % NP] = charge(v[i % NP], i * Q4, Q4); }
+    const at = t => {
+      // the end of the window belongs to its last quarter, as in the band of (b)
+      const i = Math.min(Math.floor(t / Q4 + 1e-9), nw - 1), k = i % NP, vc = starts[i].slice();
+      vc[k] = charge(vc[k], i * Q4, t - i * Q4);
+      const vin = Math.cos(w * t - PH0);
+      return {t, k, vc, vin, vrf: (m.rsw * vin + RS * vc[k]) / m.R};
+    };
+    // Polylines: 16 points per quarter. A held capacitor keeps its voltage, so the charging points alone draw it.
+    const tr = {vin: [], vrf: [], vc: [[[0, 0]], [[0, 0]], [[0, 0]], [[0, 0]]]};
+    for (let i = 0; i < nw; i++) {
+      const k = i % NP, t0 = i * Q4;
+      for (let s = 0; s <= 16; s++) {
+        const t = t0 + s / 16 * Q4, c = charge(starts[i][k], t0, t - t0), u = Math.cos(w * t - PH0);
+        if (s < 16 || i === nw - 1) tr.vin.push([t, u]);
+        tr.vrf.push([t, (m.rsw * u + RS * c) / m.R]);
+        tr.vc[k].push([t, c]);
+      }
+    }
+    tr.vc.forEach((p, k) => p.push([TEND, starts[nw][k]]));
+    return {at, tr};
+  }
+
+  // SVG helpers
+  const deck = root.closest(".reveal") !== null, FS = deck ? 1.15 : 1;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, extra) =>
+    `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "start"}" fill="${col || "black"}" font-size="${f1((size || 13) * FS)}"${extra || ""}>${s}</text>`;
+  const rect = (x, y, w, h, fill, stroke) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${fill}"${stroke ? ` stroke="${stroke}"` : ""}/>`;
+  const dot = (x, y, r, fill) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${fill}"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, LO, Δ), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards, msub: the same for upright math such as LO.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const low = sub => `<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const sym = (s, sub) => mi(s) + low(sub), msub = (s, sub) => mr(s) + low(sub);
+  const title = (tag, s) => text(8, 16, `<tspan font-weight="bold">${tag}</tspan> ${s}`, "start", "black", 13);
+  const BLUE = "#2f5f9e", GRAY = "#6b6b6b", LGRAY = "#c8c8c8", GRID = "#e6e6e6", RED = "#b85450";
+  const PATH = ["#a35400", "#3d7a2b", "#7b4397", "#1f6f78"];     // LO_0, LO_90, LO_180, LO_270
+  const PHASE = ["0", "90", "180", "270"];
+
+  // Layout: (a) and (c) above (b) in the book, one row on a slide of the deck
+  const W = deck ? 1240 : 760, HT = deck ? 310 : 582;
+  const PA = {x: 0, y: 0}, PB = deck ? {x: 290, y: 0, w: 510, h: 310} : {x: 0, y: 312, w: 760, h: 270};
+  const PC = deck ? {x: 800, y: 0, w: 440, h: 310} : {x: 290, y: 0, w: 470, h: 310};
+
+  // (a) the circuit of fig-npath-filter: rows of the four paths, the bus at XB, the RF node at YN
+  const XB = 110, YN = 152, XS0 = 124, XS1 = 154, XC = 194, XBAR = 212, yr = k => 62 + 60 * k;
+  function panelA() {
+    let o = title("(a)", "Switches and capacitors");
+    const zz = [[22, YN], [36, YN]];
+    for (let i = 0; i < 6; i++) zz.push([39.5 + 7 * i, YN + (i % 2 ? 6 : -6)]);
+    zz.push([78, YN], [XB, YN]);
+    o += poly(zz, "black", 1.4) + line(22, YN, 22, 178, "black", 1.4) + line(22, 206, 22, 220, "black", 1.4);
+    o += `<circle cx="22" cy="192" r="14" fill="white" stroke="black" stroke-width="1.4"/>` +
+         `<path d="M 14 192 Q 18 184 22 192 T 30 192" fill="none" stroke="black" stroke-width="1.4"/>`;
+    o += ground(22, 220) + text(42, 197, sym("v", "in")) + text(57, 140, sym("R", "s"), "middle");
+    o += line(XB, yr(0), XB, yr(3), "black", 1.4) + dot(XB, YN, 3.2, "black") + text(XB - 6, YN - 9, sym("v", "RF"), "end");
+    for (let k = 0; k < NP; k++) {
+      const y = yr(k);
+      o += line(XB, y, XS0, y, "black", 1.4) + line(XS1, y, XC, y, "black", 1.4) + dot(XB, y, 2.6, "black");
+      o += `<circle cx="${XS0}" cy="${y}" r="2.4" fill="white" stroke="black" stroke-width="1.2"/><circle cx="${XS1}" cy="${y}" r="2.4" fill="white" stroke="black" stroke-width="1.2"/>`;
+      o += line(XC, y, XC, y + 12, "black", 1.4) + line(XC - 10, y + 12, XC + 10, y + 12, PATH[k], 2.4) + line(XC - 10, y + 18, XC + 10, y + 18, PATH[k], 2.4);
+      o += line(XC, y + 18, XC, y + 28, "black", 1.4) + ground(XC, y + 28);
+      o += text((XS0 + XS1) / 2, y + 18, msub("LO", PHASE[k]), "middle", PATH[k]) + text(XC - 14, y + 22, mi("C"), "end");
+      o += rect(XBAR, y - 7, 10, 44, "white", "#8c8c8c") + line(XBAR - 2, y + 15, XBAR + 12, y + 15, "#8c8c8c", 1);
+      o += text(XBAR + 16, y + 9, sym("v", "C" + (k + 1)), "start", PATH[k]);
+    }
+    return `<g transform="translate(${PA.x},${PA.y})">${o}<g id="npf-dyn-a"></g></g>`;
+  }
+  function ground(x, y) { return line(x - 8, y, x + 8, y, "black", 1.4) + line(x - 5, y + 4, x + 5, y + 4, "black", 1.4) + line(x - 2, y + 8, x + 2, y + 8, "black", 1.4); }
+  // the moving parts of (a): the closed switch, the voltage bars and their values
+  function dynA(s) {
+    let o = "";
+    for (let k = 0; k < NP; k++) {
+      const y = yr(k), on = k === s.k, v = Math.max(-1, Math.min(1, s.vc[k])), hb = 22 * Math.abs(v);
+      o += on ? line(XS0, y, XS1, y, PATH[k], 2.6) : line(XS0, y, XS1 - 2, y - 11, GRAY, 1.6);
+      if (hb > 0.05) o += rect(XBAR + 1, v > 0 ? y + 15 - hb : y + 15, 8, hb, PATH[k]);
+      o += text(XBAR + 16, y + 27, `${num(s.vc[k], 2)}${U}V`, "start", PATH[k]);
+    }
+    return o + text((XS0 + XS1) / 2, yr(s.k) - 8, sym("R", "sw"), "middle");
+  }
+
+  // (b) waveforms from rest: v_in and v_RF on top, the switch that is on, the capacitor voltages below
+  const GB = (() => {
+    const X0 = 48, X1 = PB.w - 48, hs = (PB.h - 28 - 38 - 40) / 2, YA = 28, YB = 28 + hs + 38;
+    return {X0, X1, hs, YA, YB, YL: YA + hs + 6, xt: t => X0 + t / TEND * (X1 - X0), yv: (y0, v) => y0 + (1.15 - v) / 2.3 * hs};
+  })();
+  // labels in the right margin at the values at the end, kept 15 px apart and inside the strip
+  function spread(items, lo, hi) {
+    items.sort((p, q) => p.y - q.y);
+    items.forEach((p, i) => { p.y = Math.max(p.y, i ? items[i - 1].y + 15 : lo); });
+    for (let i = items.length - 1, lim = hi; i >= 0; i--) { items[i].y = Math.min(items[i].y, lim); lim = items[i].y - 15; }
+    return items.map(p => text(GB.X1 + 6, p.y + 4, p.s, "start", p.col)).join("");
+  }
+  function panelB(m, sim) {
+    const {X0, X1, hs, YA, YB, YL, xt, yv} = GB;
+    let o = title("(b)", "Waveforms from rest") + `<defs><clipPath id="npf-clip-t"><rect id="npf-clip-r" x="${X0}" y="0" width="${X1 - X0}" height="${PB.h}"/></clipPath></defs>`;
+    for (const y0 of [YA, YB]) {
+      for (const v of [-1, 0, 1]) o += line(X0, yv(y0, v), X1, yv(y0, v), v ? GRID : LGRAY) + text(X0 - 6, yv(y0, v) + 4, num(v, 0), "end");
+      o += rect(X0, y0, X1 - X0, hs, "none", "#8c8c8c");
+    }
+    for (let i = 0; i < TEND / Q4; i++) o += rect(xt(i * Q4), YL, xt(Q4) - xt(0), 8, PATH[i % NP]);
+    o += text(X1 + 6, YL + 8, mr("LO"), "start");
+    if (m.tau * NP <= TEND) {
+      const x = xt(m.tau * NP);
+      o += line(x, YB, x, YB + hs, GRAY, 1.2, "2 3") + text(Math.min(Math.max(x, X0 + 50), X1 - 50), YB - 6,
+        `${mr("4(")}${sym("R", "s")} ${mr("+")} ${sym("R", "sw")}${mr(")")}${mi("C")}`, "middle", GRAY);
+    }
+    for (let t = 0; t <= TEND; t += 2) o += line(xt(t), YB + hs, xt(t), YB + hs + 4, "black") + text(xt(t), YB + hs + 17, String(t), "middle");
+    o += text((X0 + X1) / 2, YB + hs + 34, `${mi("t")} (ns)`, "middle");
+    o += text(14, (YA + YB + hs) / 2, "voltage (V)", "middle", "black", 13, ` transform="rotate(-90 14 ${f1((YA + YB + hs) / 2)})"`);
+    const P = (pts, y0) => pts.map(p => [xt(p[0]), yv(y0, p[1])]);
+    o += `<g clip-path="url(#npf-clip-t)">${poly(P(sim.tr.vin, YA), GRAY, 1.4)}${poly(P(sim.tr.vrf, YA), "black", 1.8)}` +
+         sim.tr.vc.map((p, k) => poly(P(p, YB), PATH[k], 1.8)).join("") + `</g>`;
+    const end = sim.at(TEND);
+    o += spread([{y: yv(YA, end.vin), s: sym("v", "in"), col: GRAY}, {y: yv(YA, end.vrf), s: sym("v", "RF"), col: "black"}], YA + 8, YA + hs - 8);
+    o += spread(end.vc.map((v, k) => ({y: yv(YB, v), s: sym("v", "C" + (k + 1)), col: PATH[k]})), YB + 8, YB + hs - 8);
+    return `<g transform="translate(${PB.x},${PB.y})">${o}<g id="npf-dyn-b"></g></g>`;
+  }
+
+  // (c) |Z_in| and |V_RF/V_in| against the offset from f_LO, or over the wide span from dc
+  const GC = (() => {
+    const X0 = 56, X1 = PC.w - 14, YZ = 50, hz = 100, YH = 50 + 100 + 20, hh = 100;
+    return {X0, X1, YZ, hz, YH, hh, yz: z => YZ + (1 - Math.min(Math.max(z, 0), 1.05 * ZMAX) / ZMAX) * hz,
+            yh: d => YH + Math.min(Math.max(d, 1.05 * DBMIN), 0) / DBMIN * hh};
+  })();
+  const xc = f => GC.X0 + (wide ? f / (FWIDE * FLO) : (f - FLO + 1e8) / 2e8) * (GC.X1 - GC.X0);
+  function panelC(m) {
+    const {X0, X1, YZ, hz, YH, hh, yz, yh} = GC;
+    let o = title("(c)", wide ? `Response from dc to 6.5${U}${sym("f", "LO")}` : `Response around ${sym("f", "LO")}`);
+    o += `<defs><clipPath id="npf-clip-z"><rect x="${X0}" y="${YZ}" width="${X1 - X0}" height="${hz}"/></clipPath>` +
+         `<clipPath id="npf-clip-h"><rect x="${X0}" y="${YH}" width="${X1 - X0}" height="${hh}"/></clipPath></defs>`;
+    // legend row: estimated widths, 7 px per character at 13 px
+    let lx = X0 - 44;
+    const item = (sw, s, n) => { const g = sw(lx, 32) + text(lx + 26, 36, s); lx += 26 + (7 * n + 10) * FS; return g; };
+    o += item((x, y) => line(x, y, x + 20, y, "black", 1.8), "exact", 5);
+    if (!wide) o += item((x, y) => line(x, y, x + 20, y, BLUE, 1.8, "6 3"), "approximation", 13);
+    o += item((x, y) => line(x, y, x + 20, y, GRAY, 1.4, "2 3"), `${sym("R", "sw")} ${mr("+")} ${sym("R", "BB")}`, 10);
+    o += item((x, y) => line(x + 10, y - 7, x + 10, y + 5, RED, 1.6), "input", 5);
+    for (const z of [0, 100, 200, 300]) o += line(X0, yz(z), X1, yz(z), z ? GRID : LGRAY) + text(X0 - 6, yz(z) + 4, String(z), "end");
+    for (let d = 0; d >= DBMIN; d -= 10) o += line(X0, yh(d), X1, yh(d), GRID) + text(X0 - 6, yh(d) + 4, num(d, 0), "end");
+    const ticks = wide ? [0, 1, 2, 3, 4, 5, 6].map(g => [g * FLO, String(g)]) : [-100, -50, 0, 50, 100].map(d => [FLO + d * 1e6, num(d, 0)]);
+    for (const [f, s] of ticks) o += line(xc(f), YH + hh, xc(f), YH + hh + 4, "black") + text(xc(f), YH + hh + 19, s, "middle") +
+      (wide ? line(xc(f), YZ, xc(f), YZ + hz, GRID) + line(xc(f), YH, xc(f), YH + hh, GRID) : "");
+    o += text((X0 + X1) / 2, YH + hh + 35, wide ? `${mi("f")} (GHz)` : `${mr("Δ")}${mi("f")} (MHz)`, "middle");
+    const yc = (y0, h) => f1(y0 + h / 2);
+    o += text(16, YZ + hz / 2, `${mr("|")}${sym("Z", "in")}${mr("|")} (Ω)`, "middle", "black", 13, ` transform="rotate(-90 16 ${yc(YZ, hz)})"`);
+    o += text(16, YH + hh / 2, `${mr("|")}${sym("V", "RF")}${mr("/")}${sym("V", "in")}${mr("|")} (dB)`, "middle", "black", 13, ` transform="rotate(-90 16 ${yc(YH, hh)})"`);
+    o += line(X0, yz(m.rsw + m.RBB), X1, yz(m.rsw + m.RBB), GRAY, 1.4, "2 3");
+    // exact curves. The wide span samples four points per pixel, adds the harmonics of f_LO, so that peaks narrower than a pixel keep their
+    // height, and starts at 0.1 MHz, where the response is that of dc.
+    const ez = [], eh = [], az = [], ah = [];
+    if (wide) {
+      const step = FWIDE * FLO / (X1 - X0) / 4, fs = [1e5];
+      for (let i = 1; i * step <= FWIDE * FLO; i++) fs.push(i * step);
+      for (let g = 1; g * FLO < FWIDE * FLO; g++) fs.push(g * FLO);
+      for (const f of fs.sort((a, b) => a - b)) { const e = exact(m, f); ez.push([xc(f), yz(e.z)]); eh.push([xc(f), yh(db(e.h))]); }
+    } else {
+      for (let i = 0; i <= 800; i++) {
+        const df = -1e8 + i * 2.5e5, e = exact(m, FLO + df), a = approx(m, df);
+        ez.push([xc(FLO + df), yz(e.z)]); eh.push([xc(FLO + df), yh(db(e.h))]);
+        az.push([xc(FLO + df), yz(a.z)]); ah.push([xc(FLO + df), yh(db(a.h))]);
+      }
+    }
+    const fin = FLO + cur.df * 1e6, e = exact(m, fin), x = xc(fin);
+    o += line(x, YZ, x, YZ + hz, RED, 1.6) + line(x, YH, x, YH + hh, RED, 1.6);
+    o += `<g clip-path="url(#npf-clip-z)">${poly(ez, "black", 1.8)}${wide ? "" : poly(az, BLUE, 1.8, "6 3")}</g>`;
+    o += `<g clip-path="url(#npf-clip-h)">${poly(eh, "black", 1.8)}${wide ? "" : poly(ah, BLUE, 1.8, "6 3")}</g>`;
+    o += rect(X0, YZ, X1 - X0, hz, "none", "#8c8c8c") + rect(X0, YH, X1 - X0, hh, "none", "#8c8c8c");
+    // the input frequency of (b): the line under the curves, the dots on them
+    o += dot(x, yz(e.z), 4, RED) + dot(x, yh(db(e.h)), 4, RED);
+    return `<g transform="translate(${PC.x},${PC.y})">${o}</g>`;
+  }
+
+  const desc = "Three panels. Panel a shows the four-path filter: a source with its resistance drives the RF node, from which four switches, " +
+    "closed one after the other by the four LO phases, connect four grounded capacitors. The closed switch is colored, and a bar next to each capacitor shows its voltage. " +
+    "Panel b plots, against time from rest, the input and the RF node voltage on top, a colored band for the switch that is on, and the four capacitor voltages below, with a red cursor at the present time. " +
+    "Panel c plots the magnitude of the RF-port impedance and of the voltage transfer against the offset from the LO frequency, exact as black curves and from the first-order approximation as blue dashed curves, " +
+    "with a dotted line at the peak impedance of the approximation and a red line at the input frequency, or the exact curves from dc to 6.5 times the LO frequency.";
+  const diagram = root.querySelector(".npf-diagram"), readoutEl = root.querySelector(".npf-readout"), live = root.querySelector(".npf-live");
+  let m, sim, svg, dA, dB, clipR, info;
+
+  function rebuild() {
+    m = model(cur);
+    sim = transient(m, cur.df);
+    info = Object.assign(widths(m), {e: exact(m, FLO + cur.df * 1e6), a: approx(m, cur.df * 1e6)});
+    diagram.innerHTML = `<svg viewBox="0 0 ${W} ${HT}" role="img" style="max-width: ${W}px;"><desc>${desc}</desc>` +
+      `${rect(0, 0, W, HT, "white")}${panelA()}${panelB(m, sim)}${panelC(m)}</svg>`;
+    svg = diagram.querySelector("svg");
+    dA = root.querySelector("#npf-dyn-a"); dB = root.querySelector("#npf-dyn-b"); clipR = root.querySelector("#npf-clip-r");
+    readoutEl.innerHTML = readout();
+  }
+  // the state at time t (ns) and the parts of the drawing that move with it
+  function moment(t) {
+    const s = sim.at(t), x = GB.xt(t);
+    dA.innerHTML = dynA(s);
+    clipR.setAttribute("width", f1(x - GB.X0));
+    dB.innerHTML = line(x, GB.YA, x, GB.YA + GB.hs, RED, 1.5) + line(x, GB.YB, x, GB.YB + GB.hs, RED, 1.5);
+    svg.setAttribute("aria-label", `Input offset ${num(cur.df, 0)} MHz from the LO frequency, C ${cur.C} pF, Rsw ${cur.rsw} ohm. At t = ${num(t, 2)} ns, switch LO${PHASE[s.k]} is on, ` +
+      `capacitor voltages ${s.vc.map(v => num(v, 2)).join(", ")} V. |Zin| ${num(info.e.z, 1)} ohm, |VRF/Vin| ${num(db(info.e.h), 2)} dB.`);
+    return s;
+  }
+
+  function readout() {
+    const sub = (l, x) => `<i>${l}</i><sub>${x}</sub>`, tm = s => `<span class="npf-tm">${s}</span>`;
+    const Z = `${tm("|")}${sub("Z", "in")}${tm("|")}`, H = `${tm("|")}${sub("V", "RF")}${tm("/")}${sub("V", "in")}${tm("|")}`, fin = `${sub("f", "LO")} + ${tm("Δ")}<i>f</i>`;
+    const row = (h, a, b) => `<tr><th scope="row">${h}</th><td>${a}</td><td>${b}</td></tr>`;
+    // a value and its unit never part on narrow screens
+    const q = (x, d, u) => `<span class="npf-nw">${num(x, d)}${U}${u}</span>`;
+    const tau = NP * m.tau;
+    return `<table class="table table-sm"><thead><tr><th></th><th>exact</th><th>approximation</th></tr></thead><tbody>` +
+      row(`${Z} at ${fin}`, q(info.e.z, 1, "Ω"), q(info.a.z, 1, "Ω")) +
+      row(`${H} at ${fin}`, q(db(info.e.h), 2, "dB"), q(db(info.a.h), 2, "dB")) +
+      row(`${Z} at ${sub("f", "LO")}`, q(info.z0, 1, "Ω"), `${sub("R", "sw")} + ${sub("R", "BB")} = ${q(m.rsw + m.RBB, 1, "Ω")}`) +
+      row(`−3${U}dB bandwidth of ${Z}`, q(info.bw / 1e6, 2, "MHz"), `1${tm("/(")}<i>π</i>${sub("R", "BB")}${sub("C", "BB")}${tm(")")} = ${q(1 / (Math.PI * m.RBB * m.CBB) / 1e6, 2, "MHz")}`) +
+      row(`−3${U}dB bandwidth of ${H}`, q(info.bwH / 1e6, 2, "MHz"), q(info.bwHa / 1e6, 2, "MHz")) +
+      `</tbody></table><p>${sub("R", "BB")} = 8${tm("(")}${sub("R", "s")} + ${sub("R", "sw")}${tm(")/(")}<i>π</i><sup>2</sup> − 8${tm(")")} = ${num(m.RBB, 1)}${U}Ω and ` +
+      `${sub("C", "BB")} = <i>π</i><sup>2</sup><i>C</i>${tm("/2")} = ${num(m.CBB * 1e12, 1)}${U}pF. ` +
+      `The capacitors charge with the time constant 4${tm("(")}${sub("R", "s")} + ${sub("R", "sw")}${tm(")")}<i>C</i> = ${num(tau, 2)}${U}ns. ` +
+      `Fixed values: ${sub("f", "LO")} = 1${U}GHz, ${sub("R", "s")} = 50${U}Ω, input amplitude 1${U}V.</p>`;
+  }
+
+  function announce(s) {
+    live.textContent = `Input offset ${num(cur.df, 0)} MHz from the LO frequency: |Zin| ${num(info.e.z, 1)} ohm, approximation ${num(info.a.z, 1)} ohm, ` +
+      `|VRF/Vin| ${num(db(info.e.h), 2)} dB. Peak ${num(info.z0, 1)} ohm, bandwidth of |Zin| ${num(info.bw / 1e6, 2)} MHz. ` +
+      `At ${num(s.t, 2)} ns switch LO${PHASE[s.k]} is on.`;
+  }
+
+  // The state holds the values, the range and number inputs mirror it
+  const box = root.querySelector(".npf-controls");
+  box.innerHTML = controls.map(c =>
+    `<label for="npf-${c.k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="npf-${c.k}" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v.toFixed(c.d)}" aria-label="${c.label.replace(/<[^>]+>/g, "")}">`).join("") +
+    `<div class="npf-buttons"><button type="button" class="btn btn-sm btn-outline-secondary npf-play" aria-pressed="false">Play</button>` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary npf-reset">Reset</button>` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary npf-wide" aria-pressed="false">Wide span</button></div>`;
+  const play = box.querySelector(".npf-play"), wideBtn = box.querySelector(".npf-wide");
+  const show = (k, v) => { for (const el of box.querySelectorAll(`input[data-k="${k}"]`)) el.value = v.toFixed(ctl(k).d); };
+  function setTime(t) { cur.t = t; show("t", t); return moment(t); }
+  box.addEventListener("input", ev => {
+    const el = ev.target, k = el.dataset.k, x = parseFloat(el.value);
+    if (!k || !Number.isFinite(x)) return;
+    const c = ctl(k), v = snap(c, x);
+    for (const o of box.querySelectorAll(`input[data-k="${k}"]`)) if (o !== el) o.value = v.toFixed(c.d);
+    cur[k] = v;
+    if (k === "t") stopPlay(); else rebuild();
+    announce(moment(cur.t));
+  });
+  box.addEventListener("change", ev => { const el = ev.target; if (el.type === "number") el.value = cur[el.dataset.k].toFixed(ctl(el.dataset.k).d); });
+
+  // Play runs the time from rest to the end, from the start if it is at the end already. Other sliders keep it running.
+  let raf = 0, last = 0, tc = 0;
+  function stopPlay() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    play.textContent = "Play";
+    play.setAttribute("aria-pressed", "false");
+  }
+  function advance(ts) {
+    // a slide left behind stays in place with transition none, so the observer below does not see it go
+    if (deck && !root.closest("section").classList.contains("present")) { stopPlay(); return; }
+    tc = Math.min(TEND, tc + Math.min(100, Math.max(0, ts - last)) / 1000 * SPEED);   // at most 100 ms per frame
+    last = ts;
+    const t = snap(ctl("t"), tc), s = t !== cur.t ? setTime(t) : null;
+    if (tc >= TEND) { stopPlay(); announce(s || sim.at(cur.t)); return; }
+    raf = requestAnimationFrame(advance);
+  }
+  function startPlay() {
+    tc = cur.t >= TEND ? 0 : cur.t;
+    setTime(snap(ctl("t"), tc));
+    play.textContent = "Pause";
+    play.setAttribute("aria-pressed", "true");
+    last = performance.now();
+    raf = requestAnimationFrame(advance);
+  }
+  play.addEventListener("click", () => { if (raf) { stopPlay(); announce(sim.at(cur.t)); } else startPlay(); });
+  root.querySelector(".npf-reset").addEventListener("click", () => {
+    stopPlay();
+    for (const c of controls) { cur[c.k] = c.v; show(c.k, c.v); }
+    setWide(false);
+    announce(moment(cur.t));
+  });
+  function setWide(on) {
+    wide = on;
+    wideBtn.setAttribute("aria-pressed", String(on));
+    rebuild();
+  }
+  wideBtn.addEventListener("click", () => { setWide(!wide); announce(moment(cur.t)); });
+  // no work off screen: leaving the viewport (or the slide) pauses
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { if (!es[0].isIntersecting && raf) stopPlay(); }).observe(root);
+
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space and Enter stay with the buttons
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && NAV.includes(ev.key)) || (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter"))) ev.stopPropagation();
+  });
+
+  rebuild();
+  announce(moment(cur.t));
+})();
+</script>
+<aside class="notes">
+<p>In <a href="#/fig-npath-explorer" class="quarto-xref">Figure&nbsp;53</a>, you can watch the four capacitors of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;51</a> charge up in slow motion while the LO closes one switch after the other, move the input frequency around <span class="math inline">\(f_\mathrm{LO}\)</span>, and change <span class="math inline">\(C\)</span> to see the bandwidth follow <span class="math inline">\(1/C\)</span> while the center stays at <span class="math inline">\(f_\mathrm{LO}\)</span>. The figure also compares the exact response of the switched circuit with <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a>.</p>
+<p>The values are illustrative, since the chapter gives none: <span class="math inline">\(f_\mathrm{LO} = 1\,\text{GHz}\)</span>, so that one LO period takes <span class="math inline">\(1\,\text{ns}\)</span>, <span class="math inline">\(R_\mathrm{s} = 50\,\Omega\)</span>, and the input <span class="math inline">\(v_\mathrm{in} = 1\,\text{V} \cdot \cos(2 \pi f t - \pi/8)\)</span>, whose phase lets the four capacitors settle at four different voltages. The four LO phases are ideal and non-overlapping with a duty cycle of 25%, so exactly one switch is on at any time, as the resistance <span class="math inline">\(R_\mathrm{sw}\)</span>, and the other three are open. During its quarter of the LO period, a capacitor charges through <span class="math inline">\(R_\mathrm{s} + R_\mathrm{sw}\)</span>, and the RF node sits at <span class="math inline">\(v_\mathrm{RF} = (R_\mathrm{sw} v_\mathrm{in} + R_\mathrm{s} v_\mathrm{C})/(R_\mathrm{s} + R_\mathrm{sw})\)</span>. Each quarter period is therefore a closed-form <span class="math inline">\(RC\)</span> charge, from which the figure computes the waveforms from rest and, from the periodic steady state of one LO period, the response at the input frequency, both exactly for this ideal circuit.</p>
+<p>Panel (a) shows the circuit at the time <span class="math inline">\(t\)</span> of the slider, with the closed switch in the color of its path and a bar with the present voltage of each capacitor. Panel (b) shows <span class="math inline">\(v_\mathrm{in}\)</span> (gray) and <span class="math inline">\(v_\mathrm{RF}\)</span> (black) on top, a band in the color of the switch that is on, and the four capacitor voltages below, from rest up to the red cursor at <span class="math inline">\(t\)</span>, with the labels at the values after <span class="math inline">\(20\,\text{ns}\)</span>. The dotted line marks the time constant <span class="math inline">\(4 (R_\mathrm{s} + R_\mathrm{sw}) C\)</span>, with which the capacitors charge, if it falls inside the window. Play runs <span class="math inline">\(1\,\text{ns}\)</span> per second. Panel (c) shows the magnitude of the RF-port impedance <span class="math inline">\(Z_\mathrm{in}\)</span>, the ratio of voltage and current at the input frequency, and of the voltage transfer <span class="math inline">\(V_\mathrm{RF}/V_\mathrm{in}\)</span> against the offset <span class="math inline">\(\Delta f\)</span> of the input from <span class="math inline">\(f_\mathrm{LO}\)</span>, exact (black) and from <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a> (blue, dashed), with the dotted line at the peak <span class="math inline">\(R_\mathrm{sw} + R_\mathrm{BB}\)</span> and the red line and dots at the input of (b). The approximate bandwidth of <span class="math inline">\(|V_\mathrm{RF}/V_\mathrm{in}|\)</span> in the readout is the <span class="math inline">\(-3\,\text{dB}\)</span> width of <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a> loaded by <span class="math inline">\(R_\mathrm{s}\)</span>.</p>
+<p>With <span class="math inline">\(R_\mathrm{BB}\)</span> and <span class="math inline">\(C_\mathrm{BB}\)</span> of the text, the dashed curves of <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a> match the exact ones around <span class="math inline">\(f_\mathrm{LO}\)</span>. For small <span class="math inline">\(R_\mathrm{sw}\)</span>, the voltage transfer is about <span class="math inline">\(\pi^2/(\pi^2 - 8) \approx 5.3\)</span> times wider than <span class="math inline">\(|Z_\mathrm{in}|\)</span>, both widths scale with <span class="math inline">\(1/C\)</span>, and for small <span class="math inline">\(C\)</span> the exact curves lean toward higher frequencies.</p>
+<p>Wide span shows the exact response from dc to <span class="math inline">\(6.5\,f_\mathrm{LO}\)</span>, where <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;53</a> does not apply. Since the four capacitors are grounded, the filter also passes dc and responds near <span class="math inline">\(2 f_\mathrm{LO}\)</span>, <span class="math inline">\(3 f_\mathrm{LO}\)</span>, <span class="math inline">\(5 f_\mathrm{LO}\)</span>, and <span class="math inline">\(6 f_\mathrm{LO}\)</span>, but not near <span class="math inline">\(4 f_\mathrm{LO}\)</span>, which is why the first such filters were called comb filters <span class="citation" data-cites="Lepage.1953">(<a href="#/references" role="doc-biblioref" onclick="">Lepage et al. 1953</a>)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -608,7 +1082,7 @@ Input impedance of an N-path filter, obtained by frequency-translating the first
 <h3><span class="header-section-number">5.5.1</span> RC/CR Phase Shift Network</h3>
 <aside class="notes">
 <p>As you have seen in <a href="../rfic.html#sec-trx-mod-demod">Section&nbsp;3.2</a>, for complex-valued modulation schemes (like QPSK, QAM, OFDM, and so on) we need to generate quadrature LO signals (i.e., two LO signals with a 90° phase shift). There are many ways to generate such signals, and we will now study a few of them.</p>
-<p>Probably the simplest way to generate quadrature LO signals is to use a simple RC/CR phase shift network, as shown in <a href="#/fig-rc-cr-phase-shift" class="quarto-xref">Figure&nbsp;53</a>. The RC network (a first-order lowpass) generates a phase shift between 0° and -90°, while the CR network (a first-order highpass) generates a phase shift between 0° and +90°. By operating the network at <span class="math inline">\(\omega_0 = 1/RC\)</span>, we can achieve a 90° phase shift between the two outputs.</p>
+<p>Probably the simplest way to generate quadrature LO signals is to use a simple RC/CR phase shift network, as shown in <a href="#/fig-rc-cr-phase-shift" class="quarto-xref">Figure&nbsp;54</a>. The RC network (a first-order lowpass) generates a phase shift between 0° and -90°, while the CR network (a first-order highpass) generates a phase shift between 0° and +90°. By operating the network at <span class="math inline">\(\omega_0 = 1/RC\)</span>, we can achieve a 90° phase shift between the two outputs.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -625,13 +1099,13 @@ Input impedance of an N-path filter, obtained by frequency-translating the first
 <h3>RC/CR Phase Shift Network</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-rc-cr-phase-shift-output-1.svg" class="r-stretch quarto-figure-center" id="fig-rc-cr-phase-shift"><p class="caption">
-Figure&nbsp;53: An RC/CR IQ generation network.
+Figure&nbsp;54: An RC/CR IQ generation network.
 </p></section>
 <section id="sec-lo-polyphase" class="slide level3" data-number="5.5.2">
 <h3><span class="header-section-number">5.5.2</span> Polyphase Filter</h3>
 <aside class="notes">
 <p>The advantage of this network is its simplicity, as it only requires a few passive components, and it can generate I and Q phases from an incoming signal at the target frequency. The disadvantage is that both the phase shift <em>and</em> the amplitude are frequency-dependent: exactly at <span class="math inline">\(\omega_0 = 1/RC\)</span> the two outputs are perfectly in quadrature <em>and</em> have equal magnitude (<span class="math inline">\(1/\sqrt{2}\)</span> each), but as soon as we move away from <span class="math inline">\(\omega_0\)</span> the lowpass output rolls off while the highpass output rises, so we accumulate both a phase error and an amplitude imbalance. Since the resulting I/Q mismatch directly limits the image rejection (see <a href="../rfic.html#eq-irr-definition">Equation&nbsp;29</a>), this network is only usable over a narrow frequency range, and typically requires additional amplitude-limiting or gain stages. Additionally, this passive network has a 3 dB loss at <span class="math inline">\(\omega_0\)</span>, which also has to be made up by subsequent gain stages.</p>
-<p>We can create a more advanced phase shift network (following the idea of <a href="#/sec-lo-rc" class="quarto-xref">Section&nbsp;5.5.1</a>) by using a so-called “<strong>polyphase filter</strong>” <span class="citation" data-cites="Kaukovuori.2008">(<a href="#/references" role="doc-biblioref" onclick="">Kaukovuori et al. 2008</a>)</span>. The idea is to use multiple RC sections to create a more ideal phase shift network. An example is shown in <a href="#/fig-polyphase-filter" class="quarto-xref">Figure&nbsp;54</a>.</p>
+<p>We can create a more advanced phase shift network (following the idea of <a href="#/sec-lo-rc" class="quarto-xref">Section&nbsp;5.5.1</a>) by using a so-called “<strong>polyphase filter</strong>” <span class="citation" data-cites="Kaukovuori.2008">(<a href="#/references" role="doc-biblioref" onclick="">Kaukovuori et al. 2008</a>)</span>. The idea is to use multiple RC sections to create a more ideal phase shift network. An example is shown in <a href="#/fig-polyphase-filter" class="quarto-xref">Figure&nbsp;55</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -648,14 +1122,14 @@ Figure&nbsp;53: An RC/CR IQ generation network.
 <h3>Polyphase Filter</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-polyphase-filter-output-1.svg" class="r-stretch quarto-figure-center" id="fig-polyphase-filter"><p class="caption">
-Figure&nbsp;54: A two-stage polyphase network.
+Figure&nbsp;55: A two-stage polyphase network.
 </p></section>
 <section id="sec-lo-ff" class="slide level3" data-number="5.5.3">
 <h3><span class="header-section-number">5.5.3</span> Flip-Flop Based Phase Generation</h3>
 <aside class="notes">
 <p>As shown in the figure above, we can use multiple stages (with <span class="math inline">\(R_1 C_1 \ne R_2 C_2\)</span>) in cascade to broaden the frequency range over which we have a good 90° phase shift between the four outputs. The more stages we use, the better the performance, but also the more components are required. Note that this network is still passive, so it has an inherent loss, which also increases with the number of stages. The idea behind this network is that the network is transparent for positive frequencies, and blocks negative frequencies (or vice versa). We enter the network with real signals (having positive and negative frequency components), and at the output we get complex signals (having only positive or negative frequency components). In this sense this network is a complex filter.</p>
 <p>Note that polyphase filters are popular when we have to create complex signals from real signals. We can use the polyphase filter in the LO path, or also in the signal path (e.g., in a receiver). The benefit is that we can work with a signal where the input frequency is equal to the output frequency. This is in strong contrast to the approach we will discuss next.</p>
-<p>The most widely used approach to generate quadrature LO signals is to use digital circuits, as shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;55</a>. The idea is to use a flip-flop (or a latch) to divide the frequency of an incoming clock signal by two. If we drive the two flip-flops (which are connected as toggle flip-flops) by inverted clocks, then the resulting output signals are 90° phase-shifted, as shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;56</a>.</p>
+<p>The most widely used approach to generate quadrature LO signals is to use digital circuits, as shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;56</a>. The idea is to use a flip-flop (or a latch) to divide the frequency of an incoming clock signal by two. If we drive the two flip-flops (which are connected as toggle flip-flops) by inverted clocks, then the resulting output signals are 90° phase-shifted, as shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;57</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -672,23 +1146,23 @@ Figure&nbsp;54: A two-stage polyphase network.
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-iq-divider-output-1.svg" class="r-stretch quarto-figure-center" id="fig-iq-divider"><p class="caption">
-Figure&nbsp;55: I/Q generation with a divide-by-2.
+Figure&nbsp;56: I/Q generation with a divide-by-2.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-ff-phase-diagram-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ff-phase-diagram"><p class="caption">
-Figure&nbsp;56: Input and output waveforms of I/Q generation with a divide-by-2.
+Figure&nbsp;57: Input and output waveforms of I/Q generation with a divide-by-2.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-logen-25-output-1.svg" class="r-stretch quarto-figure-center" id="fig-logen-25"><p class="caption">
-Figure&nbsp;57: I/Q generation with a divide-by-2 and 25% duty cycle generation.
+Figure&nbsp;58: I/Q generation with a divide-by-2 and 25% duty cycle generation.
 </p><aside class="notes">
-<p>It is important to note that the circuit shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;55</a> has to be implemented in a way so that there is no phase ambiguity, i.e., the Q-phase is lagging the I-phase by exactly 90° (as drawn in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;56</a>). This can be achieved by using a reset signal to set the flip-flops to a known state at startup, or by implementing flip-flops using a differential clock input.</p>
+<p>It is important to note that the circuit shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;56</a> has to be implemented in a way so that there is no phase ambiguity, i.e., the Q-phase is lagging the I-phase by exactly 90° (as drawn in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;57</a>). This can be achieved by using a reset signal to set the flip-flops to a known state at startup, or by implementing flip-flops using a differential clock input.</p>
 <p>If the input clock is not 2x the target frequency but higher (e.g., 4x), then we can use a frequency divider approach to generate more than four phases. This could be useful in an N-path filter, where we could need more than four phases (see <a href="#/sec-mixer-npath" class="quarto-xref">Section&nbsp;5.4</a>).</p>
-<p>Often, we need four-phase LO signals with 25% duty cycle (instead of the 50% duty cycle shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;56</a>). This can be achieved by using additional logic gates to combine the outputs of the flip-flops, as shown in <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;57</a>. The resulting LO waveforms are shown in <a href="#/fig-logen-25-waveforms" class="quarto-xref">Figure&nbsp;58</a>.</p>
+<p>Often, we need four-phase LO signals with 25% duty cycle (instead of the 50% duty cycle shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;57</a>). This can be achieved by using additional logic gates to combine the outputs of the flip-flops, as shown in <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;58</a>. The resulting LO waveforms are shown in <a href="#/fig-logen-25-waveforms" class="quarto-xref">Figure&nbsp;59</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -705,13 +1179,13 @@ Figure&nbsp;57: I/Q generation with a divide-by-2 and 25% duty cycle generation.
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-logen-25-waveforms-output-1.svg" class="r-stretch quarto-figure-center" id="fig-logen-25-waveforms"><p class="caption">
-Figure&nbsp;58: Input and output waveforms of I/Q generation with a divide-by-2 and 25% duty cycle generation.
+Figure&nbsp;59: Input and output waveforms of I/Q generation with a divide-by-2 and 25% duty cycle generation.
 </p></section>
 <section id="sec-lo-delay" class="slide level3" data-number="5.5.4">
 <h3><span class="header-section-number">5.5.4</span> Delay-Based Phase Generation</h3>
 <aside class="notes">
 <p>The advantage of using flip-flops to generate multi-phase LO signals is that very precise phase shifts can be achieved, which can be produced over a very wide frequency range. They can be implemented in different logic styles, like CMOS, ECL, CML, and so on. The disadvantage is that we need a high-frequency clock signal above the target frequency, which might be difficult to generate. Still, I/Q generation with flip-flops is the de-facto standard approach in modern RFICs.</p>
-<p>The final approach we want to mention is to use a delay line (or multiple ones) to generate phase shifts. Using transmission lines, this approach is widely used at very high frequencies, where other approaches (like the ones shown in <a href="#/sec-lo-polyphase" class="quarto-xref">Section&nbsp;5.5.2</a> or <a href="#/sec-lo-ff" class="quarto-xref">Section&nbsp;5.5.3</a>) are difficult to implement. One well-known approach is the 90° hybrid coupler, realized with <span class="math inline">\(\lambda/4\)</span> transmission lines <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>. When the frequencies are high enough (and the resulting wavelengths short enough), this approach can even be implemented on-chip. The disadvantage is that the phase shift is frequency-dependent, so the quadrature signals are only perfectly in quadrature at one frequency. Furthermore, this passive network has a 3 dB loss, so we need additional gain stages to compensate for this loss. A branch-line hybrid coupler is shown in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;59</a>.</p>
+<p>The final approach we want to mention is to use a delay line (or multiple ones) to generate phase shifts. Using transmission lines, this approach is widely used at very high frequencies, where other approaches (like the ones shown in <a href="#/sec-lo-polyphase" class="quarto-xref">Section&nbsp;5.5.2</a> or <a href="#/sec-lo-ff" class="quarto-xref">Section&nbsp;5.5.3</a>) are difficult to implement. One well-known approach is the 90° hybrid coupler, realized with <span class="math inline">\(\lambda/4\)</span> transmission lines <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>. When the frequencies are high enough (and the resulting wavelengths short enough), this approach can even be implemented on-chip. The disadvantage is that the phase shift is frequency-dependent, so the quadrature signals are only perfectly in quadrature at one frequency. Furthermore, this passive network has a 3 dB loss, so we need additional gain stages to compensate for this loss. A branch-line hybrid coupler is shown in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;60</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -734,7 +1208,7 @@ Figure&nbsp;58: Input and output waveforms of I/Q generation with a divide-by-2 
 <img data-src="mixer_files/figure-revealjs/fig-branch-line-coupler-output-1.png" width="588" height="470">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-branch-line-coupler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;59: Branch-line hybrid coupler schematic showing the transmission line structure with characteristic impedances and λ/4 length sections.
+Figure&nbsp;60: Branch-line hybrid coupler schematic showing the transmission line structure with characteristic impedances and λ/4 length sections.
 </figcaption>
 </figure>
 </div>
@@ -752,8 +1226,8 @@ S = \frac{1}{\sqrt{2}} \begin{bmatrix}
 \tag{54}\]</span></span></p>
 <aside class="notes">
 <p>The 3-port S-parameter matrix of an ideal branch-line coupler (assuming port 4 is properly terminated with <span class="math inline">\(Z_0\)</span>) is given by</p>
-<p>A feature of the coupler in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;59</a> is that it is single-ended; a differential implementation needs either two couplers or a coupler with subsequent baluns. An alternative implementation of a 90° hybrid coupler is the Lange coupler, which uses interdigitated fingers to achieve the required coupling. The Lange coupler can be implemented in a single-ended or differential way, and it can achieve very good performance over a wide frequency range. The disadvantage is that it requires a large number of fingers, which can take up a lot of area on-chip <span class="citation" data-cites="Lange.1969">(<a href="#/references" role="doc-biblioref" onclick="">Lange 1969</a>)</span>.</p>
-<p>Another approach, which is similar to the flip-flop based approach, is to use a delay line to generate the required phase shifts. This can be done with a single delay line and multiple taps, or with multiple delay lines. The idea is that we delay the input clock signal by a certain amount of time, which corresponds to a 90° phase shift at the target frequency. This approach is shown in <a href="#/fig-logen-dll" class="quarto-xref">Figure&nbsp;60</a>. Since the delay of a delay line is frequency dependent, and the delay will change with process, voltage, and temperature (PVT) variations, we have to implement a tuning mechanism to adjust the delay. This implementation is called a delay-locked loop (DLL), which is similar to a phase-locked loop (PLL, see <a href="../rfic.html#sec-pll">Section&nbsp;7</a>).</p>
+<p>A feature of the coupler in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;60</a> is that it is single-ended; a differential implementation needs either two couplers or a coupler with subsequent baluns. An alternative implementation of a 90° hybrid coupler is the Lange coupler, which uses interdigitated fingers to achieve the required coupling. The Lange coupler can be implemented in a single-ended or differential way, and it can achieve very good performance over a wide frequency range. The disadvantage is that it requires a large number of fingers, which can take up a lot of area on-chip <span class="citation" data-cites="Lange.1969">(<a href="#/references" role="doc-biblioref" onclick="">Lange 1969</a>)</span>.</p>
+<p>Another approach, which is similar to the flip-flop based approach, is to use a delay line to generate the required phase shifts. This can be done with a single delay line and multiple taps, or with multiple delay lines. The idea is that we delay the input clock signal by a certain amount of time, which corresponds to a 90° phase shift at the target frequency. This approach is shown in <a href="#/fig-logen-dll" class="quarto-xref">Figure&nbsp;61</a>. Since the delay of a delay line is frequency dependent, and the delay will change with process, voltage, and temperature (PVT) variations, we have to implement a tuning mechanism to adjust the delay. This implementation is called a delay-locked loop (DLL), which is similar to a phase-locked loop (PLL, see <a href="../rfic.html#sec-pll">Section&nbsp;7</a>).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -770,7 +1244,7 @@ S = \frac{1}{\sqrt{2}} \begin{bmatrix}
 <h3>Delay-Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-logen-dll-output-1.svg" class="r-stretch quarto-figure-center" id="fig-logen-dll"><p class="caption">
-Figure&nbsp;60: LO multiphase generation by delay-locked loop (DLL).
+Figure&nbsp;61: LO multiphase generation by delay-locked loop (DLL).
 </p><aside class="notes">
 LO multiphase generation by delay-locked loop (DLL). An extension to more than four phases is straightforward.
 <style type="text/css">

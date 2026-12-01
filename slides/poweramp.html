@@ -173,10 +173,10 @@
 <h3>Power Amplifiers</h3>
 
 <img data-src="poweramp_files/figure-revealjs/fig-poweramp-basic-output-1.svg" class="r-stretch quarto-figure-center" id="fig-poweramp-basic"><p class="caption">
-Figure&nbsp;102: A basic single stage single-ended common-source power amplifier with input and output matching.
+Figure&nbsp;103: A basic single stage single-ended common-source power amplifier with input and output matching.
 </p><aside class="notes">
 <p>Power amplifiers (PAs) are essential components in wireless communication systems, as they boost the signal power from (usually) a few milliwatts up to several watts to ensure reliable transmission over the air. While PAs are simple in concept, their design and operation involve several trade-offs between efficiency, linearity, bandwidth, and cost.</p>
-<p>A basic PA based on a single common-source stage is shown in <a href="#/fig-poweramp-basic" class="quarto-xref">Figure&nbsp;102</a>. The input signal is applied to the gate of the transistor via an input matching network. The transistor amplifies the signal at the drain terminal, and the output matching network transforms the <span class="math inline">\(50\,\Omega\)</span> load to the optimal load impedance for the desired output power under linearity and efficiency constraints.</p>
+<p>A basic PA based on a single common-source stage is shown in <a href="#/fig-poweramp-basic" class="quarto-xref">Figure&nbsp;103</a>. The input signal is applied to the gate of the transistor via an input matching network. The transistor amplifies the signal at the drain terminal, and the output matching network transforms the <span class="math inline">\(50\,\Omega\)</span> load to the optimal load impedance for the desired output power under linearity and efficiency constraints.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -198,7 +198,7 @@ P_\mathrm{out,max} = \frac{V_\mathrm{DD}^2}{2 R_\mathrm{L}}.
 <p>The RF choke at the drain allows the drain node to swing above the supply voltage, enabling higher output power. However, the transistor <span class="math inline">\(M_1\)</span> must be able to handle the high voltages and currents involved. Unfortunately, in silicon technologies the Johnson limit, which is the product of the breakdown voltage and the transit frequency of the transistor, is limited to around 200 GHz·V. This often requires the use of different semiconductor technologies for the PAs, such as GaAs, InP, or GaN. Implementing the PA in a different technology than the rest of the RFIC means implementing it off-chip.</p>
 <p>Assuming the output voltage swing is limited only by the supply voltage <span class="math inline">\(V_\mathrm{DD}\)</span>, the maximum output power delivered to a load <span class="math inline">\(R_\mathrm{L}\)</span> is given by</p>
 <p>For a typical supply voltage of <span class="math inline">\(V_\mathrm{DD} = 3\,\mathrm{V}\)</span> and a load of <span class="math inline">\(R_\mathrm{L} = 50\,\Omega\)</span>, this results in a maximum output power of <span class="math inline">\(P_\mathrm{out,max} = 90\,\mathrm{mW}\)</span> or <span class="math inline">\(19.5\,\mathrm{dBm}\)</span>. Higher output powers require either higher supply voltages (which may not be available in battery-powered systems) or lower load impedances. The output matching network is thus designed in such a way as to present a lower impedance to the PA, e.g., <span class="math inline">\(R_\mathrm{L} = 5\,\Omega\)</span>, which increases the maximum output power to <span class="math inline">\(P_\mathrm{out,max} = 900\,\mathrm{mW}\)</span> or <span class="math inline">\(29.5\,\mathrm{dBm}\)</span>. The matching networks are usually implemented as LC networks or transmission line sections, often using transformers to achieve the required impedance transformation.</p>
-<p>In order to drive the large output transistor <span class="math inline">\(M_1\)</span> in <a href="#/fig-poweramp-basic" class="quarto-xref">Figure&nbsp;102</a>, a driver stage is often required. This driver stage provides the necessary voltage and current gain to ensure that the PA operates in its optimal region. If needed, even another pre-driver stage can be added, but higher gain might cause stability issues and increased output noise. A two-stage power amplifier is shown in <a href="#/fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;103</a>.</p>
+<p>In order to drive the large output transistor <span class="math inline">\(M_1\)</span> in <a href="#/fig-poweramp-basic" class="quarto-xref">Figure&nbsp;103</a>, a driver stage is often required. This driver stage provides the necessary voltage and current gain to ensure that the PA operates in its optimal region. If needed, even another pre-driver stage can be added, but higher gain might cause stability issues and increased output noise. A two-stage power amplifier is shown in <a href="#/fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;104</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -215,7 +215,7 @@ P_\mathrm{out,max} = \frac{V_\mathrm{DD}^2}{2 R_\mathrm{L}}.
 <h3>Power Amplifiers</h3>
 
 <img data-src="poweramp_files/figure-revealjs/fig-poweramp-twostage-output-1.svg" class="r-stretch quarto-figure-center" id="fig-poweramp-twostage"><p class="caption">
-Figure&nbsp;103: A basic two-stage single-ended common-source power amplifier with input and output matching.
+Figure&nbsp;104: A basic two-stage single-ended common-source power amplifier with input and output matching.
 </p></section>
 <section id="sec-poweramp-efficiency" class="title-slide slide level2 center" data-number="8.1">
 <h2><span class="header-section-number">8.1</span> PA Efficiency</h2>
@@ -262,7 +262,7 @@ A(r) = \frac{\alpha_1 r}{1 + \beta_1 r^2} \quad \text{and} \quad \varphi(r) = \f
 <p>For describing PA nonlinearity, various models can be used. One simple model is the <strong>Saleh model</strong> (originally developed for traveling-wave tube amplifiers), which describes the AM/AM and AM/PM conversion of the PA using a smooth transition from linear operation to saturation <span class="citation" data-cites="Saleh.1981">(<a href="#/references" role="doc-biblioref" onclick="">Saleh 1981</a>)</span>. This model is defined by the following equations in the polar domain (<span class="math inline">\(r(t)\)</span> and <span class="math inline">\(\psi(t)\)</span> are the modulated input signal amplitude and phase, respectively; <span class="math inline">\(y(t)\)</span> is the output signal):</p>
 <p>with</p>
 <p>where <span class="math inline">\(\alpha_1\)</span>, <span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\alpha_2\)</span>, and <span class="math inline">\(\beta_2\)</span> are the Saleh model parameters that define the PA characteristics. The AM/AM conversion <span class="math inline">\(A(r)\)</span> describes how the output amplitude saturates with increasing input amplitude, while the AM/PM conversion <span class="math inline">\(\varphi(r)\)</span> describes the phase distortion introduced by the PA. While this simple model does not capture memory effects or frequency-dependent behavior, it provides a good starting point for understanding PA nonlinearity.</p>
-<p>Note that most discrete PAs are implemented similarly to <a href="#/fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;103</a>. For RFIC-integrated PAs, a single-ended implementation is problematic due to power supply parasitics and coupling issues. Therefore, integrated PAs are very often implemented in a differential configuration, which improves power supply rejection and reduces even-order harmonics <span class="citation" data-cites="Moreira.2015 Fuhrmann.2017">(<a href="#/references" role="doc-biblioref" onclick="">Moreira et al. 2015</a>; <a href="#/references" role="doc-biblioref" onclick="">Fuhrmann et al. 2017</a>)</span>. A generic differential PA implementation is shown in <a href="#/fig-poweramp-differential" class="quarto-xref">Figure&nbsp;104</a>.</p>
+<p>Note that most discrete PAs are implemented similarly to <a href="#/fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;104</a>. For RFIC-integrated PAs, a single-ended implementation is problematic due to power supply parasitics and coupling issues. Therefore, integrated PAs are very often implemented in a differential configuration, which improves power supply rejection and reduces even-order harmonics <span class="citation" data-cites="Moreira.2015 Fuhrmann.2017">(<a href="#/references" role="doc-biblioref" onclick="">Moreira et al. 2015</a>; <a href="#/references" role="doc-biblioref" onclick="">Fuhrmann et al. 2017</a>)</span>. A generic differential PA implementation is shown in <a href="#/fig-poweramp-differential" class="quarto-xref">Figure&nbsp;105</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -279,7 +279,7 @@ A(r) = \frac{\alpha_1 r}{1 + \beta_1 r^2} \quad \text{and} \quad \varphi(r) = \f
 <h3>PA Nonlinearity</h3>
 
 <img data-src="poweramp_files/figure-revealjs/fig-poweramp-differential-output-1.svg" class="r-stretch quarto-figure-center" id="fig-poweramp-differential"><p class="caption">
-Figure&nbsp;104: A generic differential power amplifier with cascode stages for peak voltage handling.
+Figure&nbsp;105: A generic differential power amplifier with cascode stages for peak voltage handling.
 </p><aside class="notes">
 A generic differential power amplifier with cascode stages for peak voltage handling. Inductors <span class="math inline">\(L_1\)</span>, <span class="math inline">\(L_2\)</span>, and <span class="math inline">\(L_3\)</span> are implemented as a transformer, and form the load and output matching network together with <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span>. Note that the load transformer allows a differential to single-ended conversion, as well as a dc block.
 <style type="text/css">
@@ -449,9 +449,9 @@ Table&nbsp;7: Amplifier Classes
 <h3>PA Stability and Neutralization</h3>
 
 <img data-src="poweramp_files/figure-revealjs/fig-poweramp-miller-output-1.svg" class="r-stretch quarto-figure-center" id="fig-poweramp-miller"><p class="caption">
-Figure&nbsp;105: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue).
+Figure&nbsp;106: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue).
 </p><aside class="notes">
-<p>Looking at the basic PA circuit in <a href="#/fig-poweramp-basic" class="quarto-xref">Figure&nbsp;102</a>, it becomes apparent that a PA can easily become unstable due to the high gain and large signal swings involved. The Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between the gate and drain of the transistor creates a feedback path that can lead to oscillations, as shown in <a href="#/fig-poweramp-miller" class="quarto-xref">Figure&nbsp;105</a>. Additionally, parasitic capacitances and inductances in the layout and packaging can exacerbate the problem.</p>
+<p>Looking at the basic PA circuit in <a href="#/fig-poweramp-basic" class="quarto-xref">Figure&nbsp;103</a>, it becomes apparent that a PA can easily become unstable due to the high gain and large signal swings involved. The Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between the gate and drain of the transistor creates a feedback path that can lead to oscillations, as shown in <a href="#/fig-poweramp-miller" class="quarto-xref">Figure&nbsp;106</a>. Additionally, parasitic capacitances and inductances in the layout and packaging can exacerbate the problem.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -467,12 +467,12 @@ Figure&nbsp;105: A basic single stage single-ended common-source power amplifier
 <section class="slide level3 unnumbered">
 <h3>PA Stability and Neutralization</h3>
 <ul>
-<li>Adding a cascode stage, which isolates the input from the output and reduces the effect of <span class="math inline">\(C_\mathrm{m}\)</span> significantly (see <a href="#/fig-poweramp-differential" class="quarto-xref">Figure&nbsp;104</a>).</li>
+<li>Adding a cascode stage, which isolates the input from the output and reduces the effect of <span class="math inline">\(C_\mathrm{m}\)</span> significantly (see <a href="#/fig-poweramp-differential" class="quarto-xref">Figure&nbsp;105</a>).</li>
 <li>Adding a <strong>neutralization</strong> capacitor between the gate and drain, which cancels out the effect of <span class="math inline">\(C_\mathrm{m}\)</span>. Alternatively, feedback networks or additional circuitry can be used to stabilize the PA.</li>
 </ul>
 <aside class="notes">
 <p>The Miller capacitance effectively creates a feedback loop from the output to the input, which can lead to instability, as also shown in <a href="../rfic.html#sec-amp-stability">Section&nbsp;4.2</a>. Lowering <span class="math inline">\(S_{12}\)</span> (and thus getting rid of the Miller effect due to <span class="math inline">\(C_\mathrm{m}\)</span>) is crucial for PA stability. This can be mainly achieved in two ways:</p>
-<p>In order to implement neutralization, we add in parallel to the (intrinsic) Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> a capacitor <span class="math inline">\(C_\mathrm{n}\)</span>, driven by an inverted version of the output signal. The neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span> is chosen such that it cancels out the effect of <span class="math inline">\(C_\mathrm{m}\)</span>, i.e., <span class="math inline">\(C_\mathrm{n} = C_\mathrm{m}\)</span>. This effectively eliminates the feedback path from the output to the input, improving stability. However, implementing neutralization requires careful design and tuning, as any mismatch between <span class="math inline">\(C_\mathrm{m}\)</span> and <span class="math inline">\(C_\mathrm{n}\)</span> can lead to residual feedback and potential instability. This arrangement is shown in <a href="#/fig-poweramp-neutralization" class="quarto-xref">Figure&nbsp;106</a>.</p>
+<p>In order to implement neutralization, we add in parallel to the (intrinsic) Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> a capacitor <span class="math inline">\(C_\mathrm{n}\)</span>, driven by an inverted version of the output signal. The neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span> is chosen such that it cancels out the effect of <span class="math inline">\(C_\mathrm{m}\)</span>, i.e., <span class="math inline">\(C_\mathrm{n} = C_\mathrm{m}\)</span>. This effectively eliminates the feedback path from the output to the input, improving stability. However, implementing neutralization requires careful design and tuning, as any mismatch between <span class="math inline">\(C_\mathrm{m}\)</span> and <span class="math inline">\(C_\mathrm{n}\)</span> can lead to residual feedback and potential instability. This arrangement is shown in <a href="#/fig-poweramp-neutralization" class="quarto-xref">Figure&nbsp;107</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -489,15 +489,15 @@ Figure&nbsp;105: A basic single stage single-ended common-source power amplifier
 <h3>PA Stability and Neutralization</h3>
 
 <img data-src="poweramp_files/figure-revealjs/fig-poweramp-neutralization-output-1.svg" class="r-stretch quarto-figure-center" id="fig-poweramp-neutralization"><p class="caption">
-Figure&nbsp;106: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue) and the neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span>.
+Figure&nbsp;107: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue) and the neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span>.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>PA Stability and Neutralization</h3>
 
 <img data-src="poweramp_files/figure-revealjs/fig-poweramp-differential-neutralization-output-1.svg" class="r-stretch quarto-figure-center" id="fig-poweramp-differential-neutralization"><p class="caption">
-Figure&nbsp;107: A generic differential power amplifier with neutralization for wideband operation and improved stability.
+Figure&nbsp;108: A generic differential power amplifier with neutralization for wideband operation and improved stability.
 </p><aside class="notes">
-<p>In a differential PA implementation, the neutralization capacitors can be connected cross-coupled between the drains and gates of the two transistors, further improving stability, as shown in <a href="#/fig-poweramp-differential-neutralization" class="quarto-xref">Figure&nbsp;107</a>. The cancellation of the Miller effect also leads to improved bandwidth, which is beneficial for wideband applications.</p>
+<p>In a differential PA implementation, the neutralization capacitors can be connected cross-coupled between the drains and gates of the two transistors, further improving stability, as shown in <a href="#/fig-poweramp-differential-neutralization" class="quarto-xref">Figure&nbsp;108</a>. The cancellation of the Miller effect also leads to improved bandwidth, which is beneficial for wideband applications.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
