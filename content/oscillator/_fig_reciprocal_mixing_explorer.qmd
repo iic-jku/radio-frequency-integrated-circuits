@@ -71,8 +71,6 @@ body.quarto-dark #rcm-root .rcm-viol { color: #f08a80; }
   #rcm-root .rcm-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-areas: "spectrum controls" "spectrum budget" "spectrum readout"; align-items: start; row-gap: 0.4em; }
   #rcm-root .rcm-controls { grid-template-columns: max-content minmax(4em, 1fr) 4.5em; gap: 0.15em 0.6em; }
 }
-/* The legend below the caption is book-only (speaker notes in the deck) */
-.rcm-legend { font-size: 0.9em; }
 .reveal #rcm-root { font-size: 17px; }
 .reveal #rcm-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #rcm-root .rcm-readout p { margin-bottom: 0.2em; }
@@ -423,7 +421,6 @@ Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after d
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.rcm-legend}
 Panel (a) shows the spectrum after zero-IF down-conversion, with the LO at $f = 0$, and all levels in the figure are referred to the receiver input. The desired signal (blue box) fills the channel of bandwidth $B$ with its power $P_\mathrm{sens}$ spread evenly, so its power spectral density is $P_\mathrm{sens} - 10 \log_{10}(B/\text{Hz})$. The interferer (orange arrow) is a tone at the offset $\Delta f$, drawn at its power in dBm, which is its reading in a resolution bandwidth of 1 Hz. Mixing with the LO puts a copy of the LO phase noise, scaled by $P_\mathrm{interferer}$, around it (orange curve), and the part inside the channel (hatched) is $P_\mathrm{RM}$. The dashed line marks $P_\mathrm{interferer} + \phn[\Delta f]$, the value that @eq-reciprocal-mixing-noise assumes across the whole channel, and the gray line the thermal noise $-174\,\text{dBm/Hz} + \text{NF}$ of @eq-sensitivity-dbm. The frequency axis switches to the next span of 1, 2, or 5 times a power of ten when $\Delta f$ or $B$ no longer fits. A channel too narrow to show is repeated in a box above it, stretched in frequency from $-B$ to $B$. The box has dB labels of its own, with the same dB per division as the main plot but shifted in level, and a zigzag marks a desired signal that reaches above the box.
 
 Panel (b) shows the powers in the channel: $P_\mathrm{sens}$, $P_\mathrm{RM}$ from @eq-reciprocal-mixing-noise (open circle) and from the integral (dot), the thermal noise $-174\,\text{dBm/Hz} + \text{NF} + 10 \log_{10}(B/\text{Hz})$, and the sum of both noise powers. The dashed line marks $P_\mathrm{sens} - \text{SNR}_\mathrm{min}$, the highest noise power that still gives $\text{SNR}_\mathrm{min}$, with $\text{SNR}_\mathrm{min} = 10\,\text{dB}$ as in @nte-reciprocal-mixing. The bar is the SNR, green when it reaches $\text{SNR}_\mathrm{min}$ and red below. A triangle at the end of the scale stands for a value outside it.
@@ -437,7 +434,6 @@ $$
 so the $1/f^2$ part exceeds the spot value of @eq-reciprocal-mixing-noise by the factor $\Delta f^2/(\Delta f^2 - B^2/4)$: 0.12 dB in the example, 1.25 dB for an interferer one channel away ($\Delta f = B$), and about 5.1 dB at the smallest offset the figure allows, $\Delta f = 0.6\,B$, with the interferer $0.1\,B$ outside the channel edge. The model leaves out the $1/f^3$ region and the flattening close to the carrier, the modulation of the interferer, and the phase noise around the desired signal itself.
 
 The figure starts from the values of @nte-reciprocal-mixing: $P_\mathrm{sens} = -70\,\text{dBm}$, $P_\mathrm{interferer} = -43\,\text{dBm}$ at $\Delta f = 3\,\text{MHz}$, $B = 1\,\text{MHz}$, and the $-100\,\text{dBc/Hz}$ at 3 MHz that the example derives, so @eq-reciprocal-mixing-noise gives $P_\mathrm{RM} = -83\,\text{dBm}$. The floor of $-160\,\text{dBc/Hz}$ is the one of @fig-phase-noise-spectrum, whereas @fig-reciprocal-mixing cuts its curves off at an absolute $-160\,\text{dBm}$. The noise figure of 7 dB is illustrative. The 3 dB margin of the example then shrinks to 2.9 dB, by 0.12 dB from the integral and 0.02 dB from the thermal noise.
-:::
 :::
 :::
 
