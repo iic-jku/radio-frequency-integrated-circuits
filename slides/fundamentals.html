@@ -1551,6 +1551,335 @@ F_\mathrm{total} = 1 + (F_1 - 1) + \frac{F_2 - 1}{G_1} + \frac{F_3 - 1}{G_1 G_2}
 <li>The last block is usually negligible</li>
 </ul>
 </section>
+<section class="slide level3 unnumbered">
+<h3>Noise Figure</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-cascade-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-cascade-explorer { padding: 0; background: none; }
+#cas-root { text-align: left; container-type: inline-size; }
+/* Two stacks, chain and controls, then table and trade-off plot: side by side on a wide container, one below the other otherwise */
+#cas-root .cas-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#cas-root .cas-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+#cas-root .cas-chain { overflow-x: auto; max-width: 640px; }
+#cas-root .cas-chain svg { min-width: 480px; }
+#cas-root .cas-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.2em 0.8em; align-items: center; font-size: 0.9em; }
+#cas-root .cas-controls label { margin: 0; }
+/* A gap before the LNA and the RFIC: on the label, the slider and the number box of the row, on the label alone when it has a row of its own */
+#cas-root .cas-controls .cas-gs { margin-top: 0.5em; }
+#cas-root .cas-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#cas-root .cas-readout { font-size: 0.9em; overflow-x: auto; }
+#cas-root .cas-trade { overflow-x: auto; max-width: 640px; }
+#cas-root .cas-trade svg { min-width: 440px; }
+#cas-root .cas-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
+#cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.5em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: left; vertical-align: top; }
+#cas-root .cas-table th { font-weight: 600; }
+#cas-root .cas-table td:first-child, #cas-root .cas-nw { white-space: nowrap; }
+#cas-root .cas-table tr:last-child td { border-bottom: none; border-top: 2px solid rgba(128, 128, 128, 0.6); }
+#cas-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#cas-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#cas-root i + sub, #cas-root .cas-tm + sub, #cas-root .cas-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#cas-root .cas-tm { font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#cas-root .cas-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #cas-root .cas-controls { grid-template-columns: 1fr 5.5em; }
+  #cas-root .cas-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+  #cas-root .cas-controls input.cas-gs { margin-top: 0; }
+  #cas-root .cas-readout { font-size: 0.8em; }
+  #cas-root .cas-table th, #cas-root .cas-table td { padding: 0.15em 0.25em; }
+}
+/* Wide container (the slide): chain and controls left, table and trade-off plot right */
+@container (min-width: 1000px) {
+  #cas-root .cas-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #cas-root .cas-chain, #cas-root .cas-trade { max-width: none; }
+}
+.reveal #cas-root { font-size: 18px; }
+.reveal #cas-root i { font-style: italic; }
+.reveal #cas-root .cas-col { gap: 0.3em; }
+.reveal #cas-root .cas-table th, .reveal #cas-root .cas-table td { padding: 0.1em 0.4em; }
+</style>
+<div id="fig-cascade-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-cascade-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="cas-root">
+<div class="cas-grid">
+<div class="cas-col"><div class="cas-chain"></div><div class="cas-controls"></div></div>
+<div class="cas-col"><div class="cas-readout"></div><div class="cas-trade"></div></div>
+</div>
+<p class="cas-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cascade-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: Interactive noise figure and IIP3 of the receive chain of <a href="../rfic.html#nte-fp6-nf">Note&nbsp;13</a> (front-end loss, LNA, and RFIC) by <a href="#/eq-friis" class="quarto-xref">Equation&nbsp;22</a> and <a href="#/eq-iip3-cascade" class="quarto-xref">Equation&nbsp;17</a>, with illustrative IIP3 values.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("cas-root");
+  const TH = "\u202f", MINUS = "\u2212";   // a narrow no-break space before units, a real minus sign
+  const GMAX = 30;                         // LNA gain range of the slider and of the trade-off plot (dB)
+  // Symbols in HTML: italic (F, G, L) or upright (NF, IIP3, parentheses) in the TeX fonts, with an upright subscript
+  const hi = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
+  const ht = (s, sub) => `<span class="cas-tm">${s}</span>` + (sub ? `<sub>${sub}</sub>` : "");
+  // Loss, NF and gain of the LNA, NF of the RFIC from nte-fp6-nf. The book gives no IIP3 for this chain: illustrative values.
+  const controls = [
+    {k: "L", label: `Loss ${hi("L")} (dB)`, name: "Front-end loss L", unit: "dB", lo: 0, hi: 6, step: 0.1, v: 2.6},
+    {k: "NF1", label: `${ht("NF", "LNA")} (dB)`, name: "LNA noise figure", unit: "dB", lo: 0, hi: 6, step: 0.1, v: 1, gs: true},
+    {k: "G", label: `LNA gain ${hi("G")} (dB)`, name: "LNA gain G", unit: "dB", lo: 0, hi: GMAX, step: 0.5, v: 18},
+    {k: "IP1", label: `${ht("IIP3", "LNA")} (dBm)`, name: "LNA IIP3", unit: "dBm", lo: -20, hi: 10, step: 0.5, v: -7},
+    {k: "NF2", label: `${ht("NF", "RFIC")} (dB)`, name: "RFIC noise figure", unit: "dB", lo: 0, hi: 15, step: 0.1, v: 6, gs: true},
+    {k: "IP2", label: `${ht("IIP3", "RFIC")} (dBm)`, name: "RFIC IIP3", unit: "dBm", lo: -20, hi: 20, step: 0.5, v: 4}
+  ];
+  // One rounding for slider values, typed values and every value the figure prints
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(1));
+  const state = Object.fromEntries(controls.map(c => [c.k, c.v]));
+
+  const lin = db => Math.pow(10, db / 10), dB = x => 10 * Math.log10(x);
+  // The loss is block 1 with F = L and gain 1/L, matched and perfectly linear, the LNA block 2, the RFIC block 3.
+  // n: the three terms of F_total - 1 (eq-friis), r: the terms of 1/IIP3_total in 1/mW (eq-iip3-cascade), ref: each IIP3
+  // referred to the chain input in dBm, the terms of eq-iip3-cascade-simple. The gain 1/L raises both by L.
+  function chain(p) {
+    const L = lin(p.L), F1 = lin(p.NF1), G = lin(p.G), F2 = lin(p.NF2), I1 = lin(p.IP1), I2 = lin(p.IP2);
+    const n = [L - 1, L * (F1 - 1), L * (F2 - 1) / G], r = [0, 1 / (L * I1), G / (L * I2)];
+    const F = 1 + n[0] + n[1] + n[2], ref = [Infinity, p.IP1 + p.L, p.IP2 - p.G + p.L];
+    return {L, F1, G, F2, I1, I2, n, r, F, NF: dB(F), IIP3: -dB(r[1] + r[2]), IIP3s: Math.min(ref[1], ref[2]), ref};
+  }
+
+  // Linear values with three significant digits, IIP3 in µW or mW
+  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace("-", MINUS);
+  const p3 = v => v >= 999.5 ? String(Math.round(v)) : v.toPrecision(3);
+  const mW = v => v >= 0.9995 ? `${p3(v)}${TH}mW` : `${p3(v * 1000)}${TH}µW`;
+  // Shares in whole percent by largest remainders, so that each group of bars adds up to 100 %
+  function pct(v) {
+    const t = v.reduce((a, b) => a + b, 0);
+    if (!(t > 0)) return v.map(() => 0);
+    const raw = v.map(x => 100 * x / t), out = raw.map(Math.floor);
+    const rest = 100 - out.reduce((a, b) => a + b, 0);
+    raw.map((x, i) => [x - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => out[i]++);
+    return out;
+  }
+  const shares = m => ({noise: pct(m.n), lin: pct(m.r)});
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b35900", GRAY = "#808080", GRID = "#e6e6e6", DARK = "#595959";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col || "black"}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || 14}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const poly = (p, col, w, dash) => `<polyline points="${p.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const arrow = (xa, xb, y) => line(xa, y, xb - 7, y) + `<polygon points="${xb},${y} ${xb - 8},${y - 4} ${xb - 8},${y + 4}" fill="black"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, NF, IIP3), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub, up) => `${up ? mr(s) : mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+
+  const DESC_CHAIN = "A receive chain from the antenna through the front-end loss, the LNA and the RFIC, with the noise factor, gain and IIP3 " +
+    "of each stage in linear units below its block, and for each stage a blue bar for its share of the total noise factor minus one " +
+    "and an orange bar for its share of the inverse total IIP3, both with the share in percent above the bar.";
+  const DESC_TRADE = "Top: the total noise figure in dB over the LNA gain from 0 to 30 dB. Bottom: the total IIP3 in dBm over the LNA gain, " +
+    "a solid line for the sum in linear units and a dashed line for the minimum in dBm. A dashed vertical line and dots mark the gain of the slider.";
+
+  function drawChain(m, sh) {
+    const W = 560, H = 256, cx = [130, 300, 470], BT = 12, BB = 54, YM = 33, YB = 246, HB = 80;
+    let s = "";
+    // Antenna, blocks and the arrows between them
+    s += line(24, YM, 24, 16) + `<polygon points="14,6 34,6 24,17" fill="none" stroke="black" stroke-width="1.2"/>`;
+    s += arrow(24, cx[0] - 60, YM) + arrow(cx[0] + 60, cx[1] - 60, YM) + arrow(cx[1] + 60, cx[2] - 60, YM) + arrow(cx[2] + 60, W - 4, YM);
+    ["Front-end loss", "LNA", "RFIC"].forEach((name, i) => {
+      s += `<rect x="${cx[i] - 60}" y="${BT}" width="120" height="${BB - BT}" fill="#f0f0f0" stroke="black" stroke-width="1.2"/>` + text(cx[i], YM + 5, name);
+    });
+    // The values that enter eq-friis and eq-iip3-cascade, in linear units
+    const vals = [
+      [`${mi("F")} = ${mi("L")} = ${p3(m.L)}`, `gain ${mr("1/")}${mi("L")} = ${p3(1 / m.L)}`, "perfectly linear"],
+      [`${sym("F", "LNA")} = ${p3(m.F1)}`, `${mi("G")} = ${p3(m.G)}`, `${sym("IIP3", "LNA", true)} = ${mW(m.I1)}`],
+      [`${sym("F", "RFIC")} = ${p3(m.F2)}`, `${sym("IIP3", "RFIC", true)} = ${mW(m.I2)}`]
+    ];
+    vals.forEach((v, i) => v.forEach((t, j) => { s += text(cx[i], 76 + 18 * j, t); }));
+    // Legend of the bars, then two bars per stage with the share above each bar
+    s += `<rect x="40" y="127" width="12" height="12" fill="${BLUE}"/>` + text(58, 138, `noise: share of ${sym("F", "total")} − 1`, "start", "black", 13);
+    s += `<rect x="290" y="127" width="12" height="12" fill="${ORANGE}"/>` + text(308, 138, `linearity: share of ${mr("1/")}${sym("IIP3", "total", true)}`, "start", "black", 13);
+    s += line(40, YB, W - 20, YB, DARK);
+    cx.forEach((x, i) => {
+      [[sh.noise[i], x - 39, BLUE], [sh.lin[i], x + 5, ORANGE]].forEach(([v, x0, col]) => {
+        const h = HB * v / 100;
+        if (h > 0) s += `<rect x="${x0}" y="${f1(YB - h)}" width="34" height="${f1(h)}" fill="${col}"/>`;
+        s += text(x0 + 17, YB - h - 5, `${v}${TH}%`, "middle", col, 13);
+      });
+    });
+    const aria = `Receive chain of front-end loss, LNA and RFIC. Share of the noise: ${sh.noise.join(", ")} percent. ` +
+      `Share of the IIP3: ${sh.lin.join(", ")} percent.`;
+    return svg(W, H, aria, DESC_CHAIN, s);
+  }
+
+  // Axis of panel k over the curves from lo to hi, padded so that no curve runs along the frame, with at most five steps of 0.5, 1,
+  // 2, 5, 10, 20 or 50. While a slider is dragged (hold), a panel keeps its range and widens it with 50 % headroom when a curve
+  // leaves it, so the axes rarely move. A released slider or a typed value fits the axes to the curves again. The noise figure
+  // axis starts at 0 dB at the lowest, so a noiseless chain draws its curve on the bottom frame.
+  const kept = [null, null], MIN = [0, -Infinity];
+  const nice = (lo, hi) => {
+    const step = [0.5, 1, 2, 5, 10, 20, 50].find(st => Math.ceil(hi / st - 1e-9) - Math.floor(lo / st + 1e-9) <= 5) || 100;
+    return {lo: Math.floor(lo / step + 1e-9) * step, hi: Math.ceil(hi / step - 1e-9) * step, step};
+  };
+  function axis(k, lo, hi, hold) {
+    const pad = Math.max(0.05 * (hi - lo), 0.2);
+    lo -= pad; hi += pad;
+    if (hi - lo < 1) { const c = (lo + hi) / 2; lo = c - 0.5; hi = c + 0.5; }
+    if (lo < MIN[k]) { hi += MIN[k] - lo; lo = MIN[k]; }
+    const a = kept[k];
+    if (!hold || !a) kept[k] = nice(lo, hi);
+    else if (lo < a.lo || hi > a.hi) {
+      const l = Math.min(lo, a.lo), h = Math.max(hi, a.hi), r = 0.5 * (h - l);
+      kept[k] = nice(lo < a.lo ? Math.max(l - r, MIN[k]) : l, hi > a.hi ? h + r : h);
+    }
+    return kept[k];
+  }
+
+  function drawTrade(p, m, hold) {
+    const W = 520, H = 308, X0 = 48, X1 = 506, PAN = [{t: 30, b: 130}, {t: 168, b: 268}];
+    const xg = g => X0 + g / GMAX * (X1 - X0);
+    const pts = Array.from({length: 10 * GMAX + 1}, (_, i) => { const c = chain({...p, G: i / 10}); return [i / 10, c.NF, c.IIP3, c.IIP3s]; });
+    const ax = [axis(0, Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[1])), hold),
+                axis(1, Math.min(...pts.map(q => q[2])), Math.max(...pts.map(q => q[3])), hold)];
+    const ys = (k, v) => PAN[k].b - (v - ax[k].lo) / (ax[k].hi - ax[k].lo) * (PAN[k].b - PAN[k].t);
+    let s = "";
+    s += text(4, PAN[0].t - 12, `${sym("NF", "total", true)} (dB)`, "start", "black", 14);
+    s += text(4, PAN[1].t - 12, `${sym("IIP3", "total", true)} (dBm)`, "start", "black", 14);
+    s += line(X1 - 192, PAN[1].t - 17, X1 - 172, PAN[1].t - 17, ORANGE, 2) + text(X1 - 166, PAN[1].t - 12, "linear sum", "start", "black", 13);
+    s += line(X1 - 82, PAN[1].t - 17, X1 - 62, PAN[1].t - 17, GRAY, 2, "5 3") + text(X1 - 56, PAN[1].t - 12, "min form", "start", "black", 13);
+    for (let k = 0; k < 2; k++) {
+      for (let v = ax[k].lo; v <= ax[k].hi + 1e-9; v += ax[k].step) {
+        s += line(X0, ys(k, v), X1, ys(k, v), GRID) + text(X0 - 6, ys(k, v) + 4.5, fx(v, ax[k].step < 1 ? 1 : 0), "end", "black", 13);
+      }
+      for (let g = 0; g <= GMAX; g += 5) s += line(xg(g), PAN[k].t, xg(g), PAN[k].b, GRID);
+    }
+    for (let g = 0; g <= GMAX; g += 5) s += line(xg(g), PAN[1].b, xg(g), PAN[1].b + 4) + text(xg(g), PAN[1].b + 18, String(g), "middle", "black", 13);
+    s += text((X0 + X1) / 2, H - 4, `LNA gain ${mi("G")} (dB)`, "middle", "black", 14);
+    const cNF = pts.map(q => [xg(q[0]), ys(0, q[1])]), cIP = pts.map(q => [xg(q[0]), ys(1, q[2])]), cS = pts.map(q => [xg(q[0]), ys(1, q[3])]);
+    for (const P of PAN) s += `<rect x="${X0}" y="${P.t}" width="${X1 - X0}" height="${P.b - P.t}" fill="none" stroke="black"/>`;
+    s += poly(cS, GRAY, 2, "5 3") + poly(cIP, ORANGE, 2.2) + poly(cNF, BLUE, 2.2);
+    // The gain of the slider: a dashed line in both panels, dots on the curves, the values next to the dots
+    const x = xg(p.G), yN = ys(0, m.NF), yI = ys(1, m.IIP3), yS = ys(1, m.IIP3s);
+    for (const P of PAN) s += line(x, P.t, x, P.b, DARK, 1.2, "4 3");
+    s += `<circle cx="${f1(x)}" cy="${f1(yS)}" r="4" fill="white" stroke="${GRAY}" stroke-width="2"/>`;
+    s += `<circle cx="${f1(x)}" cy="${f1(yN)}" r="4.5" fill="${BLUE}"/><circle cx="${f1(x)}" cy="${f1(yI)}" r="4.5" fill="${ORANGE}"/>`;
+    s += valueLabel(x, yN, `${fx(m.NF, 2)}${TH}dB`, PAN[0], cNF, BLUE, X0, X1);
+    s += valueLabel(x, yI, `${fx(m.IIP3, 2)}${TH}dBm`, PAN[1], [...cIP, ...cS, [x, yS]], ORANGE, X0, X1);
+    const aria = `Total noise figure and IIP3 over the LNA gain from 0 to ${GMAX} dB. At the gain of ${fx(p.G, 1)} dB, ` +
+      `the noise figure is ${fx(m.NF, 2)} dB and the IIP3 ${fx(m.IIP3, 2)} dBm.`;
+    return svg(W, H, aria, DESC_TRADE, s);
+  }
+  // A value next to its dot: the nearest candidate place whose box (estimated at 7.4 px per character) stays inside the panel
+  // and clear of the curve points in avoid. The boxes start 8 px beside the dot, so they never cross the dashed line.
+  const OFFS = [];
+  for (const dx of [8, 30, 60, 100]) for (const dy of [-7, 17, -20, 30, -33, 43, -46, 56]) OFFS.push([dx, dy], [-dx, dy]);
+  OFFS.sort((a, b) => Math.hypot(a[0], a[1] - 4) - Math.hypot(b[0], b[1] - 4));
+  function valueLabel(x, y, str, pan, avoid, col, X0, X1) {
+    const w = str.length * 7.4;
+    for (const [dx, dy] of OFFS) {
+      const x0 = dx > 0 ? x + dx : x + dx - w, b = [x0 - 2, y + dy - 13, x0 + w + 2, y + dy + 5];
+      if (b[0] < X0 + 1 || b[2] > X1 - 1 || b[1] < pan.t + 1 || b[3] > pan.b - 1) continue;
+      if (avoid.some(([px, py]) => px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3])) continue;
+      return text(x + dx, y + dy, str, dx > 0 ? "start" : "end", col, 13, true);
+    }
+    return text(x > (X0 + X1) / 2 ? x - 8 : x + 8, Math.min(Math.max(y - 7, pan.t + 14), pan.b - 4), str, x > (X0 + X1) / 2 ? "end" : "start", col, 13, true);
+  }
+
+  function readout(m) {
+    const row = (a, b, c) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+    const par = s => `<span class="cas-tm">(</span>${s}<span class="cas-tm">)</span>`, sl = `<span class="cas-tm">/</span>`;
+    const dbm = v => `${fx(v, 2)}${TH}dBm`;
+    // A narrow cell breaks only before "=" or after a comma, never inside a formula
+    const nw = s => `<span class="cas-nw">${s}</span>`, eq = (f, v) => `${nw(f)} ${nw(`= ${v}`)}`;
+    return `<table class="table table-sm cas-table">
+      <thead><tr><th>Stage</th><th>Term of ${hi("F", "total")} − 1 (linear units)</th><th>IIP3 at the input (${hi("L")}, ${hi("G")} in dB)</th></tr></thead>
+      <tbody>` +
+      row("Loss", eq(`${hi("L")} − 1`, p3(m.n[0])), "∞ (no distortion)") +
+      row("LNA", eq(`${hi("L")}${par(`${hi("F", "LNA")} − 1`)}`, p3(m.n[1])), eq(`${ht("IIP3", "LNA")} + ${hi("L")}`, dbm(m.ref[1]))) +
+      row("RFIC", eq(`${hi("L")}${par(`${hi("F", "RFIC")} − 1`)}${sl}${hi("G")}`, p3(m.n[2])), eq(`${ht("IIP3", "RFIC")} − ${hi("G")} + ${hi("L")}`, dbm(m.ref[2]))) +
+      row("Chain", `${nw(`${hi("F", "total")} = ${p3(m.F)},`)} ${nw(`${ht("NF", "total")} = <b>${fx(m.NF, 2)}${TH}dB</b>`)}`,
+          `${nw(`${ht("IIP3", "total")} = <b>${dbm(m.IIP3)}</b>,`)} ${nw(`min form ${dbm(m.IIP3s)}`)}`) +
+      `</tbody></table>`;
+  }
+
+  // The range input and the number input of a parameter mirror each other through the state
+  const box = root.querySelector(".cas-controls");
+  box.innerHTML = controls.map(c => {
+    const gs = c.gs ? " cas-gs" : "", attr = `data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${c.name} in ${c.unit}"`;
+    return `<label for="cas-${c.k}"${c.gs ? ` class="cas-gs"` : ""}>${c.label}</label>` +
+      `<input type="range" class="form-range${gs}" id="cas-${c.k}" ${attr}>` +
+      `<input type="number" class="form-control form-control-sm${gs}" ${attr}>`;
+  }).join("");
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && controls.find(q => q.k === src.dataset.k);
+    if (c) {
+      if (!Number.isFinite(parseFloat(src.value))) return;
+      state[c.k] = snap(c, parseFloat(src.value));
+      input(c.k, src.type === "range" ? "number" : "range").value = state[c.k];
+    }
+    for (const q of controls) input(q.k, "range").setAttribute("aria-valuetext", `${fx(state[q.k], 1)} ${q.unit}`);
+    const m = chain(state), sh = shares(m);
+    root.querySelector(".cas-chain").innerHTML = drawChain(m, sh);
+    root.querySelector(".cas-trade").innerHTML = drawTrade(state, m, !!ev && ev.type === "input");
+    root.querySelector(".cas-readout").innerHTML = readout(m);
+    root.querySelector(".cas-live").textContent = `Noise figure ${fx(m.NF, 2)} dB, IIP3 ${fx(m.IIP3, 2)} dBm, min form ${fx(m.IIP3s, 2)} dBm. ` +
+      `Share of the noise: loss ${sh.noise[0]}, LNA ${sh.noise[1]}, RFIC ${sh.noise[2]} percent. Share of the IIP3: LNA ${sh.lin[1]}, RFIC ${sh.lin[2]} percent.`;
+  }
+  box.addEventListener("input", update);
+  // A released slider or a committed number box ends the hold of the axes
+  box.addEventListener("change", ev => {
+    if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k];
+    update();
+  });
+  // The inputs handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.target.tagName === "INPUT" &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"].includes(ev.key)) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+<aside class="notes">
+<p>Here we also see a trade-off between noise and linearity, as shown by <a href="#/eq-iip3-cascade" class="quarto-xref">Equation&nbsp;17</a> and <a href="#/eq-friis" class="quarto-xref">Equation&nbsp;22</a>. For low noise, we should try to maximize <span class="math inline">\(G_1\)</span>, however, this will affect linearity (IIP3) in a negative way. As in many other situations in RF design, we have to find a good compromise between conflicting requirements.</p>
+<p>In <a href="#/fig-cascade-explorer" class="quarto-xref">Figure&nbsp;15</a> we can set the front-end loss, the LNA, and the RFIC of the receive chain of <a href="../rfic.html#nte-fp6-nf">Note&nbsp;13</a> and see which stage dominates the noise figure and which the IIP3. The plot over the LNA gain shows the trade-off: more gain lowers the noise figure of the chain, but also its IIP3.</p>
+<p>The chain is the one of <a href="../rfic.html#nte-fp6-nf">Note&nbsp;13</a>: a passive front-end loss <span class="math inline">\(L\)</span> (diplexer, antenna switch, and filter), the LNA with its noise figure, gain <span class="math inline">\(G\)</span>, and <span class="math inline">\(\text{IIP3}_\text{LNA}\)</span>, and the RFIC with its noise figure and <span class="math inline">\(\text{IIP3}_\text{RFIC}\)</span>, the latter referred to the input of the RFIC. The sliders set these values in dB and dBm, and the blocks show them in linear units, as <a href="#/eq-friis" class="quarto-xref">Equation&nbsp;22</a> and <a href="#/eq-iip3-cascade" class="quarto-xref">Equation&nbsp;17</a> need them. The loss is treated as matched and perfectly linear, so it has the noise factor <span class="math inline">\(F = L\)</span>, the gain <span class="math inline">\(1/L\)</span>, and an infinite IIP3. The gain of the RFIC does not enter, as the RFIC is the last stage. The sliders start at the values of <a href="../rfic.html#nte-fp6-nf">Note&nbsp;13</a>, where the chain has a noise figure of 3.8 dB. The book gives no IIP3 values for this chain: <span class="math inline">\(\text{IIP3}_\text{LNA} = -7\,\text{dBm}\)</span> and <span class="math inline">\(\text{IIP3}_\text{RFIC} = 4\,\text{dBm}\)</span> are illustrative.</p>
+<p>With the loss as the first block, <a href="#/eq-friis" class="quarto-xref">Equation&nbsp;22</a> gives <span class="math inline">\(F_\mathrm{total} = L + L (F_\mathrm{LNA} - 1) + L (F_\mathrm{RFIC} - 1)/G\)</span>, and <a href="#/eq-iip3-cascade" class="quarto-xref">Equation&nbsp;17</a> gives <span class="math inline">\(1/\text{IIP3}_\text{total} = 1/(L\,\text{IIP3}_\text{LNA}) + G/(L\,\text{IIP3}_\text{RFIC})\)</span>. In dB, the loss thus adds <span class="math inline">\(L\)</span> to the noise figure of the rest of the chain, and it raises the IIP3 of the rest of the chain, referred to the chain input, by the same <span class="math inline">\(L\)</span>. The bars show the share of each stage in <span class="math inline">\(F_\mathrm{total} - 1\)</span> (blue) and in <span class="math inline">\(1/\text{IIP3}_\text{total}\)</span> (orange), rounded to whole percent so that each group adds up to 100 %. The table lists the three terms of <span class="math inline">\(F_\mathrm{total} - 1\)</span> in linear units and the IIP3 of each stage referred to the chain input, with <span class="math inline">\(L\)</span> and <span class="math inline">\(G\)</span> in dB, which are the terms of <a href="#/eq-iip3-cascade-simple" class="quarto-xref">Equation&nbsp;18</a>. Their minimum is the “min form” of <span class="math inline">\(\text{IIP3}_\text{total}\)</span>.</p>
+<p>The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: <span class="math inline">\(\text{NF}_\text{total}\)</span> on top (blue), and <span class="math inline">\(\text{IIP3}_\text{total}\)</span> below, by <a href="#/eq-iip3-cascade" class="quarto-xref">Equation&nbsp;17</a> (“linear sum”, orange) and by <a href="#/eq-iip3-cascade-simple" class="quarto-xref">Equation&nbsp;18</a> (“min form”, gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. While a slider is dragged, both axes keep their range and only widen when a curve leaves it, and they fit the curves again when the slider is released. With the arrow keys they fit at every step, as each key press also releases the slider. The noise figure axis never goes below 0 dB. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="sec-sensitivity" class="slide level3" data-number="2.3.4">
 <h3><span class="header-section-number">2.3.4</span> Sensitivity</h3>
 <p><span id="eq-sensitivity"><span class="math display">\[
@@ -1560,7 +1889,6 @@ P_\mathrm{in, min} = P_\mathrm{n} \cdot \text{SNR}_\mathrm{min} \cdot F
 P_\mathrm{n} = k T B
 \]</span></p>
 <aside class="notes">
-<p>Here we also see a trade-off between noise and linearity, as shown by <a href="#/eq-iip3-cascade" class="quarto-xref">Equation&nbsp;17</a> and <a href="#/eq-friis" class="quarto-xref">Equation&nbsp;22</a>. For low noise, we should try to maximize <span class="math inline">\(G_1\)</span>, however, this will affect linearity (IIP3) in a negative way. As in many other situations in RF design, we have to find a good compromise between conflicting requirements.</p>
 <p>In RF receivers, we often want to know the minimum input signal power that can be detected with a certain SNR. This minimum input signal power is called the <strong>sensitivity</strong> of the receiver. The sensitivity can be calculated as</p>
 <p>where <span class="math inline">\(P_\mathrm{n}\)</span> is the noise power at the input, <span class="math inline">\(\text{SNR}_\mathrm{min}\)</span> is the minimum detectable SNR (i.e., the SNR required to demodulate the signal with given accuracy in terms of bit error rate or signal fidelity), and <span class="math inline">\(F\)</span> is the noise factor of the receiver. The input noise power can be calculated as</p>
 <p>where <span class="math inline">\(k\)</span> is Boltzmann’s constant, <span class="math inline">\(T\)</span> is the temperature in Kelvin, and <span class="math inline">\(B\)</span> is the noise bandwidth of the receiver. Expressing <a href="#/eq-sensitivity" class="quarto-xref">Equation&nbsp;23</a> in dB/dBm we get the following formula:</p>
@@ -1675,7 +2003,7 @@ s(t) = A \cos(\omega_0 t + \varphi)
 <img data-src="fundamentals_files/figure-revealjs/fig-16qam-constellation-output-1.png" width="476" height="402">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-16qam-constellation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15: 16-QAM constellation diagram with Gray code labeling of constellation points.
+Figure&nbsp;16: 16-QAM constellation diagram with Gray code labeling of constellation points.
 </figcaption>
 </figure>
 </div>
@@ -1754,8 +2082,8 @@ Table&nbsp;3: Required symbol-energy-to-noise ratio <span class="math inline">\(
 </figure>
 </div>
 <aside class="notes">
-<p>Shown in <a href="#/fig-16qam-constellation" class="quarto-xref">Figure&nbsp;15</a> is the <strong>constellation diagram</strong> of a 16-QAM modulation format. The constellation points are arranged in a square grid, with each point representing a unique combination of amplitude and phase. The distance between the constellation points determines the robustness against noise and interference; larger distances result in better performance, but also require more power. The mapping of bits to constellation points is called “bit mapping” or “symbol mapping”. The example in <a href="#/fig-16qam-constellation" class="quarto-xref">Figure&nbsp;15</a> uses a <a href="https://en.wikipedia.org/wiki/Gray_code">Gray code</a> mapping, which minimizes the number of bit errors in case of a symbol error (assuming that a symbol will be wrongly decoded as one of its neighbors).</p>
-<p>The constellation diagram can be imagined as a complex plane, where the x-axis represents the in-phase component (I) and the y-axis represents the quadrature component (Q) of the modulated signal. During transmission of a specific symbol, the RF carrier is modulated to the corresponding amplitude <span class="math inline">\(A_i\)</span> and phase <span class="math inline">\(\varphi_i\)</span>, resulting in a specific point in the constellation diagram. In <a href="#/fig-16qam-constellation" class="quarto-xref">Figure&nbsp;15</a>, the amplitude and phase information for two consecutive symbols, <span class="math inline">\(A_i\)</span>/<span class="math inline">\(\varphi_i\)</span> and <span class="math inline">\(A_{i+1}\)</span>/<span class="math inline">\(\varphi_{i+1}\)</span>, is shown. If we have a bitrate with a bit duration of <span class="math inline">\(T_\mathrm{b}\)</span>, the symbol duration for 16-QAM (4 bits per symbol) is <span class="math inline">\(T_\mathrm{s} = 4 T_\mathrm{b}\)</span>. During the first <span class="math inline">\(T_\mathrm{s}\)</span>, the carrier is modulated to <span class="math inline">\(A_i\)</span>/<span class="math inline">\(\varphi_i\)</span> (encoding 4 bits), and during the next <span class="math inline">\(T_\mathrm{s}\)</span>, it is modulated to <span class="math inline">\(A_{i+1}\)</span>/<span class="math inline">\(\varphi_{i+1}\)</span> (encoding the next 4 bits).</p>
+<p>Shown in <a href="#/fig-16qam-constellation" class="quarto-xref">Figure&nbsp;16</a> is the <strong>constellation diagram</strong> of a 16-QAM modulation format. The constellation points are arranged in a square grid, with each point representing a unique combination of amplitude and phase. The distance between the constellation points determines the robustness against noise and interference; larger distances result in better performance, but also require more power. The mapping of bits to constellation points is called “bit mapping” or “symbol mapping”. The example in <a href="#/fig-16qam-constellation" class="quarto-xref">Figure&nbsp;16</a> uses a <a href="https://en.wikipedia.org/wiki/Gray_code">Gray code</a> mapping, which minimizes the number of bit errors in case of a symbol error (assuming that a symbol will be wrongly decoded as one of its neighbors).</p>
+<p>The constellation diagram can be imagined as a complex plane, where the x-axis represents the in-phase component (I) and the y-axis represents the quadrature component (Q) of the modulated signal. During transmission of a specific symbol, the RF carrier is modulated to the corresponding amplitude <span class="math inline">\(A_i\)</span> and phase <span class="math inline">\(\varphi_i\)</span>, resulting in a specific point in the constellation diagram. In <a href="#/fig-16qam-constellation" class="quarto-xref">Figure&nbsp;16</a>, the amplitude and phase information for two consecutive symbols, <span class="math inline">\(A_i\)</span>/<span class="math inline">\(\varphi_i\)</span> and <span class="math inline">\(A_{i+1}\)</span>/<span class="math inline">\(\varphi_{i+1}\)</span>, is shown. If we have a bitrate with a bit duration of <span class="math inline">\(T_\mathrm{b}\)</span>, the symbol duration for 16-QAM (4 bits per symbol) is <span class="math inline">\(T_\mathrm{s} = 4 T_\mathrm{b}\)</span>. During the first <span class="math inline">\(T_\mathrm{s}\)</span>, the carrier is modulated to <span class="math inline">\(A_i\)</span>/<span class="math inline">\(\varphi_i\)</span> (encoding 4 bits), and during the next <span class="math inline">\(T_\mathrm{s}\)</span>, it is modulated to <span class="math inline">\(A_{i+1}\)</span>/<span class="math inline">\(\varphi_{i+1}\)</span> (encoding the next 4 bits).</p>
 <p><a href="#/tbl-modulation-snr" class="quarto-xref">Table&nbsp;3</a> shows the <strong>SNR requirements for different modulation formats</strong> to achieve a bit error rate (BER) of <span class="math inline">\(10^{-5}\)</span> in an additive white Gaussian noise (AWGN) channel <span class="citation" data-cites="Sklar_Digital_Communications">(<a href="#/references" role="doc-biblioref" onclick="">Sklar and Harris 2020</a>)</span>. As we can see, higher-order modulation formats require higher SNR to achieve the same BER. Note that for the SNR values of this table <strong>no error correction coding</strong> (ECC) is assumed; with error correction coding the required SNR can be significantly reduced!</p>
 <p>The two columns of <a href="#/tbl-modulation-snr" class="quarto-xref">Table&nbsp;3</a> are related by the number of bits per symbol,</p>
 <style type="text/css">
@@ -1804,7 +2132,7 @@ S(f) = T_\mathrm{b} \cdot \text{sinc}^2(fT_\mathrm{b}) = T_\mathrm{b} \cdot \lef
 <p>Therefore, we often apply <strong>pulse shaping</strong> to the symbols, which means that we smooth the transitions between symbols. This is usually done by convolving the symbol sequence with a pulse shaping filter, which has a certain impulse response. The choice of the pulse shaping filter affects the bandwidth of the transmitted signal and its spectral efficiency.</p>
 <p>A simple pulse shape is the <strong>rectangular pulse</strong>, which has a sinc-shaped spectrum. However, the function <span class="math inline">\(\text{sinc}(x) = \sin(\pi x)/(\pi x)\)</span> has side lobes that extend to infinity and roll off only slowly, which can cause interference with adjacent channels.</p>
 <p>For reference, the two-sided power spectral density <span class="math inline">\(S(f)\)</span> of a random binary sequence with equal probability of <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>, using rectangular pulses with a duration of <span class="math inline">\(T_\mathrm{b}\)</span>, is given by <span class="citation" data-cites="Sklar_Digital_Communications">(<a href="#/references" role="doc-biblioref" onclick="">Sklar and Harris 2020</a>)</span></p>
-<p>and visualized in <a href="#/fig-rect-pulse-spectrum" class="quarto-xref">Figure&nbsp;16</a>.</p>
+<p>and visualized in <a href="#/fig-rect-pulse-spectrum" class="quarto-xref">Figure&nbsp;17</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1827,7 +2155,7 @@ S(f) = T_\mathrm{b} \cdot \text{sinc}^2(fT_\mathrm{b}) = T_\mathrm{b} \cdot \lef
 <img data-src="fundamentals_files/figure-revealjs/fig-rect-pulse-spectrum-output-1.png" width="568" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rect-pulse-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16: Power spectral density of a rectangular pulse with duration <span class="math inline">\(T_\mathrm{b}\)</span>.
+Figure&nbsp;17: Power spectral density of a rectangular pulse with duration <span class="math inline">\(T_\mathrm{b}\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1853,10 +2181,10 @@ Power spectral density of a rectangular pulse with duration <span class="math in
 p(t) = \frac{\sin(\pi t / T_\mathrm{s})}{\pi t / T_\mathrm{s}} \cdot \frac{\cos(\alpha \pi t / T_\mathrm{s})}{1 - (2 \alpha t / T_\mathrm{s})^2}
 \]</span></p>
 <aside class="notes">
-<p>As can be seen in <a href="#/fig-rect-pulse-spectrum" class="quarto-xref">Figure&nbsp;16</a>, the main lobe of the sinc function has a bandwidth of <span class="math inline">\(2/T_\mathrm{b}\)</span>, but the side lobes are quite pronounced with a slow roll-off. This means that a significant amount of power is present outside the main lobe, which can cause interference with adjacent channels.</p>
+<p>As can be seen in <a href="#/fig-rect-pulse-spectrum" class="quarto-xref">Figure&nbsp;17</a>, the main lobe of the sinc function has a bandwidth of <span class="math inline">\(2/T_\mathrm{b}\)</span>, but the side lobes are quite pronounced with a slow roll-off. This means that a significant amount of power is present outside the main lobe, which can cause interference with adjacent channels.</p>
 <p>To avoid this, we can use pulse shapes that have better spectral properties, such as the raised cosine pulse or the root-raised cosine pulse. The <strong>raised-cosine pulse</strong> (see the <a href="https://en.wikipedia.org/wiki/Raised-cosine_filter">raised-cosine filter</a>, which satisfies the Nyquist ISI criterion) has a roll-off factor <span class="math inline">\(\alpha\)</span> that determines the excess bandwidth beyond the Nyquist bandwidth. The root-raised cosine (RRC) pulse is used in practical systems (with half the pulse filter implemented at the TX, and half at the RX), as it can be implemented with a matched filter at the receiver.</p>
 <p>The raised-cosine pulse <span class="math inline">\(p(t)\)</span> (with a spectrum shaped like a raised cosine) is defined by (<span class="math inline">\(T_\mathrm{s}\)</span> being the <em>symbol</em> duration, which for an <span class="math inline">\(n\)</span>-bit-per-symbol modulation is <span class="math inline">\(T_\mathrm{s} = n \, T_\mathrm{b}\)</span>):</p>
-<p>Setting <span class="math inline">\(\alpha = 0\)</span> results in a sinc pulse in the time domain (with a perfect bandwidth containment in the frequency domain), while <span class="math inline">\(\alpha = 1\)</span> results in a pulse with double the Nyquist bandwidth. The pulse shape for <span class="math inline">\(\alpha = 0\)</span> and <span class="math inline">\(\alpha = 0.22\)</span> (used in 3G) is shown in <a href="#/fig-raised-cosine-pulse" class="quarto-xref">Figure&nbsp;17</a>.</p>
+<p>Setting <span class="math inline">\(\alpha = 0\)</span> results in a sinc pulse in the time domain (with a perfect bandwidth containment in the frequency domain), while <span class="math inline">\(\alpha = 1\)</span> results in a pulse with double the Nyquist bandwidth. The pulse shape for <span class="math inline">\(\alpha = 0\)</span> and <span class="math inline">\(\alpha = 0.22\)</span> (used in 3G) is shown in <a href="#/fig-raised-cosine-pulse" class="quarto-xref">Figure&nbsp;18</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1879,7 +2207,7 @@ p(t) = \frac{\sin(\pi t / T_\mathrm{s})}{\pi t / T_\mathrm{s}} \cdot \frac{\cos(
 <img data-src="fundamentals_files/figure-revealjs/fig-raised-cosine-pulse-output-1.png" width="761" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-raised-cosine-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17: Raised cosine pulse shaping in time and frequency domain for different roll-off factors α.
+Figure&nbsp;18: Raised cosine pulse shaping in time and frequency domain for different roll-off factors α.
 </figcaption>
 </figure>
 </div>
@@ -1894,7 +2222,7 @@ p(t) = \frac{\sqrt{\pi}}{\alpha} e^{-(\pi t / \alpha)^2} \quad \text{with} \quad
 <aside class="notes">
 <p>Another often-used pulse shape is the <strong>Gaussian pulse</strong>, which is used in Gaussian minimum-shift keying (<strong>GMSK</strong>, used in 2G) modulation, or in Gaussian frequency-shift keying (<strong>GFSK</strong>, used in Bluetooth). The Gaussian pulse has a smooth shape and a narrow spectrum. The Gaussian pulse is defined by:</p>
 <p>where <span class="math inline">\(B T_\mathrm{b}\)</span> controls the width of the pulse. The spectrum of the Gaussian pulse is also Gaussian-shaped, which helps to minimize inter-symbol interference (ISI).</p>
-<p>The Gaussian pulse for <span class="math inline">\(B T_\mathrm{b} = 0.5\)</span> (as used in Bluetooth) is shown in <a href="#/fig-gaussian-pulse" class="quarto-xref">Figure&nbsp;18</a>.</p>
+<p>The Gaussian pulse for <span class="math inline">\(B T_\mathrm{b} = 0.5\)</span> (as used in Bluetooth) is shown in <a href="#/fig-gaussian-pulse" class="quarto-xref">Figure&nbsp;19</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1917,7 +2245,7 @@ p(t) = \frac{\sqrt{\pi}}{\alpha} e^{-(\pi t / \alpha)^2} \quad \text{with} \quad
 <img data-src="fundamentals_files/figure-revealjs/fig-gaussian-pulse-output-1.png" width="760" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gaussian-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;18: Gaussian pulse shaping in time and frequency domain for different bandwidth-time products BT.
+Figure&nbsp;19: Gaussian pulse shaping in time and frequency domain for different bandwidth-time products BT.
 </figcaption>
 </figure>
 </div>
@@ -1945,11 +2273,11 @@ Figure&nbsp;18: Gaussian pulse shaping in time and frequency domain for differen
 <h3>Orthogonal Frequency-Division Multiplexing (OFDM)</h3>
 
 <img data-src="fundamentals_files/figure-revealjs/fig-ofdm-transceiver-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ofdm-transceiver"><p class="caption">
-Figure&nbsp;19: OFDM transmission system block diagram showing transmitter (top) and receiver (bottom) processing chains.
+Figure&nbsp;20: OFDM transmission system block diagram showing transmitter (top) and receiver (bottom) processing chains.
 </p><aside class="notes">
 <p>As we have seen in the previous section, if we make the symbol rate high, we need to use short pulses with a wide bandwidth. The problem with a wide bandwidth in wireless communication is <strong>multi-path propagation</strong> <span class="citation" data-cites="Molisch_Wireless_Communications">(<a href="#/references" role="doc-biblioref" onclick="">Molisch 2022</a>)</span>, which causes frequency-selective fading. This means that some frequency parts of the channel are attenuated more than others, which can cause errors in the received signal. Equalizing such a frequency-selective channel can be very complex, especially if the channel changes rapidly (as in mobile communication).</p>
 <p>We now face a dilemma: How can we achieve high data rates (which require high symbol rates and thus wide bandwidth) while avoiding frequency-selective fading? The key idea, implemented in <strong>orthogonal frequency-division multiplexing (OFDM)</strong> <span class="citation" data-cites="Molisch_Wireless_Communications">(<a href="#/references" role="doc-biblioref" onclick="">Molisch 2022</a>)</span>, is to split the wideband channel into multiple narrow sub-channels (subcarriers), each with a low symbol rate. This way, each subcarrier experiences essentially flat fading, which is much easier to equalize.</p>
-<p>The key question is now how to implement this idea <em>efficiently</em>, as we now have to apply modulation to hundreds or thousands of individual subcarriers. The solution is to use the <strong>inverse fast Fourier transform (IFFT)</strong> at the transmitter to generate the time-domain OFDM signal from the frequency-domain symbols, and the <strong>fast Fourier transform (FFT)</strong> at the receiver to recover the frequency-domain symbols from the time-domain OFDM signal. This process is illustrated in <a href="#/fig-ofdm-transceiver" class="quarto-xref">Figure&nbsp;19</a>.</p>
+<p>The key question is now how to implement this idea <em>efficiently</em>, as we now have to apply modulation to hundreds or thousands of individual subcarriers. The solution is to use the <strong>inverse fast Fourier transform (IFFT)</strong> at the transmitter to generate the time-domain OFDM signal from the frequency-domain symbols, and the <strong>fast Fourier transform (FFT)</strong> at the receiver to recover the frequency-domain symbols from the time-domain OFDM signal. This process is illustrated in <a href="#/fig-ofdm-transceiver" class="quarto-xref">Figure&nbsp;20</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
