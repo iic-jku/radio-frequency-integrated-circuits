@@ -17,7 +17,7 @@ limitations under the License.
 ```{python}
 #| label: fig-tank-bandpass
 #| echo: false
-#| fig-cap: "Input impedance of an N-path filter, obtained by frequency-translating the first-order baseband $RC$ impedance to $\\pm f_\\mathrm{LO}$ and adding the series switch resistance. Doubling the path capacitance halves the bandwidth, while the peak impedance stays at $R_\\mathrm{sw} + R_\\mathrm{BB}$."
+#| fig-cap: "Input impedance of an N-path filter, obtained by frequency-translating the first-order baseband $RC$ impedance to $\\pm f_\\mathrm{LO}$ and adding the series switch resistance. The $C_\\mathrm{BB}$ of the annotation is the baseband capacitance ($\\pi^2 C/2$ for four paths with the path capacitance $C$). Doubling the path capacitance halves the bandwidth, while the peak impedance stays at $R_\\mathrm{sw} + R_\\mathrm{BB}$."
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 # ---------- model ----------
 # A passive mixer is "transparent": the impedance connected at baseband appears
 # at the RF port, shifted up to +/- f_LO. With a first-order baseband load
-#   Z_BB(df) = R_BB / (1 + j*2*pi*df*R_BB*C)
+#   Z_BB(df) = R_BB / (1 + j*2*pi*df*R_BB*C_BB)
 # the RF-port impedance around the LO becomes
 #   Z_in(f_LO + df) = R_sw + Z_BB(df)
 # i.e. a *first-order* bandpass centred exactly at f_LO.
@@ -72,7 +72,7 @@ ax.annotate(r'peak $= (R_\mathrm{sw} + R_\mathrm{BB}) / R_\mathrm{sw}$',
 half_bw = f_pole_C0
 ax.annotate('', xy=(f_LO + half_bw, Z_3dB), xytext=(f_LO - half_bw, Z_3dB),
             arrowprops=dict(arrowstyle='<->', color='blue', lw=1.8))
-ax.text(f_LO, Z_3dB - 2.0, r'BW $= 1/(\pi R_\mathrm{BB} C) \propto 1/C$',
+ax.text(f_LO, Z_3dB - 2.0, r'BW $= 1/(\pi R_\mathrm{BB} C_\mathrm{BB}) \propto 1/C$',
         ha='center', va='top', color='blue',
         bbox=dict(boxstyle='round,pad=0.3', facecolor='lightblue', alpha=0.7))
 
