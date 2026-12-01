@@ -59,8 +59,6 @@ limitations under the License.
   #tt-root .tt-spec, #tt-root .tt-sweep { max-width: none; }
   #tt-root .tt-readout { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
 }
-/* The legend below the caption is book-only (speaker notes in the deck) */
-.tt-legend { font-size: 0.9em; }
 .reveal #tt-root { font-size: 17px; }
 .reveal #tt-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #tt-root .tt-grid { row-gap: 0.3em; }
@@ -308,7 +306,6 @@ Interactive two-tone test of the memoryless third-order model of @fig-1db-compre
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.tt-legend}
 The slider sets the input power $P_\mathrm{in}$ of each of two equal tones, $A_1 = A_2 = A$. Each fundamental at the output then has the amplitude $\alpha_1 A + \frac{9}{4} \alpha_3 A^3$ of @eq-linearity-double-a, with $\frac{3}{4}$ from its own compression and $\frac{3}{2}$ from the cross-modulation by the other tone, and each IM3 product has the amplitude $\frac{3}{4} |\alpha_3| A^3$ of @eq-linearity-double-c. Powers are those of a sinusoid of this amplitude in $50\,\Omega$, as in @fig-im3-power-sweep. The truncated model is only meaningful up to its turnover point, which for two equal tones lies at $A^2 = \alpha_1 / (6.75 |\alpha_3|)$, or $-9.9\,\text{dBm}$ per tone, just $0.1\,\text{dB}$ above the single-tone $P_\mathrm{1dB}$. The curves end there and the slider stops at $-10\,\text{dBm}$. Beyond it, the higher-order terms of @eq-nonlinear-model would be needed.
 
 Panel (a) shows the four output tones near $\omega_1$ and $\omega_2$, the fundamentals (blue) and the IM3 products at $2\omega_1 - \omega_2$ and $2\omega_2 - \omega_1$ (orange), with their levels and the distance $\Delta P$ between a fundamental and the IM3 product next to it. The frequency axis is not to scale. The IM3 products at $2\omega_1 + \omega_2$ and $2\omega_2 + \omega_1$ and the third harmonics lie far outside this window.
@@ -316,7 +313,6 @@ Panel (a) shows the four output tones near $\omega_1$ and $\omega_2$, the fundam
 Panel (b) repeats @fig-im3-power-sweep in other colors: the fundamental (blue) and one IM3 product (orange) against the input power per tone, their extrapolations with slopes of 1 and 3 dB/dB (dashed), which meet at IIP3 and OIP3 (black dot), and the single-tone $P_\mathrm{1dB}$ of @fig-1db-compression-point, $9.6\,\text{dB}$ below the IIP3 as in @eq-iip3-approx. With two tones, the compression term of the fundamental is three times as large, $\frac{9}{4}$ instead of $\frac{3}{4}$, so it loses $1\,\text{dB}$ already at $-14.8\,\text{dBm}$ per tone and is $3.4\,\text{dB}$ down at the single-tone $P_\mathrm{1dB}$. The dashed vertical line and the two dots mark the operating point. A line of slope 1 through the measured fundamental (dotted) meets the line of slope 3 through the measured IM3 product at $P_\mathrm{in} + \Delta P/2$ (circle). Since the IM3 product of this model rises with $A^3$, its slope is 3 at every input power, and the line of slope 3 through the measured point is its extrapolation itself. In the side-by-side layout, both panels share the level axis.
 
 The readout takes $\Delta P$ at the output, as a spectrum analyzer shows it, and the gain $G$ as the output power of the fundamental minus $P_\mathrm{in}$. $P_\mathrm{IM3}$ is referred to the input with the small-signal gain of $20\,\text{dB}$ as in the text, so in this model @eq-iip3 returns the true IIP3 of @eq-iip3-amplitude, $-0.36\,\text{dBm}$ (the $-0.4\,\text{dBm}$ of the text), at every input power. The lab estimate $P_\mathrm{in} + \Delta P/2$ lies below it by half the gain compression, $(20\,\text{dB} - G)/2$. The local slopes are the derivatives of the output powers in dB/dB.
-:::
 :::
 :::
 
