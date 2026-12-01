@@ -1,0 +1,325 @@
+::: {.content-hidden}
+Copyright (C) 2025-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-two-tone-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-two-tone-explorer { padding: 0; background: none; }
+#tt-root { text-align: left; container-type: inline-size; }
+#tt-root .tt-grid { display: grid; gap: 0.6em 1em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "spec" "sweep" "readout"; }
+#tt-root .tt-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#tt-root .tt-controls label { margin: 0; }
+#tt-root .tt-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+/* stacked panels centered in the column, like the book's other figures */
+#tt-root .tt-spec { grid-area: spec; overflow-x: auto; width: 100%; max-width: 500px; margin-inline: auto; }
+#tt-root .tt-spec svg { min-width: 320px; }
+#tt-root .tt-sweep { grid-area: sweep; overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
+#tt-root .tt-sweep svg { min-width: 500px; }
+#tt-root .tt-readout { grid-area: readout; display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; }
+#tt-root .tt-readout > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+#tt-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#tt-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#tt-root i + sub, #tt-root .tt-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#tt-root .tt-tm { font-weight: normal; font-size: 1.1em; }
+/* the italic correction MathJax adds after a P that upright text follows */
+#tt-root i.tt-ic { padding-right: 0.14em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#tt-root .tt-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #tt-root .tt-controls { grid-template-columns: 1fr 5.5em; }
+  #tt-root .tt-controls label { grid-column: 1 / -1; }
+}
+/* Wide container (the slide): spectrum and sweep side by side at the same scale, so that their levels line up */
+@container (min-width: 960px) {
+  #tt-root .tt-grid { grid-template-columns: minmax(0, 500fr) minmax(0, 640fr); grid-template-areas: "controls controls" "spec sweep" "readout readout"; }
+  #tt-root .tt-spec, #tt-root .tt-sweep { max-width: none; }
+  #tt-root .tt-readout { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+}
+.reveal #tt-root { font-size: 17px; }
+.reveal #tt-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #tt-root .tt-grid { row-gap: 0.3em; }
+</style>
+```
+
+::: {#fig-two-tone-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="tt-root">
+<div class="tt-grid">
+<div class="tt-controls">
+<label for="tt-pin">Input power per tone <i>P</i><sub>in</sub> (dBm)</label>
+<input type="range" class="form-range" id="tt-pin" min="-40" max="-10" step="0.1" value="-20">
+<input type="number" class="form-control form-control-sm" id="tt-pin-n" min="-40" max="-10" step="0.1" value="-20" aria-label="Input power per tone in dBm">
+</div>
+<div class="tt-spec"></div>
+<div class="tt-sweep"></div>
+<div class="tt-readout"></div>
+</div>
+<p class="tt-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive two-tone test of the memoryless third-order model of @fig-1db-compression-point and @fig-im3-power-sweep ($\alpha_1 = 10$, $\alpha_3 = -145\,\mathrm{V^{-2}}$, $50\,\Omega$): (a) output spectrum at the selected input power per tone, (b) power sweep with the operating point, and the lab estimate $P_\mathrm{in} + \Delta P/2$ against the true IIP3 of @eq-iip3-amplitude.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Memoryless model y = a1 x + a3 x^3 of fig-1db-compression-point and fig-im3-power-sweep, powers in a 50 ohm system
+  const A1 = 10, A3 = -145, R0 = 50;
+  const dBm = a => 10 * Math.log10(a * a / (2 * R0) / 1e-3);
+  const amp = p => Math.sqrt(2 * R0 * 1e-3 * Math.pow(10, p / 10));
+  const G0 = 20 * Math.log10(A1);
+  const IIP3 = dBm(Math.sqrt(4 / 3 * A1 / Math.abs(A3)));                                 // eq-iip3-amplitude, -0.36 dBm
+  const OIP3 = IIP3 + G0;
+  const P1DB = dBm(Math.sqrt((1 - Math.pow(10, -1 / 20)) / (0.75 * Math.abs(A3) / A1)));  // eq-p1db-amplitude, one tone
+  // With two equal tones the fundamental a1 A + 9/4 a3 A^3 turns over where a1 + 27/4 a3 A^2 = 0, at -9.9 dBm per tone
+  const PMAX = dBm(Math.sqrt(A1 / (6.75 * Math.abs(A3))));
+  const PLO = -40, PHI = -10, PX1 = 5;                                                     // slider range, right end of the sweep axis
+  const fund = p => { const a = amp(p); return dBm(A1 * a + 2.25 * A3 * a ** 3); };        // eq-linearity-double-a with A1 = A2
+  const im3 = p => dBm(0.75 * Math.abs(A3) * amp(p) ** 3);                                 // eq-linearity-double-c
+  // Local slope of the fundamental in dB/dB, A y'(A) / y(A). The IM3 product rises with A^3, so its slope is 3 everywhere.
+  const slopeF = p => { const a2 = amp(p) ** 2; return (A1 + 6.75 * A3 * a2) / (A1 + 2.25 * A3 * a2); };
+  const root = document.getElementById("tt-root");
+
+  // One rounding for every printed value
+  const r2 = x => Math.round(x * 100) / 100;
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", "−");
+  const U = "\u202f";                                                                      // narrow no-break space before a unit
+  const q = (x, d, u) => num(x, d) + U + u;
+  function calc(p) {
+    const pf = r2(fund(p)), p3 = r2(im3(p)), dp = r2(pf - p3), g = r2(pf - p), tru = r2(IIP3);
+    // The estimate from the unrounded powers, rounded once. The verdict compares the two printed values.
+    const est = r2(p + (fund(p) - im3(p)) / 2);
+    // P_IM3 of eq-iip3: the IM3 output referred to the input with the small-signal gain, which gives the true IIP3 in this model
+    return {p, pf, p3, dp, g, pin3: r2(p3 - G0), est, tru, err: r2(est - tru), sf: r2(slopeF(p))};
+  }
+
+  // SVG helpers. Both panels share the height and the level axis, from -110 to 40 dBm.
+  const H = 340, Y0 = 36, Y1 = 286, PTOP = 40, PBOT = -110, FS = 14, FT = 13;
+  const yv = v => Y0 + (PTOP - v) / (PTOP - PBOT) * (Y1 - Y0);
+  const BLUE = "#3c5f92", ORANGE = "#b35900", DARK = "#595959", GRID = "#e6e6e6";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(v => f1(v[0]) + "," + f1(v[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const dot = (x, y, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="${col}" stroke="white" stroke-width="1.5"/>`;
+  // A line with arrowheads at both ends
+  function arrow2(xa, ya, xb, yb, col) {
+    const L = Math.hypot(xb - xa, yb - ya), ux = (xb - xa) / L, uy = (yb - ya) / L;
+    const head = (x, y, d) => {
+      const bx = x - d * 7 * ux, by = y - d * 7 * uy;
+      return `<polygon points="${f1(x)},${f1(y)} ${f1(bx - 3.5 * uy)},${f1(by + 3.5 * ux)} ${f1(bx + 3.5 * uy)},${f1(by - 3.5 * ux)}" fill="${col}"/>`;
+    };
+    return line(xa + 6 * ux, ya + 6 * uy, xb - 6 * ux, yb - 6 * uy, col, 1.5) + head(xb, yb, 1) + head(xa, ya, -1);
+  }
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, Delta), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="4" font-size="85%">${sub}</tspan><tspan dy="-4">\u200b</tspan>`;
+  const levelAxis = (X0, X1) => {
+    let s = "";
+    for (let v = -100; v <= 40; v += 20) s += line(X0, yv(v), X1, yv(v), GRID) + text(X0 - 7, yv(v) + 4.5, num(v, 0), "end", "black", FT);
+    return s + `<text transform="translate(18 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">output power (dBm)</text>`;
+  };
+  const svg = (w, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${H}" fill="white"/>${body}</svg>`;
+  const DESC_SPEC = "Output spectrum with four lines on a frequency axis that is not to scale: the IM3 product at 2 omega1 minus omega2, " +
+    "the fundamentals at omega1 and omega2, and the IM3 product at 2 omega2 minus omega1, each labeled with its level in dBm, " +
+    "and an arrow for the distance Delta P between the fundamental at omega2 and the IM3 product next to it.";
+  const DESC_SWEEP = "Output power per tone of the fundamental and of one IM3 product against the input power per tone, " +
+    "their extrapolations with slopes 1 and 3 meeting at the IIP3 and OIP3, the single-tone 1-dB compression point 9.6 dB below the IIP3, " +
+    "the operating point on both curves, and a line of slope 1 through the measured fundamental that meets the IM3 line at the lab estimate.";
+
+  function drawSpec(c) {
+    const W = 500, X0 = 66, X1 = 490;
+    const xs = [0.1, 0.3, 0.5, 0.7].map(f => X0 + f * (X1 - X0)), XA = X0 + 0.81 * (X1 - X0);
+    const lv = [c.p3, c.pf, c.pf, c.p3], col = [ORANGE, BLUE, BLUE, ORANGE];
+    const im = (a, b) => mr("2") + sym("ω", a) + mr("\u2009−\u2009") + sym("ω", b);
+    const names = [im("1", "2"), sym("ω", "1"), sym("ω", "2"), im("2", "1")];
+    let s = text(4, 18, "(a) output spectrum", "start", "black", FS) + levelAxis(X0, X1);
+    xs.forEach((x, i) => {
+      s += line(x, Y1, x, yv(lv[i]), col[i], 3) + `<circle cx="${f1(x)}" cy="${f1(yv(lv[i]))}" r="3.5" fill="${col[i]}"/>`;
+      s += text(x, yv(lv[i]) - 9, q(lv[i], 2, "dBm"), "middle", col[i], FS, true) + text(x, Y1 + 20, names[i], "middle", "black", FS);
+    });
+    s += text((X0 + X1) / 2, Y1 + 46, "frequency", "middle", "black", FS);
+    // Delta P between the fundamental at w2 and the IM3 product at 2 w2 - w1, dashed guides from the tops of both lines
+    const yf = yv(c.pf), y3 = yv(c.p3), ym = (yf + y3) / 2;
+    s += line(xs[2] + 6, yf, XA + 6, yf, DARK, 1, "4 3") + line(xs[3] + 6, y3, XA + 6, y3, DARK, 1, "4 3") + arrow2(XA, y3, XA, yf, DARK);
+    s += text(XA + 9, ym - 3, mr("Δ") + mi("P") + " =", "start", DARK, FS, true) + text(XA + 9, ym + 15, q(c.dp, 2, "dB"), "start", DARK, FS, true);
+    s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    return svg(W, `Output spectrum at ${num(c.p, 1)} dBm per tone: fundamentals at ${num(c.pf, 2)} dBm, IM3 products at ${num(c.p3, 2)} dBm, ` +
+      `Delta P ${num(c.dp, 2)} dB`, DESC_SPEC, s);
+  }
+
+  // Label placer: candidates [preference, x, baseline, anchor, width] in viewBox units. The first, by preference, whose box stays
+  // inside the frame and clear of the obstacle points and the boxes placed so far wins. Boxes allow for the TeX glyphs.
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 13, x0 + w + 2, b + 5]; };
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, pts, boxes, fr) {
+    cands.sort((u, v) => u[0] - v[0]);
+    const ok = cands.find(([, x, b, a, w]) => {
+      const bx = boxOf(x, b, a, w);
+      return bx[0] >= fr[0] && bx[2] <= fr[2] && bx[1] >= fr[1] && bx[3] <= fr[3] &&
+        !pts.some(p => p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3]) && !boxes.some(o => hit(bx, o));
+    }) || cands[0];
+    boxes.push(boxOf(ok[1], ok[2], ok[3], ok[4]));
+    return ok;
+  }
+  // Points along a polyline, at most 3 units apart
+  const track = (ps, out) => {
+    for (let i = 1; i < ps.length; i++) {
+      const [a, b] = [ps[i - 1], ps[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 0; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return ps;
+  };
+
+  function drawSweep(c) {
+    const W = 640, X0 = 72, X1 = 628, kx = (X1 - X0) / (PX1 - PLO), xw = p => X0 + (p - PLO) * kx;
+    const pts = [], boxes = [];
+    let s = text(4, 18, "(b) power sweep per tone", "start", "black", FS) + levelAxis(X0, X1);
+    for (let p = PLO; p <= 0; p += 10) s += line(xw(p), Y0, xw(p), Y1, GRID) + line(xw(p), Y1, xw(p), Y1 + 4, "black") + text(xw(p), Y1 + 19, num(p, 0), "middle", "black", FT);
+    s += text((X0 + X1) / 2, Y1 + 46, `input power per tone ${sym("P", "in")} (dBm)`, "middle", "black", FS);
+    // Extrapolations with slopes 1 and 3, the slope-3 line up to the right end of the axis or the top, whichever comes first
+    const pEnd = Math.min(IIP3 + (PTOP - OIP3) / 3, PX1);
+    s += poly(track([[xw(PLO), yv(PLO + G0)], [xw(PX1), yv(PX1 + G0)]], pts), BLUE, 1.5, "7 4");
+    s += poly(track([[xw(PLO), yv(OIP3 + 3 * (PLO - IIP3))], [xw(pEnd), yv(OIP3 + 3 * (pEnd - IIP3))]], pts), ORANGE, 1.5, "7 4");
+    // IIP3 and OIP3, and the single-tone P1dB 9.6 dB below the IIP3 (eq-iip3-approx)
+    const xi = xw(IIP3), yo = yv(OIP3), x1 = xw(P1DB), yB = Y1 - 32;
+    s += poly(track([[X0, yo], [xi, yo], [xi, Y1]], pts), DARK, 1.2, "2 3") + line(x1, Y1, x1, yB - 14, DARK, 1.2, "2 3") + arrow2(x1, yB, xi, yB, DARK);
+    track([[x1, Y1], [x1, yB - 14]], pts);
+    s += text(X0 + 6, yo - 6, "OIP3", "start", DARK, FS, true) + text(xi + 5, Y1 - 8, "IIP3", "start", DARK, FS, true) +
+         text(x1 + 5, Y1 - 8, `${sym("P", "1dB")}, one tone`, "start", DARK, FS, true) + text((x1 + xi) / 2, yB - 6, q(IIP3 - P1DB, 1, "dB"), "middle", DARK, FS, true);
+    boxes.push(boxOf(X0 + 6, yo - 6, "start", 38), boxOf(xi + 5, Y1 - 8, "start", 30), boxOf(x1 + 5, Y1 - 8, "start", 100), boxOf((x1 + xi) / 2, yB - 6, "middle", 46));
+    // The curves end where the truncated model turns over, as in fig-im3-power-sweep
+    const ps = [];
+    for (let p = PLO; p < PMAX; p += 0.25) ps.push(p);
+    ps.push(PMAX);
+    s += poly(track(ps.map(p => [xw(p), yv(fund(p))]), pts), BLUE, 2.4) + poly(track(ps.map(p => [xw(p), yv(im3(p))]), pts), ORANGE, 2.4);
+    // Operating point, and the lab estimate: lines of slope 1 and 3 through the measured points meet at p + dp/2
+    const xo = xw(c.p), yf = yv(c.pf), y3 = yv(c.p3), xe = xw(c.est), ye = yv(c.pf + c.est - c.p);
+    s += poly(track([[xo, Y1], [xo, yf]], pts), DARK, 1.2, "4 3") + poly(track([[xo, yf], [xe, ye]], pts), DARK, 1.6, "1.5 3");
+    s += dot(xi, yo, "black") + `<circle cx="${f1(xe)}" cy="${f1(ye)}" r="7" fill="none" stroke="${DARK}" stroke-width="1.8"/>` + dot(xo, yf, BLUE) + dot(xo, y3, ORANGE);
+    for (const [x, y, r] of [[xi, yo, 5.5], [xe, ye, 8], [xo, yf, 5.5], [xo, y3, 5.5]]) boxes.push([x - r, y - r, x + r, y + r]);
+    // Label of the estimate above left of its circle, above the OIP3 line, where both extrapolations lie below it
+    const estL = sym("P", "in") + mr("\u2009+\u2009Δ") + mi("P") + mr("/2");
+    s += text(xe - 10, yo - 9, estL, "end", DARK, FS, true);
+    boxes.push(boxOf(xe - 10, yo - 9, "end", 84));
+    // Curve labels: the fundamental above or below its curve, the IM3 product below right or above left of its curve
+    const fr = [X0 + 2, Y0 + 2, X1 - 2, Y1 - 2], wF = 80, wI = 30, cf = [], ci = [];
+    for (let p = -38; p <= -22; p += 0.5) {
+      cf.push([Math.abs(p + 36), xw(p), yv(fund(Math.min(p + wF / kx, PMAX))) - 10, "start", wF], [30 + Math.abs(p + 36), xw(p), yv(fund(p)) + 22, "start", wF]);
+    }
+    for (let p = -34; p <= -14; p += 0.5) {
+      ci.push([Math.abs(p + 28), xw(p), yv(im3(p)) + 22, "start", wI], [30 + Math.abs(p + 28), xw(p + wI / kx), yv(im3(p + wI / kx)) - 10, "end", wI]);
+    }
+    const lf = place(cf, pts, boxes, fr), li = place(ci, pts, boxes, fr);
+    s += text(lf[1], lf[2], "fundamental", lf[3], BLUE, FS, true) + text(li[1], li[2], "IM3", li[3], ORANGE, FS, true);
+    s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    return svg(W, `Power sweep per tone with the operating point at ${num(c.p, 1)} dBm: lines of slope 1 and 3 through the measured points meet at ` +
+      `${num(c.est, 2)} dBm, the true IIP3 is ${num(c.tru, 2)} dBm`, DESC_SWEEP, s);
+  }
+
+  function readout(c) {
+    const pin = `<i>P</i><sub>in</sub>`, dP = `<span class="tt-tm">Δ</span><i class="tt-ic">P</i>`;
+    // The estimate lies below the true IIP3 by 10 log(1 - 9/4 |a3/a1| A^2) and prints as -0.37 dBm or lower, so err < 0 throughout
+    const rows = [
+      ["Output per tone", `fundamental ${q(c.pf, 2, "dBm")}, IM3 ${q(c.p3, 2, "dBm")}`],
+      [`${dP} at the output`, q(c.dp, 2, "dB")],
+      [`Gain <i>G</i> of a tone`, `${q(c.g, 2, "dB")}, small signal ${q(G0, 2, "dB")}`],
+      [`IM3 at the input, <i>P</i><sub>IM3</sub>`, `${q(c.pin3, 2, "dBm")}, with the small-signal gain`],
+      [`IIP3 = ${pin} + ${dP}<span class="tt-tm">/2</span>`, `${q(c.est, 2, "dBm")}, true ${q(c.tru, 2, "dBm")}, ${q(-c.err, 2, "dB")} low`],
+      ["Local slopes", `fundamental ${num(c.sf, 2)}, IM3 ${num(3, 2)} (dB/dB)`]
+    ];
+    return rows.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
+  }
+
+  // The range input holds the value, the number input mirrors it, both on the 0.1 dB grid
+  const range = root.querySelector("#tt-pin"), box = root.querySelector("#tt-pin-n");
+  const snap = v => Math.round(Math.min(Math.max(v, PLO), PHI) * 10) / 10;
+  let pin = snap(parseFloat(range.value));
+  function update(ev) {
+    const src = ev && ev.target;
+    if (src === range) pin = snap(parseFloat(range.value));
+    else if (src === box) {
+      if (!Number.isFinite(parseFloat(box.value))) return;
+      pin = snap(parseFloat(box.value));
+    }
+    if (src !== range) range.value = pin;
+    if (src !== box) box.value = num(pin, 1).replace("−", "-");
+    range.setAttribute("aria-valuetext", `${num(pin, 1)} dBm per tone`);
+    const c = calc(pin);
+    root.querySelector(".tt-spec").innerHTML = drawSpec(c);
+    root.querySelector(".tt-sweep").innerHTML = drawSweep(c);
+    root.querySelector(".tt-readout").innerHTML = readout(c);
+    root.querySelector(".tt-live").textContent = `${num(pin, 1)} dBm per tone: fundamental ${num(c.pf, 2)} dBm, IM3 ${num(c.p3, 2)} dBm, ` +
+      `Delta P ${num(c.dp, 2)} dB, IIP3 estimate ${num(c.est, 2)} dBm against ${num(c.tru, 2)} dBm, slope of the fundamental ${num(c.sf, 2)}.`;
+  }
+  range.addEventListener("input", update);
+  box.addEventListener("input", update);
+  box.addEventListener("change", () => { box.value = num(pin, 1).replace("−", "-"); });
+  // The inputs handle their keys themselves, but in the reveal.js deck the keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.target.tagName === "INPUT" &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"].includes(ev.key)) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+The slider sets the input power $P_\mathrm{in}$ of each of two equal tones, $A_1 = A_2 = A$. Each fundamental at the output then has the amplitude $\alpha_1 A + \frac{9}{4} \alpha_3 A^3$ of @eq-linearity-double-a, with $\frac{3}{4}$ from its own compression and $\frac{3}{2}$ from the cross-modulation by the other tone, and each IM3 product has the amplitude $\frac{3}{4} |\alpha_3| A^3$ of @eq-linearity-double-c. Powers are those of a sinusoid of this amplitude in $50\,\Omega$, as in @fig-im3-power-sweep. The truncated model is only meaningful up to its turnover point, which for two equal tones lies at $A^2 = \alpha_1 / (6.75 |\alpha_3|)$, or $-9.9\,\text{dBm}$ per tone, just $0.1\,\text{dB}$ above the single-tone $P_\mathrm{1dB}$. The curves end there and the slider stops at $-10\,\text{dBm}$. Beyond it, the higher-order terms of @eq-nonlinear-model would be needed.
+
+Panel (a) shows the four output tones near $\omega_1$ and $\omega_2$, the fundamentals (blue) and the IM3 products at $2\omega_1 - \omega_2$ and $2\omega_2 - \omega_1$ (orange), with their levels and the distance $\Delta P$ between a fundamental and the IM3 product next to it. The frequency axis is not to scale. The IM3 products at $2\omega_1 + \omega_2$ and $2\omega_2 + \omega_1$ and the third harmonics lie far outside this window.
+
+Panel (b) repeats @fig-im3-power-sweep in other colors: the fundamental (blue) and one IM3 product (orange) against the input power per tone, their extrapolations with slopes of 1 and 3 dB/dB (dashed), which meet at IIP3 and OIP3 (black dot), and the single-tone $P_\mathrm{1dB}$ of @fig-1db-compression-point, $9.6\,\text{dB}$ below the IIP3 as in @eq-iip3-approx. With two tones, the compression term of the fundamental is three times as large, $\frac{9}{4}$ instead of $\frac{3}{4}$, so it loses $1\,\text{dB}$ already at $-14.8\,\text{dBm}$ per tone and is $3.4\,\text{dB}$ down at the single-tone $P_\mathrm{1dB}$. The dashed vertical line and the two dots mark the operating point. A line of slope 1 through the measured fundamental (dotted) meets the line of slope 3 through the measured IM3 product at $P_\mathrm{in} + \Delta P/2$ (circle). Since the IM3 product of this model rises with $A^3$, its slope is 3 at every input power, and the line of slope 3 through the measured point is its extrapolation itself. In the side-by-side layout, both panels share the level axis.
+
+The readout takes $\Delta P$ at the output, as a spectrum analyzer shows it, and the gain $G$ as the output power of the fundamental minus $P_\mathrm{in}$. $P_\mathrm{IM3}$ is referred to the input with the small-signal gain of $20\,\text{dB}$ as in the text, so in this model @eq-iip3 returns the true IIP3 of @eq-iip3-amplitude, $-0.36\,\text{dBm}$ (the $-0.4\,\text{dBm}$ of the text), at every input power. The lab estimate $P_\mathrm{in} + \Delta P/2$ lies below it by half the gain compression, $(20\,\text{dB} - G)/2$. The local slopes are the derivatives of the output powers in dB/dB.
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-two-tone-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-two-tone-explorer>.
+
+Interactive two-tone test of the model of @fig-im3-power-sweep, with a slider for the input power per tone, the output spectrum with the distance $\Delta P$ between a fundamental and an IM3 product, the power sweep with the operating point, and the lab estimate $P_\mathrm{in} + \Delta P/2$ against the true IIP3 of @eq-iip3-amplitude.
+:::
+:::
