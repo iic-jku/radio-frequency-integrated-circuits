@@ -59,8 +59,6 @@ body.quarto-dark #pll-root .pll-buttons .btn:not(.active) { color: #adb5bd; bord
   #pll-root .pll-controls { grid-template-columns: minmax(6em, 1fr) 5.5em; }
   #pll-root .pll-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
 }
-/* the legend below the caption is book only (speaker notes in the deck) */
-.pll-legend { font-size: 0.9em; }
 .reveal #pll-root { font-size: 17px; }
 .reveal #pll-root i { font-style: italic; }
 .reveal #pll-root .pll-diagram svg { min-width: 0; }
@@ -477,13 +475,11 @@ Interactive lock acquisition of the charge-pump PLL of @fig-pll-pfd-cp after a c
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.pll-legend}
 At $t = 0$, the channel changes from $N = 60$ to $N = 60 + \Delta f_\mathrm{out}/f_\mathrm{ref}$ after the loop was locked. The figure simulates the loop of @fig-pll-pfd-cp without $C_3$ edge by edge: between two edges, the charge-pump current is constant, so the voltage on $C_\mathrm{int}$ ramps as in @eq-cp-voltage-change, $R_\mathrm{int}$ adds $R_\mathrm{int} I_\mathrm{CP}$ to the control voltage while a current flows, and the divided phase of the linearly tuned VCO is a quadratic function of time, from which the next edge follows exactly. The PFD resets without delay, $f_\mathrm{ref}$ and $f_\mathrm{fb}$ have a duty cycle of 50 %, and the charge pump and the VCO have no voltage or frequency limits. The sliders set $f_\mathrm{n} = \omega_\mathrm{n}/(2\pi)$ and $\zeta$ for the new $N$, and @eq-cp-pll-natural-frequency and @eq-cp-pll-damping-factor give $C_\mathrm{int}$ and $R_\mathrm{int}$ for the illustrative values $I_\mathrm{CP} = 50\,\mu\text{A}$ and $K_\mathrm{VCO} = 200\,\text{MHz/V}$, which drop out of the transient.
 
 With the XOR, the charge pump sources $I_\mathrm{CP}$ while the XOR output is high and sinks it while the output is low. The average current $I_\mathrm{CP} (2 \Delta\varphi/\pi - 1)$ for $0 \le \Delta\varphi \le \pi$ rises with $2 I_\mathrm{CP}/\pi$ instead of the $I_\mathrm{CP}/(2\pi)$ of the PFD in @eq-cp-transfer-function. The figure puts this gain into both equations, which makes $C_\mathrm{int}$ four times larger and $R_\mathrm{int}$ four times smaller, so both loops share $f_\mathrm{n}$, $\zeta$, and the linear model. The average current is zero at $\Delta\varphi = 90^\circ$, where the XOR loop locks. Unless $f_\mathrm{n}$ is low, a small step locks without a slip. For a larger step, the phase error runs past $270^\circ$, where the average current turns negative, and the loop slips a cycle, seen as one wobble of $f_\mathrm{fb}$. With the integrator of the charge pump, this XOR loop is Type-II and eventually pulls in after any step, unlike the Type-I loop with the first-order low-pass of @sec-pll-basic-architecture, whose lock range is limited. A large step still takes much longer than in the linear model, often longer than the plotted time. With the PFD, a reference edge that arrives while UP is still high (or a feedback edge while DOWN is high) is lost, and the loop slips a cycle as well, but DOWN does not turn on, and the voltage on $C_\mathrm{int}$ keeps rising. Over the slider ranges, the smallest step that makes the PFD loop slip is at least twice the one that makes the XOR loop slip.
 
 Panel (a) shows three reference periods around the cursor, triggered on the rising edges of $f_\mathrm{ref}$ (dotted lines), with the UP and DOWN signals that switch the charge pump, which for the XOR are its output and the inverse. Panel (b) shows $f_\mathrm{fb}$ averaged over each of its periods (black), $f_\mathrm{ref}$ (gray), and the response of @eq-cp-pll-transfer-function to the same step (dashed), with red ticks at the cycle slips (merged where they crowd, the readout gives the count) and triangles at the times after which $f_\mathrm{fb}$ (black) and the linear model (gray) stay within 1 % of the step. Play runs the cursor through the plotted time in 10 s, by itself when the figure first comes into view. The time axis ends at about 1.25 times the later settling time, rounded up, or at about $40/f_\mathrm{n}$. The linear model assumes $f_\mathrm{n} \ll f_\mathrm{ref}$. At the top of the $f_\mathrm{n}$ range, the 3 dB bandwidth of the loop lies between $f_\mathrm{ref}/12$ ($\zeta = 0.3$) and $f_\mathrm{ref}/6$ ($\zeta = 1.5$), around and past the $f_\mathrm{ref}/10$ of @sec-pll-basic-architecture, and the simulation departs visibly from the dashed curve.
-:::
 :::
 :::
 
