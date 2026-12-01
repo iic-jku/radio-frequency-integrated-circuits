@@ -248,17 +248,23 @@ $$ {#eq-iip3-amplitude}
 
 As both lines have different slopes, this intersection point is usually far outside the actual operating range of the circuit block under test! @fig-im3-power-sweep uses the same $\alpha_1$ and $\alpha_3$ as @fig-1db-compression-point, so both figures describe the *same* device: the resulting IIP3 of $-0.4$ dBm indeed sits 9.6 dB above the $P_\mathrm{1dB}$ of $-10$ dBm, which is precisely the rule of thumb stated in @eq-iip3-approx below.
 
-When calculating the IIP3 (input-referred IP3), we can use the following formula, assuming equal input power per tone. It is important to always check the slope of the IM3 products to ensure that we are indeed in the third-order region! If the input power per tone is $P_\mathrm{in}$ (in dBm) and the input-referred power of one IM3 tone is $P_\mathrm{IM3}$ (in dBm), then the input-referred IP3 is given by
+When calculating the IIP3 (input-referred IP3), we can use the following formula, assuming equal input power per tone. It is important to always check both slopes to ensure that we are indeed in the third-order region: the fundamental must still rise with 1 dB/dB and the IM3 products with 3 dB/dB! If the input power per tone is $P_\mathrm{in}$ (in dBm) and the output power of one IM3 tone, referred to the input with the small-signal gain, is $P_\mathrm{IM3}$ (in dBm), then the input-referred IP3 is given by
 
 $$
 \text{IIP3} = P_\mathrm{in} + \frac{P_\mathrm{in} - P_\mathrm{IM3}}{2}
 $$ {#eq-iip3}
+
+In the lab, the distance $\Delta P$ between a fundamental and an IM3 product is read off the output spectrum, and the IIP3 is estimated as $P_\mathrm{in} + \Delta P/2$. This equals @eq-iip3 only while the measured gain is still the small-signal gain. Once the fundamental compresses, the estimate falls below @eq-iip3 by half the gain compression. For the device of @fig-im3-power-sweep this is $1.7\,\text{dB}$ at $-10\,\text{dBm}$ per tone, where the two tones together compress the fundamental by $3.4\,\text{dB}$, as @fig-two-tone-explorer shows.
 
 Further, for mildly nonlinear systems (i.e., $\alpha_3$ is dominant), the IIP3 can be approximated from the 1-dB compression point as [@Razavi_RFIC]
 
 $$
 \text{IIP3}|_\mathrm{dBm} \approx P_\mathrm{1dB}|_\mathrm{dBm} + 9.6\,\text{dB}.
 $$ {#eq-iip3-approx}
+
+In @fig-two-tone-explorer we run this two-tone test on the device of @fig-im3-power-sweep and follow the output spectrum, the operating point on both curves, and the lab estimate against the true IIP3 as the input power per tone rises.
+
+{{< include /content/fundamentals/_fig_two_tone_explorer.qmd >}}
 
 ::: {.callout-note}
 ## Further Information: The AST Linearity Test
@@ -510,6 +516,10 @@ where $F_i$ and $G_i$ are the noise factor and power gain of the $i$-th block, r
 :::
 
 Here we also see a trade-off between noise and linearity, as shown by @eq-iip3-cascade and @eq-friis. For low noise, we should try to maximize $G_1$, however, this will affect linearity (IIP3) in a negative way. As in many other situations in RF design, we have to find a good compromise between conflicting requirements.
+
+In @fig-cascade-explorer we can set the front-end loss, the LNA, and the RFIC of the receive chain of @nte-fp6-nf and see which stage dominates the noise figure and which the IIP3. The plot over the LNA gain shows the trade-off: more gain lowers the noise figure of the chain, but also its IIP3.
+
+{{< include /content/fundamentals/_fig_cascade_explorer.qmd >}}
 
 ### Sensitivity {#sec-sensitivity}
 
