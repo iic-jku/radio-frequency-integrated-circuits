@@ -250,6 +250,10 @@ Looking at @eq-cp-pll-natural-frequency and @eq-cp-pll-damping-factor, we can se
 
 With @eq-cp-pll-damping-factor, we can now appreciate the need for the resistor $R_\mathrm{int}$ in series with the capacitor $C_\mathrm{int}$ in the loop filter. Without this resistor, the damping factor $\zeta$ would be zero, leading to an undamped system with oscillatory behavior and poor transient response. The resistor introduces a zero in the loop filter transfer function, providing the necessary damping to stabilize the PLL and improve its dynamic response.
 
+In @fig-pll-lock-explorer, we can change the channel of this PLL, follow the lock acquisition edge by edge, and compare it with the linear model of @eq-cp-pll-transfer-function, for different $\omega_\mathrm{n}$ and $\zeta$ and with either the PFD or the XOR phase detector of @sec-pll-basic-architecture driving the charge pump.
+
+{{< include /content/pll/_fig_pll_lock_explorer.qmd >}}
+
 Looking at @fig-pll-pfd-cp and @eq-cp-transfer-function, we can also see that the PFD-CP introduces another integrator in the loop. This integrator, together with the integrator from the VCO, makes the PLL a **Type-II PLL**. A Type-II PLL achieves zero steady-state phase error not only for a step in the reference phase (which a Type-I PLL manages as well), but also for a *step in the reference frequency*, i.e., a ramp in the reference phase. This is the practically important case, as it means the loop settles to exactly $\Delta \varphi = 0$ after a channel change, without the static phase offset that a Type-I PLL would exhibit. Only for a frequency *ramp* (a parabolic phase input) does a Type-II PLL retain a finite static phase error.
 
 In conclusion:
