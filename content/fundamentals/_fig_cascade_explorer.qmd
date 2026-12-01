@@ -66,8 +66,6 @@ limitations under the License.
   #cas-root .cas-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   #cas-root .cas-chain, #cas-root .cas-trade { max-width: none; }
 }
-/* The legend under the figure is book-only (speaker notes in the deck) */
-.cas-legend { font-size: 0.9em; }
 .reveal #cas-root { font-size: 18px; }
 .reveal #cas-root i { font-style: italic; }
 .reveal #cas-root .cas-col { gap: 0.3em; }
@@ -332,13 +330,11 @@ Interactive noise figure and IIP3 of the receive chain of @nte-fp6-nf (front-end
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.cas-legend}
 The chain is the one of @nte-fp6-nf: a passive front-end loss $L$ (diplexer, antenna switch, and filter), the LNA with its noise figure, gain $G$, and $\text{IIP3}_\text{LNA}$, and the RFIC with its noise figure and $\text{IIP3}_\text{RFIC}$, the latter referred to the input of the RFIC. The sliders set these values in dB and dBm, and the blocks show them in linear units, as @eq-friis and @eq-iip3-cascade need them. The loss is treated as matched and perfectly linear, so it has the noise factor $F = L$, the gain $1/L$, and an infinite IIP3. The gain of the RFIC does not enter, as the RFIC is the last stage. The sliders start at the values of @nte-fp6-nf, where the chain has a noise figure of 3.8 dB. The book gives no IIP3 values for this chain: $\text{IIP3}_\text{LNA} = -7\,\text{dBm}$ and $\text{IIP3}_\text{RFIC} = 4\,\text{dBm}$ are illustrative.
 
 With the loss as the first block, @eq-friis gives $F_\mathrm{total} = L + L (F_\mathrm{LNA} - 1) + L (F_\mathrm{RFIC} - 1)/G$, and @eq-iip3-cascade gives $1/\text{IIP3}_\text{total} = 1/(L\,\text{IIP3}_\text{LNA}) + G/(L\,\text{IIP3}_\text{RFIC})$. In dB, the loss thus adds $L$ to the noise figure of the rest of the chain, and it raises the IIP3 of the rest of the chain, referred to the chain input, by the same $L$. The bars show the share of each stage in $F_\mathrm{total} - 1$ (blue) and in $1/\text{IIP3}_\text{total}$ (orange), rounded to whole percent so that each group adds up to 100 %. The table lists the three terms of $F_\mathrm{total} - 1$ in linear units and the IIP3 of each stage referred to the chain input, with $L$ and $G$ in dB, which are the terms of @eq-iip3-cascade-simple. Their minimum is the "min form" of $\text{IIP3}_\text{total}$.
 
 The plot sweeps the LNA gain from 0 to 30 dB with all other values fixed: $\text{NF}_\text{total}$ on top (blue), and $\text{IIP3}_\text{total}$ below, by @eq-iip3-cascade ("linear sum", orange) and by @eq-iip3-cascade-simple ("min form", gray dashed). The dashed vertical line marks the gain of the slider and the dots the values there, the open one for the min form. While a slider is dragged, both axes keep their range and only widen when a curve leaves it, and they fit the curves again when the slider is released. With the arrow keys they fit at every step, as each key press also releases the slider. The noise figure axis never goes below 0 dB. The min form is never below the linear sum and lies up to 3 dB above it, the most where the LNA and the RFIC contribute equally.
-:::
 :::
 :::
 
