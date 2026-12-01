@@ -111,7 +111,7 @@ All tools and the open-source IHP PDK run in the IIC-OSIC-TOOLS container, and o
 
 ::: {.callout-note}
 ## Further Information: SPARX
-The [SPARX repository](https://github.com/iic-jku/SG13CMOS_SPARX) and its [documentation](https://iic-jku.github.io/SG13CMOS_SPARX/) explain every block and every step of the flow with its results, and the design is published in [@Dorrer.2026a]. The principle and the theory of six-port receivers are covered in [@Koelpin.2010, @Hentschel.2005, and @Mailand.2018].
+The [SPARX repository](https://github.com/iic-jku/SG13CMOS_SPARX) and its [documentation](https://iic-jku.github.io/SG13CMOS_SPARX/) explain every block and every step of the flow with its results, and the design is published in [@Dorrer.2026a]. The principle and the theory of six-port receivers are covered in @Koelpin.2010, @Hentschel.2005, and @Mailand.2018.
 :::
 
 ## Wireless Transmission {#sec-intro-wireless}
