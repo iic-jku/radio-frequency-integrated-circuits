@@ -358,7 +358,7 @@ In direct-conversion and low-IF architectures, the I and Q paths are used to pro
 
 {{< include /content/trx/_fig_trx_iq_constellation.qmd >}}
 
-I/Q imbalance can be characterized by two parameters: amplitude mismatch ($\Delta A$) and phase mismatch ($\Delta \varphi$). Amplitude mismatch originates from the difference in gain between the I and Q paths, while phase mismatch refers to the deviation from the ideal 90° phase difference. The impact of I/Q imbalance on system performance depends on the modulation scheme used, with higher-order modulations being more sensitive to these impairments. @fig-trx-iq-constellation illustrates both effects on a QPSK constellation: an amplitude mismatch displaces each symbol radially, while a phase mismatch rotates each symbol along the constellation circle.
+I/Q imbalance can be characterized by two parameters: amplitude mismatch ($\Delta A$) and phase mismatch ($\Delta \varphi$). Amplitude mismatch originates from the difference in gain between the I and Q paths, while phase mismatch refers to the deviation from the ideal 90° phase difference. The impact of I/Q imbalance on system performance depends on the modulation scheme used, with higher-order modulations being more sensitive to these impairments. @fig-trx-iq-constellation illustrates both effects on a QPSK constellation, with the I path as reference: an amplitude mismatch scales the Q component against the I component and turns the square into a rectangle, while a phase mismatch tilts the Q axis of the receiver and shears the square into a parallelogram. A common gain change or rotation of all symbols, which a single complex gain undoes, is not an imbalance.
 
 There are two ways to quantify I/Q imbalance:
 
@@ -400,6 +400,10 @@ Note that the EVM (in dB) is always a negative number, with lower values indicat
 $$
 \text{SNR}|_\mathrm{dB} \approx -20 \cdot \log_{10}(\text{EVM}) = -\text{EVM}|_\mathrm{dB}.
 $$
+
+@fig-trx-image-explorer brings the image problem of the super-heterodyne and low-IF receivers together with the I/Q imbalance. We can choose the IF and the side of the LO, see where the image lands and how much the image-reject filter removes, and then set $\epsilon$ and $\Delta \varphi$ to watch the IRR of the quadrature mixer add to the filter rejection. In a direct-conversion receiver, the same mismatch distorts the QPSK constellation and sets its EVM.
+
+{{< include /content/trx/_fig_trx_image_explorer.qmd >}}
 
 In order to make the I/Q mismatch sufficiently small, the following techniques can be used:
 
