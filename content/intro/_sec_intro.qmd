@@ -30,6 +30,92 @@ The production of this document would be impossible without these (and many more
 :::
 :::
 
+## An Example RFIC: The SPARX Six-Port Receiver {#sec-intro-sparx}
+
+Before we start with the theory, let us look at a complete RFIC to get a first impression of what RFIC design looks like. SPARX, short for **S**ix-**P**ort **A**utomated **RX** (receiver), is a 160 GHz receiver in a 130 nm CMOS technology (IHP SG13CMOS), designed at JKU and sent to fabrication ("taped out") in March 2026 [@Dorrer.2026a]. It was designed with open-source tools only, and its complete design (layout generator, schematics, simulations, and verification) is available on GitHub [@Dorrer.2026]. Do not worry if not every term is clear yet. Most topics of this example are explained later in this course, and the cross-references point you there.
+
+A receiver takes a weak signal at a high frequency, the radio-frequency (RF) signal, and converts it to a low frequency, where it can be digitized and processed. For this conversion it needs a second signal at or close to the RF frequency, the local oscillator (LO) signal (see @sec-mixer). Like the receivers of @sec-trx, SPARX delivers an in-phase (I) and a quadrature (Q) signal, which together carry the amplitude and the phase of the RF signal. Unlike them, it has neither an amplifier nor a transistor mixer in the RF path. A passive network of transmission lines superimposes the RF and the LO signal, and four diode power detectors do the mixing.
+
+### Block Diagram
+
+@fig-sparx-block shows the block diagram. The LO enters at port $P_1$ on the left, passes a band-pass filter (BPF), and is split by a Wilkinson power divider (WPD) into two halves of equal amplitude and phase. The RF enters at port $P_2$ on the right and is split by a branch-line coupler (BLC) into two halves of equal amplitude, but 90° apart in phase. Two further BLCs combine one LO half with one RF half each, and their four outputs drive four power detectors (PD) with the outputs $P_3$ to $P_6$. Together with the two inputs, these are the six ports that give the six-port receiver its name [@Koelpin.2010]. The fourth port of the RF coupler is not needed and is terminated by the resistor $R_4$.
+
+![Block diagram of the SPARX six-port receiver [@Dorrer.2026]. The LO input $P_1$ feeds the band-pass filter (BPF) and the Wilkinson power divider (WPD), the RF input $P_2$ feeds the right branch-line coupler (BLC), whose fourth port is terminated by $R_4$, and the top and bottom BLCs drive the four power detectors (PD) with the outputs $P_3$ to $P_6$.](content/intro/sparx/sparx_blockdiagram.svg){#fig-sparx-block width=65%}
+
+The couplers are arranged such that the RF wave reaches the four detectors with four different phases relative to the LO wave (0°, 90°, 180°, and 270°). A power detector squares its input voltage and low-pass filters the result, since its bandwidth is far below the RF frequency. With $v_\mathrm{LO}(t) = \hat{V}_\mathrm{LO} \cos(\omega_\mathrm{LO} t)$ and $v_\mathrm{RF}(t) = \hat{V}_\mathrm{RF} \cos(\omega_\mathrm{RF} t + \varphi + \varphi_k)$ at its input, detector $k$ delivers
+
+$$
+v_k \propto \overline{\left[ v_\mathrm{LO}(t) + v_\mathrm{RF}(t) \right]^2} = \frac{\hat{V}_\mathrm{LO}^2 + \hat{V}_\mathrm{RF}^2}{2} + \hat{V}_\mathrm{LO} \hat{V}_\mathrm{RF} \cos(\Delta\omega t + \varphi + \varphi_k)
+$$
+
+with $\Delta\omega = \omega_\mathrm{RF} - \omega_\mathrm{LO}$, where the $\overline{(\cdot)}$ stands for the low-pass filter. This is the squaring mixer of @sec-mixer-nonlinear (compare @eq-mixer-square-output), and the low-pass filter removes the components at $2\omega_\mathrm{LO}$, $2\omega_\mathrm{RF}$, and $\omega_\mathrm{RF} + \omega_\mathrm{LO}$. The difference of the two detectors that are 180° apart cancels the constant term and doubles the mixing product, and the other pair, shifted by 90°, delivers the quadrature component. With the detector outputs indexed by their phase $\varphi_k$ in degrees,
+
+$$
+\begin{split}
+v_\mathrm{I} &= v_{0} - v_{180} \propto 2 \hat{V}_\mathrm{LO} \hat{V}_\mathrm{RF} \cos(\Delta\omega t + \varphi), \\
+v_\mathrm{Q} &= v_{270} - v_{90} \propto 2 \hat{V}_\mathrm{LO} \hat{V}_\mathrm{RF} \sin(\Delta\omega t + \varphi).
+\end{split}
+$$
+
+With $f_\mathrm{RF} = f_\mathrm{LO}$, $v_\mathrm{I}$ and $v_\mathrm{Q}$ are the baseband I/Q signals of a direct-conversion receiver (@sec-trx-direct-conversion). With an LO offset, they form a low intermediate frequency (IF), for example 2 GHz with the LO at 159 GHz and the RF at 161 GHz, as in the SPARX simulations [@Dorrer.2026].
+
+::: {.content-visible when-format="revealjs"}
+- LO and RF are superimposed under four phases (0°, 90°, 180°, 270°)
+- Four square-law power detectors mix them (@sec-mixer-nonlinear)
+- Differences of opposite detectors give I and Q
+:::
+
+### Layout and Die Photo
+
+@fig-sparx-chip shows the layout of SPARX next to a microscope photo of the fabricated die, both in the same orientation.
+
+::: {#fig-sparx-chip layout-ncol=2}
+![](content/intro/sparx/sparx160_layout.png){fig-alt="Layout of SPARX with labeled pads, band-pass filter, Wilkinson power divider, three branch-line couplers, termination resistor, and four power detectors."}
+
+![](content/intro/sparx/sparx_die.jpg){fig-alt="Microscope photo of the fabricated SPARX die."}
+
+Layout (left) and die photo (right) of the 160 GHz SPARX receiver (1 × 1.4 mm², IHP SG13CMOS, taped out in March 2026) [@Dorrer.2026]. The layout labels the pads, the band-pass filter (BPF), the Wilkinson power divider (WPD), the three branch-line couplers (BLC), the termination $R_4$, and the four power detectors (PD).
+:::
+
+::: {.content-hidden when-format="revealjs"}
+Every block of @fig-sparx-block can be found:
+
+- **Pads.** The pad groups on the left and on the right are ground-signal-ground (GSG) pads for the LO and the RF input. They are contacted with RF probes on a wafer prober, since a bond wire of 1 mm length (about 1 nH) would have a reactance of about 1 k$\Omega$ at 160 GHz. The pads at the top and at the bottom carry the supply (VDD, VSS) and the detector outputs (OUT, REF), which are low-frequency signals, so they are bonded to a printed circuit board (PCB).
+- **Transmission lines.** All RF connections and passive structures are microstrip lines in the topmost metal layer (TopMetal2) above a ground plane in a lower metal layer (Metal5), which also shields the signals from the lossy silicon substrate. The width of a line sets its characteristic impedance (7.2 µm for $50\,\Omega$), and its length sets the phase shift. Besides these structures, the die is covered by metal fill, small metal squares that the fabrication process requires for a uniform metal density, visible as the fine grid in the photo.
+- **Band-pass filter (BPF).** The folded lines between the LO pad and the center form a third-order hairpin coupled-line filter with a Butterworth response. Its three half-wavelength resonators are the three inner U shapes (hairpins), folded to save area. The two outer U shapes, each with one shorter arm, tap the LO in and out. Neighboring U shapes couple to each other through the narrow gaps between their parallel lines. The filter passes the LO and rejects signals outside its passband. Hairpin filters are covered in [@Cristal.1972; @Hong_Microstrip_Filters].
+- **Wilkinson power divider (WPD).** In the center, two quarter-wavelength lines with an impedance of $\sqrt{2} Z_0 = 70.7\,\Omega$ (2.5 µm wide) split the LO into two in-phase halves [@Wilkinson.1960]. The usual isolation resistor between the two outputs is left out. Both outputs see matched, symmetric loads, so it would carry no current, and at 160 GHz a resistor with its connections is no longer small compared to the wavelength.
+- **Branch-line couplers (BLC).** The three large squares are 90° hybrid couplers as in @fig-branch-line-coupler. Each side is a quarter wavelength long, two opposite sides have $Z_0/\sqrt{2} = 35.4\,\Omega$ (12.5 µm wide) and the other two $Z_0 = 50\,\Omega$ [@Pozar_RF]. At 160 GHz the free-space wavelength is 1.9 mm, and in the oxide of the metal stack it is about half of that, so a quarter wavelength is only about 0.24 mm (see also @nte-wavelength-calculation). This is why such couplers fit on a chip at all. The three couplers sit corner to corner to keep the connections between them short.
+- **Termination.** The polysilicon resistor $R_4 = 52\,\Omega$ terminates the unused fourth port of the RF coupler.
+- **Power detectors (PD).** The four small blocks at the outer corners of the top and bottom BLCs are the only circuits with transistors. In each, a Schottky barrier diode rectifies the RF signal, and a transimpedance amplifier (a CMOS inverter with a feedback resistor) converts the diode current into the output voltage OUT. A replica of this circuit without RF input delivers REF, so the difference OUT $-$ REF removes the dc offset and tracks temperature drift. Metal-insulator-metal (MIM) capacitors next to each detector decouple its supply and bias voltages. Compared with the passive structures, the detectors are tiny.
+- **Logos and seal ring.** The logos and author names are drawn in metal. The seal ring along the edge of the die protects the circuit from moisture and from cracks when the wafer is sawn into dies.
+:::
+
+::: {.content-visible when-format="revealjs"}
+- GSG probe pads for LO and RF, bond pads for supply and detector outputs
+- Microstrip lines in TopMetal2 over a Metal5 ground plane
+- BPF: third-order hairpin coupled-line filter
+- WPD: two $\lambda/4$ lines with $70.7\,\Omega$, no isolation resistor
+- Three BLCs: $\lambda/4 \approx 0.24$ mm per side at 160 GHz
+- Four Schottky-diode power detectors: the only active circuits
+:::
+
+Two features are typical for RFICs at millimeter-wave (mm-wave) frequencies. First, pads and passive structures take most of the die area, not transistors. Second, the layout is the circuit: the width and the length of every line set its impedance and its phase, and the lines couple to each other and to the ground plane. The behavior of the six-port network therefore follows from an electromagnetic (EM) simulation of its layout, not from a schematic. The EM simulation of the complete network at 160 GHz also shows how far it is from the ideal one. Into $50\,\Omega$ terminations at the four outputs, the LO path loses 16.7 dB to 18.6 dB (the BPF alone loses 10 dB), the RF path 6.5 dB to 10.7 dB, and the phase steps deviate from 90° by 5° to 12.5° [@Dorrer.2026]. Such static imbalances are removed by calibration [@Mailand.2018].
+
+### Design Flow
+
+The layout of SPARX is not drawn by hand. A Python script based on GDSFactory computes all widths and lengths from closed-form transmission-line equations and generates the complete chip from a single input, the design frequency. The same script generates thirteen receivers from 60 GHz to 300 GHz in under a minute. The six-port network shrinks with the wavelength, while the pads and the detectors keep their size. The other steps are typical for an RFIC design flow:
+
+- **Circuit design** of the detector in Xschem, simulated with ngspice and VACASK, including the large-signal RF analyses of @sec-simulation, where this detector serves as an example (@nte-sim-power-detector).
+- **EM simulation** of the passive structures with AWS Palace, and conversion of the resulting S-parameters into lumped-element models with snp2le, so that a circuit simulator can simulate the complete receiver.
+- **Physical verification** with design rule check (DRC), layout versus schematic (LVS), and parasitic extraction (PEX) in KLayout, Magic, and Netgen.
+
+All tools and the open-source IHP PDK run in the IIC-OSIC-TOOLS container, and one Makefile drives the complete flow. You can therefore rerun every step, change the design frequency, and inspect every result yourself.
+
+::: {.callout-note}
+## Further Information: SPARX
+The [SPARX repository](https://github.com/iic-jku/SG13CMOS_SPARX) and its [documentation](https://iic-jku.github.io/SG13CMOS_SPARX/) explain every block and every step of the flow with its results, and the design is published in [@Dorrer.2026a]. The principle and the theory of six-port receivers are covered in [@Koelpin.2010; @Hentschel.2005; @Mailand.2018].
+:::
+
 ## Wireless Transmission {#sec-intro-wireless}
 
 In wireless transmission, we usually want to transmit data from a transmitter (TX) and its connected antenna towards a receiver (RX) using an electromagnetic (EM) wave. This arrangement is shown in [@fig-simple-wireless-system].
