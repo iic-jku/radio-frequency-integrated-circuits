@@ -418,3 +418,7 @@ In order to make the I/Q mismatch sufficiently small, the following techniques c
 :::
 
 A final note on EVM: EVM is not only affected by I/Q imbalance, but also by other impairments like phase noise, nonlinearities, and noise in general. Therefore, EVM is a more comprehensive measure of the overall performance of a communication system, and often used to quantify the overall system performance in terms of SNR.
+
+@fig-trx-evm-explorer puts these impairments of a direct-conversion receiver side by side, for modulations from BPSK up to 1024-QAM: the I/Q imbalance of @eq-irr-definition, the phase noise of the LO as the rms phase error that follows from @eq-jitter-phase-noise, a residual carrier frequency offset that lets the constellation drift over a burst, compression and AM-PM conversion of the front end with the $P_\mathrm{1dB}$ of @eq-p1db-amplitude, a dc offset from LO self-mixing (see @sec-trx-direct-conversion), a symbol timing error that lets the raised-cosine pulses of @sec-fundamentals-pulse-shaping interfere, and thermal noise as $E_\mathrm{s}/N_0$. The EVM of @eq-evm-definition is given for each impairment alone and for all together, and with $\text{SNR} \approx -\text{EVM}|_\mathrm{dB}$ it is compared with the $E_\mathrm{s}/N_0$ that @tbl-modulation-snr requires. The same impairment that leaves a QPSK link with plenty of margin can make 256-QAM or 1024-QAM fail, because each step to the next QAM order shrinks the distance between the symbols roughly by half.
+
+{{< include /content/trx/_fig_trx_evm_explorer.qmd >}}
