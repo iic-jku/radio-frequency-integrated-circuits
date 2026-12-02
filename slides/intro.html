@@ -201,17 +201,218 @@
           display:block!important;
       }</style></aside>
 </section>
-<section id="sec-intro-wireless" class="title-slide slide level2 center" data-number="1.1">
-<h2><span class="header-section-number">1.1</span> Wireless Transmission</h2>
+<section id="sec-intro-sparx" class="title-slide slide level2 center" data-number="1.1">
+<h2><span class="header-section-number">1.1</span> An Example RFIC: The SPARX Six-Port Receiver</h2>
+
+</section>
+<section id="block-diagram" class="slide level3" data-number="1.1.1">
+<h3><span class="header-section-number">1.1.1</span> Block Diagram</h3>
+<aside class="notes">
+<p>Before we start with the theory, let us look at a complete RFIC to get a first impression of what RFIC design looks like. SPARX, short for <strong>S</strong>ix-<strong>P</strong>ort <strong>A</strong>utomated <strong>RX</strong> (receiver), is a 160 GHz receiver in a 130 nm CMOS technology (IHP SG13CMOS), designed at JKU and sent to fabrication (“taped out”) in March 2026 <span class="citation" data-cites="Dorrer.2026a">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, Zachl, et al. 2026</a>)</span>. It was designed with open-source tools only, and its complete design (layout generator, schematics, simulations, and verification) is available on GitHub <span class="citation" data-cites="Dorrer.2026">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, and Pretl 2026</a>)</span>. Do not worry if not every term is clear yet. Most topics of this example are explained later in this course, and the cross-references point you there.</p>
+<p>A receiver takes a weak signal at a high frequency, the radio-frequency (RF) signal, and converts it to a low frequency, where it can be digitized and processed. For this conversion it needs a second signal at or close to the RF frequency, the local oscillator (LO) signal (see <a href="../rfic.html#sec-mixer">Section&nbsp;5</a>). Like the receivers of <a href="../rfic.html#sec-trx">Section&nbsp;3</a>, SPARX delivers an in-phase (I) and a quadrature (Q) signal, which together carry the amplitude and the phase of the RF signal. Unlike them, it has neither an amplifier nor a transistor mixer in the RF path. A passive network of transmission lines superimposes the RF and the LO signal, and four diode power detectors do the mixing.</p>
+<p><a href="#/fig-sparx-block" class="quarto-xref">Figure&nbsp;1</a> shows the block diagram. The LO enters at port <span class="math inline">\(P_1\)</span> on the left, passes a band-pass filter (BPF), and is split by a Wilkinson power divider (WPD) into two halves of equal amplitude and phase. The RF enters at port <span class="math inline">\(P_2\)</span> on the right and is split by a branch-line coupler (BLC) into two halves of equal amplitude, but 90° apart in phase. Two further BLCs combine one LO half with one RF half each, and their four outputs drive four power detectors (PD) with the outputs <span class="math inline">\(P_3\)</span> to <span class="math inline">\(P_6\)</span>. Together with the two inputs, these are the six ports that give the six-port receiver its name <span class="citation" data-cites="Koelpin.2010">(<a href="#/references" role="doc-biblioref" onclick="">Koelpin et al. 2010</a>)</span>. The fourth port of the RF coupler is not needed and is terminated by the resistor <span class="math inline">\(R_4\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Block Diagram</h3>
+
+<img data-src="../content/intro/sparx/sparx_blockdiagram.svg" style="width:65.0%" class="r-stretch quarto-figure-center" id="fig-sparx-block"><p class="caption">
+Figure&nbsp;1: Block diagram of the SPARX six-port receiver <span class="citation" data-cites="Dorrer.2026">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, and Pretl 2026</a>)</span>.
+</p><aside class="notes">
+Block diagram of the SPARX six-port receiver <span class="citation" data-cites="Dorrer.2026">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, and Pretl 2026</a>)</span>. The LO input <span class="math inline">\(P_1\)</span> feeds the band-pass filter (BPF) and the Wilkinson power divider (WPD), the RF input <span class="math inline">\(P_2\)</span> feeds the right branch-line coupler (BLC), whose fourth port is terminated by <span class="math inline">\(R_4\)</span>, and the top and bottom BLCs drive the four power detectors (PD) with the outputs <span class="math inline">\(P_3\)</span> to <span class="math inline">\(P_6\)</span>.
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Block Diagram</h3>
+<p><span class="math display">\[
+v_k \propto \overline{\left[ v_\mathrm{LO}(t) + v_\mathrm{RF}(t) \right]^2} = \frac{\hat{V}_\mathrm{LO}^2 + \hat{V}_\mathrm{RF}^2}{2} + \hat{V}_\mathrm{LO} \hat{V}_\mathrm{RF} \cos(\Delta\omega t + \varphi + \varphi_k)
+\]</span></p>
+<aside class="notes">
+<p>The couplers are arranged such that the RF wave reaches the four detectors with four different phases relative to the LO wave (0°, 90°, 180°, and 270°). A power detector squares its input voltage and low-pass filters the result, since its bandwidth is far below the RF frequency. With <span class="math inline">\(v_\mathrm{LO}(t) = \hat{V}_\mathrm{LO} \cos(\omega_\mathrm{LO} t)\)</span> and <span class="math inline">\(v_\mathrm{RF}(t) = \hat{V}_\mathrm{RF} \cos(\omega_\mathrm{RF} t + \varphi + \varphi_k)\)</span> at its input, detector <span class="math inline">\(k\)</span> delivers</p>
+<p>with <span class="math inline">\(\Delta\omega = \omega_\mathrm{RF} - \omega_\mathrm{LO}\)</span>, where the <span class="math inline">\(\overline{(\cdot)}\)</span> stands for the low-pass filter. This is the squaring mixer of <a href="../rfic.html#sec-mixer-nonlinear">Section&nbsp;5.1</a> (compare <a href="../rfic.html#eq-mixer-square-output">Equation&nbsp;50</a>), and the low-pass filter removes the components at <span class="math inline">\(2\omega_\mathrm{LO}\)</span>, <span class="math inline">\(2\omega_\mathrm{RF}\)</span>, and <span class="math inline">\(\omega_\mathrm{RF} + \omega_\mathrm{LO}\)</span>. The difference of the two detectors that are 180° apart cancels the constant term and doubles the mixing product, and the other pair, shifted by 90°, delivers the quadrature component. With the detector outputs indexed by their phase <span class="math inline">\(\varphi_k\)</span> in degrees,</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Block Diagram</h3>
+<p><span class="math display">\[
+\begin{split}
+v_\mathrm{I} &amp;= v_{0} - v_{180} \propto 2 \hat{V}_\mathrm{LO} \hat{V}_\mathrm{RF} \cos(\Delta\omega t + \varphi), \\
+v_\mathrm{Q} &amp;= v_{270} - v_{90} \propto 2 \hat{V}_\mathrm{LO} \hat{V}_\mathrm{RF} \sin(\Delta\omega t + \varphi).
+\end{split}
+\]</span></p>
+<aside class="notes">
+<p>With <span class="math inline">\(f_\mathrm{RF} = f_\mathrm{LO}\)</span>, <span class="math inline">\(v_\mathrm{I}\)</span> and <span class="math inline">\(v_\mathrm{Q}\)</span> are the baseband I/Q signals of a direct-conversion receiver (<a href="../rfic.html#sec-trx-direct-conversion">Section&nbsp;3.1</a>). With an LO offset, they form a low intermediate frequency (IF), for example 2 GHz with the LO at 159 GHz and the RF at 161 GHz, as in the SPARX simulations <span class="citation" data-cites="Dorrer.2026">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, and Pretl 2026</a>)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Block Diagram</h3>
+<ul>
+<li>LO and RF are superimposed under four phases (0°, 90°, 180°, 270°)</li>
+<li>Four square-law power detectors mix them (<a href="../rfic.html#sec-mixer-nonlinear">Section&nbsp;5.1</a>)</li>
+<li>Differences of opposite detectors give I and Q</li>
+</ul>
+</section>
+<section id="layout-and-die-photo" class="slide level3" data-number="1.1.2">
+<h3><span class="header-section-number">1.1.2</span> Layout and Die Photo</h3>
+<aside class="notes">
+<p><a href="#/fig-sparx-chip" class="quarto-xref">Figure&nbsp;2</a> shows the layout of SPARX next to a microscope photo of the fabricated die, both in the same orientation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Layout and Die Photo</h3>
+<div id="fig-sparx-chip" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-sparx-chip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img data-src="../content/intro/sparx/sparx160_layout.png" alt="Layout of SPARX with labeled pads, band-pass filter, Wilkinson power divider, three branch-line couplers, termination resistor, and four power detectors."></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img data-src="../content/intro/sparx/sparx_die.jpg" alt="Microscope photo of the fabricated SPARX die."></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sparx-chip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Layout (left) and die photo (right) of the 160 GHz SPARX receiver (1 × 1.4 mm², IHP SG13CMOS, taped out in March 2026) <span class="citation" data-cites="Dorrer.2026">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, and Pretl 2026</a>)</span>. The layout labels the pads, the band-pass filter (BPF), the Wilkinson power divider (WPD), the three branch-line couplers (BLC), the termination <span class="math inline">\(R_4\)</span>, and the four power detectors (PD).
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Layout and Die Photo</h3>
+<ul>
+<li>GSG probe pads for LO and RF, bond pads for supply and detector outputs</li>
+<li>Microstrip lines in TopMetal2 over a Metal5 ground plane</li>
+<li>BPF: third-order hairpin coupled-line filter</li>
+<li>WPD: two <span class="math inline">\(\lambda/4\)</span> lines with <span class="math inline">\(70.7\,\Omega\)</span>, no isolation resistor</li>
+<li>Three BLCs: <span class="math inline">\(\lambda/4 \approx 0.24\)</span> mm per side at 160 GHz</li>
+<li>Four Schottky-diode power detectors: the only active circuits</li>
+</ul>
+<aside class="notes">
+<p>Every block of <a href="#/fig-sparx-block" class="quarto-xref">Figure&nbsp;1</a> can be found:</p>
+<ul>
+<li><strong>Pads.</strong> The pad groups on the left and on the right are ground-signal-ground (GSG) pads for the LO and the RF input. They are contacted with RF probes on a wafer prober, since a bond wire of 1 mm length (about 1 nH) would have a reactance of about 1 k<span class="math inline">\(\Omega\)</span> at 160 GHz. The pads at the top and at the bottom carry the supply (VDD, VSS) and the detector outputs (OUT, REF), which are low-frequency signals, so they are bonded to a printed circuit board (PCB).</li>
+<li><strong>Transmission lines.</strong> All RF connections and passive structures are microstrip lines in the topmost metal layer (TopMetal2) above a ground plane in a lower metal layer (Metal5), which also shields the signals from the lossy silicon substrate. The width of a line sets its characteristic impedance (7.2 µm for <span class="math inline">\(50\,\Omega\)</span>), and its length sets the phase shift. Besides these structures, the die is covered by metal fill, small metal squares that the fabrication process requires for a uniform metal density, visible as the fine grid in the photo.</li>
+<li><strong>Band-pass filter (BPF).</strong> The folded lines between the LO pad and the center form a third-order hairpin coupled-line filter with a Butterworth response. Its three half-wavelength resonators are the three inner U shapes (hairpins), folded to save area. The two outer U shapes, each with one shorter arm, tap the LO in and out. Neighboring U shapes couple to each other through the narrow gaps between their parallel lines. The filter passes the LO and rejects signals outside its passband. Hairpin filters are covered in <span class="citation" data-cites="Cristal.1972 Hong_Microstrip_Filters">(<a href="#/references" role="doc-biblioref" onclick="">Cristal and Frankel 1972</a>; <a href="#/references" role="doc-biblioref" onclick="">Hong and Lancaster 2001</a>)</span>.</li>
+<li><strong>Wilkinson power divider (WPD).</strong> In the center, two quarter-wavelength lines with an impedance of <span class="math inline">\(\sqrt{2} Z_0 = 70.7\,\Omega\)</span> (2.5 µm wide) split the LO into two in-phase halves <span class="citation" data-cites="Wilkinson.1960">(<a href="#/references" role="doc-biblioref" onclick="">Wilkinson 1960</a>)</span>. The usual isolation resistor between the two outputs is left out. Both outputs see matched, symmetric loads, so it would carry no current, and at 160 GHz a resistor with its connections is no longer small compared to the wavelength.</li>
+<li><strong>Branch-line couplers (BLC).</strong> The three large squares are 90° hybrid couplers as in <a href="../rfic.html#fig-branch-line-coupler">Figure&nbsp;64</a>. Each side is a quarter wavelength long, two opposite sides have <span class="math inline">\(Z_0/\sqrt{2} = 35.4\,\Omega\)</span> (12.5 µm wide) and the other two <span class="math inline">\(Z_0 = 50\,\Omega\)</span> <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>. At 160 GHz the free-space wavelength is 1.9 mm, and in the oxide of the metal stack it is about half of that, so a quarter wavelength is only about 0.24 mm (see also <a href="#/nte-wavelength-calculation" class="quarto-xref">Note&nbsp;1</a>). This is why such couplers fit on a chip at all. The three couplers sit corner to corner to keep the connections between them short.</li>
+<li><strong>Termination.</strong> The polysilicon resistor <span class="math inline">\(R_4 = 52\,\Omega\)</span> terminates the unused fourth port of the RF coupler.</li>
+<li><strong>Power detectors (PD).</strong> The four small blocks at the outer corners of the top and bottom BLCs are the only circuits with transistors. In each, a Schottky barrier diode rectifies the RF signal, and a transimpedance amplifier (a CMOS inverter with a feedback resistor) converts the diode current into the output voltage OUT. A replica of this circuit without RF input delivers REF, so the difference OUT <span class="math inline">\(-\)</span> REF removes the dc offset and tracks temperature drift. Metal-insulator-metal (MIM) capacitors next to each detector decouple its supply and bias voltages. Compared with the passive structures, the detectors are tiny.</li>
+<li><strong>Logos and seal ring.</strong> The logos and author names are drawn in metal. The seal ring along the edge of the die protects the circuit from moisture and from cracks when the wafer is sawn into dies.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="design-flow" class="slide level3" data-number="1.1.3">
+<h3><span class="header-section-number">1.1.3</span> Design Flow</h3>
+<ul>
+<li><strong>Circuit design</strong> of the detector in Xschem, simulated with ngspice and VACASK, including the large-signal RF analyses of <a href="../rfic.html#sec-simulation">Section&nbsp;10</a>, where this detector serves as an example (<a href="../rfic.html#nte-sim-power-detector">Note&nbsp;12</a>).</li>
+<li><strong>EM simulation</strong> of the passive structures with AWS Palace, and conversion of the resulting S-parameters into lumped-element models with snp2le, so that a circuit simulator can simulate the complete receiver.</li>
+<li><strong>Physical verification</strong> with design rule check (DRC), layout versus schematic (LVS), and parasitic extraction (PEX) in KLayout, Magic, and Netgen.</li>
+</ul>
+<aside class="notes">
+<p>Two features are typical for RFICs at millimeter-wave (mm-wave) frequencies. First, pads and passive structures take most of the die area, not transistors. Second, the layout is the circuit: the width and the length of every line set its impedance and its phase, and the lines couple to each other and to the ground plane. The behavior of the six-port network therefore follows from an electromagnetic (EM) simulation of its layout, not from a schematic. The EM simulation of the complete network at 160 GHz also shows how far it is from the ideal one. Into <span class="math inline">\(50\,\Omega\)</span> terminations at the four outputs, the LO path loses 16.7 dB to 18.6 dB (the BPF alone loses 10 dB), the RF path 6.5 dB to 10.7 dB, and the phase steps deviate from 90° by 5° to 12.5° <span class="citation" data-cites="Dorrer.2026">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, and Pretl 2026</a>)</span>. Such static imbalances are removed by calibration <span class="citation" data-cites="Mailand.2018">(<a href="#/references" role="doc-biblioref" onclick="">Mailand 2018</a>)</span>.</p>
+<p>The layout of SPARX is not drawn by hand. A Python script based on GDSFactory computes all widths and lengths from closed-form transmission-line equations and generates the complete chip from a single input, the design frequency. The same script generates thirteen receivers from 60 GHz to 300 GHz in under a minute. The six-port network shrinks with the wavelength, while the pads and the detectors keep their size. The other steps are typical for an RFIC design flow:</p>
+<p>All tools and the open-source IHP PDK run in the IIC-OSIC-TOOLS container, and one Makefile drives the complete flow. You can therefore rerun every step, change the design frequency, and inspect every result yourself.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Design Flow</h3>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Further Information: SPARX</strong></p>
+</div>
+<div class="callout-content">
+<p>The <a href="https://github.com/iic-jku/SG13CMOS_SPARX">SPARX repository</a> and its <a href="https://iic-jku.github.io/SG13CMOS_SPARX/">documentation</a> explain every block and every step of the flow with its results, and the design is published in <span class="citation" data-cites="Dorrer.2026a">(<a href="#/references" role="doc-biblioref" onclick="">Dorrer, Kellerer-Pirklbauer, Zachl, et al. 2026</a>)</span>. The principle and the theory of six-port receivers are covered in <span class="citation" data-cites="Koelpin.2010 Hentschel.2005 Mailand.2018">(<a href="#/references" role="doc-biblioref" onclick="">Koelpin et al. 2010</a>; <a href="#/references" role="doc-biblioref" onclick="">Hentschel 2005</a>; <a href="#/references" role="doc-biblioref" onclick="">Mailand 2018</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-intro-wireless" class="title-slide slide level2 center" data-number="1.2">
+<h2><span class="header-section-number">1.2</span> Wireless Transmission</h2>
 
 </section>
 <section class="slide level3 unnumbered">
 <h3>Wireless Transmission</h3>
 
 <img data-src="intro_files/figure-revealjs/fig-simple-wireless-system-output-1.svg" class="r-stretch quarto-figure-center" id="fig-simple-wireless-system"><p class="caption">
-Figure&nbsp;1: The block diagram of a simple wireless system.
+Figure&nbsp;3: The block diagram of a simple wireless system.
 </p><aside class="notes">
-<p>In wireless transmission, we usually want to transmit data from a transmitter (TX) and its connected antenna towards a receiver (RX) using an electromagnetic (EM) wave. This arrangement is shown in <a href="#/fig-simple-wireless-system" class="quarto-xref">Figure&nbsp;1</a>.</p>
+<p>In wireless transmission, we usually want to transmit data from a transmitter (TX) and its connected antenna towards a receiver (RX) using an electromagnetic (EM) wave. This arrangement is shown in <a href="#/fig-simple-wireless-system" class="quarto-xref">Figure&nbsp;3</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -441,7 +642,7 @@ P_\mathrm{R} = P_\mathrm{T} \cdot \frac{0.13 \lambda^2 \cdot 0.13 \lambda^2}{d^2
 \tag{4}\]</span></span></p>
 <aside class="notes">
 <p>The loss we calculated in <a href="#/nte-wireless-attenuation" class="quarto-xref">Note&nbsp;2</a> is called the <strong>free-space path loss (FSPL)</strong>. It is the minimum loss we can expect in a wireless communication system. In reality, the situation is often even worse. The FSPL (in dB) can be calculated as</p>
-<p><a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> can be readily derived from <a href="#/eq-friis-transmission" class="quarto-xref">Equation&nbsp;1</a> and <a href="#/eq-dbm" class="quarto-xref">Equation&nbsp;3</a> assuming isotropic antennas at transmitter and receiver. Using <a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> we can calculate the FSPL for different distances <span class="math inline">\(d\)</span> and frequencies <span class="math inline">\(f\)</span>. The results are shown in <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;2</a>. It should be noted that the FSPL increases by 20 dB per decade of distance and 20 dB per decade of frequency, making the use of higher frequencies and longer distances very challenging.</p>
+<p><a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> can be readily derived from <a href="#/eq-friis-transmission" class="quarto-xref">Equation&nbsp;1</a> and <a href="#/eq-dbm" class="quarto-xref">Equation&nbsp;3</a> assuming isotropic antennas at transmitter and receiver. Using <a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> we can calculate the FSPL for different distances <span class="math inline">\(d\)</span> and frequencies <span class="math inline">\(f\)</span>. The results are shown in <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;4</a>. It should be noted that the FSPL increases by 20 dB per decade of distance and 20 dB per decade of frequency, making the use of higher frequencies and longer distances very challenging.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -464,7 +665,7 @@ P_\mathrm{R} = P_\mathrm{T} \cdot \frac{0.13 \lambda^2 \cdot 0.13 \lambda^2}{d^2
 <img data-src="intro_files/figure-revealjs/fig-free-space-path-loss-output-1.png" width="539" height="362">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-free-space-path-loss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Free space path loss vs.&nbsp;distance for different frequencies (1 GHz, 10 GHz, and 100 GHz).
+Figure&nbsp;4: Free space path loss vs.&nbsp;distance for different frequencies (1 GHz, 10 GHz, and 100 GHz).
 </figcaption>
 </figure>
 </div>
@@ -478,7 +679,7 @@ Figure&nbsp;2: Free space path loss vs.&nbsp;distance for different frequencies 
 <li>In the absence of a direct line-of-sight path, the EM wave is redirected by reflections, causing additional attenuation and potential destructive interference due to multi-path reception.</li>
 </ul>
 <aside class="notes">
-<p>As dire as the situation of <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;2</a> already looks, these are not even all the factors to consider:</p>
+<p>As dire as the situation of <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;4</a> already looks, these are not even all the factors to consider:</p>
 <p>The consequences of this are (among others):</p>
 <ul>
 <li>The transmitter needs to generate enough <strong>transmit power</strong> to overcome the transmission loss; this has to be done with high <strong>efficiency</strong>, as the transmit device is battery operated or limited by cooling.</li>
@@ -510,8 +711,8 @@ Figure&nbsp;2: Free space path loss vs.&nbsp;distance for different frequencies 
 </ul>
 </section>
 
-<section id="sec-intro-standards" class="title-slide slide level2 center" data-number="1.2">
-<h2><span class="header-section-number">1.2</span> Wireless Standards</h2>
+<section id="sec-intro-standards" class="title-slide slide level2 center" data-number="1.3">
+<h2><span class="header-section-number">1.3</span> Wireless Standards</h2>
 <aside class="notes">
 <p>As stated in the beginning, designing wireless systems is hard.</p>
 <style type="text/css">
@@ -730,7 +931,7 @@ Table&nbsp;2: Comparison of wireless communication standards
 <aside class="notes">
 <p>During this course, we will learn what these terms mean and how they impact the design of RF integrated circuits.</p>
 <p>As you can see in <a href="#/tbl-wireless-standards" class="quarto-xref">Table&nbsp;2</a>, since LTE (4G) and 5G NR, many additional bands have been defined in the sub-6 GHz range (FR1) and also in the mm-wave range (FR2, 24.25 to 52.6 GHz). This means that modern wireless devices have to support many different frequency bands, which makes the design of RF front ends even more challenging. A good overview of the different frequency bands is given here for <a href="https://www.sqimway.com/lte_band.php">LTE</a> and <a href="https://www.sqimway.com/nr_band.php">5G NR</a>.</p>
-<p>RFIC design is a multidisciplinary field, requiring knowledge from various engineering domains, as shown in <a href="#/fig-rf-design-multidisciplinary" class="quarto-xref">Figure&nbsp;3</a>. This makes RFIC design challenging, but also very interesting!</p>
+<p>RFIC design is a multidisciplinary field, requiring knowledge from various engineering domains, as shown in <a href="#/fig-rf-design-multidisciplinary" class="quarto-xref">Figure&nbsp;5</a>. This makes RFIC design challenging, but also very interesting!</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -753,7 +954,7 @@ Table&nbsp;2: Comparison of wireless communication standards
 <img data-src="intro_files/figure-revealjs/fig-rf-design-multidisciplinary-output-1.png" width="463" height="463">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rf-design-multidisciplinary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: RF design as a multidisciplinary field requiring knowledge from various engineering domains (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
+Figure&nbsp;5: RF design as a multidisciplinary field requiring knowledge from various engineering domains (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
 </figcaption>
 </figure>
 </div>
@@ -770,14 +971,14 @@ Figure&nbsp;3: RF design as a multidisciplinary field requiring knowledge from v
 <img data-src="intro_files/figure-revealjs/fig-rf-design-considerations-output-1.png" width="389" height="389">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rf-design-considerations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: RFICs require careful design considerations and trade-offs (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
+Figure&nbsp;6: RFICs require careful design considerations and trade-offs (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>Further, RFIC design requires careful consideration of many different aspects, as shown in <a href="#/fig-rf-design-considerations" class="quarto-xref">Figure&nbsp;4</a>. Many parameters are often tightly coupled, requiring careful trade-offs during the design process.</p>
+<p>Further, RFIC design requires careful consideration of many different aspects, as shown in <a href="#/fig-rf-design-considerations" class="quarto-xref">Figure&nbsp;6</a>. Many parameters are often tightly coupled, requiring careful trade-offs during the design process.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -797,14 +998,38 @@ Figure&nbsp;4: RFICs require careful design considerations and trade-offs (adapt
 <div id="ref-Balanis_Antenna" class="csl-entry" role="listitem">
 Balanis, Constantine A. 2005. <em>Antenna Theory: Analysis and Design</em>. Wiley-Interscience.
 </div>
+<div id="ref-Cristal.1972" class="csl-entry" role="listitem">
+Cristal, E. G., and S. Frankel. 1972. <span>“<span class="nocase">Hairpin-Line and Hybrid Hairpin-Line/Half-Wave Parallel-Coupled-Line Filters</span>.”</span> <em>IEEE Transactions on Microwave Theory and Techniques</em> 20 (11): 719–28. <a href="https://doi.org/10.1109/TMTT.1972.1127860">https://doi.org/10.1109/TMTT.1972.1127860</a>.
+</div>
 <div id="ref-Darabi_RFIC" class="csl-entry" role="listitem">
 Darabi, Hooman. 2020. <em>Radio Frequency Integrated Circuits and Systems</em>. 2nd edition. Cambridge University Press.
+</div>
+<div id="ref-Dorrer.2026" class="csl-entry" role="listitem">
+Dorrer, Simon, David Kellerer-Pirklbauer, and Harald Pretl. 2026. <em><span class="nocase">GitHub Repository for SPARX: An Open-Source, Automated, Programmatically Generated, Frequency-Scalable Six-Port Receiver in 130-nm CMOS</span></em>. <a href="https://doi.org/10.5281/zenodo.19654232">https://doi.org/10.5281/zenodo.19654232</a>.
+</div>
+<div id="ref-Dorrer.2026a" class="csl-entry" role="listitem">
+Dorrer, Simon, David Kellerer-Pirklbauer, Georg Zachl, and Harald Pretl. 2026. <span>“<span class="nocase">SPARX: An Open-Source, Automated, Programmatically Generated, Frequency-Scalable Six-Port Receiver in 130-nm CMOS</span>.”</span> <em>2026 IEEE Nordic Circuits and Systems Conference (NorCAS)</em> (Tampere, Finland), October, 1–7. <a href="https://doi.org/10.1109/NorCAS71164.2026.11791174">https://doi.org/10.1109/NorCAS71164.2026.11791174</a>.
+</div>
+<div id="ref-Hentschel.2005" class="csl-entry" role="listitem">
+Hentschel, T. 2005. <span>“<span class="nocase">The Six-Port as a Communications Receiver</span>.”</span> <em>IEEE Transactions on Microwave Theory and Techniques</em> 53 (3): 1039–47. <a href="https://doi.org/10.1109/TMTT.2005.843507">https://doi.org/10.1109/TMTT.2005.843507</a>.
+</div>
+<div id="ref-Hong_Microstrip_Filters" class="csl-entry" role="listitem">
+Hong, Jia-Sheng, and M. J. Lancaster. 2001. <em><span class="nocase">Microstrip Filters for RF/Microwave Applications</span></em>. John Wiley &amp; Sons. <a href="https://doi.org/10.1002/0471221619">https://doi.org/10.1002/0471221619</a>.
+</div>
+<div id="ref-Koelpin.2010" class="csl-entry" role="listitem">
+Koelpin, Alexander, Gabor Vinci, Benjamin Laemmle, Dietmar Kissinger, and Robert Weigel. 2010. <span>“<span class="nocase">The Six-Port in Modern Society</span>.”</span> <em>IEEE Microwave Magazine</em> 11 (7): 35–43. <a href="https://doi.org/10.1109/MMM.2010.938584">https://doi.org/10.1109/MMM.2010.938584</a>.
+</div>
+<div id="ref-Mailand.2018" class="csl-entry" role="listitem">
+Mailand, Marko. 2018. <span>“<span class="nocase">System Analysis of Six-Port-Based RF-Receivers</span>.”</span> <em>IEEE Transactions on Circuits and Systems I: Regular Papers</em> 65 (1): 319–30. <a href="https://doi.org/10.1109/TCSI.2017.2734922">https://doi.org/10.1109/TCSI.2017.2734922</a>.
 </div>
 <div id="ref-Pozar_RF" class="csl-entry" role="listitem">
 Pozar, David M. 2011. <em>Microwave Engineering</em>. 4th edition. Wiley.
 </div>
 <div id="ref-Razavi_RFIC" class="csl-entry" role="listitem">
 Razavi, Behzad. 2011. <em>RF Microelectronics</em>. 2nd edition. Pearson.
+</div>
+<div id="ref-Wilkinson.1960" class="csl-entry" role="listitem">
+Wilkinson, E. J. 1960. <span>“<span>An N-Way Hybrid Power Divider</span>.”</span> <em>IRE Transactions on Microwave Theory and Techniques</em> 8 (1): 116–18. <a href="https://doi.org/10.1109/TMTT.1960.1124668">https://doi.org/10.1109/TMTT.1960.1124668</a>.
 </div>
 </div>
 </section>

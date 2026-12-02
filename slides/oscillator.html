@@ -173,9 +173,9 @@
 <h3>Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-oscillator-symbol-output-1.svg" class="r-stretch quarto-figure-center" id="fig-oscillator-symbol"><p class="caption">
-Figure&nbsp;64: Oscillator symbol.
+Figure&nbsp;66: Oscillator symbol.
 </p><aside class="notes">
-<p>For the generation of the LO frequency to be used in a mixer for frequency conversion, oscillators are used. Ideally, oscillators produce a stable, noise-free sinusoidal signal, independent of environmental conditions like temperature or supply voltage variations. The circuit symbol of an oscillator is shown in <a href="#/fig-oscillator-symbol" class="quarto-xref">Figure&nbsp;64</a>.</p>
+<p>For the generation of the LO frequency to be used in a mixer for frequency conversion, oscillators are used. Ideally, oscillators produce a stable, noise-free sinusoidal signal, independent of environmental conditions like temperature or supply voltage variations. The circuit symbol of an oscillator is shown in <a href="#/fig-oscillator-symbol" class="quarto-xref">Figure&nbsp;66</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -192,9 +192,9 @@ Figure&nbsp;64: Oscillator symbol.
 <h3>Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-ring-oscillator-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ring-oscillator"><p class="caption">
-Figure&nbsp;65: Three-stage single-ended ring oscillator.
+Figure&nbsp;67: Three-stage single-ended ring oscillator.
 </p><aside class="notes">
-<p>The question is how to construct an oscillator. In summary, we need to build something that oscillates, i.e., produces a sustained periodic signal with frequency <span class="math inline">\(\omega_0\)</span>. One way to achieve this is to construct a feedback loop where <span class="math inline">\(|H(s = j \omega_0)| = 1\)</span> and <span class="math inline">\(\angle H(s = j \omega_0) = n \cdot 2 \pi\)</span>; these conditions are called the “<a href="https://en.wikipedia.org/wiki/Barkhausen_criterion">Barkhausen criterion</a>” (here, <span class="math inline">\(H(s)\)</span> is the loop gain around the feedback loop). A <em>ring oscillator</em> is one example of such a feedback oscillator. For the 3-stage single-ended ring oscillator shown in <a href="#/fig-ring-oscillator" class="quarto-xref">Figure&nbsp;65</a>, each inverter contributes <span class="math inline">\(\pi\)</span> (180°) of dc inversion plus a frequency-dependent lag caused by its output pole. At the oscillation frequency <span class="math inline">\(\omega_0\)</span> this extra lag must be <span class="math inline">\(\pi / 3\)</span> (60°) per stage, so that each inverter contributes <span class="math inline">\(4 \pi / 3\)</span> (240°) in total and the three inverters together provide <span class="math inline">\(4 \pi\)</span>, i.e., <span class="math inline">\(n \cdot 2 \pi\)</span> with <span class="math inline">\(n = 2\)</span>. With a single-pole model per stage this happens at <span class="math inline">\(\omega_0 = \sqrt{3}\, \omega_\mathrm{p}\)</span>, where <span class="math inline">\(\omega_\mathrm{p}\)</span> is the pole frequency of one inverter stage. The gain condition is fulfilled by the gain of the inverters, which must be larger than unity to compensate for losses in the loop. By using an odd number of inverters, a stable locking point at dc is avoided.</p>
+<p>The question is how to construct an oscillator. In summary, we need to build something that oscillates, i.e., produces a sustained periodic signal with frequency <span class="math inline">\(\omega_0\)</span>. One way to achieve this is to construct a feedback loop where <span class="math inline">\(|H(s = j \omega_0)| = 1\)</span> and <span class="math inline">\(\angle H(s = j \omega_0) = n \cdot 2 \pi\)</span>; these conditions are called the “<a href="https://en.wikipedia.org/wiki/Barkhausen_criterion">Barkhausen criterion</a>” (here, <span class="math inline">\(H(s)\)</span> is the loop gain around the feedback loop). A <em>ring oscillator</em> is one example of such a feedback oscillator. For the 3-stage single-ended ring oscillator shown in <a href="#/fig-ring-oscillator" class="quarto-xref">Figure&nbsp;67</a>, each inverter contributes <span class="math inline">\(\pi\)</span> (180°) of dc inversion plus a frequency-dependent lag caused by its output pole. At the oscillation frequency <span class="math inline">\(\omega_0\)</span> this extra lag must be <span class="math inline">\(\pi / 3\)</span> (60°) per stage, so that each inverter contributes <span class="math inline">\(4 \pi / 3\)</span> (240°) in total and the three inverters together provide <span class="math inline">\(4 \pi\)</span>, i.e., <span class="math inline">\(n \cdot 2 \pi\)</span> with <span class="math inline">\(n = 2\)</span>. With a single-pole model per stage this happens at <span class="math inline">\(\omega_0 = \sqrt{3}\, \omega_\mathrm{p}\)</span>, where <span class="math inline">\(\omega_\mathrm{p}\)</span> is the pole frequency of one inverter stage. The gain condition is fulfilled by the gain of the inverters, which must be larger than unity to compensate for losses in the loop. By using an odd number of inverters, a stable locking point at dc is avoided.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -215,7 +215,7 @@ Q = 2 \pi \frac{\text{Average energy stored}}{\text{Energy loss per cycle}} = \f
 <aside class="notes">
 <p>Note that the output frequency of the ring oscillator shown above is ill-controlled, as it only depends on the delay (i.e., phase shift) of the inverters, which are usually dependent on process, voltage, and temperature (PVT) variations. Also, the inherent quality factor of such an oscillator is low, as exemplified by the definition of the quality factor <span class="math inline">\(Q\)</span> as <span class="citation" data-cites="Razavi.1996">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 1996</a>)</span></p>
 <p>with a ring oscillator having very low <span class="math inline">\(dA / d \omega\)</span> and <span class="math inline">\(d \varphi / d \omega\)</span> slopes (<span class="math inline">\(A(\omega)\)</span> and <span class="math inline">\(\varphi(\omega)\)</span> are the open loop gain and phase shift, respectively). It can be shown that <span class="math inline">\(Q \approx 1.3\)</span> for a 3-stage ring oscillator <span class="citation" data-cites="Razavi.1996">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 1996</a>)</span>. For some applications, this might be sufficient, but in many cases, a higher <span class="math inline">\(Q\)</span> is desired to reduce phase noise and improve frequency stability (as we will see later in this chapter).</p>
-<p>According to <a href="#/eq-definition-q" class="quarto-xref">Equation&nbsp;55</a>, a high <span class="math inline">\(Q\)</span> can be achieved by using a resonator with high energy storage capability and low energy loss per cycle. We then add an amplifier in a feedback loop to compensate for the losses of the resonator. This principle is shown in <a href="#/fig-lc-oscillator" class="quarto-xref">Figure&nbsp;66</a> for a parallel LC tank circuit as the resonator. Sometimes the action of the feedback loop around the amplifier is modelled as a negative resistance <span class="math inline">\(-R_\mathrm{amp}\)</span> that compensates for the losses of the tank circuit represented by the resistor <span class="math inline">\(R_\mathrm{p}\)</span>. The single parallel resistor <span class="math inline">\(R_\mathrm{p}\)</span> models the losses of the inductor <span class="math inline">\(L\)</span> and the capacitor <span class="math inline">\(C\)</span>.</p>
+<p>According to <a href="#/eq-definition-q" class="quarto-xref">Equation&nbsp;55</a>, a high <span class="math inline">\(Q\)</span> can be achieved by using a resonator with high energy storage capability and low energy loss per cycle. We then add an amplifier in a feedback loop to compensate for the losses of the resonator. This principle is shown in <a href="#/fig-lc-oscillator" class="quarto-xref">Figure&nbsp;68</a> for a parallel LC tank circuit as the resonator. Sometimes the action of the feedback loop around the amplifier is modelled as a negative resistance <span class="math inline">\(-R_\mathrm{amp}\)</span> that compensates for the losses of the tank circuit represented by the resistor <span class="math inline">\(R_\mathrm{p}\)</span>. The single parallel resistor <span class="math inline">\(R_\mathrm{p}\)</span> models the losses of the inductor <span class="math inline">\(L\)</span> and the capacitor <span class="math inline">\(C\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -232,7 +232,7 @@ Q = 2 \pi \frac{\text{Average energy stored}}{\text{Energy loss per cycle}} = \f
 <h3>Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-lc-oscillator-output-1.svg" class="r-stretch quarto-figure-center" id="fig-lc-oscillator"><p class="caption">
-Figure&nbsp;66: LC parallel tank with connected negative resistance forming an LC oscillator.
+Figure&nbsp;68: LC parallel tank with connected negative resistance forming an LC oscillator.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Oscillators</h3>
@@ -315,9 +315,9 @@ v_\mathrm{osc}(t) = V_\mathrm{osc,p}(t) \cdot \cos[ \omega_0(t) t + \varphi(t) ]
 <h3>Oscillator Noise</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-lc-oscillator-noise-model-output-1.svg" class="r-stretch quarto-figure-center" id="fig-lc-oscillator-noise-model"><p class="caption">
-Figure&nbsp;67: LC parallel tank with oscillator in steady-state operation.
+Figure&nbsp;69: LC parallel tank with oscillator in steady-state operation.
 </p><aside class="notes">
-<p>For calculating the noise of an oscillator, we assume that an LC-based oscillator as shown in <a href="#/fig-lc-oscillator" class="quarto-xref">Figure&nbsp;66</a> is used. We assume that the oscillator is in steady-state operation, i.e., <span class="math inline">\(-R_\mathrm{amp} = R_\mathrm{p}\)</span>. We can then simplify the circuit to the one shown in <a href="#/fig-lc-oscillator-noise-model" class="quarto-xref">Figure&nbsp;67</a>.</p>
+<p>For calculating the noise of an oscillator, we assume that an LC-based oscillator as shown in <a href="#/fig-lc-oscillator" class="quarto-xref">Figure&nbsp;68</a> is used. We assume that the oscillator is in steady-state operation, i.e., <span class="math inline">\(-R_\mathrm{amp} = R_\mathrm{p}\)</span>. We can then simplify the circuit to the one shown in <a href="#/fig-lc-oscillator-noise-model" class="quarto-xref">Figure&nbsp;69</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -449,7 +449,7 @@ Z_\mathrm{tank}(j \omega_0 + j \Delta \omega) = -\frac{j}{2 \Delta \omega C}.
 <img data-src="oscillator_files/figure-revealjs/fig-phase-noise-spectrum-output-1.png" width="568" height="373">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-noise-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;68: Phase noise spectrum of a typical LC oscillator showing characteristic 1/f³ and 1/f² slopes vs.&nbsp;frequency offset from carrier.
+Figure&nbsp;70: Phase noise spectrum of a typical LC oscillator showing characteristic 1/f³ and 1/f² slopes vs.&nbsp;frequency offset from carrier.
 </figcaption>
 </figure>
 </div>
@@ -457,7 +457,7 @@ Figure&nbsp;68: Phase noise spectrum of a typical LC oscillator showing characte
 </div>
 <aside class="notes">
 <p>The phase noise <span class="math inline">\(\mathcal{L}\left\{\Delta \omega\right\}\)</span> is expressed in the unit of dBc/Hz, i.e., in decibels of phase noise relative to the carrier power per 1 Hz of bandwidth. When expressing the phase noise of an oscillator in dBc/Hz it is important to state both the oscillation frequency <span class="math inline">\(\omega_0\)</span> and the offset frequency <span class="math inline">\(\Delta \omega\)</span> at which the phase noise is evaluated. For example, we could say that an oscillator has a phase noise of -137 dBc/Hz at 3 MHz offset from a carrier frequency of 2 GHz.</p>
-<p>The phase noise expressed with <a href="#/eq-leeson-equation" class="quarto-xref">Equation&nbsp;56</a> describes an important region of the total oscillator phase noise where the phase noise decreases with <span class="math inline">\(1 / (\Delta \omega)^2\)</span>, i.e., with 20 dB per decade. This region is often called the “thermal noise region” as it is dominated by thermal noise from the tank resistor and the active circuit. However, at lower offset frequencies, other noise mechanisms (like flicker noise) can dominate, leading to different slopes of the phase noise vs.&nbsp;offset frequency curve. At larger offset frequencies, the phase noise can flatten out due to thermal noise floor limitation of buffer amplifiers following the oscillator. A typical phase noise plot of an LC oscillator is shown in <a href="#/fig-phase-noise-spectrum" class="quarto-xref">Figure&nbsp;68</a>.</p>
+<p>The phase noise expressed with <a href="#/eq-leeson-equation" class="quarto-xref">Equation&nbsp;56</a> describes an important region of the total oscillator phase noise where the phase noise decreases with <span class="math inline">\(1 / (\Delta \omega)^2\)</span>, i.e., with 20 dB per decade. This region is often called the “thermal noise region” as it is dominated by thermal noise from the tank resistor and the active circuit. However, at lower offset frequencies, other noise mechanisms (like flicker noise) can dominate, leading to different slopes of the phase noise vs.&nbsp;offset frequency curve. At larger offset frequencies, the phase noise can flatten out due to thermal noise floor limitation of buffer amplifiers following the oscillator. A typical phase noise plot of an LC oscillator is shown in <a href="#/fig-phase-noise-spectrum" class="quarto-xref">Figure&nbsp;70</a>.</p>
 Phase noise spectrum of a typical LC oscillator showing characteristic 1/f³ and 1/f² slopes vs.&nbsp;frequency offset from carrier. The flicker noise corner (where the 1/f³ region transitions to the 1/f² region) is around 10 kHz, and the thermal noise floor onset is marked at 10 MHz.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -660,14 +660,14 @@ P_\mathrm{interferer} &amp;= P_\mathrm{sens} - \text{C/I} \\
 <img data-src="oscillator_files/figure-revealjs/fig-reciprocal-mixing-output-1.png" width="569" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reciprocal-mixing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;69: Reciprocal mixing in a receiver: A strong interferer at offset frequency mixes with LO phase noise sidebands, creating in-band noise that degrades the desired signal SNR.
+Figure&nbsp;71: Reciprocal mixing in a receiver: A strong interferer at offset frequency mixes with LO phase noise sidebands, creating in-band noise that degrades the desired signal SNR.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>The reciprocal mixing scenario described in <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a> is visualized in <a href="#/fig-reciprocal-mixing" class="quarto-xref">Figure&nbsp;69</a>.</p>
+<p>The reciprocal mixing scenario described in <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a> is visualized in <a href="#/fig-reciprocal-mixing" class="quarto-xref">Figure&nbsp;71</a>.</p>
 Reciprocal mixing in a receiver: A strong interferer at offset frequency mixes with LO phase noise sidebands, creating in-band noise that degrades the desired signal SNR. The desired signal shows the same, scaled phase noise profile around it as the interferer, as both mix with the same LO phase noise.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -759,7 +759,7 @@ body.quarto-dark #rcm-root .rcm-viol { color: #f08a80; }
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reciprocal-mixing-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;70: Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after down-conversion with the LO phase noise around the interferer, (b) powers in the channel and SNR, starting from the Bluetooth LE example of <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a>.
+Figure&nbsp;72: Interactive reciprocal-mixing budget of a zero-IF receiver: (a) spectrum after down-conversion with the LO phase noise around the interferer, (b) powers in the channel and SNR, starting from the Bluetooth LE example of <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a>.
 </figcaption>
 </figure>
 </div>
@@ -1084,15 +1084,15 @@ Figure&nbsp;70: Interactive reciprocal-mixing budget of a zero-IF receiver: (a) 
 })();
 </script>
 <aside class="notes">
-<p>In <a href="#/fig-reciprocal-mixing-explorer" class="quarto-xref">Figure&nbsp;70</a> we turn <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a> into a budget that we can change: the desired signal, the interferer and its offset, the channel bandwidth, the LO phase noise and its floor, and the noise figure all move the SNR against the 10 dB the demodulator needs. The figure also integrates the phase noise over the channel, which shows that the spot value of <a href="#/eq-reciprocal-mixing-noise" class="quarto-xref">Equation&nbsp;59</a> underestimates <span class="math inline">\(P_\mathrm{RM}\)</span> once the interferer comes close to the channel.</p>
+<p>In <a href="#/fig-reciprocal-mixing-explorer" class="quarto-xref">Figure&nbsp;72</a> we turn <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a> into a budget that we can change: the desired signal, the interferer and its offset, the channel bandwidth, the LO phase noise and its floor, and the noise figure all move the SNR against the 10 dB the demodulator needs. The figure also integrates the phase noise over the channel, which shows that the spot value of <a href="#/eq-reciprocal-mixing-noise" class="quarto-xref">Equation&nbsp;59</a> underestimates <span class="math inline">\(P_\mathrm{RM}\)</span> once the interferer comes close to the channel.</p>
 <p>Panel (a) shows the spectrum after zero-IF down-conversion, with the LO at <span class="math inline">\(f = 0\)</span>, and all levels in the figure are referred to the receiver input. The desired signal (blue box) fills the channel of bandwidth <span class="math inline">\(B\)</span> with its power <span class="math inline">\(P_\mathrm{sens}\)</span> spread evenly, so its power spectral density is <span class="math inline">\(P_\mathrm{sens} - 10 \log_{10}(B/\text{Hz})\)</span>. The interferer (orange arrow) is a tone at the offset <span class="math inline">\(\Delta f\)</span>, drawn at its power in dBm, which is its reading in a resolution bandwidth of 1 Hz. Mixing with the LO puts a copy of the LO phase noise, scaled by <span class="math inline">\(P_\mathrm{interferer}\)</span>, around it (orange curve), and the part inside the channel (hatched) is <span class="math inline">\(P_\mathrm{RM}\)</span>. The dashed line marks <span class="math inline">\(P_\mathrm{interferer} + \mathcal{L}\left\{\Delta f\right\}\)</span>, the value that <a href="#/eq-reciprocal-mixing-noise" class="quarto-xref">Equation&nbsp;59</a> assumes across the whole channel, and the gray line the thermal noise <span class="math inline">\(-174\,\text{dBm/Hz} + \text{NF}\)</span> of <a href="../rfic.html#eq-sensitivity-dbm">Equation&nbsp;24</a>. The frequency axis switches to the next span of 1, 2, or 5 times a power of ten when <span class="math inline">\(\Delta f\)</span> or <span class="math inline">\(B\)</span> no longer fits. A channel too narrow to show is repeated in a box above it, stretched in frequency from <span class="math inline">\(-B\)</span> to <span class="math inline">\(B\)</span>. The box has dB labels of its own, with the same dB per division as the main plot but shifted in level, and a zigzag marks a desired signal that reaches above the box.</p>
 <p>Panel (b) shows the powers in the channel: <span class="math inline">\(P_\mathrm{sens}\)</span>, <span class="math inline">\(P_\mathrm{RM}\)</span> from <a href="#/eq-reciprocal-mixing-noise" class="quarto-xref">Equation&nbsp;59</a> (open circle) and from the integral (dot), the thermal noise <span class="math inline">\(-174\,\text{dBm/Hz} + \text{NF} + 10 \log_{10}(B/\text{Hz})\)</span>, and the sum of both noise powers. The dashed line marks <span class="math inline">\(P_\mathrm{sens} - \text{SNR}_\mathrm{min}\)</span>, the highest noise power that still gives <span class="math inline">\(\text{SNR}_\mathrm{min}\)</span>, with <span class="math inline">\(\text{SNR}_\mathrm{min} = 10\,\text{dB}\)</span> as in <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a>. The bar is the SNR, green when it reaches <span class="math inline">\(\text{SNR}_\mathrm{min}\)</span> and red below. A triangle at the end of the scale stands for a value outside it.</p>
-<p>The phase noise is single-sideband in dBc/Hz as in the chapter. It is the sum of a <span class="math inline">\(1/f^2\)</span> part, set by the slider through its value <span class="math inline">\(\mathcal{L}_2\)</span> at <span class="math inline">\(f_0 = 3\,\text{MHz}\)</span>, and a flat floor <span class="math inline">\(\mathcal{L}_\infty\)</span>, added as powers as in <a href="#/fig-phase-noise-spectrum" class="quarto-xref">Figure&nbsp;68</a>: <span class="math inline">\(\mathcal{L}\left\{f\right\} = \mathcal{L}_2 \cdot (f_0/f)^2 + \mathcal{L}_\infty\)</span> in linear units. With the floor far below, as in the example, <span class="math inline">\(\mathcal{L}\left\{3\,\text{MHz}\right\} = \mathcal{L}_2\)</span>. Integrated over the channel from <span class="math inline">\(-B/2\)</span> to <span class="math inline">\(B/2\)</span>, this gives in closed form</p>
+<p>The phase noise is single-sideband in dBc/Hz as in the chapter. It is the sum of a <span class="math inline">\(1/f^2\)</span> part, set by the slider through its value <span class="math inline">\(\mathcal{L}_2\)</span> at <span class="math inline">\(f_0 = 3\,\text{MHz}\)</span>, and a flat floor <span class="math inline">\(\mathcal{L}_\infty\)</span>, added as powers as in <a href="#/fig-phase-noise-spectrum" class="quarto-xref">Figure&nbsp;70</a>: <span class="math inline">\(\mathcal{L}\left\{f\right\} = \mathcal{L}_2 \cdot (f_0/f)^2 + \mathcal{L}_\infty\)</span> in linear units. With the floor far below, as in the example, <span class="math inline">\(\mathcal{L}\left\{3\,\text{MHz}\right\} = \mathcal{L}_2\)</span>. Integrated over the channel from <span class="math inline">\(-B/2\)</span> to <span class="math inline">\(B/2\)</span>, this gives in closed form</p>
 <p><span class="math display">\[
 P_\mathrm{RM} = P_\mathrm{interferer} \left( \frac{\mathcal{L}_2 f_0^2 B}{\Delta f^2 - B^2/4} + \mathcal{L}_\infty B \right),
 \]</span></p>
 <p>so the <span class="math inline">\(1/f^2\)</span> part exceeds the spot value of <a href="#/eq-reciprocal-mixing-noise" class="quarto-xref">Equation&nbsp;59</a> by the factor <span class="math inline">\(\Delta f^2/(\Delta f^2 - B^2/4)\)</span>: 0.12 dB in the example, 1.25 dB for an interferer one channel away (<span class="math inline">\(\Delta f = B\)</span>), and about 5.1 dB at the smallest offset the figure allows, <span class="math inline">\(\Delta f = 0.6\,B\)</span>, with the interferer <span class="math inline">\(0.1\,B\)</span> outside the channel edge. The model leaves out the <span class="math inline">\(1/f^3\)</span> region and the flattening close to the carrier, the modulation of the interferer, and the phase noise around the desired signal itself.</p>
-<p>The figure starts from the values of <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a>: <span class="math inline">\(P_\mathrm{sens} = -70\,\text{dBm}\)</span>, <span class="math inline">\(P_\mathrm{interferer} = -43\,\text{dBm}\)</span> at <span class="math inline">\(\Delta f = 3\,\text{MHz}\)</span>, <span class="math inline">\(B = 1\,\text{MHz}\)</span>, and the <span class="math inline">\(-100\,\text{dBc/Hz}\)</span> at 3 MHz that the example derives, so <a href="#/eq-reciprocal-mixing-noise" class="quarto-xref">Equation&nbsp;59</a> gives <span class="math inline">\(P_\mathrm{RM} = -83\,\text{dBm}\)</span>. The floor of <span class="math inline">\(-160\,\text{dBc/Hz}\)</span> is the one of <a href="#/fig-phase-noise-spectrum" class="quarto-xref">Figure&nbsp;68</a>, whereas <a href="#/fig-reciprocal-mixing" class="quarto-xref">Figure&nbsp;69</a> cuts its curves off at an absolute <span class="math inline">\(-160\,\text{dBm}\)</span>. The noise figure of 7 dB is illustrative. The 3 dB margin of the example then shrinks to 2.9 dB, by 0.12 dB from the integral and 0.02 dB from the thermal noise.</p>
+<p>The figure starts from the values of <a href="#/nte-reciprocal-mixing" class="quarto-xref">Note&nbsp;8</a>: <span class="math inline">\(P_\mathrm{sens} = -70\,\text{dBm}\)</span>, <span class="math inline">\(P_\mathrm{interferer} = -43\,\text{dBm}\)</span> at <span class="math inline">\(\Delta f = 3\,\text{MHz}\)</span>, <span class="math inline">\(B = 1\,\text{MHz}\)</span>, and the <span class="math inline">\(-100\,\text{dBc/Hz}\)</span> at 3 MHz that the example derives, so <a href="#/eq-reciprocal-mixing-noise" class="quarto-xref">Equation&nbsp;59</a> gives <span class="math inline">\(P_\mathrm{RM} = -83\,\text{dBm}\)</span>. The floor of <span class="math inline">\(-160\,\text{dBc/Hz}\)</span> is the one of <a href="#/fig-phase-noise-spectrum" class="quarto-xref">Figure&nbsp;70</a>, whereas <a href="#/fig-reciprocal-mixing" class="quarto-xref">Figure&nbsp;71</a> cuts its curves off at an absolute <span class="math inline">\(-160\,\text{dBm}\)</span>. The noise figure of 7 dB is illustrative. The 3 dB margin of the example then shrinks to 2.9 dB, by 0.12 dB from the integral and 0.02 dB from the thermal noise.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1114,9 +1114,9 @@ P_\mathrm{RM} = P_\mathrm{interferer} \left( \frac{\mathcal{L}_2 f_0^2 B}{\Delta
 <h3>Single-Ended Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-neg-r-single-ended-output-1.svg" class="r-stretch quarto-figure-center" id="fig-neg-r-single-ended"><p class="caption">
-Figure&nbsp;71: Circuit diagram of a single-ended negative resistance implementation.
+Figure&nbsp;73: Circuit diagram of a single-ended negative resistance implementation.
 </p><aside class="notes">
-<p>Single-ended oscillators are commonly used in RF applications due to their simplicity and ease of integration, especially in quartz oscillators. A negative resistance is implemented using a single transistor amplifier as is shown in <a href="#/fig-neg-r-single-ended" class="quarto-xref">Figure&nbsp;71</a>. The transistor is configured with two capacitors <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> to provide a phase-shifted feedback path.</p>
+<p>Single-ended oscillators are commonly used in RF applications due to their simplicity and ease of integration, especially in quartz oscillators. A negative resistance is implemented using a single transistor amplifier as is shown in <a href="#/fig-neg-r-single-ended" class="quarto-xref">Figure&nbsp;73</a>. The transistor is configured with two capacitors <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> to provide a phase-shifted feedback path.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1136,7 +1136,7 @@ Z_\mathrm{in}(s) = -\frac{g_\mathrm{m}}{\omega^2 C_1 C_2} + \frac{C_1 + C_2}{s C
 \]</span></p>
 <aside class="notes">
 <p>It can be shown that the differential input impedance looking into the transistor gate and drain is given by</p>
-<p>which consists of the series combination of a negative resistance <span class="math inline">\(-R_\mathrm{amp}\)</span> and a capacitance <span class="math inline">\(C_\mathrm{amp}\)</span>. Note that the circuit in <a href="#/fig-neg-r-single-ended" class="quarto-xref">Figure&nbsp;71</a> does not show a ground symbol. In fact, any of the three nodes marked with blue numbers can be used as a reference node (ground), and this results in the following well-known oscillator topologies, summarized in <a href="#/tbl-three-point-oscillators" class="quarto-xref">Table&nbsp;5</a>.</p>
+<p>which consists of the series combination of a negative resistance <span class="math inline">\(-R_\mathrm{amp}\)</span> and a capacitance <span class="math inline">\(C_\mathrm{amp}\)</span>. Note that the circuit in <a href="#/fig-neg-r-single-ended" class="quarto-xref">Figure&nbsp;73</a> does not show a ground symbol. In fact, any of the three nodes marked with blue numbers can be used as a reference node (ground), and this results in the following well-known oscillator topologies, summarized in <a href="#/tbl-three-point-oscillators" class="quarto-xref">Table&nbsp;5</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1154,7 +1154,7 @@ Z_\mathrm{in}(s) = -\frac{g_\mathrm{m}}{\omega^2 C_1 C_2} + \frac{C_1 + C_2}{s C
 <div id="tbl-three-point-oscillators" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-three-point-oscillators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: The three “three-point” oscillator topologies obtained by grounding one node of <a href="#/fig-neg-r-single-ended" class="quarto-xref">Figure&nbsp;71</a>
+Table&nbsp;5: The three “three-point” oscillator topologies obtained by grounding one node of <a href="#/fig-neg-r-single-ended" class="quarto-xref">Figure&nbsp;73</a>
 </figcaption>
 <div aria-describedby="tbl-three-point-oscillators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
@@ -1212,13 +1212,13 @@ Table&nbsp;5: The three “three-point” oscillator topologies obtained by grou
 </div>
 <div class="callout-content">
 <p>Naming in <a href="#/tbl-three-point-oscillators" class="quarto-xref">Table&nbsp;5</a> varies: grounded source is always Pierce, but grounded gate and grounded drain are both called “Colpitts” <span class="citation" data-cites="Vittoz_Crystal_Oscillators">(<a href="#/references" role="doc-biblioref" onclick="">Vittoz 2010</a>)</span>.</p>
-<p>The <strong>Clapp oscillator</strong> is a Colpitts with a capacitor <strong>in series with the inductor</strong> <span class="citation" data-cites="Clapp.1948">(<a href="#/references" role="doc-biblioref" onclick="">Clapp 1948</a>)</span>. A crystal has this built in: the small motional <span class="math inline">\(C_\mathrm{m}\)</span> (<a href="#/fig-crystal-equivalent-circuit" class="quarto-xref">Figure&nbsp;72</a>) makes the frequency move by only a few ppm when surrounding capacitances change (<a href="#/eq-crystal-pulling" class="quarto-xref">Equation&nbsp;61</a>).</p>
+<p>The <strong>Clapp oscillator</strong> is a Colpitts with a capacitor <strong>in series with the inductor</strong> <span class="citation" data-cites="Clapp.1948">(<a href="#/references" role="doc-biblioref" onclick="">Clapp 1948</a>)</span>. A crystal has this built in: the small motional <span class="math inline">\(C_\mathrm{m}\)</span> (<a href="#/fig-crystal-equivalent-circuit" class="quarto-xref">Figure&nbsp;74</a>) makes the frequency move by only a few ppm when surrounding capacitances change (<a href="#/eq-crystal-pulling" class="quarto-xref">Equation&nbsp;61</a>).</p>
 </div>
 </div>
 </div>
 <aside class="notes">
 <p>The naming in <a href="#/tbl-three-point-oscillators" class="quarto-xref">Table&nbsp;5</a> is not used consistently across the literature. The grounded-source case is universally called the Pierce oscillator, but <em>both</em> the grounded-gate and the grounded-drain variants are referred to as “Colpitts” by different authors (they differ only in which of the two capacitors provides the feedback), and some crystal-oscillator literature treats the grounded-drain circuit as just another implementation of the Pierce oscillator <span class="citation" data-cites="Vittoz_Crystal_Oscillators">(<a href="#/references" role="doc-biblioref" onclick="">Vittoz 2010</a>)</span>.</p>
-<p>What is <em>not</em> a grounding variant is the <strong>Clapp oscillator</strong>: it is a Colpitts with an additional capacitor placed <strong>in series with the inductor</strong>, introduced to keep the transistor’s parasitic capacitances from pulling the frequency <span class="citation" data-cites="Clapp.1948">(<a href="#/references" role="doc-biblioref" onclick="">Clapp 1948</a>)</span>. Interestingly, a quartz crystal oscillator gets this for free: as we will see in <a href="#/fig-crystal-equivalent-circuit" class="quarto-xref">Figure&nbsp;72</a>, the motional branch of a crystal is <span class="math inline">\(L_\mathrm{m}\)</span> in series with a very small <span class="math inline">\(C_\mathrm{m}\)</span>, so <span class="math inline">\(C_\mathrm{m}\)</span> plays exactly the role of Clapp’s series capacitor. This is the very reason why changes of the surrounding capacitances (e.g., parasitic or transistor capacitances) move the frequency by only a few ppm (see <a href="#/eq-crystal-pulling" class="quarto-xref">Equation&nbsp;61</a>), and thus why quartz oscillators are so stable.</p>
+<p>What is <em>not</em> a grounding variant is the <strong>Clapp oscillator</strong>: it is a Colpitts with an additional capacitor placed <strong>in series with the inductor</strong>, introduced to keep the transistor’s parasitic capacitances from pulling the frequency <span class="citation" data-cites="Clapp.1948">(<a href="#/references" role="doc-biblioref" onclick="">Clapp 1948</a>)</span>. Interestingly, a quartz crystal oscillator gets this for free: as we will see in <a href="#/fig-crystal-equivalent-circuit" class="quarto-xref">Figure&nbsp;74</a>, the motional branch of a crystal is <span class="math inline">\(L_\mathrm{m}\)</span> in series with a very small <span class="math inline">\(C_\mathrm{m}\)</span>, so <span class="math inline">\(C_\mathrm{m}\)</span> plays exactly the role of Clapp’s series capacitor. This is the very reason why changes of the surrounding capacitances (e.g., parasitic or transistor capacitances) move the frequency by only a few ppm (see <a href="#/eq-crystal-pulling" class="quarto-xref">Equation&nbsp;61</a>), and thus why quartz oscillators are so stable.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1235,9 +1235,9 @@ Table&nbsp;5: The three “three-point” oscillator topologies obtained by grou
 <h3>Single-Ended Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-crystal-equivalent-circuit-output-1.svg" class="r-stretch quarto-figure-center" id="fig-crystal-equivalent-circuit"><p class="caption">
-Figure&nbsp;72: Quartz crystal equivalent circuit.
+Figure&nbsp;74: Quartz crystal equivalent circuit.
 </p><aside class="notes">
-<p>When we investigate the equivalent electrical circuit of a quartz crystal, we find that it has inductive behavior between its series resonance frequency and its parallel resonance frequency, which are very close together. The quartz crystal equivalent circuit is shown in <a href="#/fig-crystal-equivalent-circuit" class="quarto-xref">Figure&nbsp;72</a>.</p>
+<p>When we investigate the equivalent electrical circuit of a quartz crystal, we find that it has inductive behavior between its series resonance frequency and its parallel resonance frequency, which are very close together. The quartz crystal equivalent circuit is shown in <a href="#/fig-crystal-equivalent-circuit" class="quarto-xref">Figure&nbsp;74</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1254,9 +1254,9 @@ Figure&nbsp;72: Quartz crystal equivalent circuit.
 <h3>Single-Ended Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-crystal-oscillator-output-1.svg" class="r-stretch quarto-figure-center" id="fig-crystal-oscillator"><p class="caption">
-Figure&nbsp;73: Circuit diagram of a single-ended Pierce crystal oscillator operating the quartz between series and parallel resonance where it acts as a large high-Q inductor.
+Figure&nbsp;75: Circuit diagram of a single-ended Pierce crystal oscillator operating the quartz between series and parallel resonance where it acts as a large high-Q inductor.
 </p><aside class="notes">
-<p>This means we can operate the quartz crystal as a high-Q inductor in an oscillator circuit, which results in the single-ended quartz crystal oscillator shown in <a href="#/fig-crystal-oscillator" class="quarto-xref">Figure&nbsp;73</a>, which is a very popular choice for high-performance crystal oscillators. For an in-depth treatment of this circuit, including its start-up behavior and amplitude regulation, we recommend <span class="citation" data-cites="Vittoz_Crystal_Oscillators">(<a href="#/references" role="doc-biblioref" onclick="">Vittoz 2010</a>)</span>. Note that in a simple implementation the current-bias MOSFET can be replaced by an inverter stage biased in the linear region.</p>
+<p>This means we can operate the quartz crystal as a high-Q inductor in an oscillator circuit, which results in the single-ended quartz crystal oscillator shown in <a href="#/fig-crystal-oscillator" class="quarto-xref">Figure&nbsp;75</a>, which is a very popular choice for high-performance crystal oscillators. For an in-depth treatment of this circuit, including its start-up behavior and amplitude regulation, we recommend <span class="citation" data-cites="Vittoz_Crystal_Oscillators">(<a href="#/references" role="doc-biblioref" onclick="">Vittoz 2010</a>)</span>. Note that in a simple implementation the current-bias MOSFET can be replaced by an inverter stage biased in the linear region.</p>
 Circuit diagram of a single-ended Pierce crystal oscillator operating the quartz between series and parallel resonance where it acts as a large high-Q inductor. Note that the quartz crystal has no dc path, hence we need a high-ohmic bias resistor to connect M1 into a diode configuration.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1322,9 +1322,9 @@ f_0 \approx f_\mathrm{s} \left[ 1 + \frac{C_\mathrm{m}}{2 (C_0 + C_\mathrm{load}
 <h3>Differential Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-cross-coupled-pair-output-1.svg" class="r-stretch quarto-figure-center" id="fig-cross-coupled-pair"><p class="caption">
-Figure&nbsp;74: A cross-coupled differential pair.
+Figure&nbsp;76: A cross-coupled differential pair.
 </p><aside class="notes">
-<p>After discussing single-ended oscillators in <a href="#/sec-single-ended-oscillators" class="quarto-xref">Section&nbsp;6.4</a>, we now turn to differential oscillator topologies, which are widely used in integrated LC oscillators due to their superior common-mode noise rejection and reduced even-order harmonics. A popular way to create a differential negative resistance is to use a cross-coupled pair of transistors as shown in <a href="#/fig-cross-coupled-pair" class="quarto-xref">Figure&nbsp;74</a>.</p>
+<p>After discussing single-ended oscillators in <a href="#/sec-single-ended-oscillators" class="quarto-xref">Section&nbsp;6.4</a>, we now turn to differential oscillator topologies, which are widely used in integrated LC oscillators due to their superior common-mode noise rejection and reduced even-order harmonics. A popular way to create a differential negative resistance is to use a cross-coupled pair of transistors as shown in <a href="#/fig-cross-coupled-pair" class="quarto-xref">Figure&nbsp;76</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1344,7 +1344,7 @@ Z_\mathrm{in} = -\frac{2}{g_\mathrm{m}}
 \]</span></p>
 <aside class="notes">
 <p>We assume a symmetrical circuit by setting <span class="math inline">\(g_\mathrm{m1} = g_\mathrm{m2} = g_\mathrm{m}\)</span>. By analyzing the small-signal equivalent circuit, we can derive the differential input impedance looking into the gates of the transistors:</p>
-<p>A practical implementation of a differential LC oscillator using the cross-coupled pair is shown in <a href="#/fig-oscillator-lc-nmos" class="quarto-xref">Figure&nbsp;75</a> using a so-called “NMOS core”, as it is using an NMOS-based differential pair.</p>
+<p>A practical implementation of a differential LC oscillator using the cross-coupled pair is shown in <a href="#/fig-oscillator-lc-nmos" class="quarto-xref">Figure&nbsp;77</a> using a so-called “NMOS core”, as it is using an NMOS-based differential pair.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1361,7 +1361,7 @@ Z_\mathrm{in} = -\frac{2}{g_\mathrm{m}}
 <h3>Differential Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-oscillator-lc-nmos-output-1.svg" class="r-stretch quarto-figure-center" id="fig-oscillator-lc-nmos"><p class="caption">
-Figure&nbsp;75: An LC differential oscillator using an NMOS cross-coupled differential pair.
+Figure&nbsp;77: An LC differential oscillator using an NMOS cross-coupled differential pair.
 </p><aside class="notes">
 An LC differential oscillator using an NMOS cross-coupled differential pair. <span class="math inline">\(L_1\)</span> and <span class="math inline">\(L_2\)</span> are usually implemented as a single on-chip spiral inductor with a center tap.
 <style type="text/css">
@@ -1380,9 +1380,9 @@ An LC differential oscillator using an NMOS cross-coupled differential pair. <sp
 <h3>Differential Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-oscillator-lc-pmos-output-1.svg" class="r-stretch quarto-figure-center" id="fig-oscillator-lc-pmos"><p class="caption">
-Figure&nbsp;76: An LC differential oscillator using a PMOS cross-coupled differential pair.
+Figure&nbsp;78: An LC differential oscillator using a PMOS cross-coupled differential pair.
 </p><aside class="notes">
-<p>By putting the circuit in <a href="#/fig-oscillator-lc-nmos" class="quarto-xref">Figure&nbsp;75</a> on its head, we obtain a “PMOS core” oscillator, which is also widely used in integrated LC oscillators. This configuration is shown in <a href="#/fig-oscillator-lc-pmos" class="quarto-xref">Figure&nbsp;76</a>.</p>
+<p>By putting the circuit in <a href="#/fig-oscillator-lc-nmos" class="quarto-xref">Figure&nbsp;77</a> on its head, we obtain a “PMOS core” oscillator, which is also widely used in integrated LC oscillators. This configuration is shown in <a href="#/fig-oscillator-lc-pmos" class="quarto-xref">Figure&nbsp;78</a>.</p>
 An LC differential oscillator using a PMOS cross-coupled differential pair. <span class="math inline">\(L_1\)</span> and <span class="math inline">\(L_2\)</span> are usually implemented as a single on-chip spiral inductor with a center tap.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1403,7 +1403,7 @@ f_0 = \frac{1}{2 \pi \sqrt{L C}}
 \]</span></p>
 <aside class="notes">
 <p>In both oscillator topologies, the oscillation frequency is determined by the LC tank circuit formed by <span class="math inline">\(L = L_1 + L_2\)</span> and <span class="math inline">\(C\)</span>. The oscillation frequency can be approximated by</p>
-<p>As both topologies have their inductor center tap tied to a supply rail (<span class="math inline">\(V_\mathrm{DD}\)</span> for the NMOS core, <span class="math inline">\(V_\mathrm{SS}\)</span> for the PMOS core), the voltage swing across the tank can go well beyond the supply voltage, which is an advantage of these topologies. However, note that the maximum voltage swing is still limited by the device breakdown voltages of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span>, which can be critical in advanced CMOS technologies with low breakdown voltages. To utilize both an NMOS and a PMOS cross-coupled pair in parallel, a so-called “complementary (or CMOS) LC oscillator” can be used, which is shown in <a href="#/fig-oscillator-lc-cmos" class="quarto-xref">Figure&nbsp;77</a>. Here, the voltage swing across the tank is limited to the supply voltage, so it is inherently safe regarding device breakdown. Also, the transconductance of both NMOS and PMOS devices contributes to the negative resistance, which can reduce power consumption for a given oscillation amplitude.</p>
+<p>As both topologies have their inductor center tap tied to a supply rail (<span class="math inline">\(V_\mathrm{DD}\)</span> for the NMOS core, <span class="math inline">\(V_\mathrm{SS}\)</span> for the PMOS core), the voltage swing across the tank can go well beyond the supply voltage, which is an advantage of these topologies. However, note that the maximum voltage swing is still limited by the device breakdown voltages of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span>, which can be critical in advanced CMOS technologies with low breakdown voltages. To utilize both an NMOS and a PMOS cross-coupled pair in parallel, a so-called “complementary (or CMOS) LC oscillator” can be used, which is shown in <a href="#/fig-oscillator-lc-cmos" class="quarto-xref">Figure&nbsp;79</a>. Here, the voltage swing across the tank is limited to the supply voltage, so it is inherently safe regarding device breakdown. Also, the transconductance of both NMOS and PMOS devices contributes to the negative resistance, which can reduce power consumption for a given oscillation amplitude.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1420,13 +1420,13 @@ f_0 = \frac{1}{2 \pi \sqrt{L C}}
 <h3>Differential Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-oscillator-lc-cmos-output-1.svg" class="r-stretch quarto-figure-center" id="fig-oscillator-lc-cmos"><p class="caption">
-Figure&nbsp;77: An LC differential oscillator using a PMOS and an NMOS cross-coupled differential pair.
+Figure&nbsp;79: An LC differential oscillator using a PMOS and an NMOS cross-coupled differential pair.
 </p></section>
 
 <section id="sec-frequency-tuning-of-oscillators" class="title-slide slide level2 center" data-number="6.6">
 <h2><span class="header-section-number">6.6</span> Frequency Tuning of Oscillators</h2>
 <aside class="notes">
-<p>Note that no bias current sources are shown in <a href="#/fig-oscillator-lc-cmos" class="quarto-xref">Figure&nbsp;77</a>, but can be added in practice. However, they require some voltage headroom, which lowers the maximum voltage swing across the tank, which is negative for phase noise performance according to Leeson’s equation in <a href="#/eq-leeson-equation" class="quarto-xref">Equation&nbsp;56</a>.</p>
+<p>Note that no bias current sources are shown in <a href="#/fig-oscillator-lc-cmos" class="quarto-xref">Figure&nbsp;79</a>, but can be added in practice. However, they require some voltage headroom, which lowers the maximum voltage swing across the tank, which is negative for phase noise performance according to Leeson’s equation in <a href="#/eq-leeson-equation" class="quarto-xref">Equation&nbsp;56</a>.</p>
 <p>The inductor <span class="math inline">\(L\)</span> used in LC tanks is often implemented as a differential spiral inductor, which can be realized on-chip using the top metal layers of the CMOS process. If higher <span class="math inline">\(Q\)</span> is sought, then off-chip inductors must be used, which is more expensive and uses package pins to connect the inductor. Alternatively, bondwire inductors can be used, which utilize the bondwires connecting the die to the package leads as inductors. Bondwire inductors can provide high <span class="math inline">\(Q\)</span> values and are a cost-effective solution for improving oscillator performance without requiring off-chip components. For mm-wave frequencies, transmission line stubs can be used as inductors, which can be implemented on-chip using coplanar waveguide (CPW) or microstrip structures.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1447,7 +1447,7 @@ Figure&nbsp;77: An LC differential oscillator using a PMOS and an NMOS cross-cou
 <li>The oscillator frequency needs to be adjusted to compensate for process, voltage, and temperature (PVT) variations that can affect the resonant frequency of the LC tank.</li>
 </ol>
 <aside class="notes">
-<p>Note that all three LC oscillator topologies shown in <a href="#/sec-differential-oscillators" class="quarto-xref">Section&nbsp;6.5</a> have a fixed oscillation frequency determined by the LC tank circuit. In practice, it is often desirable to be able to tune the oscillation frequency over a certain range. There are only two ways to achieve this, either by tuning the inductance <span class="math inline">\(L\)</span> or the capacitance <span class="math inline">\(C\)</span> of the tank circuit. In integrated LC oscillators, it is common to use a fixed inductor and a tunable capacitor, which is shown in <a href="#/fig-oscillator-lc-nmos" class="quarto-xref">Figure&nbsp;75</a>, <a href="#/fig-oscillator-lc-pmos" class="quarto-xref">Figure&nbsp;76</a>, and <a href="#/fig-oscillator-lc-cmos" class="quarto-xref">Figure&nbsp;77</a>.</p>
+<p>Note that all three LC oscillator topologies shown in <a href="#/sec-differential-oscillators" class="quarto-xref">Section&nbsp;6.5</a> have a fixed oscillation frequency determined by the LC tank circuit. In practice, it is often desirable to be able to tune the oscillation frequency over a certain range. There are only two ways to achieve this, either by tuning the inductance <span class="math inline">\(L\)</span> or the capacitance <span class="math inline">\(C\)</span> of the tank circuit. In integrated LC oscillators, it is common to use a fixed inductor and a tunable capacitor, which is shown in <a href="#/fig-oscillator-lc-nmos" class="quarto-xref">Figure&nbsp;77</a>, <a href="#/fig-oscillator-lc-pmos" class="quarto-xref">Figure&nbsp;78</a>, and <a href="#/fig-oscillator-lc-cmos" class="quarto-xref">Figure&nbsp;79</a>.</p>
 <p>The need to change the oscillator frequency can arise from various requirements:</p>
 <p>In order to achieve a tunable capacitance, a so-called “varactor” (variable capacitor) is often used. A varactor is a semiconductor device that exhibits a capacitance that varies with the applied voltage. Common ways to implement a varactor in integrated circuits are:</p>
 <ol type="1">
@@ -1535,11 +1535,11 @@ K_\mathrm{VCO} \big|_\mathrm{rad/(s \cdot V)} = 2 \pi \cdot K_\mathrm{VCO} \big|
 <h3>Frequency Tuning of Oscillators</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-switched-capacitor-output-1.svg" class="r-stretch quarto-figure-center" id="fig-switched-capacitor"><p class="caption">
-Figure&nbsp;78: A switched capacitor for use in an oscillator’s switched-capacitor tuning bank.
+Figure&nbsp;80: A switched capacitor for use in an oscillator’s switched-capacitor tuning bank.
 </p><aside class="notes">
 <p>Note that the tuning sensitivity <span class="math inline">\(K_\mathrm{VCO}\)</span> is usually quite nonlinear over the tuning range, so it is common to specify <span class="math inline">\(K_\mathrm{VCO}\)</span> at a certain operating point or as an average value over the tuning range.</p>
 <p>In order to achieve a wide tuning range while maintaining a sufficiently small <span class="math inline">\(K_\mathrm{VCO}\)</span> for phase noise reasons, a combination of coarse and fine tuning mechanisms can be used <span class="citation" data-cites="Kral.1998">(<a href="#/references" role="doc-biblioref" onclick="">Kral et al. 1998</a>)</span>. For example, a switched capacitor bank can provide coarse tuning steps, while a varactor can provide fine tuning within each step. It is important to ensure that the overall tuning range is free of dead zones, where the oscillator cannot be tuned to certain frequencies due to non-overlapping tuning ranges of the coarse and fine tuning elements.</p>
-<p>While there are many ways to implement a switched capacitor for use in an oscillator tuning circuit, one popular way is shown in <a href="#/fig-switched-capacitor" class="quarto-xref">Figure&nbsp;78</a>. Many such switched capacitors with different values of <span class="math inline">\(C\)</span> (often binary weighted) can be combined to form a capacitor bank for coarse frequency tuning.</p>
+<p>While there are many ways to implement a switched capacitor for use in an oscillator tuning circuit, one popular way is shown in <a href="#/fig-switched-capacitor" class="quarto-xref">Figure&nbsp;80</a>. Many such switched capacitors with different values of <span class="math inline">\(C\)</span> (often binary weighted) can be combined to form a capacitor bank for coarse frequency tuning.</p>
 A switched capacitor for use in an oscillator’s switched-capacitor tuning bank. The bias resistors tie the drain/source nodes to ground during turn-on of <span class="math inline">\(M_1\)</span> (for low on resistance), while they tie the drain/source nodes to VDD during turn-off of <span class="math inline">\(M_1\)</span> to prevent accidental turn-on of the drain/source to bulk diodes of <span class="math inline">\(M_1\)</span>.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1559,7 +1559,7 @@ A switched capacitor for use in an oscillator’s switched-capacitor tuning bank
 <aside class="notes">
 <p>Here, when the control signal <span class="math inline">\(S\)</span> is high, the effective capacitance is <span class="math inline">\(C/2\)</span>, with a parasitic series resistance <span class="math inline">\(R_\mathrm{on}\)</span> due to the switch. When <span class="math inline">\(S\)</span> is low, the effective capacitance is <span class="math inline">\(C_\mathrm{off}\)</span>, which is the parasitic drain-source capacitance of the MOSFET switch.</p>
 <p>Note that there exists a trade-off when designing the switched capacitor: A larger switch (with increased <span class="math inline">\(W\)</span>) reduces <span class="math inline">\(R_\mathrm{on}\)</span>, but increases <span class="math inline">\(C_\mathrm{off}\)</span>. A large <span class="math inline">\(R_\mathrm{on}\)</span> leads to increased losses in the tank circuit, which degrades the quality factor <span class="math inline">\(Q\)</span> and increases phase noise according to <a href="#/eq-leeson-equation" class="quarto-xref">Equation&nbsp;56</a>. On the other hand, a large <span class="math inline">\(C_\mathrm{off}\)</span> reduces the effective tuning range of the switched capacitor, which can be detrimental if a wide tuning range is required.</p>
-<p>In <strong>digitally-controlled oscillators (DCOs)</strong>, the tuning voltage <span class="math inline">\(V_\mathrm{tune}\)</span> is replaced by a digital control word that selects different capacitance values from a capacitor bank. This approach allows for precise and repeatable frequency tuning, which is beneficial in applications requiring frequency synthesis or channel selection. These fine tuning steps can also be implemented according to <a href="#/fig-switched-capacitor" class="quarto-xref">Figure&nbsp;78</a>; however, the value of <span class="math inline">\(C\)</span> must be sufficiently small.</p>
+<p>In <strong>digitally-controlled oscillators (DCOs)</strong>, the tuning voltage <span class="math inline">\(V_\mathrm{tune}\)</span> is replaced by a digital control word that selects different capacitance values from a capacitor bank. This approach allows for precise and repeatable frequency tuning, which is beneficial in applications requiring frequency synthesis or channel selection. These fine tuning steps can also be implemented according to <a href="#/fig-switched-capacitor" class="quarto-xref">Figure&nbsp;80</a>; however, the value of <span class="math inline">\(C\)</span> must be sufficiently small.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1583,7 +1583,7 @@ A switched capacitor for use in an oscillator’s switched-capacitor tuning bank
 <aside class="notes">
 <p>The instantaneous frequency of an oscillator can be expressed as</p>
 <p>where <span class="math inline">\(\omega_0\)</span> is the nominal oscillation frequency, <span class="math inline">\(K_\mathrm{VCO}\)</span> is the tuning sensitivity, and <span class="math inline">\(V_\mathrm{tune}(t)\)</span> is the tuning voltage applied to the varactor. Looking at the instantaneous phase <span class="math inline">\(\varphi_\mathrm{VCO}(t)\)</span> of the oscillator, we can integrate the instantaneous frequency <span class="math inline">\(\omega_\mathrm{VCO}(t)\)</span> to obtain</p>
-<p>Inspecting this equation, we see that with respect to phase, an oscillator is a <strong>perfect</strong> integrator of the tuning voltage over time! For simulation purposes, we can therefore model an oscillator as an integrator block as shown in <a href="#/fig-oscillator-model" class="quarto-xref">Figure&nbsp;79</a>.</p>
+<p>Inspecting this equation, we see that with respect to phase, an oscillator is a <strong>perfect</strong> integrator of the tuning voltage over time! For simulation purposes, we can therefore model an oscillator as an integrator block as shown in <a href="#/fig-oscillator-model" class="quarto-xref">Figure&nbsp;81</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1600,7 +1600,7 @@ A switched capacitor for use in an oscillator’s switched-capacitor tuning bank
 <h3>Oscillator Modelling</h3>
 
 <img data-src="oscillator_files/figure-revealjs/fig-oscillator-model-output-1.svg" class="r-stretch quarto-figure-center" id="fig-oscillator-model"><p class="caption">
-Figure&nbsp;79: A model of a VCO as a perfect integrator for the excess phase in the <span class="math inline">\(s\)</span>-domain.
+Figure&nbsp;81: A model of a VCO as a perfect integrator for the excess phase in the <span class="math inline">\(s\)</span>-domain.
 </p></section>
 <section id="references" class="slide level3 unnumbered smaller scrollable">
 <h3>References</h3>
