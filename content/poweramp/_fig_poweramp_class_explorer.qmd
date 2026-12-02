@@ -96,7 +96,7 @@ limitations under the License.
 </div>
 ```
 
-Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as one continuum of the conduction angle, for an ideal transconductance and an ideal tuned load in normalized units: (a) waveforms, (b) drain efficiency and output power versus conduction angle, (c) readout, and (d) drain swing versus drive. Looking at the AM/AM characteristic reveals the nonlinear behavior of the amplifier, which can also be used for analog linearization techniques (like use a an analog predistorter block before the PA).
+Interactive Class A, AB, B, and C operation of the PA of @fig-poweramp-basic as one continuum of the conduction angle, for an ideal transconductance and an ideal tuned load in normalized units: (a) waveforms, (b) drain efficiency and output power versus conduction angle, (c) readout, and (d) drain swing versus drive.
 :::
 
 ```{=html}

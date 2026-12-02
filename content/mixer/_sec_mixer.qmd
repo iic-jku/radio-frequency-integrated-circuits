@@ -142,14 +142,20 @@ $$
 Z_\mathrm{in}(\omega_\mathrm{LO} + \Delta \omega) \approx R_\mathrm{sw} + Z_\mathrm{BB}(\Delta \omega),
 $$ {#eq-npath-impedance}
 
-i.e., a *first-order* bandpass centered exactly at $\omega_\mathrm{LO}$, sitting on top of the series switch resistance $R_\mathrm{sw}$. This is shown in @fig-tank-bandpass. Two properties follow directly from @eq-npath-impedance and make the N-path filter so attractive:
+i.e., a *first-order* bandpass centered exactly at $\omega_\mathrm{LO}$, sitting on top of the series switch resistance $R_\mathrm{sw}$. This is shown in @fig-tank-bandpass.
+
+For the circuit of @fig-npath-filter, with only capacitors behind the switches, $R_\mathrm{BB}$ is not a component. The switching puts harmonics of the LO frequency on the RF port, which drive current through the closed switch into the resistance $R_\mathrm{s}$ of the source, and this loss acts as the shunt resistance $R_\mathrm{BB} = 8 (R_\mathrm{s} + R_\mathrm{sw})/(\pi^2 - 8) \approx 4.3 (R_\mathrm{s} + R_\mathrm{sw})$. The four path capacitors $C$ act as the baseband capacitance $C_\mathrm{BB} = \pi^2 C/2 \approx 4.9\,C$, so the $-3\,\text{dB}$ bandwidth of $|Z_\mathrm{in}|$ is $\mathrm{BW} = 1/(\pi R_\mathrm{BB} C_\mathrm{BB})$. Two properties follow directly from @eq-npath-impedance and make the N-path filter so attractive:
 
 - The **peak impedance** is $R_\mathrm{sw} + R_\mathrm{BB}$, where $R_\mathrm{BB}$ is the effective shunt resistance at baseband. The switch resistance therefore sets the floor of what is achievable — low-$R_\mathrm{sw}$ switches are essential.
-- The **bandwidth is inversely proportional to the capacitance**, $\mathrm{BW} \propto 1/C$, while the center frequency is set solely by $\omega_\mathrm{LO}$. This gives us a filter whose center frequency and bandwidth are independently and precisely programmable — something no passive $LC$ filter can offer. The resulting effective $Q = \omega_\mathrm{LO}/\mathrm{BW}$ can easily reach several hundreds.
+- The **bandwidth is inversely proportional to the capacitance**, $\mathrm{BW} \propto 1/C$, while the center frequency is set solely by $\omega_\mathrm{LO}$. This gives us a filter whose center frequency and bandwidth are independently and precisely programmable, which no passive $LC$ filter can offer. The resulting effective $Q = f_\mathrm{LO}/\mathrm{BW}$ can easily reach several hundreds.
 
 A detailed treatment, including the dependence on $N$ and the duty cycle as well as the folding of the higher harmonics, can be found in [@Ghaffari.2011].
 
 {{< include /content/mixer/_fig_tank_bandpass.qmd >}}
+
+In @fig-npath-explorer, you can watch the four capacitors of @fig-npath-filter charge up in slow motion while the LO closes one switch after the other, move the input frequency around $f_\mathrm{LO}$, and change $C$ to see the bandwidth follow $1/C$ while the center stays at $f_\mathrm{LO}$. The figure also compares the exact response of the switched circuit with @eq-npath-impedance.
+
+{{< include /content/mixer/_fig_npath_explorer.qmd >}}
 
 ## LO Generation {#sec-mixer-lo}
 
