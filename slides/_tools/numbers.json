@@ -448,7 +448,7 @@
   },
   "fig-branch-line-coupler": {
    "chapter": 5,
-   "number": "60",
+   "number": "61",
    "type": "fig"
   },
   "fig-cascade-explorer": {
@@ -458,12 +458,12 @@
   },
   "fig-cmos-double-mixer": {
    "chapter": 5,
-   "number": "48",
+   "number": "49",
    "type": "fig"
   },
   "fig-cmos-single-mixer": {
    "chapter": 5,
-   "number": "47",
+   "number": "48",
    "type": "fig"
   },
   "fig-cp-implementation": {
@@ -493,12 +493,12 @@
   },
   "fig-diode-mixer": {
    "chapter": 5,
-   "number": "45",
+   "number": "46",
    "type": "fig"
   },
   "fig-ff-phase-diagram": {
    "chapter": 5,
-   "number": "57",
+   "number": "58",
    "type": "fig"
   },
   "fig-filtering-rx": {
@@ -558,7 +558,7 @@
   },
   "fig-gilbert-mixer": {
    "chapter": 5,
-   "number": "50",
+   "number": "51",
    "type": "fig"
   },
   "fig-harmonics": {
@@ -583,77 +583,77 @@
   },
   "fig-iq-divider": {
    "chapter": 5,
-   "number": "56",
+   "number": "57",
    "type": "fig"
   },
   "fig-lc-oscillator": {
    "chapter": 6,
-   "number": "64",
+   "number": "65",
    "type": "fig"
   },
   "fig-lc-oscillator-noise-model": {
    "chapter": 6,
-   "number": "65",
+   "number": "66",
    "type": "fig"
   },
   "fig-lna-block": {
    "chapter": 4,
-   "number": "33",
+   "number": "34",
    "type": "fig"
   },
   "fig-lna-cg": {
    "chapter": 4,
-   "number": "38",
+   "number": "39",
    "type": "fig"
   },
   "fig-lna-inductive-degeneration": {
    "chapter": 4,
-   "number": "39",
+   "number": "40",
    "type": "fig"
   },
   "fig-lna-inductive-degeneration-detailed": {
    "chapter": 4,
-   "number": "41",
+   "number": "42",
    "type": "fig"
   },
   "fig-lna-inductive-degeneration-zin": {
    "chapter": 4,
-   "number": "40",
+   "number": "41",
    "type": "fig"
   },
   "fig-lna-naive": {
    "chapter": 4,
-   "number": "35",
+   "number": "36",
    "type": "fig"
   },
   "fig-lna-naive-noise": {
    "chapter": 4,
-   "number": "36",
+   "number": "37",
    "type": "fig"
   },
   "fig-lna-naive-noise-input": {
    "chapter": 4,
-   "number": "37",
+   "number": "38",
    "type": "fig"
   },
   "fig-lna-shunt-fb": {
    "chapter": 4,
-   "number": "42",
+   "number": "43",
    "type": "fig"
   },
   "fig-logen-25": {
    "chapter": 5,
-   "number": "58",
+   "number": "59",
    "type": "fig"
   },
   "fig-logen-25-waveforms": {
    "chapter": 5,
-   "number": "59",
+   "number": "60",
    "type": "fig"
   },
   "fig-logen-dll": {
    "chapter": 5,
-   "number": "61",
+   "number": "62",
    "type": "fig"
   },
   "fig-mash-dither": {
@@ -673,12 +673,12 @@
   },
   "fig-mixer-block": {
    "chapter": 5,
-   "number": "43",
+   "number": "44",
    "type": "fig"
   },
   "fig-mixer-square": {
    "chapter": 5,
-   "number": "44",
+   "number": "45",
    "type": "fig"
   },
   "fig-neg-r-single-ended": {
@@ -703,12 +703,12 @@
   },
   "fig-npath-explorer": {
    "chapter": 5,
-   "number": "53",
+   "number": "54",
    "type": "fig"
   },
   "fig-npath-filter": {
    "chapter": 5,
-   "number": "51",
+   "number": "52",
    "type": "fig"
   },
   "fig-ofdm-transceiver": {
@@ -738,7 +738,7 @@
   },
   "fig-oscillator-symbol": {
    "chapter": 6,
-   "number": "62",
+   "number": "63",
    "type": "fig"
   },
   "fig-pd-xor-diagram": {
@@ -773,7 +773,7 @@
   },
   "fig-phase-noise-spectrum": {
    "chapter": 6,
-   "number": "66",
+   "number": "67",
    "type": "fig"
   },
   "fig-pll-block-diagram": {
@@ -843,7 +843,7 @@
   },
   "fig-polyphase-filter": {
    "chapter": 5,
-   "number": "55",
+   "number": "56",
    "type": "fig"
   },
   "fig-poweramp-basic": {
@@ -883,12 +883,12 @@
   },
   "fig-rc-cr-phase-shift": {
    "chapter": 5,
-   "number": "54",
+   "number": "55",
    "type": "fig"
   },
   "fig-reciprocal-mixing": {
    "chapter": 6,
-   "number": "67",
+   "number": "68",
    "type": "fig"
   },
   "fig-reciprocal-mixing-explorer": {
@@ -918,7 +918,7 @@
   },
   "fig-ring-oscillator": {
    "chapter": 6,
-   "number": "63",
+   "number": "64",
    "type": "fig"
   },
   "fig-rx-demodulation": {
@@ -928,7 +928,7 @@
   },
   "fig-rx-mixer-simplified": {
    "chapter": 5,
-   "number": "49",
+   "number": "50",
    "type": "fig"
   },
   "fig-sim-analysis-overview": {
@@ -968,12 +968,12 @@
   },
   "fig-smith-chart": {
    "chapter": 4,
-   "number": "34",
+   "number": "35",
    "type": "fig"
   },
   "fig-switch-mixer": {
    "chapter": 5,
-   "number": "46",
+   "number": "47",
    "type": "fig"
   },
   "fig-switched-capacitor": {
@@ -983,7 +983,7 @@
   },
   "fig-tank-bandpass": {
    "chapter": 5,
-   "number": "52",
+   "number": "53",
    "type": "fig"
   },
   "fig-trx-block": {
@@ -1009,6 +1009,11 @@
   "fig-trx-fdd": {
    "chapter": 3,
    "number": "25",
+   "type": "fig"
+  },
+  "fig-trx-image-explorer": {
+   "chapter": 3,
+   "number": "33",
    "type": "fig"
   },
   "fig-trx-iq-constellation": {
