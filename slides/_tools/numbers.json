@@ -508,37 +508,37 @@
   },
   "fig-fp6-apt": {
    "chapter": 11,
-   "number": "121",
+   "number": "122",
    "type": "fig"
   },
   "fig-fp6-bands": {
    "chapter": 11,
-   "number": "117",
+   "number": "118",
    "type": "fig"
   },
   "fig-fp6-duplex-q": {
    "chapter": 11,
-   "number": "118",
+   "number": "119",
    "type": "fig"
   },
   "fig-fp6-imd": {
    "chapter": 11,
-   "number": "122",
+   "number": "123",
    "type": "fig"
   },
   "fig-fp6-rx-chain": {
    "chapter": 11,
-   "number": "119",
+   "number": "120",
    "type": "fig"
   },
   "fig-fp6-system": {
    "chapter": 11,
-   "number": "116",
+   "number": "117",
    "type": "fig"
   },
   "fig-fp6-tx-chain": {
    "chapter": 11,
-   "number": "120",
+   "number": "121",
    "type": "fig"
   },
   "fig-free-space-path-loss": {
@@ -853,7 +853,7 @@
   },
   "fig-poweramp-class-explorer": {
    "chapter": 8,
-   "number": "102",
+   "number": "106",
    "type": "fig"
   },
   "fig-poweramp-differential": {
@@ -863,17 +863,17 @@
   },
   "fig-poweramp-differential-neutralization": {
    "chapter": 8,
-   "number": "108",
+   "number": "109",
    "type": "fig"
   },
   "fig-poweramp-miller": {
    "chapter": 8,
-   "number": "106",
+   "number": "107",
    "type": "fig"
   },
   "fig-poweramp-neutralization": {
    "chapter": 8,
-   "number": "107",
+   "number": "108",
    "type": "fig"
   },
   "fig-poweramp-twostage": {
@@ -933,32 +933,32 @@
   },
   "fig-sim-analysis-overview": {
    "chapter": 10,
-   "number": "110",
+   "number": "111",
    "type": "fig"
   },
   "fig-sim-decision": {
    "chapter": 10,
-   "number": "115",
+   "number": "116",
    "type": "fig"
   },
   "fig-sim-hb-truncation": {
    "chapter": 10,
-   "number": "112",
+   "number": "113",
    "type": "fig"
   },
   "fig-sim-noise-folding": {
    "chapter": 10,
-   "number": "114",
+   "number": "115",
    "type": "fig"
   },
   "fig-sim-pac-sidebands": {
    "chapter": 10,
-   "number": "113",
+   "number": "114",
    "type": "fig"
   },
   "fig-sim-tran-vs-pss": {
    "chapter": 10,
-   "number": "111",
+   "number": "112",
    "type": "fig"
   },
   "fig-simple-wireless-system": {
@@ -993,7 +993,7 @@
   },
   "fig-trx-coupling": {
    "chapter": 9,
-   "number": "109",
+   "number": "110",
    "type": "fig"
   },
   "fig-trx-fd-circulator": {
