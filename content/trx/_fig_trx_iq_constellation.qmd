@@ -17,18 +17,23 @@ limitations under the License.
 ```{python}
 #| label: fig-trx-iq-constellation
 #| echo: false
-#| fig-cap: "QPSK constellation illustrating the two error contributions. Applied to all four symbols, an amplitude error $\\Delta A$ (radial displacement, orange crosses) and a phase error $\\Delta \\varphi$ (rotation on the circle, green crosses) are shown separately relative to the ideal symbols (blue circles)."
+#| fig-cap: "QPSK constellation with I/Q imbalance, with exaggerated values and the I path as reference: an amplitude mismatch ($\\epsilon = \\Delta A/A = 0.25$, orange crosses) scales Q against I and turns the square of the ideal symbols (blue circles) into a rectangle, while a phase mismatch ($\\Delta \\varphi = 30°$, green crosses) shears it into a parallelogram."
 
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Error magnitudes (exaggerated for illustration)
-dA = 0.25              # amplitude error (fractional radial displacement)
-dphi = np.deg2rad(20)  # phase error (rotation)
+# Mismatch of the Q path against the I path (exaggerated for illustration)
+eps = 0.25             # relative amplitude mismatch, eps = dA/A
+dphi = np.deg2rad(30)  # phase mismatch
 
-# Ideal QPSK symbols (on the unit circle)
+# Ideal QPSK symbols (on the unit circle), in the order of the corners of the square
 I_ideal = np.array([1, -1, -1, 1]) / np.sqrt(2)
 Q_ideal = np.array([1, 1, -1, -1]) / np.sqrt(2)
+
+# Received symbols with the I path as reference: y_I = I, y_Q = (1 + eps) (Q cos(dphi) - I sin(dphi)).
+# Both effects act on Q only, so each moves the symbols vertically.
+Ia, Qa = I_ideal, (1 + eps) * Q_ideal                               # amplitude mismatch only: a rectangle
+Ip, Qp = I_ideal, Q_ideal * np.cos(dphi) - I_ideal * np.sin(dphi)   # phase mismatch only: a parallelogram
 
 fig, ax = plt.subplots(1, 1, figsize=(5, 5))
 
@@ -40,36 +45,19 @@ ax.plot(np.cos(theta), np.sin(theta), color='gray', linestyle=':', linewidth=1, 
 ax.axhline(0, color='gray', linewidth=0.8)
 ax.axvline(0, color='gray', linewidth=0.8)
 
-# Ideal constellation points
+# Outlines of the ideal square (dashed) and of the two distorted shapes, the parallelogram dash-dotted because its vertical
+# sides lie on those of the rectangle
+closed = lambda v: np.append(v, v[0])
+ax.plot(closed(I_ideal), closed(Q_ideal), color='tab:blue', linestyle='--', linewidth=1)
+ax.plot(closed(Ia), closed(Qa), color='tab:orange', linewidth=1.2)
+ax.plot(closed(Ip), closed(Qp), color='tab:green', linestyle='-.', linewidth=1.2)
+
+# Ideal and impaired symbols, the green crosses smaller, so that the two next to orange ones stay apart
 ax.plot(I_ideal, Q_ideal, 'o', color='tab:blue', markersize=10, label='Ideal symbols')
-
-# Apply both errors to all four symbols
-angle = np.arctan2(Q_ideal, I_ideal)
-
-# Amplitude error: radial displacement (radius grown by dA, angle unchanged)
-Ia = (1 + dA) * np.cos(angle)
-Qa = (1 + dA) * np.sin(angle)
-
-# Phase error: rotation on the unit circle (radius unchanged, angle rotated by dphi)
-Ip = np.cos(angle + dphi)
-Qp = np.sin(angle + dphi)
-
-for k in range(4):
-    # Radial amplitude-error arrow
-    ax.annotate('', xy=(Ia[k], Qa[k]), xytext=(I_ideal[k], Q_ideal[k]),
-                arrowprops=dict(arrowstyle='->', color='tab:orange', linewidth=1.5))
-    # Tangential (arc) phase-error arrow
-    arc_theta = np.linspace(angle[k], angle[k] + dphi, 50)
-    ax.plot(np.cos(arc_theta), np.sin(arc_theta), color='tab:green', linewidth=1.5)
-    ax.annotate('', xy=(Ip[k], Qp[k]),
-                xytext=(np.cos(arc_theta[-2]), np.sin(arc_theta[-2])),
-                arrowprops=dict(arrowstyle='->', color='tab:green', linewidth=1.5))
-
-# Impaired symbols (colored to match the error type / legend)
 ax.plot(Ia, Qa, 'x', color='tab:orange', markersize=10, markeredgewidth=2,
-        label=r'Amplitude error $\Delta A$')
-ax.plot(Ip, Qp, 'x', color='tab:green', markersize=10, markeredgewidth=2,
-        label=r'Phase error $\Delta \varphi$')
+        label=r'Amplitude mismatch $\Delta A$')
+ax.plot(Ip, Qp, 'x', color='tab:green', markersize=7, markeredgewidth=2,
+        label=r'Phase mismatch $\Delta \varphi$')
 
 ax.set_xlabel('I')
 ax.set_ylabel('Q')
@@ -77,7 +65,7 @@ ax.set_xlim(-1.5, 1.5)
 ax.set_ylim(-1.5, 1.5)
 ax.set_aspect('equal')
 ax.grid(True, alpha=0.3)
-ax.legend(loc='lower right', fontsize=9)
+ax.legend(loc='lower right', fontsize=8)
 
 plt.tight_layout()
 plt.show()
