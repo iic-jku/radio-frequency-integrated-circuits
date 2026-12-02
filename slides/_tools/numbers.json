@@ -443,12 +443,12 @@
   },
   "fig-adpll-block-diagram": {
    "chapter": 7,
-   "number": "89",
+   "number": "90",
    "type": "fig"
   },
   "fig-branch-line-coupler": {
    "chapter": 5,
-   "number": "60",
+   "number": "61",
    "type": "fig"
   },
   "fig-cascade-explorer": {
@@ -458,47 +458,47 @@
   },
   "fig-cmos-double-mixer": {
    "chapter": 5,
-   "number": "48",
+   "number": "49",
    "type": "fig"
   },
   "fig-cmos-single-mixer": {
    "chapter": 5,
-   "number": "47",
+   "number": "48",
    "type": "fig"
   },
   "fig-cp-implementation": {
    "chapter": 7,
-   "number": "85",
+   "number": "86",
    "type": "fig"
   },
   "fig-cross-coupled-pair": {
    "chapter": 6,
-   "number": "71",
+   "number": "72",
    "type": "fig"
   },
   "fig-crystal-equivalent-circuit": {
    "chapter": 6,
-   "number": "69",
+   "number": "70",
    "type": "fig"
   },
   "fig-crystal-oscillator": {
    "chapter": 6,
-   "number": "70",
+   "number": "71",
    "type": "fig"
   },
   "fig-dco-switched-varactor": {
    "chapter": 7,
-   "number": "92",
+   "number": "93",
    "type": "fig"
   },
   "fig-diode-mixer": {
    "chapter": 5,
-   "number": "45",
+   "number": "46",
    "type": "fig"
   },
   "fig-ff-phase-diagram": {
    "chapter": 5,
-   "number": "57",
+   "number": "58",
    "type": "fig"
   },
   "fig-filtering-rx": {
@@ -508,37 +508,37 @@
   },
   "fig-fp6-apt": {
    "chapter": 11,
-   "number": "121",
+   "number": "122",
    "type": "fig"
   },
   "fig-fp6-bands": {
    "chapter": 11,
-   "number": "117",
+   "number": "118",
    "type": "fig"
   },
   "fig-fp6-duplex-q": {
    "chapter": 11,
-   "number": "118",
+   "number": "119",
    "type": "fig"
   },
   "fig-fp6-imd": {
    "chapter": 11,
-   "number": "122",
+   "number": "123",
    "type": "fig"
   },
   "fig-fp6-rx-chain": {
    "chapter": 11,
-   "number": "119",
+   "number": "120",
    "type": "fig"
   },
   "fig-fp6-system": {
    "chapter": 11,
-   "number": "116",
+   "number": "117",
    "type": "fig"
   },
   "fig-fp6-tx-chain": {
    "chapter": 11,
-   "number": "120",
+   "number": "121",
    "type": "fig"
   },
   "fig-free-space-path-loss": {
@@ -558,7 +558,7 @@
   },
   "fig-gilbert-mixer": {
    "chapter": 5,
-   "number": "50",
+   "number": "51",
    "type": "fig"
   },
   "fig-harmonics": {
@@ -583,107 +583,107 @@
   },
   "fig-iq-divider": {
    "chapter": 5,
-   "number": "56",
+   "number": "57",
    "type": "fig"
   },
   "fig-lc-oscillator": {
    "chapter": 6,
-   "number": "64",
+   "number": "65",
    "type": "fig"
   },
   "fig-lc-oscillator-noise-model": {
    "chapter": 6,
-   "number": "65",
+   "number": "66",
    "type": "fig"
   },
   "fig-lna-block": {
    "chapter": 4,
-   "number": "33",
+   "number": "34",
    "type": "fig"
   },
   "fig-lna-cg": {
    "chapter": 4,
-   "number": "38",
+   "number": "39",
    "type": "fig"
   },
   "fig-lna-inductive-degeneration": {
    "chapter": 4,
-   "number": "39",
+   "number": "40",
    "type": "fig"
   },
   "fig-lna-inductive-degeneration-detailed": {
    "chapter": 4,
-   "number": "41",
+   "number": "42",
    "type": "fig"
   },
   "fig-lna-inductive-degeneration-zin": {
    "chapter": 4,
-   "number": "40",
+   "number": "41",
    "type": "fig"
   },
   "fig-lna-naive": {
    "chapter": 4,
-   "number": "35",
+   "number": "36",
    "type": "fig"
   },
   "fig-lna-naive-noise": {
    "chapter": 4,
-   "number": "36",
+   "number": "37",
    "type": "fig"
   },
   "fig-lna-naive-noise-input": {
    "chapter": 4,
-   "number": "37",
+   "number": "38",
    "type": "fig"
   },
   "fig-lna-shunt-fb": {
    "chapter": 4,
-   "number": "42",
+   "number": "43",
    "type": "fig"
   },
   "fig-logen-25": {
    "chapter": 5,
-   "number": "58",
+   "number": "59",
    "type": "fig"
   },
   "fig-logen-25-waveforms": {
    "chapter": 5,
-   "number": "59",
+   "number": "60",
    "type": "fig"
   },
   "fig-logen-dll": {
    "chapter": 5,
-   "number": "61",
+   "number": "62",
    "type": "fig"
   },
   "fig-mash-dither": {
    "chapter": 7,
-   "number": "97",
+   "number": "98",
    "type": "fig"
   },
   "fig-mash-nodither": {
    "chapter": 7,
-   "number": "96",
+   "number": "97",
    "type": "fig"
   },
   "fig-mash-third-order": {
    "chapter": 7,
-   "number": "98",
+   "number": "99",
    "type": "fig"
   },
   "fig-mixer-block": {
    "chapter": 5,
-   "number": "43",
+   "number": "44",
    "type": "fig"
   },
   "fig-mixer-square": {
    "chapter": 5,
-   "number": "44",
+   "number": "45",
    "type": "fig"
   },
   "fig-neg-r-single-ended": {
    "chapter": 6,
-   "number": "68",
+   "number": "69",
    "type": "fig"
   },
   "fig-noise-block": {
@@ -703,12 +703,12 @@
   },
   "fig-npath-explorer": {
    "chapter": 5,
-   "number": "53",
+   "number": "54",
    "type": "fig"
   },
   "fig-npath-filter": {
    "chapter": 5,
-   "number": "51",
+   "number": "52",
    "type": "fig"
   },
   "fig-ofdm-transceiver": {
@@ -718,162 +718,162 @@
   },
   "fig-oscillator-lc-cmos": {
    "chapter": 6,
-   "number": "74",
+   "number": "75",
    "type": "fig"
   },
   "fig-oscillator-lc-nmos": {
    "chapter": 6,
-   "number": "72",
+   "number": "73",
    "type": "fig"
   },
   "fig-oscillator-lc-pmos": {
    "chapter": 6,
-   "number": "73",
+   "number": "74",
    "type": "fig"
   },
   "fig-oscillator-model": {
    "chapter": 6,
-   "number": "76",
+   "number": "77",
    "type": "fig"
   },
   "fig-oscillator-symbol": {
    "chapter": 6,
-   "number": "62",
+   "number": "63",
    "type": "fig"
   },
   "fig-pd-xor-diagram": {
    "chapter": 7,
-   "number": "78",
+   "number": "79",
    "type": "fig"
   },
   "fig-pfd-diagram1": {
    "chapter": 7,
-   "number": "81",
+   "number": "82",
    "type": "fig"
   },
   "fig-pfd-diagram2": {
    "chapter": 7,
-   "number": "82",
+   "number": "83",
    "type": "fig"
   },
   "fig-pfd-diagram3": {
    "chapter": 7,
-   "number": "83",
+   "number": "84",
    "type": "fig"
   },
   "fig-pfd-diagram4": {
    "chapter": 7,
-   "number": "84",
+   "number": "85",
    "type": "fig"
   },
   "fig-pfd-implementation": {
    "chapter": 7,
-   "number": "80",
+   "number": "81",
    "type": "fig"
   },
   "fig-phase-noise-spectrum": {
    "chapter": 6,
-   "number": "66",
+   "number": "67",
    "type": "fig"
   },
   "fig-pll-block-diagram": {
    "chapter": 7,
-   "number": "77",
+   "number": "78",
    "type": "fig"
   },
   "fig-pll-block-diagram-s-domain": {
    "chapter": 7,
-   "number": "79",
+   "number": "80",
    "type": "fig"
   },
   "fig-pll-cp-offset": {
    "chapter": 7,
-   "number": "100",
+   "number": "101",
    "type": "fig"
   },
   "fig-pll-dco-dac": {
    "chapter": 7,
-   "number": "91",
+   "number": "92",
    "type": "fig"
   },
   "fig-pll-dsm-digital-first-order": {
    "chapter": 7,
-   "number": "94",
+   "number": "95",
    "type": "fig"
   },
   "fig-pll-dsm-first-order": {
    "chapter": 7,
-   "number": "93",
+   "number": "94",
    "type": "fig"
   },
   "fig-pll-dsm-ntf-plot": {
    "chapter": 7,
-   "number": "95",
+   "number": "96",
    "type": "fig"
   },
   "fig-pll-frac-n-block": {
    "chapter": 7,
-   "number": "99",
+   "number": "100",
    "type": "fig"
   },
   "fig-pll-frac-n-block-retiming": {
    "chapter": 7,
-   "number": "102",
+   "number": "103",
    "type": "fig"
   },
   "fig-pll-lock-explorer": {
    "chapter": 7,
-   "number": "87",
+   "number": "88",
    "type": "fig"
   },
   "fig-pll-pfd-cp": {
    "chapter": 7,
-   "number": "86",
+   "number": "87",
    "type": "fig"
   },
   "fig-pll-phase-noise": {
    "chapter": 7,
-   "number": "88",
+   "number": "89",
    "type": "fig"
   },
   "fig-pll-tdc": {
    "chapter": 7,
-   "number": "90",
+   "number": "91",
    "type": "fig"
   },
   "fig-polyphase-filter": {
    "chapter": 5,
-   "number": "55",
+   "number": "56",
    "type": "fig"
   },
   "fig-poweramp-basic": {
    "chapter": 8,
-   "number": "103",
+   "number": "104",
    "type": "fig"
   },
   "fig-poweramp-differential": {
    "chapter": 8,
-   "number": "105",
+   "number": "106",
    "type": "fig"
   },
   "fig-poweramp-differential-neutralization": {
    "chapter": 8,
-   "number": "108",
+   "number": "109",
    "type": "fig"
   },
   "fig-poweramp-miller": {
    "chapter": 8,
-   "number": "106",
+   "number": "107",
    "type": "fig"
   },
   "fig-poweramp-neutralization": {
    "chapter": 8,
-   "number": "107",
+   "number": "108",
    "type": "fig"
   },
   "fig-poweramp-twostage": {
    "chapter": 8,
-   "number": "104",
+   "number": "105",
    "type": "fig"
   },
   "fig-raised-cosine-pulse": {
@@ -883,12 +883,12 @@
   },
   "fig-rc-cr-phase-shift": {
    "chapter": 5,
-   "number": "54",
+   "number": "55",
    "type": "fig"
   },
   "fig-reciprocal-mixing": {
    "chapter": 6,
-   "number": "67",
+   "number": "68",
    "type": "fig"
   },
   "fig-rect-pulse-spectrum": {
@@ -898,7 +898,7 @@
   },
   "fig-ref-doubler": {
    "chapter": 7,
-   "number": "101",
+   "number": "102",
    "type": "fig"
   },
   "fig-rf-design-considerations": {
@@ -913,7 +913,7 @@
   },
   "fig-ring-oscillator": {
    "chapter": 6,
-   "number": "63",
+   "number": "64",
    "type": "fig"
   },
   "fig-rx-demodulation": {
@@ -923,37 +923,37 @@
   },
   "fig-rx-mixer-simplified": {
    "chapter": 5,
-   "number": "49",
+   "number": "50",
    "type": "fig"
   },
   "fig-sim-analysis-overview": {
    "chapter": 10,
-   "number": "110",
+   "number": "111",
    "type": "fig"
   },
   "fig-sim-decision": {
    "chapter": 10,
-   "number": "115",
+   "number": "116",
    "type": "fig"
   },
   "fig-sim-hb-truncation": {
    "chapter": 10,
-   "number": "112",
+   "number": "113",
    "type": "fig"
   },
   "fig-sim-noise-folding": {
    "chapter": 10,
-   "number": "114",
+   "number": "115",
    "type": "fig"
   },
   "fig-sim-pac-sidebands": {
    "chapter": 10,
-   "number": "113",
+   "number": "114",
    "type": "fig"
   },
   "fig-sim-tran-vs-pss": {
    "chapter": 10,
-   "number": "111",
+   "number": "112",
    "type": "fig"
   },
   "fig-simple-wireless-system": {
@@ -963,22 +963,22 @@
   },
   "fig-smith-chart": {
    "chapter": 4,
-   "number": "34",
+   "number": "35",
    "type": "fig"
   },
   "fig-switch-mixer": {
    "chapter": 5,
-   "number": "46",
+   "number": "47",
    "type": "fig"
   },
   "fig-switched-capacitor": {
    "chapter": 6,
-   "number": "75",
+   "number": "76",
    "type": "fig"
   },
   "fig-tank-bandpass": {
    "chapter": 5,
-   "number": "52",
+   "number": "53",
    "type": "fig"
   },
   "fig-trx-block": {
@@ -988,7 +988,7 @@
   },
   "fig-trx-coupling": {
    "chapter": 9,
-   "number": "109",
+   "number": "110",
    "type": "fig"
   },
   "fig-trx-fd-circulator": {
@@ -1008,7 +1008,7 @@
   },
   "fig-trx-image-explorer": {
    "chapter": 3,
-   "number": "31",
+   "number": "33",
    "type": "fig"
   },
   "fig-trx-iq-constellation": {
