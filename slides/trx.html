@@ -1503,6 +1503,368 @@ Figure&nbsp;33: Interactive image rejection with illustrative values: (a) RF spe
 <li>Calibration in the analog domain (VGAs, phase shifters) or, preferably, the digital domain (e.g., <a href="https://en.wikipedia.org/wiki/CORDIC">CORDIC</a>)</li>
 </ul>
 </section>
+<section class="slide level3 unnumbered">
+<h3>I/Q Imbalance</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations, as in the image rejection explorer */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+#fig-trx-evm-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+.reveal #fig-trx-evm-explorer { padding: 0; background: none; }
+#qev-root { text-align: left; container-type: inline-size; }
+#qev-root .qev-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "const" "readout"; }
+#qev-root .qev-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#qev-root .qev-controls label, #qev-root .qev-bl { margin: 0; }
+#qev-root .qev-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#qev-root .qev-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#qev-root .qev-btns button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#qev-root .qev-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
+#qev-root .qev-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#qev-root .qev-sep { grid-column: 1 / -1; margin-top: 0.2em; font-weight: bold; }
+#qev-root .qev-const { grid-area: const; width: 100%; max-width: 420px; justify-self: center; }
+#qev-root .qev-readout { grid-area: readout; font-size: 0.9em; }
+#qev-root .qev-readout p { margin: 0 0 0.3em; }
+#qev-root .qev-readout table { border-collapse: collapse; width: 100%; margin: 0.2em 0 0.4em; }
+#qev-root .qev-readout th, #qev-root .qev-readout td { padding: 0.05em 0.4em; text-align: right; white-space: nowrap; border: none; }
+#qev-root .qev-readout th:first-child, #qev-root .qev-readout td:first-child { text-align: left; }
+#qev-root .qev-readout thead th { border-bottom: 1px solid #a6a6a6; font-weight: normal; }
+#qev-root .qev-readout tr.qev-sum td { border-top: 1px solid #a6a6a6; }
+#qev-root .qev-readout td.qev-barc { width: 35%; text-align: left; }
+#qev-root .qev-bar { display: block; height: 0.7em; background: #3c5f92; border-radius: 0.15em; }
+#qev-root .qev-ok { color: #2e7d32; font-weight: bold; }
+#qev-root .qev-bad { color: #b3540f; font-weight: bold; }
+#qev-root .qev-nw { white-space: nowrap; }
+#qev-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#qev-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#qev-root i + sub, #qev-root i + sup, #qev-root .qev-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#qev-root .qev-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+#qev-root .qev-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Wide container: controls and readout left, constellation right */
+@container (min-width: 720px) {
+  #qev-root .qev-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls const" "readout const"; align-items: start; }
+}
+@container (max-width: 575.98px) {
+  #qev-root .qev-controls { grid-template-columns: 1fr 5.5em; }
+  #qev-root .qev-controls label, #qev-root .qev-bl { grid-column: 1 / -1; margin-top: 0.3em; }
+  #qev-root .qev-btns { grid-column: 1 / -1; }
+}
+.reveal #qev-root { font-size: 16px; }
+.reveal #qev-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #qev-root .qev-grid { row-gap: 0.2em; }
+.reveal #qev-root .qev-controls { row-gap: 0.1em; }
+.reveal #qev-root .qev-sep { display: none; }   /* no room for the group headings on a slide */
+.reveal #qev-root input, .reveal #qev-root button { font-size: 15px; }
+.reveal #qev-root input[type=range] { height: 1.1em; }
+.reveal #qev-root input[type=number] { padding: 0 0.3em; line-height: 1.2; }
+.reveal #qev-root .qev-btns button { padding: 0 0.6em; line-height: 1.3; }
+.reveal #qev-root .qev-readout p { margin-bottom: 0.1em; }
+.reveal #qev-root .qev-readout table { margin: 0 0 0.2em; }
+.reveal #qev-root .qev-readout th, .reveal #qev-root .qev-readout td { font-size: 14px; line-height: 1.15; padding: 0 0.4em; }
+.reveal #qev-root .qev-readout p.qev-info { display: none; }   /* the conversions to IRR, jitter, Hz, and ns stay in the book */
+.reveal #qev-root .qev-const { max-width: 470px; }
+</style>
+<div id="fig-trx-evm-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-trx-evm-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="qev-root">
+<div class="qev-grid">
+<div class="qev-controls"></div>
+<div class="qev-const"></div>
+<div class="qev-readout"></div>
+</div>
+<p class="qev-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trx-evm-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;34: Interactive EVM of a QAM receiver with illustrative values: constellation of 4096 received symbols after a common gain and phase correction, and the EVM of <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;30</a> for all impairments together and for each alone, compared with the <span class="math inline">\(E_\mathrm{s}/N_0\)</span> of <a href="../rfic.html#tbl-modulation-snr">Table&nbsp;3</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Illustrative numbers, the chapter gives none: a carrier at 2440 MHz, 10 MBd, and a burst of N symbols to evaluate
+  const N = 4096, F0 = 2440e6, RS = 10e6;
+  const root = document.getElementById("qev-root");
+  const TH = " ", MINUS = "−";
+  // Required Es/N0 for BER 1e-5 without coding, from tbl-modulation-snr
+  const MODS = [
+    {k: "bpsk", name: "BPSK", M: 2, req: 9.6}, {k: "qpsk", name: "QPSK", M: 4, req: 12.6}, {k: "16", name: "16-QAM", M: 16, req: 19.5},
+    {k: "64", name: "64-QAM", M: 64, req: 25.6}, {k: "256", name: "256-QAM", M: 256, req: 31.5}, {k: "1024", name: "1024-QAM", M: 1024, req: 37.5}
+  ];
+  const sliders = [
+    {k: "eps", grp: "I/Q imbalance", label: "Amplitude mismatch <i>ϵ</i> (%)", aria: "Amplitude mismatch in percent", unit: " %", lo: -10, hi: 10, step: 0.1, off: 0},
+    {k: "dphi", label: "Phase mismatch <span class=\"qev-tm\">Δ</span><i>φ</i> (°)", aria: "Phase mismatch in degrees", unit: "°", lo: -10, hi: 10, step: 0.1, off: 0},
+    {k: "pn", grp: "LO and carrier", label: "Phase noise, rms <i>σ</i><sub>φ</sub> (°)", aria: "Rms phase error from phase noise in degrees", unit: "°", lo: 0, hi: 10, step: 0.1, off: 0},
+    {k: "drift", label: "Carrier drift over burst (°)", aria: "Phase drift over the burst from a residual carrier offset in degrees", unit: "°", lo: 0, hi: 45, step: 0.5, off: 0},
+    {k: "ibo", grp: "Front-end nonlinearity", label: "Back-off from <i>P</i><sub>1dB</sub> (dB)", aria: "Back-off of the average input power from the 1 dB compression point in dB", unit: " dB", lo: 0, hi: 30, step: 0.5, off: 30},
+    {k: "ampm", label: "AM-PM at <i>P</i><sub>1dB</sub> (°)", aria: "AM-PM phase shift at the 1 dB compression point in degrees", unit: "°", lo: 0, hi: 20, step: 0.1, off: 0},
+    {k: "dc", grp: "Baseband and sampling", label: "dc offset (% of rms)", aria: "Dc offset in percent of the rms signal amplitude", unit: " %", lo: 0, hi: 20, step: 0.1, off: 0},
+    {k: "tau", label: "Timing error <i>τ</i><span class=\"qev-tm\">/</span><i>T</i><sub>s</sub> (%)", aria: "Sampling time error in percent of the symbol duration", unit: " %", lo: 0, hi: 50, step: 0.5, off: 0},
+    {k: "snr", label: "<i>E</i><sub>s</sub><span class=\"qev-tm\">/</span><i>N</i><sub>0</sub> (dB)", aria: "Symbol energy to noise density ratio in dB", unit: " dB", lo: 5, hi: 60, step: 0.5, off: 60}
+  ];
+  const ROLLS = [0.1, 0.22, 0.5, 1];
+  const DEF = {mod: "64", zoom: false, roll: 0.22, eps: 1, dphi: 1, pn: 0.5, drift: 0, ibo: 15, ampm: 3, dc: 0, tau: 0, snr: 40};
+  const st = Object.assign({}, DEF);
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.step < 1 ? 1 : 0));
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
+  const pct = e => `${num(100 * e, e < 0.01 ? 3 : 2)}${TH}%`;
+  const edB = e => e > 0 ? `${num(20 * Math.log10(e), 1)}${TH}dB` : `${MINUS}∞`;
+
+  // Fixed random numbers, so that the symbols do not jump while a slider moves: a seeded generator (mulberry32),
+  // a shuffled symbol sequence that uses every constellation point equally often, and Gaussian numbers for noise and phase noise
+  const rng = (a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(20261202);
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+  const perm = Array.from({length: N}, (_, i) => i);
+  for (let i = N - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+  const G1 = Float64Array.from({length: N}, gauss), G2 = Float64Array.from({length: N}, gauss), G3 = Float64Array.from({length: N}, gauss);
+
+  // Constellations with unit average power: BPSK on the I axis, square M-QAM on an L x L grid (QPSK is 4-QAM)
+  function constellation(M) {
+    if (M === 2) return {M, L: 2, norm: 1, re: [-1, 1], im: [0, 0], bpsk: true};
+    const L = Math.round(Math.sqrt(M)), norm = Math.sqrt(2 * (M - 1) / 3), re = [], im = [];
+    for (let m = 0; m < M; m++) { re.push((2 * (m % L) - L + 1) / norm); im.push((2 * Math.floor(m / L) - L + 1) / norm); }
+    return {M, L, norm, re, im, bpsk: false};
+  }
+  const CON = Object.fromEntries(MODS.map(d => [d.k, constellation(d.M)]));
+  // Nearest symbol: one slicer per axis (BPSK decides on I alone)
+  const slice = (C, v) => Math.min(Math.max(Math.round((v * C.norm + C.L - 1) / 2), 0), C.L - 1);
+  const decide = (C, x, y) => C.bpsk ? (x >= 0 ? 1 : 0) : slice(C, x) + C.L * slice(C, y);
+
+  // Third-order compression of eq-linearity-single-gain-fundamental with the input amplitude normalized to A_1dB = 1 (eq-p1db-amplitude):
+  // gain 1 - CC a^2, held at its maximum output beyond the turnover a^2 = 1/(3 CC), which lies 4.9 dB above P1dB
+  const CC = 1 - Math.pow(10, -1 / 20), AT2 = 1 / (3 * CC), AOUT = Math.sqrt(AT2) * (1 - CC * AT2);
+
+  // Raised-cosine pulse of the book (TX and RX root-raised-cosine filters together) with roll-off ro, t in symbol durations
+  const sinc = t => Math.abs(t) < 1e-9 ? 1 : Math.sin(Math.PI * t) / (Math.PI * t);
+  const rc = (t, ro) => { const x = 2 * ro * t; return Math.abs(1 - x * x) < 1e-9 ? Math.PI / 4 * sinc(1 / (2 * ro)) : sinc(t) * Math.cos(Math.PI * ro * t) / (1 - x * x); };
+  const KISI = 16;   // symbols on each side that the timing error lets into the sample
+
+  // The receiver chain for the parameters p: the symbols sampled a fraction tau of a symbol late, so that the tails of the
+  // raised-cosine pulses of the neighbors leak in (ISI); compression (AM-AM, unless p.amam is false) and AM-PM of the RF envelope;
+  // thermal noise; phase noise and carrier drift of the LO; I/Q imbalance of the quadrature mixer (I path as reference); dc offset
+  // at baseband. Then the common complex gain is estimated over the burst (least squares, data-aided) and divided out, as an EVM
+  // measurement does, and eq-evm-definition gives the EVM. The burst is taken as periodic for the ISI.
+  function run(C, p, keep) {
+    const A = Math.pow(10, -p.ibo / 20), sig = Math.sqrt(0.5 * Math.pow(10, -p.snr / 10)), kpm = p.ampm * Math.PI / 180;
+    const sp = p.pn * Math.PI / 180, dr = p.drift * Math.PI / 180, g = 1 + p.eps / 100, ph = p.dphi * Math.PI / 180;
+    const mr = (1 + g * Math.cos(ph)) / 2, mi = -g * Math.sin(ph) / 2, nr = (1 - g * Math.cos(ph)) / 2, ni = -g * Math.sin(ph) / 2;
+    const dc = p.dc / 100 / Math.SQRT2, tau = p.tau / 100;
+    const isi = tau > 0 ? Array.from({length: 2 * KISI + 1}, (_, i) => rc(i - KISI + tau, p.roll)) : null;
+    const zr = new Float64Array(N), zi = new Float64Array(N);
+    let ar = 0, ai = 0, den = 0;
+    for (let n = 0; n < N; n++) {
+      const m = perm[n] % C.M, sr = C.re[m], si = C.im[m];
+      let yr = sr, yi = si;
+      if (isi) {
+        yr = 0; yi = 0;
+        for (let j = -KISI; j <= KISI; j++) { const q = perm[(n - j + N) % N] % C.M, c = isi[j + KISI]; yr += c * C.re[q]; yi += c * C.im[q]; }
+      }
+      const a = Math.hypot(yr, yi) * A;
+      if (a > 0) {
+        const a2 = Math.min(a * a, AT2), f = p.amam === false ? 1 : (a * a < AT2 ? a * (1 - CC * a * a) : AOUT) / a;
+        const t = kpm * a2, c = Math.cos(t) * f, s = Math.sin(t) * f;
+        [yr, yi] = [yr * c - yi * s, yr * s + yi * c];
+      }
+      yr += sig * G1[n]; yi += sig * G2[n];
+      const th = sp * G3[n] + dr * (n / (N - 1) - 0.5), c = Math.cos(th), s = Math.sin(th);
+      const ur = yr * c - yi * s, ui = yr * s + yi * c;
+      zr[n] = mr * ur - mi * ui + nr * ur + ni * ui + dc;
+      zi[n] = mr * ui + mi * ur + ni * ur - nr * ui + dc;
+      ar += zr[n] * sr + zi[n] * si; ai += zi[n] * sr - zr[n] * si; den += sr * sr + si * si;
+    }
+    ar /= den; ai /= den;
+    const d2 = ar * ar + ai * ai;
+    let e2 = 0, errs = 0;
+    for (let n = 0; n < N; n++) {
+      const m = perm[n] % C.M, xr = (zr[n] * ar + zi[n] * ai) / d2, xi = (zi[n] * ar - zr[n] * ai) / d2;
+      e2 += (xr - C.re[m]) ** 2 + (xi - C.im[m]) ** 2;
+      if (decide(C, xr, xi) !== m) errs++;
+      if (keep) { zr[n] = xr; zi[n] = xi; }
+    }
+    return {evm: Math.sqrt(e2 / den), errs, xr: keep ? zr : null, xi: keep ? zi : null};
+  }
+  // OFF: the clean end of each slider (button "no impairments"); NONE: no compression and no noise at all, for the single impairments
+  const OFF = Object.fromEntries(sliders.map(c => [c.k, c.off])), NONE = Object.assign({}, OFF, {ibo: Infinity, snr: Infinity});
+  function model(s) {
+    const C = CON[s.mod], tot = run(C, s, true);
+    // Each impairment alone, with the same random numbers
+    const parts = [
+      {name: "I/Q imbalance", ks: ["eps", "dphi"]}, {name: "phase noise", ks: ["pn"]}, {name: "carrier drift", ks: ["drift"]},
+      {name: "compression (AM-AM)", ks: ["ibo"]}, {name: "AM-PM", ks: ["ibo", "ampm"], amam: false},
+      {name: "dc offset", ks: ["dc"]}, {name: "timing error (ISI)", ks: ["tau"]}, {name: "thermal noise", ks: ["snr"]}
+    ].map(q => Object.assign(q, run(C, Object.assign({}, NONE, {roll: s.roll, amam: q.amam}, Object.fromEntries(q.ks.map(k => [k, s[k]]))), false)));
+    const g = 1 + s.eps / 100, ph = s.dphi * Math.PI / 180;
+    const irr = (1 + g * g + 2 * g * Math.cos(ph)) / (1 + g * g - 2 * g * Math.cos(ph));
+    let papr = 0;
+    for (let m = 0; m < C.M; m++) papr = Math.max(papr, C.re[m] ** 2 + C.im[m] ** 2);
+    return {C, tot, parts, rss: Math.sqrt(parts.reduce((a, q) => a + q.evm * q.evm, 0)), irrDb: 10 * Math.log10(irr), paprDb: 10 * Math.log10(papr)};
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b3540f", GRID = "#e6e6e6", AX = "#a6a6a6", FS = 14;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" fill="${col || "black"}" font-size="${FS}">${s}</text>`;
+  const TM = `font-family="'Fig TeX Main', serif"`;
+  const DESC = "Constellation diagram with I to the right and Q upward: decision boundaries as light gray lines, the received symbols as black dots, " +
+    "symbols that the slicer decides wrongly as orange dots, and the ideal symbols as blue circles.";
+
+  function drawConst(m, s) {
+    const W = 420, H = 420, X0 = 46, X1 = 410, Y0 = 26, Y1 = 390, C = m.C, sp = 2 / C.norm, pk = (C.L - 1) / C.norm;
+    // Full view, or the corner of the constellation where compression and rotation hurt most
+    let cx = 0, cy = 0, h = 1.5;
+    if (s.zoom) {
+      if (C.bpsk) { cx = 1; h = 0.6; }
+      else if (C.M === 4) { cx = cy = pk; h = 0.6; }
+      else { cx = cy = pk - 1.5 * sp; h = 2.5 * sp; }
+    }
+    const k = (X1 - X0) / (2 * h), P = (x, y) => [X0 + (x - cx + h) * k, Y0 + (cy + h - y) * k];
+    let o = text(4, 16, `${MODS.find(d => d.k === s.mod).name}, ${N} symbols${s.zoom ? ", corner" : ""}`, "start");
+    o += `<defs><clipPath id="qev-clip"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs><g clip-path="url(#qev-clip)">`;
+    // Decision boundaries halfway between the levels of each axis
+    const bnd = C.bpsk ? [0] : Array.from({length: C.L - 1}, (_, i) => (2 * i - C.L + 2) / C.norm);
+    for (const b of bnd) { const [x] = P(b, 0); o += line(x, Y0, x, Y1, GRID, 1); }
+    if (!C.bpsk) for (const b of bnd) { const [, y] = P(0, b); o += line(X0, y, X1, y, GRID, 1); }
+    const [x0, y0] = P(0, 0);
+    o += line(X0, y0, X1, y0, AX) + line(x0, Y0, x0, Y1, AX);
+    // Received symbols as round caps of zero-length strokes, one path for the right and one for the wrong decisions
+    const rDot = Math.max(0.9, Math.min(2.6, 0.18 * sp * k)) * (s.zoom ? 1.5 : 1);
+    let good = "", bad = "";
+    for (let n = 0; n < N; n++) {
+      const [x, y] = P(m.tot.xr[n], m.tot.xi[n]);
+      if (x < X0 - 5 || x > X1 + 5 || y < Y0 - 5 || y > Y1 + 5) continue;
+      const seg = `M${f1(x)} ${f1(y)}h0`;
+      if (decide(C, m.tot.xr[n], m.tot.xi[n]) !== perm[n] % C.M) bad += seg; else good += seg;
+    }
+    const dots = (d, col, op) => d ? `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${f1(2 * rDot)}" stroke-linecap="round"/>` : "";
+    o += dots(good, "black", 0.5) + dots(bad, ORANGE, 1);
+    const rIdeal = Math.max(2, Math.min(5, 0.3 * sp * k));
+    for (let i = 0; i < C.M; i++) {
+      const [x, y] = P(C.re[i], C.im[i]);
+      if (x > X0 - 6 && x < X1 + 6 && y > Y0 - 6 && y < Y1 + 6)
+        o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rIdeal)}" fill="none" stroke="${BLUE}" stroke-width="${C.M > 256 && !s.zoom ? 1 : 1.5}"/>`;
+    }
+    o += `</g><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    // Ticks: -1, 0, 1 in the full view, a 1-2-5 step in the corner
+    const raw = 2 * h / 4, e = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 5, 10].map(c => c * e).find(v => v >= raw * 0.999);
+    const dig = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+    for (let t = Math.ceil((cx - h) / step) * step; t <= cx + h + 1e-9; t += step) { const [x] = P(t, 0); o += line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 18, num(t, dig)); }
+    for (let t = Math.ceil((cy - h) / step) * step; t <= cy + h + 1e-9; t += step) { const [, y] = P(0, t); o += line(X0 - 4, y, X0, y, "black") + text(X0 - 6, y + 5, num(t, dig), "end"); }
+    o += text(X1, Y1 + 18 + 14, `<tspan ${TM} font-size="117%">I</tspan>`, "end") + text(12, Y0 + 12, `<tspan ${TM} font-size="117%">Q</tspan>`, "start");
+    return `<svg viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="Constellation of ${MODS.find(d => d.k === s.mod).name}, EVM ${num(100 * m.tot.evm, 2)} percent, ${m.tot.errs} symbol errors" ` +
+      `style="width: 100%; height: auto; display: block;"><desc>${DESC}</desc><rect x="0" y="0" width="${W}" height="${H + 14}" fill="white"/>${o}</svg>`;
+  }
+
+  function readout(m, s) {
+    const mod = MODS.find(d => d.k === s.mod), snrEq = -20 * Math.log10(m.tot.evm), margin = snrEq - mod.req;
+    const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, nw = t => `<span class="qev-nw">${t}</span>`;
+    const tot2 = m.parts.reduce((a, q) => a + q.evm * q.evm, 0);
+    // What the slider values mean elsewhere in the book: the IRR, the integrated phase noise and jitter, the carrier offset
+    const sig = s.pn * Math.PI / 180, ipn = sig > 0 ? `${num(20 * Math.log10(sig), 1)}${TH}dBc` : `${MINUS}∞`;
+    const df = s.drift / 360 / (N / RS);
+    const rows = m.parts.map(q => `<tr><td>${q.name}</td><td>${pct(q.evm)}</td><td>${edB(q.evm)}</td>` +
+      `<td class="qev-barc"><span class="qev-bar" style="width: ${tot2 > 0 ? (100 * q.evm * q.evm / tot2).toFixed(1) : 0}%"></span></td></tr>`).join("");
+    return `<p><b>EVM = ${pct(m.tot.evm)}</b> (${edB(m.tot.evm)}), so ${nw(`SNR ≈ ${num(snrEq, 1)}${TH}dB`)}; ${mod.name} needs ${nw(`${sub("E", "s")}/${sub("N", "0")} = ${mod.req}${TH}dB`)} ` +
+      `for BER 10<sup>${MINUS}5</sup>: <span class="${margin >= 0 ? "qev-ok" : "qev-bad"}">${margin >= 0 ? "margin" : "short by"} ${num(Math.abs(margin), 1)}${TH}dB</span>; ` +
+      `${nw(`symbol errors: ${m.tot.errs} of ${N}`)}${m.tot.errs ? " (orange)" : ""}</p>` +
+      `<table><thead><tr><th>impairment alone</th><th>EVM</th><th></th><th>share of error power</th></tr></thead><tbody>${rows}` +
+      `<tr class="qev-sum"><td>root sum of squares</td><td>${pct(m.rss)}</td><td>${edB(m.rss)}</td><td></td></tr>` +
+      `<tr><td><b>all together</b></td><td><b>${pct(m.tot.evm)}</b></td><td><b>${edB(m.tot.evm)}</b></td><td></td></tr></tbody></table>` +
+      `<p class="qev-info">IRR = ${isFinite(m.irrDb) ? `${num(m.irrDb, 1)}${TH}dB` : "∞"}; ${sub("σ", "φ")} = ${num(sig * 1000, 1)}${TH}mrad, i.e., ` +
+      `${nw(`integrated phase noise ${ipn}`)} or ${nw(`${num(sig / (2 * Math.PI * F0) * 1e12, 2)}${TH}ps`)} jitter at ${F0 / 1e6}${TH}MHz; ` +
+      `drift ${nw(`= ${num(df, 1)}${TH}Hz`)} offset over ${N} symbols at ${RS / 1e6}${TH}MBd; ` +
+      `peak symbol ${num(Math.abs(s.ibo - m.paprDb), 1)}${TH}dB ${s.ibo >= m.paprDb ? "below" : "above"} ${sub("P", "1dB")} (PAPR ${num(m.paprDb, 1)}${TH}dB), ` +
+      `turned by ${num(s.ampm * Math.min(Math.pow(10, (m.paprDb - s.ibo) / 10), AT2), 2)}° from AM-PM; ` +
+      `${nw(`timing error ${num(s.tau / 100 / RS * 1e9, 1)}${TH}ns`)} with roll-off <i>α</i> = ${s.roll}</p>`;
+  }
+
+  // Controls
+  const box = root.querySelector(".qev-controls");
+  const btn = (attr, val, t) => `<button type="button" data-${attr}="${val}" aria-pressed="false">${t}</button>`;
+  const btns = (id, label, html) => `<span class="qev-bl" id="qev-${id}-l">${label}</span><div class="qev-btns" role="group" aria-labelledby="qev-${id}-l">${html}</div>`;
+  const slider = c => (c.grp ? `<span class="qev-sep">${c.grp}</span>` : "") + `<label for="qev-${c.k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="qev-${c.k}" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${st[c.k]}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${st[c.k]}" aria-label="${c.aria}">`;
+  box.innerHTML = btns("mod", "Modulation", MODS.map(d => btn("mod", d.k, d.name)).join("")) +
+    btns("view", "View", btn("view", "full", "full") + btn("view", "zoom", "corner")) +
+    sliders.map(c => slider(c) + (c.k === "tau" ? btns("roll", "Roll-off <i>α</i>", ROLLS.map(r => btn("roll", r, String(r))).join("")) : "")).join("") +
+    btns("set", "Settings", `<button type="button" data-set="def">defaults</button><button type="button" data-set="ideal">no impairments</button>`);
+  const ctl = k => sliders.find(c => c.k === k);
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
+    if (c) {
+      if (Number.isFinite(parseFloat(src.value))) st[c.k] = snap(c, parseFloat(src.value));
+      else return;
+      input(c.k, src.type === "range" ? "number" : "range").value = st[c.k];
+    }
+    for (const c of sliders) input(c.k, "range").setAttribute("aria-valuetext", `${num(st[c.k], c.step < 1 ? 1 : 0)}${c.unit}`);
+    for (const b of root.querySelectorAll("button[data-mod]")) b.setAttribute("aria-pressed", String(b.dataset.mod === st.mod));
+    for (const b of root.querySelectorAll("button[data-view]")) b.setAttribute("aria-pressed", String((b.dataset.view === "zoom") === st.zoom));
+    for (const b of root.querySelectorAll("button[data-roll]")) b.setAttribute("aria-pressed", String(+b.dataset.roll === st.roll));
+    const m = model(st);
+    root.querySelector(".qev-const").innerHTML = drawConst(m, st);
+    root.querySelector(".qev-readout").innerHTML = readout(m, st);
+    const mod = MODS.find(d => d.k === st.mod);
+    root.querySelector(".qev-live").textContent = `${mod.name}: EVM ${num(100 * m.tot.evm, 2)} percent, ${num(20 * Math.log10(m.tot.evm), 1)} dB, ` +
+      `${m.tot.errs} symbol errors of ${N}.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = st[ev.target.dataset.k]; });
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.mod) st.mod = b.dataset.mod;
+    if (b.dataset.view) st.zoom = b.dataset.view === "zoom";
+    if (b.dataset.roll) st.roll = +b.dataset.roll;
+    if (b.dataset.set) {
+      Object.assign(st, b.dataset.set === "def" ? DEF : OFF, {mod: st.mod, zoom: st.zoom});
+      for (const c of sliders) { input(c.k, "range").value = st[c.k]; input(c.k, "number").value = st[c.k]; }
+    }
+    update();
+  });
+  // In the reveal.js deck, the keys of inputs and buttons must not reach the slide navigation
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && NAV.includes(ev.key)) || (ev.target.tagName === "BUTTON" && [" ", "Enter"].includes(ev.key))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+<aside class="notes">
+<p>A final note on EVM: EVM is not only affected by I/Q imbalance, but also by other impairments like phase noise, nonlinearities, and noise in general. Therefore, EVM is a more comprehensive measure of the overall performance of a communication system, and often used to quantify the overall system performance in terms of SNR.</p>
+<p><a href="#/fig-trx-evm-explorer" class="quarto-xref">Figure&nbsp;34</a> puts these impairments of a direct-conversion receiver side by side, for modulations from BPSK up to 1024-QAM: the I/Q imbalance of <a href="#/eq-irr-definition" class="quarto-xref">Equation&nbsp;29</a>, the phase noise of the LO as the rms phase error that follows from <a href="../rfic.html#eq-jitter-phase-noise">Equation&nbsp;58</a>, a residual carrier frequency offset that lets the constellation drift over a burst, compression and AM-PM conversion of the front end with the <span class="math inline">\(P_\mathrm{1dB}\)</span> of <a href="../rfic.html#eq-p1db-amplitude">Equation&nbsp;9</a>, a dc offset from LO self-mixing (see <a href="#/sec-trx-direct-conversion" class="quarto-xref">Section&nbsp;3.1</a>), a symbol timing error that lets the raised-cosine pulses of <a href="../rfic.html#sec-fundamentals-pulse-shaping">Section&nbsp;2.5</a> interfere, and thermal noise as <span class="math inline">\(E_\mathrm{s}/N_0\)</span>. The EVM of <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;30</a> is given for each impairment alone and for all together, and with <span class="math inline">\(\text{SNR} \approx -\text{EVM}|_\mathrm{dB}\)</span> it is compared with the <span class="math inline">\(E_\mathrm{s}/N_0\)</span> that <a href="../rfic.html#tbl-modulation-snr">Table&nbsp;3</a> requires. The same impairment that leaves a QPSK link with plenty of margin can make 256-QAM or 1024-QAM fail, because each step to the next QAM order shrinks the distance between the symbols roughly by half.</p>
+<p>The chapter gives no numbers for a link, so the figure uses illustrative ones: a carrier at 2440 MHz, 10 MBd, and a burst of 4096 symbols, in which every point of the constellation appears equally often. The random numbers are fixed, so the symbols move smoothly with the sliders. The constellations have unit average power, and the impairments act in the order of a direct-conversion receiver:</p>
+<ul>
+<li><strong>Timing error</strong>: the receiver samples a fraction <span class="math inline">\(\tau/T_\mathrm{s}\)</span> of a symbol away from the ideal instant. The TX and RX root-raised-cosine filters together form the raised-cosine pulse <span class="math inline">\(p(t)\)</span> of <a href="../rfic.html#sec-fundamentals-pulse-shaping">Section&nbsp;2.5</a>, which is zero at all other symbol instants only when sampled at the right time. With the error, each sample becomes <span class="math inline">\(\sum_k s_{n-k}\, p[(k + \tau/T_\mathrm{s})\, T_\mathrm{s}]\)</span>, summed over 16 neighbors on each side: the wanted symbol shrinks by <span class="math inline">\(p(\tau)\)</span>, which the gain correction removes, and the tails of the neighbors add intersymbol interference (ISI). A small roll-off <span class="math inline">\(\alpha\)</span> saves bandwidth but has longer tails (<a href="../rfic.html#fig-raised-cosine-pulse">Figure&nbsp;18</a>), so the same timing error costs more EVM.</li>
+<li><strong>Compression</strong> of the RF front end, from the third-order model of <a href="../rfic.html#eq-linearity-single-gain-fundamental">Equation&nbsp;8</a> with <span class="math inline">\(\alpha_5 = 0\)</span>, scaled to the 1-dB compression point of <a href="../rfic.html#eq-p1db-amplitude">Equation&nbsp;9</a> and held at its maximum output beyond the turnover 4.9 dB above <span class="math inline">\(P_\mathrm{1dB}\)</span>. The slider sets the average input power below <span class="math inline">\(P_\mathrm{1dB}\)</span>. The outer symbols of a high-order QAM, up to 4.5 dB above the average for 1024-QAM, are squeezed toward the center, while the inner ones stay put.</li>
+<li><strong>AM-PM conversion</strong> of the same front end, a phase shift that grows with the envelope, <span class="math inline">\(\varphi(r) = \varphi_\mathrm{1dB}\, (r/A_\mathrm{1dB})^2\)</span>, i.e., the small-signal form of the AM/PM part of the Saleh model in <a href="../rfic.html#sec-poweramp-nonlinearity">Section&nbsp;8.2</a> (a complex <span class="math inline">\(\alpha_3\)</span> in <a href="../rfic.html#eq-linearity-single-gain-fundamental">Equation&nbsp;8</a> has the same effect), held at its turnover value like the compression. The slider sets <span class="math inline">\(\varphi_\mathrm{1dB}\)</span>, the back-off slider the envelope. The outer rings of the constellation turn further than the inner ones, and the gain correction removes only the average rotation, so the constellation twists. The table shows AM-PM alone, without compression.</li>
+<li><strong>Thermal noise</strong> as <span class="math inline">\(E_\mathrm{s}/N_0\)</span> with complex Gaussian noise, which alone gives <span class="math inline">\(\text{EVM} = (E_\mathrm{s}/N_0)^{-1/2}\)</span>.</li>
+<li><strong>Phase noise</strong> of the LO as a Gaussian phase error with the rms value <span class="math inline">\(\sigma_\varphi\)</span> for each symbol, which turns every symbol around the origin, so the outer symbols smear along arcs. Following <a href="../rfic.html#eq-jitter-phase-noise">Equation&nbsp;58</a>, <span class="math inline">\(\sigma_\varphi = 2 \pi f_0 \sigma_\mathrm{a} = \sqrt{2 \int \mathcal{L}\left\{f\right\}\, df}\)</span> over the offsets that the receiver does not track, and alone it gives <span class="math inline">\(\text{EVM} \approx \sigma_\varphi\)</span> in radians. Slow phase noise inside the bandwidth of a phase tracking loop would be removed and is not part of <span class="math inline">\(\sigma_\varphi\)</span>.</li>
+<li><strong>Carrier drift</strong>: a residual carrier frequency offset <span class="math inline">\(\Delta f\)</span> that turns the constellation by <span class="math inline">\(2 \pi \Delta f\, N T_\mathrm{s}\)</span> over the burst. The common gain and phase correction removes the average rotation, so the symbols spread over <span class="math inline">\(\pm\)</span> half the drift, which alone gives <span class="math inline">\(\text{EVM} \approx \Delta\varphi_\mathrm{drift}/\sqrt{12}\)</span>.</li>
+<li><strong>I/Q imbalance</strong> of the quadrature mixer with the I path as reference, <span class="math inline">\(y = \mu s + \nu s^*\)</span> as in <a href="#/fig-trx-image-explorer" class="quarto-xref">Figure&nbsp;33</a>, which alone gives <span class="math inline">\(\text{EVM} = |\nu/\mu| = \text{IRR}^{-1/2}\)</span> from <a href="#/eq-irr-definition" class="quarto-xref">Equation&nbsp;29</a>. BPSK is the exception: its symbols lie on the I axis, so <span class="math inline">\(s^* = s\)</span>, and the imbalance becomes the common gain <span class="math inline">\(\mu + \nu\)</span>, which the correction removes.</li>
+<li><strong>dc offset</strong> from LO self-mixing or IM2, equal in I and Q, which shifts all symbols by the same vector and alone gives an EVM equal to its size relative to the rms signal amplitude.</li>
+</ul>
+<p>The receiver then estimates the common complex gain over the burst by least squares and divides it out, as an EVM measurement does, and the EVM follows from <a href="#/eq-evm-definition" class="quarto-xref">Equation&nbsp;30</a>. The table repeats this with each impairment alone. For independent impairments, the error powers add, so the total EVM is close to the root sum of squares of the single values, and the bars show the share of each impairment in the error power. The slicer decides each received symbol for the nearest point of the constellation, and wrong decisions show in orange. The equivalent SNR <span class="math inline">\(\approx -\text{EVM}|_\mathrm{dB}\)</span> is compared with the <span class="math inline">\(E_\mathrm{s}/N_0\)</span> of <a href="../rfic.html#tbl-modulation-snr">Table&nbsp;3</a> for a BER of <span class="math inline">\(10^{-5}\)</span> without coding. This comparison assumes Gaussian errors; the deterministic errors of I/Q imbalance, dc offset, or compression have bounded tails and cause fewer symbol errors at the same EVM, while compression hits the outer symbols hardest.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="references" class="slide level3 unnumbered smaller scrollable">
 <h3>References</h3>
 
@@ -1535,19 +1897,6 @@ Sklar, Bernard, and Fredric J. Harris. 2020. <em>Digital Communications: Fundame
 Zverev, Anatol I. 1967. <em><span class="nocase">Handbook of Filter Synthesis</span></em>. John Wiley &amp; Sons.
 </div>
 </div>
-<aside class="notes">
-<p>A final note on EVM: EVM is not only affected by I/Q imbalance, but also by other impairments like phase noise, nonlinearities, and noise in general. Therefore, EVM is a more comprehensive measure of the overall performance of a communication system, and often used to quantify the overall system performance in terms of SNR.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section class="slide level3 unnumbered">
 <h3>References</h3>

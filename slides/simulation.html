@@ -267,10 +267,10 @@
 <h3>Appendix: RF Circuit Simulation</h3>
 
 <img data-src="simulation_files/figure-revealjs/fig-sim-analysis-overview-output-1.svg" class="r-stretch quarto-figure-center" id="fig-sim-analysis-overview"><p class="caption">
-Figure&nbsp;113: Family tree of circuit simulation analyses.
+Figure&nbsp;114: Family tree of circuit simulation analyses.
 </p><aside class="notes">
 <p>These challenges led to a set of <strong>advanced RF analyses</strong>: transient noise, periodic steady-state analysis by shooting (PSS) and by harmonic balance (HB), and the small-signal (PAC, HBAC) and noise (PNOISE, HBNOISE) analyses built on top of a periodic steady state <span class="citation" data-cites="Kundert.1999">(<a href="#/references" role="doc-biblioref" onclick="">Kundert 1999</a>)</span>. For a long time, the complete set was only available in commercial simulators, while open-source simulators offered parts of it (e.g., harmonic balance in Xyce, and transient-noise sources and an experimental oscillator PSS in ngspice). Since September 2026, the development version of the open-source simulator VACASK <span class="citation" data-cites="Buermen.2025">(<a href="#/references" role="doc-biblioref" onclick="">Bűrmen 2025</a>)</span> supports all of them. The <a href="https://github.com/iic-jku/IIC-OSIC-TOOLS">IIC-OSIC-TOOLS</a> container ships them from its release 2026.10 on, so that the complete RF verification flow of this appendix can be run with open-source tools. The analysis names used in this appendix follow VACASK, which largely uses the names of Cadence Spectre (Spectre calls the operating point <code>dc</code>, the small-signal analysis <code>ac</code> and the S-parameter analysis <code>sp</code>, where VACASK uses <code>op</code>, <code>ac</code> and <code>acsp</code>). <a href="#/sec-simulation-tools" class="quarto-xref">Section&nbsp;10.4</a> lists the corresponding ngspice commands.</p>
-<p><a href="#/fig-sim-analysis-overview" class="quarto-xref">Figure&nbsp;113</a> shows how the analyses build on each other. All of them start from the dc operating point. The small-signal analyses linearize the circuit either around this constant operating point, which gives a linear time-invariant (LTI) system, or around a periodic steady state, which gives a linear periodically time-varying (LPTV) system.</p>
+<p><a href="#/fig-sim-analysis-overview" class="quarto-xref">Figure&nbsp;114</a> shows how the analyses build on each other. All of them start from the dc operating point. The small-signal analyses linearize the circuit either around this constant operating point, which gives a linear time-invariant (LTI) system, or around a periodic steady state, which gives a linear periodically time-varying (LPTV) system.</p>
 Family tree of circuit simulation analyses. Every analysis starts from the dc operating point. The small-signal analyses linearize around a constant operating point (LTI) or around a periodic steady state (LPTV). The periodic steady state is found either in the time domain (shooting PSS) or in the frequency domain (harmonic balance, HB). The fundamental analyses are shown in blue, the advanced RF analyses in orange.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -647,7 +647,7 @@ Table&nbsp;8: Comparison of the fundamental analyses.
 <p>Consider a circuit driven by large-signal sources with period <span class="math inline">\(T = 1/f_0\)</span>. After the start-up transient has died out, the circuit is in its <strong>periodic steady state</strong> <span class="math inline">\(\mathbf{x}_\mathrm{s}(t + T) = \mathbf{x}_\mathrm{s}(t)\)</span>. Let <span class="math inline">\(\boldsymbol{\phi}_T(\mathbf{x}_0)\)</span> denote the state reached after integrating the circuit equations over one period, starting from the state <span class="math inline">\(\mathbf{x}_0\)</span>. The <strong>shooting method</strong> searches for the initial state that reproduces itself after one period <span class="citation" data-cites="Aprille.1972">(<a href="#/references" role="doc-biblioref" onclick="">Aprille and Trick 1972</a>)</span>:</p>
 <p>This is again solved with Newton’s method,</p>
 <p>where the sensitivity matrix <span class="math inline">\(\mathbf{\Phi}_T\)</span> (the <em>monodromy matrix</em>) is computed alongside the transient integration over one period. Every Newton iteration therefore costs one period of transient simulation. For a linear circuit, the method converges in a single iteration, and a mildly nonlinear circuit needs a few. Usually, a short stabilization transient precedes the Newton loop to provide a good initial guess. In large circuits, the dense matrix <span class="math inline">\(\mathbf{\Phi}_T\)</span> would be prohibitive, and matrix-free iterative (Krylov subspace) solvers made shooting practical for circuits with thousands of nodes <span class="citation" data-cites="Telichevesky.1995">(<a href="#/references" role="doc-biblioref" onclick="">Telichevesky et al. 1995</a>)</span>. VACASK currently integrates the full matrix <span class="math inline">\(\mathbf{\Phi}_T\)</span>, which is fine for circuit blocks but becomes expensive for large (e.g., post-layout) netlists.</p>
-<p>The main advantage is illustrated in <a href="#/fig-sim-tran-vs-pss" class="quarto-xref">Figure&nbsp;114</a>: a high-Q circuit that needs many periods to settle in a transient analysis (about 110 for <span class="math inline">\(Q = 50\)</span>) is solved with one or a few shooting iterations of one period each, because Newton’s method jumps directly to the steady state.</p>
+<p>The main advantage is illustrated in <a href="#/fig-sim-tran-vs-pss" class="quarto-xref">Figure&nbsp;115</a>: a high-Q circuit that needs many periods to settle in a transient analysis (about 110 for <span class="math inline">\(Q = 50\)</span>) is solved with one or a few shooting iterations of one period each, because Newton’s method jumps directly to the steady state.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -670,7 +670,7 @@ Table&nbsp;8: Comparison of the fundamental analyses.
 <img data-src="simulation_files/figure-revealjs/fig-sim-tran-vs-pss-output-1.png" width="765" height="335">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-tran-vs-pss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;114: Transient response of a resonator with <span class="math inline">\(Q = 50\)</span> that is driven at its resonance frequency from <span class="math inline">\(t = 0\)</span>.
+Figure&nbsp;115: Transient response of a resonator with <span class="math inline">\(Q = 50\)</span> that is driven at its resonance frequency from <span class="math inline">\(t = 0\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -739,7 +739,7 @@ Transient response of a resonator with <span class="math inline">\(Q = 50\)</spa
 <li><strong>Linear and distributed elements</strong> are described exactly in the frequency domain, including transmission lines and, in simulators that accept them, frequency-domain data like S-parameter files from EM simulations. Such data, or a lumped model fitted to them, must be valid and passive from dc up to the highest harmonic and mixing product, not only in the band of interest.</li>
 <li><strong>High-Q circuits</strong> pose no settling problem, as no transient is simulated.</li>
 <li><strong>Mildly nonlinear circuits</strong> (LNAs, linear PAs, baseband amplifiers) are described accurately with a few harmonics, which makes HB very efficient for compression, IP3, and blocker simulations.</li>
-<li><strong>Strongly nonlinear circuits with sharp edges</strong> need many harmonics, as the spectrum of a square wave decays only as <span class="math inline">\(1/k\)</span> (see <a href="#/fig-sim-hb-truncation" class="quarto-xref">Figure&nbsp;115</a>). Every additional harmonic enlarges the nonlinear system, which also becomes increasingly ill-conditioned, so accuracy has to be traded against convergence and run time, and a truncated spectrum shows Gibbs ringing. For hard-switching circuits (SC circuits, switching mixers with square-wave LO, dividers), HB may not converge at all, and PSS is the better choice.</li>
+<li><strong>Strongly nonlinear circuits with sharp edges</strong> need many harmonics, as the spectrum of a square wave decays only as <span class="math inline">\(1/k\)</span> (see <a href="#/fig-sim-hb-truncation" class="quarto-xref">Figure&nbsp;116</a>). Every additional harmonic enlarges the nonlinear system, which also becomes increasingly ill-conditioned, so accuracy has to be traded against convergence and run time, and a truncated spectrum shows Gibbs ringing. For hard-switching circuits (SC circuits, switching mixers with square-wave LO, dividers), HB may not converge at all, and PSS is the better choice.</li>
 <li><strong>Convergence</strong> can be difficult at high drive levels. Simulators ramp the source amplitudes (source stepping), and it often helps to sweep the drive level up and use each solution as the starting point of the next one.</li>
 </ul>
 <style type="text/css">
@@ -760,7 +760,7 @@ Transient response of a resonator with <span class="math inline">\(Q = 50\)</spa
 <li><strong>Linear and distributed elements</strong>: exact, including S-parameter data</li>
 <li><strong>High-Q circuits</strong>: no settling problem</li>
 <li><strong>Mildly nonlinear circuits</strong>: few harmonics, very efficient (<span class="math inline">\(P_\mathrm{1dB}\)</span>, IP3, blockers)</li>
-<li><strong>Sharp edges</strong>: many harmonics, ill-conditioning, Gibbs ringing (<a href="#/fig-sim-hb-truncation" class="quarto-xref">Figure&nbsp;115</a>), may not converge, so use PSS</li>
+<li><strong>Sharp edges</strong>: many harmonics, ill-conditioning, Gibbs ringing (<a href="#/fig-sim-hb-truncation" class="quarto-xref">Figure&nbsp;116</a>), may not converge, so use PSS</li>
 <li><strong>Convergence</strong>: ramp the drive level (source stepping, sweeps)</li>
 </ul>
 </section>
@@ -774,7 +774,7 @@ Transient response of a resonator with <span class="math inline">\(Q = 50\)</spa
 <img data-src="simulation_files/figure-revealjs/fig-sim-hb-truncation-output-1.png" width="952" height="316">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-hb-truncation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;115: Harmonic content of a mildly nonlinear and of a hard-switching waveform, both modeled as <span class="math inline">\(\tanh(a \sin \omega_0 t)\)</span> (left: <span class="math inline">\(a = 0.8\)</span> and <span class="math inline">\(a = 30\)</span>).
+Figure&nbsp;116: Harmonic content of a mildly nonlinear and of a hard-switching waveform, both modeled as <span class="math inline">\(\tanh(a \sin \omega_0 t)\)</span> (left: <span class="math inline">\(a = 0.8\)</span> and <span class="math inline">\(a = 30\)</span>).
 </figcaption>
 </figure>
 </div>
@@ -914,7 +914,7 @@ Table&nbsp;9: Comparison of shooting (PSS) and harmonic balance (HB)
 <img data-src="simulation_files/figure-revealjs/fig-sim-pac-sidebands-output-1.png" width="759" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-pac-sidebands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;116: Frequency grid of a periodic small-signal analysis (PAC or HBAC) of a downconversion mixer.
+Figure&nbsp;117: Frequency grid of a periodic small-signal analysis (PAC or HBAC) of a downconversion mixer.
 </figcaption>
 </figure>
 </div>
@@ -943,7 +943,7 @@ Frequency grid of a periodic small-signal analysis (PAC or HBAC) of a downconver
 <li><strong>Upconversion</strong>: input at sideband <span class="math inline">\(0\)</span>, output at <span class="math inline">\(\pm 1\)</span></li>
 </ul>
 <aside class="notes">
-<p><a href="#/fig-sim-pac-sidebands" class="quarto-xref">Figure&nbsp;116</a> shows the frequency grid for a downconversion mixer. The LO is the large signal, the RF and IF are small signals:</p>
+<p><a href="#/fig-sim-pac-sidebands" class="quarto-xref">Figure&nbsp;117</a> shows the frequency grid for a downconversion mixer. The LO is the large signal, the RF and IF are small signals:</p>
 <ul>
 <li>The <strong>conversion gain</strong> is the transfer from the RF at <span class="math inline">\(f_\mathrm{LO} + f\)</span> (input sideband <span class="math inline">\(+1\)</span>) to the IF at <span class="math inline">\(f\)</span> (output sideband <span class="math inline">\(0\)</span>), i.e., <span class="math inline">\(H_{0,+1}(f)\)</span>, swept over the IF band in a single analysis.</li>
 <li>The <strong>image response</strong> is <span class="math inline">\(H_{0,-1}(f)\)</span> from <span class="math inline">\(f_\mathrm{LO} - f\)</span>. A single mixer converts both sidebands with equal magnitude. In an I/Q (image-reject) receiver, the ratio of the two, evaluated after the I and Q paths are combined, gives the image rejection.</li>
@@ -1122,7 +1122,7 @@ F_\mathrm{SSB} = \frac{S_\mathrm{out}}{|c_1|^2 S_\mathrm{n}} = \frac{\pi^2}{4} \
 <p><strong>Noise Folding in an Ideal Switching Mixer</strong></p>
 </div>
 <div class="callout-content">
-<p>If the signal occupies both sidebands <span class="math inline">\(\pm 1\)</span> (as in a direct-conversion receiver), the source noise of both counts as input noise, and the double-sideband (DSB) noise factor is <span class="math inline">\(F_\mathrm{DSB} = \pi^2/8 \approx 0.9\,\text{dB}\)</span>, i.e., 3 dB lower. An analysis that keeps only the sidebands <span class="math inline">\(\pm 1\)</span> (<span class="math inline">\(K = 1\)</span>) would miss the 19 % of the noise folded from around <span class="math inline">\(3 f_\mathrm{LO}\)</span>, <span class="math inline">\(5 f_\mathrm{LO}\)</span>, and so on, and underestimate the SSB noise figure by 0.9 dB (3.0 dB instead of 3.9 dB, see <a href="#/fig-sim-noise-folding" class="quarto-xref">Figure&nbsp;117</a>).</p>
+<p>If the signal occupies both sidebands <span class="math inline">\(\pm 1\)</span> (as in a direct-conversion receiver), the source noise of both counts as input noise, and the double-sideband (DSB) noise factor is <span class="math inline">\(F_\mathrm{DSB} = \pi^2/8 \approx 0.9\,\text{dB}\)</span>, i.e., 3 dB lower. An analysis that keeps only the sidebands <span class="math inline">\(\pm 1\)</span> (<span class="math inline">\(K = 1\)</span>) would miss the 19 % of the noise folded from around <span class="math inline">\(3 f_\mathrm{LO}\)</span>, <span class="math inline">\(5 f_\mathrm{LO}\)</span>, and so on, and underestimate the SSB noise figure by 0.9 dB (3.0 dB instead of 3.9 dB, see <a href="#/fig-sim-noise-folding" class="quarto-xref">Figure&nbsp;118</a>).</p>
 </div>
 </div>
 </div>
@@ -1137,7 +1137,7 @@ F_\mathrm{SSB} = \frac{S_\mathrm{out}}{|c_1|^2 S_\mathrm{n}} = \frac{\pi^2}{4} \
 <img data-src="simulation_files/figure-revealjs/fig-sim-noise-folding-output-1.png" width="855" height="335">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-noise-folding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;117: Noise folding in an ideal double-balanced switching mixer driven by a square-wave LO with 50 % duty cycle.
+Figure&nbsp;118: Noise folding in an ideal double-balanced switching mixer driven by a square-wave LO with 50 % duty cycle.
 </figcaption>
 </figure>
 </div>
@@ -1321,7 +1321,7 @@ Table&nbsp;10: Comparison of the advanced RF analyses
 </figure>
 </div>
 <aside class="notes">
-<p><a href="#/tbl-sim-advanced" class="quarto-xref">Table&nbsp;10</a> summarizes the advanced analyses, and <a href="#/fig-sim-decision" class="quarto-xref">Figure&nbsp;118</a> condenses the selection into two questions: is there a large periodic signal that sets the operating point, and how sharp are the resulting waveforms?</p>
+<p><a href="#/tbl-sim-advanced" class="quarto-xref">Table&nbsp;10</a> summarizes the advanced analyses, and <a href="#/fig-sim-decision" class="quarto-xref">Figure&nbsp;119</a> condenses the selection into two questions: is there a large periodic signal that sets the operating point, and how sharp are the resulting waveforms?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1338,7 +1338,7 @@ Table&nbsp;10: Comparison of the advanced RF analyses
 <h3>Choosing the Right Analysis</h3>
 
 <img data-src="simulation_files/figure-revealjs/fig-sim-decision-output-1.svg" class="r-stretch quarto-figure-center" id="fig-sim-decision"><p class="caption">
-Figure&nbsp;118: Choosing an analysis.
+Figure&nbsp;119: Choosing an analysis.
 </p><aside class="notes">
 Choosing an analysis. The first question is whether a large periodic signal (LO, clock, carrier, or the oscillation itself) sets the operating point, the second is how sharp the resulting waveforms are. Transient (noise) simulation remains the reference that every other analysis should be cross-checked against.
 <style type="text/css">
