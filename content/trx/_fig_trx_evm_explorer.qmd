@@ -25,7 +25,8 @@ limitations under the License.
 #fig-trx-evm-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
 .reveal #fig-trx-evm-explorer { padding: 0; background: none; }
 #qev-root { text-align: left; container-type: inline-size; }
-#qev-root .qev-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "const" "readout"; }
+#qev-root .qev-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "const" "readout" "info"; }
+#qev-root .qev-col { display: contents; }
 #qev-root .qev-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
 #qev-root .qev-controls label, #qev-root .qev-bl { margin: 0; }
 #qev-root .qev-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
@@ -37,10 +38,12 @@ limitations under the License.
 #qev-root .qev-const { grid-area: const; width: 100%; max-width: 420px; justify-self: center; }
 #qev-root .qev-readout { grid-area: readout; font-size: 0.9em; }
 #qev-root .qev-readout p { margin: 0 0 0.3em; }
+#qev-root .qev-info { grid-area: info; margin: 0; font-size: 0.9em; }
 #qev-root .qev-readout table { border-collapse: collapse; width: 100%; margin: 0.2em 0 0.4em; }
 #qev-root .qev-readout th, #qev-root .qev-readout td { padding: 0.05em 0.4em; text-align: right; white-space: nowrap; border: none; }
 #qev-root .qev-readout th:first-child, #qev-root .qev-readout td:first-child { text-align: left; }
 #qev-root .qev-readout thead th { border-bottom: 1px solid #a6a6a6; font-weight: normal; }
+#qev-root .qev-readout thead th:last-child { text-align: left; }
 #qev-root .qev-readout tr.qev-sum td { border-top: 1px solid #a6a6a6; }
 #qev-root .qev-readout td.qev-barc { width: 35%; text-align: left; }
 #qev-root .qev-bar { display: block; height: 0.7em; background: #3c5f92; border-radius: 0.15em; }
@@ -52,9 +55,10 @@ limitations under the License.
 #qev-root i + sub, #qev-root i + sup, #qev-root .qev-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
 #qev-root .qev-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
 #qev-root .qev-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-/* Wide container: controls and readout left, constellation right */
+/* Wide container: controls and the slider conversions left, constellation and EVM table right */
 @container (min-width: 720px) {
-  #qev-root .qev-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls const" "readout const"; align-items: start; }
+  #qev-root .qev-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  #qev-root .qev-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
 }
 @container (max-width: 575.98px) {
   #qev-root .qev-controls { grid-template-columns: 1fr 5.5em; }
@@ -73,7 +77,7 @@ limitations under the License.
 .reveal #qev-root .qev-readout p { margin-bottom: 0.1em; }
 .reveal #qev-root .qev-readout table { margin: 0 0 0.2em; }
 .reveal #qev-root .qev-readout th, .reveal #qev-root .qev-readout td { font-size: 14px; line-height: 1.15; padding: 0 0.4em; }
-.reveal #qev-root .qev-readout p.qev-info { display: none; }   /* the conversions to IRR, jitter, Hz, and ns stay in the book */
+.reveal #qev-root .qev-info { display: none; }   /* the conversions to IRR, jitter, Hz, and ns stay in the book */
 .reveal #qev-root .qev-const { max-width: 470px; }
 </style>
 ```
@@ -84,9 +88,14 @@ limitations under the License.
 <!--| quarto-html-table-processing: none -->
 <div id="qev-root">
 <div class="qev-grid">
+<div class="qev-col">
 <div class="qev-controls"></div>
+<p class="qev-info"></p>
+</div>
+<div class="qev-col">
 <div class="qev-const"></div>
 <div class="qev-readout"></div>
+</div>
 </div>
 <p class="qev-live" aria-live="polite"></p>
 <noscript>This figure needs JavaScript.</noscript>
@@ -278,23 +287,26 @@ Interactive EVM of a QAM receiver with illustrative values: constellation of 409
     const mod = MODS.find(d => d.k === s.mod), snrEq = -20 * Math.log10(m.tot.evm), margin = snrEq - mod.req;
     const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, nw = t => `<span class="qev-nw">${t}</span>`;
     const tot2 = m.parts.reduce((a, q) => a + q.evm * q.evm, 0);
-    // What the slider values mean elsewhere in the book: the IRR, the integrated phase noise and jitter, the carrier offset
-    const sig = s.pn * Math.PI / 180, ipn = sig > 0 ? `${num(20 * Math.log10(sig), 1)}${TH}dBc` : `${MINUS}∞`;
-    const df = s.drift / 360 / (N / RS);
     const rows = m.parts.map(q => `<tr><td>${q.name}</td><td>${pct(q.evm)}</td><td>${edB(q.evm)}</td>` +
       `<td class="qev-barc"><span class="qev-bar" style="width: ${tot2 > 0 ? (100 * q.evm * q.evm / tot2).toFixed(1) : 0}%"></span></td></tr>`).join("");
     return `<p><b>EVM = ${pct(m.tot.evm)}</b> (${edB(m.tot.evm)}), so ${nw(`SNR ≈ ${num(snrEq, 1)}${TH}dB`)}; ${mod.name} needs ${nw(`${sub("E", "s")}/${sub("N", "0")} = ${mod.req}${TH}dB`)} ` +
       `for BER 10<sup>${MINUS}5</sup>: <span class="${margin >= 0 ? "qev-ok" : "qev-bad"}">${margin >= 0 ? "margin" : "short by"} ${num(Math.abs(margin), 1)}${TH}dB</span>; ` +
       `${nw(`symbol errors: ${m.tot.errs} of ${N}`)}${m.tot.errs ? " (orange)" : ""}</p>` +
-      `<table><thead><tr><th>impairment alone</th><th>EVM</th><th></th><th>share of error power</th></tr></thead><tbody>${rows}` +
+      `<table><thead><tr><th>impairment alone</th><th>EVM</th><th></th><th>share</th></tr></thead><tbody>${rows}` +
       `<tr class="qev-sum"><td>root sum of squares</td><td>${pct(m.rss)}</td><td>${edB(m.rss)}</td><td></td></tr>` +
-      `<tr><td><b>all together</b></td><td><b>${pct(m.tot.evm)}</b></td><td><b>${edB(m.tot.evm)}</b></td><td></td></tr></tbody></table>` +
-      `<p class="qev-info">IRR = ${isFinite(m.irrDb) ? `${num(m.irrDb, 1)}${TH}dB` : "∞"}; ${sub("σ", "φ")} = ${num(sig * 1000, 1)}${TH}mrad, i.e., ` +
+      `<tr><td><b>all together</b></td><td><b>${pct(m.tot.evm)}</b></td><td><b>${edB(m.tot.evm)}</b></td><td></td></tr></tbody></table>`;
+  }
+  // What the slider values mean elsewhere in the book: the IRR, the integrated phase noise and jitter, the carrier offset
+  function info(m, s) {
+    const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, nw = t => `<span class="qev-nw">${t}</span>`;
+    const sig = s.pn * Math.PI / 180, ipn = sig > 0 ? `${num(20 * Math.log10(sig), 1)}${TH}dBc` : `${MINUS}∞`;
+    const df = s.drift / 360 / (N / RS);
+    return `IRR = ${isFinite(m.irrDb) ? `${num(m.irrDb, 1)}${TH}dB` : "∞"}; ${sub("σ", "φ")} = ${num(sig * 1000, 1)}${TH}mrad, i.e., ` +
       `${nw(`integrated phase noise ${ipn}`)} or ${nw(`${num(sig / (2 * Math.PI * F0) * 1e12, 2)}${TH}ps`)} jitter at ${F0 / 1e6}${TH}MHz; ` +
       `drift ${nw(`= ${num(df, 1)}${TH}Hz`)} offset over ${N} symbols at ${RS / 1e6}${TH}MBd; ` +
       `peak symbol ${num(Math.abs(s.ibo - m.paprDb), 1)}${TH}dB ${s.ibo >= m.paprDb ? "below" : "above"} ${sub("P", "1dB")} (PAPR ${num(m.paprDb, 1)}${TH}dB), ` +
       `turned by ${num(s.ampm * Math.min(Math.pow(10, (m.paprDb - s.ibo) / 10), AT2), 2)}° from AM-PM; ` +
-      `${nw(`timing error ${num(s.tau / 100 / RS * 1e9, 1)}${TH}ns`)} with roll-off <i>α</i> = ${s.roll}</p>`;
+      `${nw(`timing error ${num(s.tau / 100 / RS * 1e9, 1)}${TH}ns`)} with roll-off <i>α</i> = ${s.roll}`;
   }
 
   // Controls
@@ -324,6 +336,7 @@ Interactive EVM of a QAM receiver with illustrative values: constellation of 409
     const m = model(st);
     root.querySelector(".qev-const").innerHTML = drawConst(m, st);
     root.querySelector(".qev-readout").innerHTML = readout(m, st);
+    root.querySelector(".qev-info").innerHTML = info(m, st);
     const mod = MODS.find(d => d.k === st.mod);
     root.querySelector(".qev-live").textContent = `${mod.name}: EVM ${num(100 * m.tot.evm, 2)} percent, ${num(20 * Math.log10(m.tot.evm), 1)} dB, ` +
       `${m.tot.errs} symbol errors of ${N}.`;
