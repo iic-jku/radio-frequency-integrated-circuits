@@ -518,37 +518,37 @@
   },
   "fig-fp6-apt": {
    "chapter": 11,
-   "number": "128",
+   "number": "129",
    "type": "fig"
   },
   "fig-fp6-bands": {
    "chapter": 11,
-   "number": "124",
+   "number": "125",
    "type": "fig"
   },
   "fig-fp6-duplex-q": {
    "chapter": 11,
-   "number": "125",
+   "number": "126",
    "type": "fig"
   },
   "fig-fp6-imd": {
    "chapter": 11,
-   "number": "129",
+   "number": "130",
    "type": "fig"
   },
   "fig-fp6-rx-chain": {
    "chapter": 11,
-   "number": "126",
+   "number": "127",
    "type": "fig"
   },
   "fig-fp6-system": {
    "chapter": 11,
-   "number": "123",
+   "number": "124",
    "type": "fig"
   },
   "fig-fp6-tx-chain": {
    "chapter": 11,
-   "number": "127",
+   "number": "128",
    "type": "fig"
   },
   "fig-free-space-path-loss": {
@@ -798,7 +798,7 @@
   },
   "fig-pll-cp-offset": {
    "chapter": 7,
-   "number": "106",
+   "number": "107",
    "type": "fig"
   },
   "fig-pll-dco-dac": {
@@ -809,6 +809,11 @@
   "fig-pll-dsm-digital-first-order": {
    "chapter": 7,
    "number": "100",
+   "type": "fig"
+  },
+  "fig-pll-dsm-explorer": {
+   "chapter": 7,
+   "number": "105",
    "type": "fig"
   },
   "fig-pll-dsm-first-order": {
@@ -823,12 +828,12 @@
   },
   "fig-pll-frac-n-block": {
    "chapter": 7,
-   "number": "105",
+   "number": "106",
    "type": "fig"
   },
   "fig-pll-frac-n-block-retiming": {
    "chapter": 7,
-   "number": "108",
+   "number": "109",
    "type": "fig"
   },
   "fig-pll-lock-explorer": {
@@ -863,37 +868,37 @@
   },
   "fig-poweramp-basic": {
    "chapter": 8,
-   "number": "109",
+   "number": "110",
    "type": "fig"
   },
   "fig-poweramp-class-explorer": {
    "chapter": 8,
-   "number": "112",
+   "number": "113",
    "type": "fig"
   },
   "fig-poweramp-differential": {
    "chapter": 8,
-   "number": "111",
+   "number": "112",
    "type": "fig"
   },
   "fig-poweramp-differential-neutralization": {
    "chapter": 8,
-   "number": "115",
+   "number": "116",
    "type": "fig"
   },
   "fig-poweramp-miller": {
    "chapter": 8,
-   "number": "113",
+   "number": "114",
    "type": "fig"
   },
   "fig-poweramp-neutralization": {
    "chapter": 8,
-   "number": "114",
+   "number": "115",
    "type": "fig"
   },
   "fig-poweramp-twostage": {
    "chapter": 8,
-   "number": "110",
+   "number": "111",
    "type": "fig"
   },
   "fig-raised-cosine-pulse": {
@@ -923,7 +928,7 @@
   },
   "fig-ref-doubler": {
    "chapter": 7,
-   "number": "107",
+   "number": "108",
    "type": "fig"
   },
   "fig-rf-design-considerations": {
@@ -953,32 +958,32 @@
   },
   "fig-sim-analysis-overview": {
    "chapter": 10,
-   "number": "117",
+   "number": "118",
    "type": "fig"
   },
   "fig-sim-decision": {
    "chapter": 10,
-   "number": "122",
+   "number": "123",
    "type": "fig"
   },
   "fig-sim-hb-truncation": {
    "chapter": 10,
-   "number": "119",
+   "number": "120",
    "type": "fig"
   },
   "fig-sim-noise-folding": {
    "chapter": 10,
-   "number": "121",
+   "number": "122",
    "type": "fig"
   },
   "fig-sim-pac-sidebands": {
    "chapter": 10,
-   "number": "120",
+   "number": "121",
    "type": "fig"
   },
   "fig-sim-tran-vs-pss": {
    "chapter": 10,
-   "number": "118",
+   "number": "119",
    "type": "fig"
   },
   "fig-simple-wireless-system": {
@@ -1023,7 +1028,7 @@
   },
   "fig-trx-coupling": {
    "chapter": 9,
-   "number": "116",
+   "number": "117",
    "type": "fig"
   },
   "fig-trx-evm-explorer": {

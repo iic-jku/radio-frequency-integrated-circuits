@@ -422,6 +422,10 @@ A block diagram of a 3rd-order [MASH 1-1-1](http://www.aholme.co.uk/Frac2/Mash.h
 
 {{< include /content/pll/_fig_mash_third_order.qmd >}}
 
+In @fig-pll-dsm-explorer we can set the fractional input, the accumulator width, and the order of the MASH modulator and switch the dither on and off. The figure simulates the output sequence and compares its spectrum with the shaped white quantization noise, and it shows how short repeating patterns (for simple inputs, a first-order modulator, or narrow accumulators) turn the noise into spurs, which the dither breaks up.
+
+{{< include /content/pll/_fig_pll_dsm_explorer.qmd >}}
+
 ### Fractional-N PLL Implementation {#sec-pll-frac-n-implementation}
 
 A block diagram of a fractional-N PLL using a DSM and a multi-modulus divider (MMD) is shown in @fig-pll-frac-n-block. In order to ease the timing loop of the jittered clock coming from the MMD, the DSM is typically clocked by the MMD's output.
