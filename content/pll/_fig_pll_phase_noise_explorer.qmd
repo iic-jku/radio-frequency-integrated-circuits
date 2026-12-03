@@ -1,0 +1,426 @@
+::: {.content-hidden}
+Copyright (C) 2025-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-pll-phase-noise-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-pll-phase-noise-explorer { padding: 0; background: none; }
+#ppn-root { text-align: left; container-type: inline-size; }
+#ppn-root .ppn-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "pn" "sweep" "readout"; }
+#ppn-root .ppn-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(6em, 1fr) 5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#ppn-root .ppn-controls label { margin: 0; }
+#ppn-root .ppn-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#ppn-root .ppn-controls select { grid-column: span 2; padding: 0.1em 0.3em; font: inherit; }
+#ppn-root .ppn-controls .ppn-off { opacity: 0.45; }
+#ppn-root .ppn-pn { grid-area: pn; overflow-x: auto; }
+#ppn-root .ppn-pn svg { min-width: 460px; }
+#ppn-root .ppn-hint { display: none; margin: 0.2em 0 0; font-size: 0.85em; }
+#ppn-root .ppn-sweep { grid-area: sweep; overflow-x: auto; max-width: 460px; }
+#ppn-root .ppn-sweep svg { min-width: 320px; }
+#ppn-root .ppn-readout { grid-area: readout; font-size: 0.9em; }
+#ppn-root .ppn-readout p { margin: 0 0 0.4em; }
+#ppn-root .ppn-reset { padding: 0.1em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#ppn-root .ppn-reset:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#ppn-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#ppn-root .ppn-met { color: #4a7a2c; }
+#ppn-root .ppn-viol { color: #b04a46; }
+body.quarto-dark #ppn-root .ppn-met { color: #93c572; }
+body.quarto-dark #ppn-root .ppn-viol { color: #f08a80; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+#ppn-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#ppn-root i + sub, #ppn-root i + sup, #ppn-root .ppn-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#ppn-root .ppn-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+#ppn-root .ppn-nw { white-space: nowrap; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#ppn-root .ppn-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #ppn-root .ppn-controls { grid-template-columns: 1fr 5em; }
+  #ppn-root .ppn-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+  #ppn-root .ppn-controls select { grid-column: 1 / -1; }
+}
+@container (max-width: 459.98px) {
+  #ppn-root .ppn-hint { display: block; }
+}
+/* The book: controls in two columns above the phase-noise plot, sweep and readout side by side below it */
+@container (min-width: 720px) {
+  #ppn-root .ppn-grid { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); grid-template-areas: "controls controls" "pn pn" "sweep readout"; }
+  #ppn-root .ppn-controls { grid-template-columns: max-content minmax(4em, 1fr) 4.5em max-content minmax(4em, 1fr) 4.5em; }
+}
+/* Wide container (the slide): phase noise and readout left, controls and sweep right */
+@container (min-width: 1000px) {
+  #ppn-root .ppn-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); grid-template-areas: "pn controls" "pn sweep" "readout sweep"; align-items: start; row-gap: 0.4em; }
+  #ppn-root .ppn-controls { grid-template-columns: max-content minmax(4em, 1fr) 4.5em; gap: 0.15em 0.6em; }
+  #ppn-root .ppn-sweep { max-width: none; }
+}
+.reveal #ppn-root { font-size: 17px; }
+.reveal #ppn-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #ppn-root .ppn-readout p { margin-bottom: 0.2em; }
+</style>
+```
+
+::: {#fig-pll-phase-noise-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="ppn-root">
+<div class="ppn-grid">
+<div class="ppn-controls"></div>
+<div class="ppn-pn"></div>
+<div class="ppn-sweep"></div>
+<div class="ppn-readout"><div class="ppn-text"></div><button type="button" class="ppn-reset">Back to the example</button></div>
+</div>
+<p class="ppn-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive PLL phase noise: (a) reference and VCO phase noise at the PLL output, shaped by the closed loop of the selected type and order, and the total, (b) the phase noise integrated over the shaded offset range as a function of the loop bandwidth, with the resulting rms phase error, jitter, and EVM, starting from the values of @fig-pll-phase-noise.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Defaults: the values of fig-pll-phase-noise (N = 100, -140 dBc/Hz reference, -90 dBc/Hz VCO at 100 kHz, 10 kHz corner, 100 kHz loop BW)
+  const FMIN = 1e3, FMAX = 1e8;   // Hz, offset range of panel (a), as in fig-pll-phase-noise
+  const BMIN = 1e3, BMAX = 1e7;   // Hz, loop bandwidths of panel (b)
+  // Required Es/N0 for BER 1e-5 from tbl-modulation-snr; SNR ≈ -EVM|dB
+  const MODS = [["BPSK", 9.6], ["QPSK", 12.6], ["16-QAM", 19.5], ["64-QAM", 25.6], ["256-QAM", 31.5], ["1024-QAM", 37.5], ["4096-QAM", 43.4]];
+  const root = document.getElementById("ppn-root");
+  const U = " ", MINUS = "−";
+  const E24 = [1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
+  const series = (lo, hi) => [-1, 0, 1, 2, 3, 4].flatMap(e => E24.map(m => Number((m * Math.pow(10, e)).toPrecision(2)))).filter(v => v >= lo - 1e-9 && v <= hi + 1e-9);
+  const LOOPS = [
+    {v: "1", name: "Type I, 1st order"},
+    {v: "2", name: "Type II, 2nd order"},
+    {v: "3", name: "Type II, 3rd order"}
+  ];
+  const controls = [
+    {k: "lref", label: "Reference phase noise (dBc/Hz)", unit: "dBc/Hz", lo: -170, hi: -120, step: 1, v: -140},
+    {k: "n", label: "Division ratio <i>N</i>", plain: "Division ratio N", unit: "", vals: series(1, 1000), step: 1, v: 100},
+    {k: "fref", label: "Reference frequency <i>f</i><sub>ref</sub> (MHz)", plain: "Reference frequency (MHz)", unit: "MHz", vals: series(1, 200), step: 0.1, v: 24},
+    {k: "lvco", label: "VCO phase noise at 100 kHz (dBc/Hz)", unit: "dBc/Hz", lo: -130, hi: -70, step: 1, v: -90},
+    {k: "fc", label: "VCO <span class=\"ppn-tm\">1/</span><i>f</i><sup>3</sup> corner (kHz)", plain: "VCO 1/f³ corner (kHz)", unit: "kHz", vals: series(1, 1000), step: 0.1, v: 10},
+    {k: "bw", label: "Loop bandwidth <i>f</i><sub>c</sub> (kHz)", plain: "Loop bandwidth (kHz)", unit: "kHz", vals: series(1, 10000), step: 0.1, v: 100},
+    {k: "loop", label: "Loop type and order", type: "select", opts: LOOPS, v: "3"},
+    {k: "pm", label: "Phase margin (°)", unit: "°", lo: 30, hi: 85, step: 1, v: 60},
+    {k: "f1", label: "Integrate from <i>f</i><sub>1</sub> (kHz)", plain: "Integrate from (kHz)", unit: "kHz", vals: series(1, 1000), step: 0.1, v: 1},
+    {k: "f2", label: "Integrate to <i>f</i><sub>2</sub> (MHz)", plain: "Integrate to (MHz)", unit: "MHz", vals: series(0.1, 100), step: 0.01, v: 100}
+  ];
+  for (const c of controls) if (c.vals) { c.lo = c.vals[0]; c.hi = c.vals[c.vals.length - 1]; }
+  const snap = (c, v) => Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step;
+  const fix = (c, v) => Number(v.toFixed(c.step < 0.1 ? 2 : c.step < 1 ? 1 : 0));
+  const pos = (c, v) => !c.vals ? v : c.vals.reduce((b, x, i) => Math.abs(Math.log(x / v)) < Math.abs(Math.log(c.vals[b] / v)) ? i : b, 0);
+  const ctl = k => controls.find(c => c.k === k);
+  const state = Object.fromEntries(controls.map(c => [c.k, c.v]));
+
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
+  const db = x => 10 * Math.log10(x);
+  // A frequency in Hz with its unit, three significant digits at most
+  const hz = f => {
+    const [d, u] = f >= 1e9 ? [1e9, "GHz"] : f >= 1e6 ? [1e6, "MHz"] : f >= 1e3 ? [1e3, "kHz"] : [1, "Hz"];
+    return String(Number((f / d).toPrecision(3))) + U + u;
+  };
+  const sec = t => {
+    const [d, u] = t >= 1e-9 ? [1e-9, "ns"] : t >= 1e-12 ? [1e-12, "ps"] : [1e-15, "fs"];
+    return String(Number((t / d).toPrecision(3))) + U + u;
+  };
+
+  // Open loop G(jx) at x = f/f_c, normalized so that |G| = 1 at the crossover f_c (the loop bandwidth):
+  //   type I, 1st order:   G = 1/s                          phase margin 90°
+  //   type II, 2nd order:  G = K (1 + s b) / s^2,           b = tan(PM), zero at f_c/b
+  //   type II, 3rd order:  G = K (1 + s b) / (s^2 (1 + s/b)), b = tan((PM + 90°)/2), zero at f_c/b, pole at b f_c
+  // Reference to output N G/(1+G) (low pass), VCO to output 1/(1+G) (high pass); both are returned as |.|^2.
+  function shaper(loop, pm) {
+    const t = pm * Math.PI / 180;
+    const b = loop === "2" ? Math.tan(t) : loop === "3" ? Math.tan((t + Math.PI / 2) / 2) : 1;
+    const K = loop === "2" ? 1 / Math.hypot(1, b) : 1 / b;
+    return x => {
+      // numerator and denominator of G as complex numbers [re, im]
+      let nr, ni, dr, di;
+      if (loop === "1") { nr = 1; ni = 0; dr = 0; di = x; }
+      else if (loop === "2") { nr = K; ni = K * x * b; dr = -x * x; di = 0; }
+      else { nr = K; ni = K * x * b; dr = -x * x; di = -x * x * x / b; }
+      // 1 + G = (D + Nn)/D, so |G/(1+G)|^2 = |Nn|^2/|D + Nn|^2 and |1/(1+G)|^2 = |D|^2/|D + Nn|^2
+      const sr = dr + nr, si = di + ni, s2 = sr * sr + si * si;
+      return [(nr * nr + ni * ni) / s2, (dr * dr + di * di) / s2];
+    };
+  }
+
+  // Phase noise in linear units (single sideband, 1/Hz)
+  function model(s) {
+    const N = s.n, f0 = N * s.fref * 1e6, fc = s.bw * 1e3;
+    const lref = Math.pow(10, s.lref / 10) * N * N;
+    const l100 = Math.pow(10, s.lvco / 10), fcor = s.fc * 1e3;
+    const vco = f => l100 * Math.pow(1e5 / f, 2) * (1 + fcor / f);
+    const H = shaper(s.loop, s.pm);
+    const parts = (f, bw) => { const [a, b] = H(f / bw); return [lref * a, vco(f) * b]; };
+    // Integral of L(f) over f1 ... f2 on a log grid (trapezoid in ln f), split into reference and VCO
+    const f1 = s.f1 * 1e3, f2 = s.f2 * 1e6, NP = 240;
+    const integ = bw => {
+      let r = 0, v = 0, prev = null;
+      const dl = Math.log(f2 / f1) / NP;
+      for (let i = 0; i <= NP; i++) {
+        const f = f1 * Math.exp(i * dl), [a, b] = parts(f, bw), cur = [a * f, b * f];
+        if (prev) { r += (prev[0] + cur[0]) / 2 * dl; v += (prev[1] + cur[1]) / 2 * dl; }
+        prev = cur;
+      }
+      return [2 * r, 2 * v];   // both sidebands, as in eq-jitter-phase-noise
+    };
+    const m = {N, f0, fc, lref, vco, H, parts};
+    [m.ir, m.iv] = integ(fc);
+    m.it = m.ir + m.iv;
+    m.sig = Math.sqrt(m.it);                          // rad rms
+    m.jit = m.sig / (2 * Math.PI * f0);               // s rms
+    m.evm = Math.sqrt(2 * (1 - Math.exp(-m.it / 2)));  // Gaussian phase error, any constellation
+    m.snr = -20 * Math.log10(m.evm);
+    // Sweep of the loop bandwidth for panel (b), 20 points per decade, and the optimum
+    m.sweep = [];
+    for (let i = 0; i <= 80; i++) { const bw = BMIN * Math.pow(10, i / 20), [r, v] = integ(bw); m.sweep.push([bw, r, v, r + v]); }
+    m.opt = m.sweep.reduce((a, p) => p[3] < a[3] ? p : a);
+    // Peaking of the reference transfer above its in-band value N^2
+    let pk = 0;
+    for (let i = 0; i <= 400; i++) pk = Math.max(pk, H(Math.pow(10, -2 + i / 100))[0]);
+    m.peak = db(pk);
+    return m;
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", RED = "#b85450", GRAY = "#6b6b6b", GRID = "#e6e6e6", GREEN = "#4a7a2c", SHADE = "#eeeeee";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="14"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" aria-hidden="true">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const poly = (pts, col, w, dash) => `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""} stroke-linejoin="round"/>`;
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">​</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria.replace(/ /g, " ")}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  const ctx2d = document.createElement("canvas").getContext("2d");
+  ctx2d.font = "14px Arial, Helvetica, sans-serif";
+  const tw = s => ctx2d.measureText(s.replace(/<[^>]+>/g, "")).width;
+  // Legend entries in rows from x0, wrapping before xmax
+  function legend(items, x0, y0, xmax) {
+    let x = x0, y = y0, g = "";
+    for (const [sw, str] of items) {
+      const w = 26 + tw(str);
+      if (x + w > xmax && x > x0) { x = x0; y += 20; }
+      g += sw(x, y - 5) + text(x + 24, y, str, "start");
+      x += w + 18;
+    }
+    return g;
+  }
+  const decLabel = e => e < 3 ? `${Math.pow(10, e)}` : e < 6 ? `${Math.pow(10, e - 3)}k` : e < 9 ? `${Math.pow(10, e - 6)}M` : `${Math.pow(10, e - 9)}G`;
+
+  const DESC_A = "Single-sideband phase noise in dBc/Hz over the offset frequency from 1 kHz to 100 MHz on a log axis: the reference phase noise times N squared " +
+    "as a dotted blue line and after the low-pass reference transfer of the loop as a dashed blue line, the free-running VCO phase noise with 1/f³ and 1/f² regions as a dotted red line " +
+    "and after the high-pass VCO transfer of the loop as a dashed red line, the total as a thick black line, the loop bandwidth as a vertical dashed line, and the integration range shaded.";
+  const DESC_B = "Integrated phase noise in dBc over the loop bandwidth from 1 kHz to 10 MHz on a log axis: the reference contribution in blue rising with the bandwidth, " +
+    "the VCO contribution in red falling with it, and their sum in black, with a dot at the present loop bandwidth and a green ring at the minimum of the sum.";
+
+  function drawPn(s, m) {
+    const W = 700, X0 = 70, X1 = 688, Y0 = 70, Y1 = 380, H = 438, VMIN = -180, VMAX = -20;
+    const xf = f => X0 + (Math.log10(f) - Math.log10(FMIN)) / Math.log10(FMAX / FMIN) * (X1 - X0);
+    const yv = v => Y0 + (VMAX - v) / (VMAX - VMIN) * (Y1 - Y0);
+    const yc = v => Math.min(Math.max(yv(v), Y0 - 2), Y1 + 2);
+    let g = `<defs><clipPath id="ppn-clip"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    // Integration range
+    const xa = xf(Math.max(s.f1 * 1e3, FMIN)), xb = xf(Math.min(s.f2 * 1e6, FMAX));
+    g += `<rect x="${f1(xa)}" y="${Y0}" width="${f1(xb - xa)}" height="${Y1 - Y0}" fill="${SHADE}"/>`;
+    // Grid and axes
+    for (let v = VMIN; v <= VMAX; v += 20) g += line(X0, yv(v), X1, yv(v), GRID) + line(X0 - 4, yv(v), X0, yv(v), "black") + text(X0 - 7, yv(v) + 5, num(v, 0), "end");
+    for (let e = 3; e <= 8; e++) {
+      const x = xf(Math.pow(10, e));
+      g += line(x, Y0, x, Y1, "#d0d0d0") + line(x, Y1, x, Y1 + 4, "black") + text(e === 8 ? x + 8 : x, Y1 + 19, decLabel(e), e === 8 ? "end" : "middle");
+      if (e < 8) for (let k = 2; k <= 9; k++) g += line(xf(k * Math.pow(10, e)), Y0, xf(k * Math.pow(10, e)), Y1, GRID);
+    }
+    g += `<text transform="translate(18 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="14">phase noise (dBc/Hz)</text>`;
+    g += text((X0 + X1) / 2, Y1 + 46, "offset frequency from the carrier (Hz)", "middle");
+    // Curves
+    const fs = [];
+    for (let x = X0; x <= X1 + 1e-9; x += 2) fs.push(FMIN * Math.pow(FMAX / FMIN, (x - X0) / (X1 - X0)));
+    const pr = [], pv = [], prf = [], pvf = [], pt = [];
+    for (const f of fs) {
+      const [a, b] = m.parts(f, m.fc), x = xf(f);
+      pr.push([x, yc(db(m.lref))]); pv.push([x, yc(db(m.vco(f)))]);
+      prf.push([x, yc(db(a))]); pvf.push([x, yc(db(b))]); pt.push([x, yc(db(a + b))]);
+    }
+    const xl = xf(m.fc);
+    g += `<g clip-path="url(#ppn-clip)">` + poly(pr, BLUE, 2, "2 3") + poly(pv, RED, 2, "2 3") + poly(prf, BLUE, 2, "7 4") + poly(pvf, RED, 2, "7 4") +
+         poly(pt, "black", 3) + line(xl, Y0, xl, Y1, GRAY, 1.5, "4 3") + `</g>`;
+    const lbw = "loop BW " + hz(m.fc), right = xl + 6 + tw(lbw) < X1 - 4;
+    g += text(right ? xl + 6 : xl - 6, Y0 + 18, lbw, right ? "start" : "end", GRAY, true);
+    g += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    g += text(4, 20, "(a)", "start") + legend([
+      [(x, y) => line(x, y, x + 18, y, BLUE, 2, "2 3"), `reference · ${sym("N", "")}²`],
+      [(x, y) => line(x, y, x + 18, y, BLUE, 2, "7 4"), "reference, filtered"],
+      [(x, y) => line(x, y, x + 18, y, RED, 2, "2 3"), "VCO, free-running"],
+      [(x, y) => line(x, y, x + 18, y, RED, 2, "7 4"), "VCO, filtered"],
+      [(x, y) => line(x, y, x + 18, y, "black", 3), "total"],
+      [(x, y) => `<rect x="${x}" y="${y - 6}" width="18" height="12" fill="${SHADE}" stroke="${GRAY}"/>`, "integrated"]
+    ], 34, 20, W - 4);
+    const aria = `PLL output phase noise with ${LOOPS.find(l => l.v === s.loop).name} loop, loop bandwidth ${hz(m.fc)}: ` +
+                 `in-band reference phase noise ${num(db(m.lref), 1)} dBc/Hz, total integrated phase noise ${num(db(m.it), 1)} dBc`;
+    return svg(W, H, aria, DESC_A, g);
+  }
+
+  function drawSweep(s, m) {
+    const W = 460, H = 290, X0 = 62, X1 = 444, Y0 = 62, Y1 = 236;
+    const vals = m.sweep.flatMap(p => [db(p[1]), db(p[2]), db(p[3])]).filter(Number.isFinite);
+    const lo = Math.max(Math.floor((db(m.opt[3]) - 25) / 10) * 10, Math.floor(Math.min(...vals) / 10) * 10);
+    const hi = Math.max(Math.ceil((db(m.opt[3]) + 15) / 10) * 10, lo + 30);
+    const xb = f => X0 + Math.log10(f / BMIN) / Math.log10(BMAX / BMIN) * (X1 - X0);
+    const yv = v => Y0 + (hi - v) / (hi - lo) * (Y1 - Y0);
+    const yc = v => Math.min(Math.max(yv(v), Y0 - 2), Y1 + 2);
+    let g = `<defs><clipPath id="ppn-clip-b"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    const st = (hi - lo) > 60 ? 20 : 10;
+    for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) g += line(X0, yv(v), X1, yv(v), GRID) + line(X0 - 4, yv(v), X0, yv(v), "black") + text(X0 - 7, yv(v) + 5, num(v, 0), "end");
+    for (let e = 3; e <= 7; e++) {
+      const x = xb(Math.pow(10, e));
+      g += line(x, Y0, x, Y1, "#d0d0d0") + line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 19, decLabel(e), "middle");
+    }
+    g += `<text transform="translate(16 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="14">integrated (dBc)</text>`;
+    g += text((X0 + X1) / 2, Y1 + 44, `loop bandwidth ${sym("f", "c")} (Hz)`, "middle");
+    const pts = k => m.sweep.map(p => [xb(p[0]), yc(db(p[k]))]);
+    const xo = xb(m.opt[0]), yo = yv(db(m.opt[3])), xn = xb(m.fc), yn = yc(db(m.it));
+    g += `<g clip-path="url(#ppn-clip-b)">` + poly(pts(1), BLUE, 2) + poly(pts(2), RED, 2) + poly(pts(3), "black", 2.5) + `</g>`;
+    g += `<circle cx="${f1(xo)}" cy="${f1(yo)}" r="8" fill="none" stroke="${GREEN}" stroke-width="2"/>` +
+         `<circle cx="${f1(xn)}" cy="${f1(yn)}" r="4.5" fill="black"/>`;
+    g += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    g += text(4, 18, "(b) integrated phase noise vs. loop BW", "start") + legend([
+      [(x, y) => line(x, y, x + 18, y, BLUE, 2), "reference"],
+      [(x, y) => line(x, y, x + 18, y, RED, 2), "VCO"],
+      [(x, y) => line(x, y, x + 18, y, "black", 2.5), "total"],
+      [(x, y) => `<circle cx="${x + 9}" cy="${y}" r="6" fill="none" stroke="${GREEN}" stroke-width="2"/>`, "minimum"]
+    ], 8, 40, W - 4);
+    const aria = `Integrated phase noise over the loop bandwidth: ${num(db(m.it), 1)} dBc at ${hz(m.fc)}, minimum ${num(db(m.opt[3]), 1)} dBc at about ${hz(m.opt[0])}`;
+    return svg(W, H, aria, DESC_B, g);
+  }
+
+  function readout(s, m) {
+    const nw = x => `<span class="ppn-nw">${x}</span>`;
+    const deg = m.sig * 180 / Math.PI, evm = 100 * m.evm;
+    const best = MODS.filter(d => m.snr >= d[1]).pop();
+    const verdict = best ? `enough for ${best[0]} (${nw(`needs ${best[1]}${U}dB`)})` : `not enough even for BPSK (${nw(`needs ${MODS[0][1]}${U}dB`)})`;
+    const sh = 100 * m.ir / m.it;
+    return `<p><b>Integrated phase noise ${nw(`${num(db(m.it), 1)}${U}dBc`)}</b> from ${hz(s.f1 * 1e3)} to ${hz(s.f2 * 1e6)}: ` +
+      `${nw(`<i>σ</i><sub>φ</sub> = ${num(deg, deg < 1 ? 3 : 2)}°`)} rms, or ${nw(`<i>σ</i><sub>a</sub> = ${sec(m.jit)}`)} rms jitter at ${nw(`<i>f</i><sub>0</sub> = <i>N</i> <i>f</i><sub>ref</sub> = ${hz(m.f0)}`)}.</p>` +
+      `<p class="${best && best[0] !== "BPSK" ? "ppn-met" : "ppn-viol"}"><b>EVM = ${nw(`${num(evm, evm < 1 ? 2 : 1)}${U}%`)}</b> (${nw(`${num(-m.snr, 1)}${U}dB`)}), so ${nw(`SNR ≈ ${num(m.snr, 1)}${U}dB`)}: ${verdict}.</p>` +
+      `<p>Reference ${num(sh, 0)}${U}%, VCO ${num(100 - sh, 0)}${U}% of the integral. Minimum ${nw(`${num(db(m.opt[3]), 1)}${U}dBc`)} at a loop BW of about ${nw(hz(m.opt[0]))}` +
+      `${s.loop === "1" ? "" : `; peaking of the loop ${nw(`${num(m.peak, 1)}${U}dB`)}`}.</p>`;
+  }
+
+  // Controls: a slider and a number box per value (the slider holds the index for value lists), one select for the loop
+  const box = root.querySelector(".ppn-controls");
+  box.innerHTML = controls.map(c => {
+    const plain = c.plain || c.label.replace(/<[^>]+>/g, "");
+    if (c.type === "select")
+      return `<label for="ppn-${c.k}">${c.label}</label><select class="form-select form-select-sm" id="ppn-${c.k}" data-k="${c.k}">` +
+        c.opts.map(o => `<option value="${o.v}"${o.v === c.v ? " selected" : ""}>${o.name}</option>`).join("") + `</select>`;
+    return `<label for="ppn-${c.k}">${c.label}</label>` +
+      `<input type="range" class="form-range" id="ppn-${c.k}" data-k="${c.k}" min="${c.vals ? 0 : c.lo}" max="${c.vals ? c.vals.length - 1 : c.hi}" step="${c.vals ? 1 : c.step}" value="${pos(c, c.v)}">` +
+      `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${plain}">`;
+  }).join("");
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  const show = k => {
+    if (ctl(k).type === "select") { box.querySelector(`select[data-k="${k}"]`).value = state[k]; return; }
+    input(k, "number").value = state[k]; input(k, "range").value = pos(ctl(k), state[k]);
+  };
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
+    let held = false;
+    if (c) {
+      if (c.type === "select") state[c.k] = src.value;
+      else if (src.type === "range") state[c.k] = c.vals ? c.vals[+src.value] : snap(c, +src.value);
+      else if (Number.isFinite(parseFloat(src.value))) state[c.k] = fix(c, snap(c, parseFloat(src.value)));
+      else return;
+      // The integration range spans at least a decade: the control not moved gives way
+      if (state.f2 * 1000 < 10 * state.f1 - 1e-9) {
+        held = true;
+        const other = c.k === "f2" ? "f1" : "f2", oc = ctl(other);
+        state[other] = other === "f1" ? oc.vals.filter(v => v <= state.f2 * 100 + 1e-9).pop() : oc.vals.find(v => v * 1000 >= 10 * state.f1 - 1e-9);
+        show(other);
+      }
+      if (c.type !== "select") {
+        if (src.type === "range") input(c.k, "number").value = state[c.k];
+        input(c.k, "range").value = pos(c, state[c.k]);
+      }
+    }
+    // The phase margin applies to the type-II loops only
+    const pmOff = state.loop === "1";
+    for (const el of box.querySelectorAll('[data-k="pm"]')) el.disabled = pmOff;
+    box.querySelector('label[for="ppn-pm"]').classList.toggle("ppn-off", pmOff);
+    for (const c of controls) if (c.type !== "select") input(c.k, "range").setAttribute("aria-valuetext", `${state[c.k]} ${c.unit}`.trim());
+    const m = model(state);
+    root.querySelector(".ppn-pn").innerHTML = drawPn(state, m) + `<p class="ppn-hint">Scroll the plot sideways for higher offsets.</p>`;
+    root.querySelector(".ppn-sweep").innerHTML = drawSweep(state, m);
+    root.querySelector(".ppn-text").innerHTML = readout(state, m);
+    root.querySelector(".ppn-live").textContent = (`Integrated phase noise ${num(db(m.it), 1)} dBc, ${num(m.sig * 180 / Math.PI, 2)} degrees rms, ` +
+      `jitter ${sec(m.jit)}, EVM ${num(100 * m.evm, 2)} percent; minimum at a loop bandwidth of about ${hz(m.opt[0])}.` +
+      (held ? " The integration range is held at one decade or more." : "")).replace(/ /g, " ");
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k]; });
+  root.querySelector(".ppn-reset").addEventListener("click", () => {
+    for (const c of controls) { state[c.k] = c.v; show(c.k); }
+    update();
+  });
+  // The inputs and the button handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target.tagName;
+    if (((t === "INPUT" || t === "SELECT") && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(ev.key)) ||
+        (t === "BUTTON" && (ev.key === " " || ev.key === "Enter"))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+Panel (a) shows the single-sideband phase noise at the PLL output as in @fig-pll-phase-noise: the reference phase noise, raised by $20 \log_{10}(N)$ (dotted blue), the free-running VCO with its $1/f^3$ and $1/f^2$ regions (dotted red), both after the loop (dashed), and their sum (black). The shaded range from $f_1$ to $f_2$ is integrated as in @eq-jitter-phase-noise, which gives the rms phase error $\sigma_\varphi = \sqrt{2 \int_{f_1}^{f_2} \phn[f]\, df}$ in radians and the absolute rms jitter $\sigma_\mathrm{a} = \sigma_\varphi / (2 \pi f_0)$ at the output frequency $f_0 = N f_\mathrm{ref}$. Panel (b) repeats this integral for every loop bandwidth from 1 kHz to 10 MHz, split into the reference part, which grows with the bandwidth, and the VCO part, which shrinks with it. The minimum of the sum (green ring) lies close to the offset where the filtered reference and VCO curves of panel (a) cross.
+
+Unlike the idealized shapes of @fig-pll-phase-noise, the loop here is a real feedback loop with the open-loop gain $G(s)$, normalized so that $|G(j 2 \pi f_\mathrm{c})| = 1$ at the loop bandwidth $f_\mathrm{c}$. The reference reaches the output through $N\,G/(1+G)$ and the VCO through $1/(1+G)$, so the two transfer functions add up to one and show the peaking near $f_\mathrm{c}$ that comes with a smaller phase margin $\varphi_\mathrm{PM}$. Three loops can be selected:
+
+- **Type I, 1st order**, $G(s) = \omega_\mathrm{c}/s$, e.g., a PLL with a multiplier phase detector and no loop filter (@sec-pll-basic-architecture): the VCO phase noise is suppressed by only 20 dB/decade inside the loop bandwidth, which cannot hold down its $1/f^3$ region, and the phase margin is 90°.
+- **Type II, 2nd order**, $G(s) = K (1 + s/\omega_\mathrm{z}) / s^2$, the charge-pump PLL with $R_\mathrm{int}$ and $C_\mathrm{int}$ of @eq-cp-pll-transfer-function, with the zero at $\omega_\mathrm{z} = \omega_\mathrm{c} / \tan \varphi_\mathrm{PM}$: the VCO is suppressed by 40 dB/decade, but the reference rolls off by only 20 dB/decade outside the loop bandwidth.
+- **Type II, 3rd order**, $G(s) = K (1 + s/\omega_\mathrm{z}) / (s^2 (1 + s/\omega_\mathrm{p}))$, the usual charge-pump loop filter with an additional capacitor parallel to $R_\mathrm{int}$ and $C_\mathrm{int}$ that smooths the charge-pump pulses, with $\omega_\mathrm{z} = \omega_\mathrm{c}/b$, $\omega_\mathrm{p} = b\,\omega_\mathrm{c}$ and $b = \tan(\varphi_\mathrm{PM}/2 + 45°)$, which puts the maximum of the phase at $\omega_\mathrm{c}$: the reference now rolls off by 40 dB/decade outside the loop bandwidth.
+
+The EVM follows from a Gaussian phase error, $\text{EVM} = \sqrt{2 (1 - e^{-\sigma_\varphi^2/2})} \approx \sigma_\varphi$, which holds for any constellation and assumes that the phase noise is slow against the symbol rate and is not tracked by the receiver. With $\text{SNR} \approx -\text{EVM}|_\mathrm{dB}$ it is compared with the $E_\mathrm{s}/N_0$ of @tbl-modulation-snr. The defaults are those of @fig-pll-phase-noise with $f_\mathrm{ref} = 24\,\text{MHz}$, i.e., $f_0 = 2.4\,\text{GHz}$, and a phase margin of 60°. The model leaves out the noise of the charge pump, the loop filter, and the divider, the $\Delta\Sigma$ quantization noise of a fractional-N PLL (@sec-pll-frac-n), and the phase-noise floor of the VCO and of the reference at large offsets.
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-pll-phase-noise-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-pll-phase-noise-explorer>.
+
+Interactive PLL phase noise: the reference and VCO phase noise shaped by a type-I or type-II loop of selectable order, phase margin, and bandwidth, with the integrated phase noise, rms jitter, and EVM, and the integrated phase noise as a function of the loop bandwidth, starting from the values of @fig-pll-phase-noise.
+:::
+:::

@@ -278,6 +278,10 @@ This phase noise shaping behavior is illustrated in @fig-pll-phase-noise, which 
 
 Note that inside the PLL loop bandwidth the reference phase noise is multiplied by $N^2$ in power, i.e., $20 \log_{10}(N)$ in dB, as the PLL output frequency is $N$ times the reference frequency. In @fig-pll-phase-noise, $N = 100$ and a reference phase noise of -140 dBc/Hz is used. Large values of $N$ can significantly increase the reference phase noise contribution at the PLL output, which is why low phase noise references are essential for high-performance PLLs.
 
+In @fig-pll-phase-noise-explorer we can change the reference and VCO phase noise, the division ratio, and the loop bandwidth, and choose between a type-I loop and type-II loops of 2nd and 3rd order with a given phase margin. The figure integrates the resulting output phase noise into the rms phase error and jitter of @eq-jitter-phase-noise and the EVM it causes, and it shows that the integrated phase noise has a minimum at a loop bandwidth close to where the filtered reference and VCO contributions cross.
+
+{{< include /content/pll/_fig_pll_phase_noise_explorer.qmd >}}
+
 ## All-Digital PLL {#sec-pll-all-digital}
 
 In the PLL implementations discussed so far, we have used analog components such as the VCO, loop filter, and charge pump. While these analog PLLs can achieve excellent performance, they also come with challenges such as component variability, temperature sensitivity, and integration complexity in modern digital processes. The question arises: Can we implement a PLL using only digital components to overcome these challenges? The answer is yes, leading to the concept of the **all-digital phase-locked loop (ADPLL)** [@Staszewski.2003], whose block diagram is shown in @fig-adpll-block-diagram.
