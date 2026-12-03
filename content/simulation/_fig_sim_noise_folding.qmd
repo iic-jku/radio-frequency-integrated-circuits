@@ -35,7 +35,7 @@ NF_ssb = 10 * np.log10(F_ssb)
 NF_inf = 10 * np.log10(np.pi**2 / 4)
 
 # ---------- plot ----------
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.6))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 3.6))
 
 kk = np.concatenate((-k_odd[::-1], k_odd))
 ss = np.concatenate((share[::-1], share))
