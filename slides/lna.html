@@ -236,10 +236,10 @@ Block diagram of an LNA. Typically, the LNA input is impedance matched to 50 Ω
 <h3>Impedance Matching</h3>
 <p><span id="eq-reflection-coefficient"><span class="math display">\[
 \Gamma = \frac{Z_{\mathrm{in}} - Z_0}{Z_{\mathrm{in}} + Z_0}
-\tag{31}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <aside class="notes">
 <p>To quantify the “quality” of an impedance match, the <strong>reflection coefficient</strong> <span class="math inline">\(\Gamma\)</span> is often used, which is defined as <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>:</p>
-<p>where <span class="math inline">\(Z_0\)</span> is the characteristic impedance of the system (usually 50 Ω) and <span class="math inline">\(Z_{\mathrm{in}}\)</span> is the input impedance of the LNA. For a <em>passive</em> input impedance, i.e., <span class="math inline">\(\Re \{ Z_\mathrm{in} \} \geq 0\)</span>, the reflection coefficient <span class="math inline">\(\Gamma\)</span> is a complex number with a magnitude between 0 and 1 (as can be readily shown from <a href="#/eq-reflection-coefficient" class="quarto-xref">Equation&nbsp;31</a>), where <span class="math inline">\(|\Gamma| = 0\)</span> indicates a perfect match and <span class="math inline">\(|\Gamma| = 1\)</span> indicates a complete mismatch. If the input presents a <em>negative</em> real part, then <span class="math inline">\(|\Gamma| &gt; 1\)</span>, i.e., the port reflects more power than is incident on it. This is exactly the condition we must avoid at all costs, and which we investigate in <a href="#/sec-amp-stability" class="quarto-xref">Section&nbsp;4.2</a>. This reflection coefficient can be represented on the Smith chart shown in <a href="#/fig-smith-chart" class="quarto-xref">Figure&nbsp;38</a>. A useful interactive tool to draft a matching network and visualize it on a Smith chart is this <a href="https://onlinesmithchart.com">website</a>.</p>
+<p>where <span class="math inline">\(Z_0\)</span> is the characteristic impedance of the system (usually 50 Ω) and <span class="math inline">\(Z_{\mathrm{in}}\)</span> is the input impedance of the LNA. For a <em>passive</em> input impedance, i.e., <span class="math inline">\(\Re \{ Z_\mathrm{in} \} \geq 0\)</span>, the reflection coefficient <span class="math inline">\(\Gamma\)</span> is a complex number with a magnitude between 0 and 1 (as can be readily shown from <a href="#/eq-reflection-coefficient" class="quarto-xref">Equation&nbsp;33</a>), where <span class="math inline">\(|\Gamma| = 0\)</span> indicates a perfect match and <span class="math inline">\(|\Gamma| = 1\)</span> indicates a complete mismatch. If the input presents a <em>negative</em> real part, then <span class="math inline">\(|\Gamma| &gt; 1\)</span>, i.e., the port reflects more power than is incident on it. This is exactly the condition we must avoid at all costs, and which we investigate in <a href="#/sec-amp-stability" class="quarto-xref">Section&nbsp;4.2</a>. This reflection coefficient can be represented on the Smith chart shown in <a href="#/fig-smith-chart" class="quarto-xref">Figure&nbsp;38</a>. A useful interactive tool to draft a matching network and visualize it on a Smith chart is this <a href="https://onlinesmithchart.com">website</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -286,7 +286,7 @@ Smith chart showing constant resistance and reactance circles for impedance matc
 <h3>Impedance Matching</h3>
 <p><span id="eq-return-loss"><span class="math display">\[
 \text{RL} = -20 \log_{10} |\Gamma| = 20 \log_{10} \left| \frac{Z_\mathrm{in} + Z_0}{Z_\mathrm{in} - Z_0} \right|
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <aside class="notes">
 <p>However, in practice, the more commonly used metric for impedance matching is the return loss (RL), which is defined as <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>:</p>
 <p>A higher return loss indicates a better impedance match. A return loss of 10 dB (see <a href="#/fig-smith-chart" class="quarto-xref">Figure&nbsp;38</a>) indicates that 10% of the signal power is reflected back, while a return loss of 20 dB indicates that only 1% of the signal power is reflected back. In practice, a return loss of at least 10 dB is desired, with higher (positive) values being better <span class="citation" data-cites="Bird.2009">(<a href="#/references" role="doc-biblioref" onclick="">Bird 2009</a>)</span>.</p>
@@ -316,7 +316,7 @@ Smith chart showing constant resistance and reactance circles for impedance matc
 <p>Fundamental limit on how well a load can be matched over a bandwidth <span class="citation" data-cites="Fano.1950 Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Fano 1950</a>; <a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>, ch.&nbsp;5.9)</span>:</p>
 <p><span id="eq-bode-fano-criterion"><span class="math display">\[
 \int_{0}^{\infty} \ln \left( \frac{1}{|\Gamma(\omega)|} \right) d\omega \leq \frac{\pi}{R C}
-\tag{33}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <div class="fragment">
 <p>for an <span class="math inline">\(R \parallel C\)</span> load: match bandwidth trades off against return loss.</p>
 </div>
@@ -360,10 +360,10 @@ Smith chart showing constant resistance and reactance circles for impedance matc
 <h3>Amplifier Stability</h3>
 <p><span id="eq-rollet-stability-factor"><span class="math display">\[
 K = \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2 |S_{12} S_{21}|}
-\tag{34}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p><span id="eq-rollet-stability-factor-delta"><span class="math display">\[
 \Delta = S_{11} S_{22} - S_{12} S_{21}.
-\tag{35}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <aside class="notes">
 <p>When designing amplifiers, it is generally important to ensure that the amplifier is stable, i.e., that it does not oscillate! Under well-defined conditions, this is already complicated enough, but in RF design, the situation is even more complex, as the stability is usually a function of source and load impedances, which, especially when going off-chip, are often not well defined.</p>
 <p>Hence, we have a two-port network, where we need to ensure that the amplifier is stable for all possible source and load impedances, which represent a large number of potential simulation cases. Luckily, there are well-defined criteria to check the stability of a two-port network.</p>
@@ -389,7 +389,7 @@ K &gt; 1 \quad \text{and} \quad |\Delta| &lt; 1.
 \]</span></p>
 <p><span id="eq-mu-stability-factor"><span class="math display">\[
 \mu = \frac{1 - |S_{11}|^2}{|S_{22} - S_{11}^* \Delta| + |S_{12} S_{21}|}.
-\tag{36}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <aside class="notes">
 <p>If these conditions are not met, the amplifier is potentially unstable, i.e., it might oscillate for some source and load impedances. In this case, further analysis is required to determine the stability of the amplifier.</p>
 <p>Unfortunately, the <span class="math inline">\(K\)</span>-factor test only provides a binary answer (stable/unstable) and does not provide any information about how close the amplifier is to instability. For this purpose, the so-called <span class="math inline">\(\mu\)</span> stability factor is used, which is defined as <span class="citation" data-cites="Edwards.1992">(<a href="#/references" role="doc-biblioref" onclick="">Edwards and Sinsky 1992</a>)</span></p>
@@ -413,7 +413,7 @@ K &gt; 1 \quad \text{and} \quad |\Delta| &lt; 1.
 \]</span></p>
 <aside class="notes">
 <p>The <span class="math inline">\(\mu\)</span>-factor provides a measure of how close the amplifier is to instability; the larger the <span class="math inline">\(\mu\)</span>-factor, the more stable the amplifier is. A <span class="math inline">\(\mu\)</span>-factor of 1.5 or higher is usually considered sufficient for practical applications.</p>
-<p>What we can learn from <a href="#/eq-rollet-stability-factor" class="quarto-xref">Equation&nbsp;34</a>, <a href="#/eq-rollet-stability-factor-delta" class="quarto-xref">Equation&nbsp;35</a>, and <a href="#/eq-mu-stability-factor" class="quarto-xref">Equation&nbsp;36</a> is that to achieve a <em>stable</em> amplifier, we need to <em>minimize</em> the reverse gain <span class="math inline">\(S_{12}\)</span> (also called isolation) and the input and output reflection coefficients <span class="math inline">\(S_{11}\)</span> and <span class="math inline">\(S_{22}\)</span>. In practice, this means that we need to design the amplifier with good reverse isolation and good input and output matching. Cascode stages are often used in RF amplifiers to achieve high gain and good isolation.</p>
+<p>What we can learn from <a href="#/eq-rollet-stability-factor" class="quarto-xref">Equation&nbsp;36</a>, <a href="#/eq-rollet-stability-factor-delta" class="quarto-xref">Equation&nbsp;37</a>, and <a href="#/eq-mu-stability-factor" class="quarto-xref">Equation&nbsp;38</a> is that to achieve a <em>stable</em> amplifier, we need to <em>minimize</em> the reverse gain <span class="math inline">\(S_{12}\)</span> (also called isolation) and the input and output reflection coefficients <span class="math inline">\(S_{11}\)</span> and <span class="math inline">\(S_{22}\)</span>. In practice, this means that we need to design the amplifier with good reverse isolation and good input and output matching. Cascode stages are often used in RF amplifiers to achieve high gain and good isolation.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -455,7 +455,7 @@ A simple LNA with resistive input matching and a parallel <span class="math inli
 <h3>Resistively Matched Common-Source LNA</h3>
 <p><span id="eq-lna-noise-factor"><span class="math display">\[
 F = \frac{\text{total noise at output}}{\text{noise at output due to source only}}.
-\tag{37}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <aside class="notes">
 <p>If we assume the gate capacitance of <span class="math inline">\(M_1\)</span> is negligible, we can achieve good input impedance matching by choosing <span class="math inline">\(R_\mathrm{p} = R_\mathrm{s} = 50\,\Omega\)</span>. The voltage gain of this simple common-source LNA is given by <span class="math inline">\(A_\mathrm{v} = -g_\mathrm{m}R_\mathrm{D}\)</span>, neglecting capacitances and <span class="math inline">\(g_\mathrm{ds}\)</span> of <span class="math inline">\(M_1\)</span> (we assume that the load tank is tuned to the desired frequency with <span class="math inline">\(\omega_0 = 1 / \sqrt{L C}\)</span>).</p>
 <p>How can we calculate the noise figure of this simple LNA? We formulate</p>
@@ -511,7 +511,7 @@ Figure&nbsp;40: Equivalent circuit of resistively matched common-source LNA (noi
 \overline{V_\mathrm{n,out}^2} &amp;= \overline{V_\mathrm{n,out,1}^2} + \overline{V_\mathrm{n,out,2}^2}\\
 &amp;= 4 k T \left[ (g_\mathrm{m}R_\mathrm{D})^2 (R_\mathrm{s} \parallel R_\mathrm{p}) + \gamma g_\mathrm{m}R_\mathrm{D}^2 + R_\mathrm{D} \right].
 \end{split}
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <aside class="notes">
 <p>We now need to find the output noise coming from the source only. For this we can use the equivalent circuit in <a href="#/fig-lna-naive-noise-input" class="quarto-xref">Figure&nbsp;41</a>, to formulate the output noise due to the source only.</p>
 <style type="text/css">
@@ -536,13 +536,13 @@ Figure&nbsp;41: Equivalent circuit to calculate the output noise from the input.
 <h3>Resistively Matched Common-Source LNA</h3>
 <p><span id="eq-lna-naive-noise-input"><span class="math display">\[
 \overline{V_\mathrm{n,out,s}^2} = A_\mathrm{v}^2 \cdot 4 k T R_\mathrm{s} \cdot \left(\frac{R_\mathrm{p}}{R_\mathrm{s} + R_\mathrm{p}} \right)^2.
-\tag{39}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <p><span id="eq-lna-naive-noise-factor"><span class="math display">\[
 F = \frac{\overline{V_\mathrm{n,out}^2}}{\overline{V_\mathrm{n,out,s}^2}} = 1 + \frac{R_\mathrm{s}}{R_\mathrm{p}} + \frac{\gamma R_\mathrm{s}}{g_\mathrm{m}(R_\mathrm{s} \parallel R_\mathrm{p})^2} + \frac{R_\mathrm{s}}{g_\mathrm{m}^2 (R_\mathrm{s} \parallel R_\mathrm{p})^2 R_\mathrm{D}}.
-\tag{40}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <aside class="notes">
 <p>We find that</p>
-<p>Finally, we can use <a href="#/eq-lna-naive-noise-total" class="quarto-xref">Equation&nbsp;38</a> and <a href="#/eq-lna-naive-noise-input" class="quarto-xref">Equation&nbsp;39</a> with <a href="#/eq-lna-noise-factor" class="quarto-xref">Equation&nbsp;37</a> to calculate the noise figure of the simple resistively matched common-source LNA as</p>
+<p>Finally, we can use <a href="#/eq-lna-naive-noise-total" class="quarto-xref">Equation&nbsp;40</a> and <a href="#/eq-lna-naive-noise-input" class="quarto-xref">Equation&nbsp;41</a> with <a href="#/eq-lna-noise-factor" class="quarto-xref">Equation&nbsp;39</a> to calculate the noise figure of the simple resistively matched common-source LNA as</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -566,7 +566,7 @@ F = \frac{\overline{V_\mathrm{n,out}^2}}{\overline{V_\mathrm{n,out,s}^2}} = 1 + 
 <p><strong>Common-source LNA with Resistive Matching</strong></p>
 </div>
 <div class="callout-content">
-<p>As an exercise to calculate noise behavior of circuits, derive and thus re-confirm the result of <a href="#/eq-lna-naive-noise-factor" class="quarto-xref">Equation&nbsp;40</a> by yourself.</p>
+<p>As an exercise to calculate noise behavior of circuits, derive and thus re-confirm the result of <a href="#/eq-lna-naive-noise-factor" class="quarto-xref">Equation&nbsp;42</a> by yourself.</p>
 </div>
 </div>
 </div>
@@ -577,7 +577,7 @@ F = \frac{\overline{V_\mathrm{n,out}^2}}{\overline{V_\mathrm{n,out,s}^2}} = 1 + 
 F \overset{g_\mathrm{m}\gg}{=} 1 + \frac{R_\mathrm{s}}{R_\mathrm{p}} = 2
 \]</span></p>
 <aside class="notes">
-<p>How can we interpret <a href="#/eq-lna-naive-noise-factor" class="quarto-xref">Equation&nbsp;40</a>? We see that we can minimize the noise factor by maximizing <span class="math inline">\(g_\mathrm{m}\)</span>. We then have a noise factor of</p>
+<p>How can we interpret <a href="#/eq-lna-naive-noise-factor" class="quarto-xref">Equation&nbsp;42</a>? We see that we can minimize the noise factor by maximizing <span class="math inline">\(g_\mathrm{m}\)</span>. We then have a noise factor of</p>
 <p>so we see that we are limited to a minimum noise figure of 3 dB, even if we spend the bias current to make <span class="math inline">\(g_\mathrm{m}\)</span> very large. We can go below a noise figure of 3 dB only if we give up on return loss and choose <span class="math inline">\(R_\mathrm{p} &gt; R_\mathrm{s}\)</span>, however, this means that the input is no longer matched to 50 Ω, so there are bounds on how far we can go. Hence, this simple resistively matched common-source LNA is not a good choice for a low-noise amplifier, with one exception: For very wideband amplifiers, where an NF larger than 3 dB is acceptable, this configuration might be a good choice (often the solution shown in <a href="#/sec-lna-common-gate" class="quarto-xref">Section&nbsp;4.4</a> is still better).</p>
 <p>We see that we are stuck at high noise figures if we realize the real part of the input impedance with a resistor. This leaves us with the question of how to realize the real part of the input impedance otherwise. We will answer this question in the next sections (spoiler: feedback)!</p>
 <style type="text/css">
@@ -623,7 +623,7 @@ Figure&nbsp;42: Circuit diagram of a common-gate LNA (biasing details are omitte
 \overline{V_\mathrm{n,out}^2} &amp;= k T \left[ (g_\mathrm{m}R_\mathrm{D})^2 R_\mathrm{s} + \gamma g_\mathrm{m}R_\mathrm{D}^2 + 4 R_\mathrm{D} \right]\\
 &amp;= k T \left( \frac{R_\mathrm{D}^2}{R_\mathrm{s}} + \gamma \frac{R_\mathrm{D}^2}{R_\mathrm{s}} + 4 R_\mathrm{D} \right).
 \end{split}
-\tag{41}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <aside class="notes">
 <p>By inspecting <a href="#/fig-lna-cg" class="quarto-xref">Figure&nbsp;42</a> and following the practice from <a href="#/sec-lna-resistive-matching" class="quarto-xref">Section&nbsp;4.3</a>, we can directly write down the output noise voltage as (setting <span class="math inline">\(g_\mathrm{m}^{-1} = R_\mathrm{s}\)</span>)</p>
 <p>The output noise due to the source only is given by</p>
@@ -643,12 +643,12 @@ Figure&nbsp;42: Circuit diagram of a common-gate LNA (biasing details are omitte
 <h3>Common-Gate LNA</h3>
 <p><span id="eq-lna-cg-noise-source"><span class="math display">\[
 \overline{V_\mathrm{n,out,s}^2} = k T \frac{R_\mathrm{D}^2}{R_\mathrm{s}}.
-\tag{42}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p><span id="eq-lna-cg-noise-factor"><span class="math display">\[
 F = 1 + \gamma + \frac{4 R_\mathrm{s}}{R_\mathrm{D}} \approx 1 + \gamma \quad \text{for} \quad R_\mathrm{D} \gg R_\mathrm{s}.
-\tag{43}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <aside class="notes">
-<p>Finally, we can use <a href="#/eq-lna-cg-noise-total" class="quarto-xref">Equation&nbsp;41</a> and <a href="#/eq-lna-cg-noise-source" class="quarto-xref">Equation&nbsp;42</a> with <a href="#/eq-lna-noise-factor" class="quarto-xref">Equation&nbsp;37</a> to calculate the noise figure of the common-gate LNA as</p>
+<p>Finally, we can use <a href="#/eq-lna-cg-noise-total" class="quarto-xref">Equation&nbsp;43</a> and <a href="#/eq-lna-cg-noise-source" class="quarto-xref">Equation&nbsp;44</a> with <a href="#/eq-lna-noise-factor" class="quarto-xref">Equation&nbsp;39</a> to calculate the noise figure of the common-gate LNA as</p>
 <p>With a classical long-channel <span class="math inline">\(\gamma = 2/3\)</span>, we can achieve a minimum noise figure of 2.2 dB, which is already better than the resistively matched common-source LNA in <a href="#/sec-lna-resistive-matching" class="quarto-xref">Section&nbsp;4.3</a>. However, using short-channel MOSFETs, <span class="math inline">\(\gamma\)</span> is often larger than 1, so that the minimum noise figure of the common-gate LNA is often larger than 3 dB <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -712,11 +712,11 @@ V_\mathrm{x} = V_\mathrm{gs}+ Z_\mathrm{deg} (I_\mathrm{x} + g_\mathrm{m}V_\math
 \]</span></p>
 <p><span id="eq-lna-inductive-degeneration-zin"><span class="math display">\[
 Z_\mathrm{in} = \frac{V_\mathrm{x}}{I_\mathrm{x}} = \frac{1}{s C_\mathrm{gs}} + Z_\mathrm{deg} + \frac{g_\mathrm{m}Z_\mathrm{deg}}{s C_\mathrm{gs}}.
-\tag{44}\]</span></span></p>
+\tag{46}\]</span></span></p>
 <aside class="notes">
 <p>We find that</p>
 <p>with <span class="math inline">\(V_\mathrm{gs}= I_\mathrm{x} / s C_\mathrm{gs}\)</span>, so that we can write the input impedance as</p>
-<p>The final term in <a href="#/eq-lna-inductive-degeneration-zin" class="quarto-xref">Equation&nbsp;44</a> is the interesting one: By choosing <span class="math inline">\(Z_\mathrm{deg}\)</span> to be inductive (which we can do by using either an on-chip or an off-chip inductor), we can <em>realize a real part</em> of the input impedance. Choosing <span class="math inline">\(Z_\mathrm{deg} = s L\)</span>, we find that</p>
+<p>The final term in <a href="#/eq-lna-inductive-degeneration-zin" class="quarto-xref">Equation&nbsp;46</a> is the interesting one: By choosing <span class="math inline">\(Z_\mathrm{deg}\)</span> to be inductive (which we can do by using either an on-chip or an off-chip inductor), we can <em>realize a real part</em> of the input impedance. Choosing <span class="math inline">\(Z_\mathrm{deg} = s L\)</span>, we find that</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -736,7 +736,7 @@ Z_\mathrm{in} = \frac{1}{s C_\mathrm{gs}} + s L + \frac{g_\mathrm{m}L}{C_\mathrm
 \]</span></p>
 <p><span id="eq-lna-inductive-degeneration-zin-real"><span class="math display">\[
 \Re \{ Z_\mathrm{in} \} = \frac{g_\mathrm{m}L}{C_\mathrm{gs}}.
-\tag{45}\]</span></span></p>
+\tag{47}\]</span></span></p>
 <aside class="notes">
 <p>By proper choice of <span class="math inline">\(L\)</span> and <span class="math inline">\(C_\mathrm{gs}\)</span>, we can achieve input matching to 50 Ω at the desired frequency <span class="math inline">\(\omega_0\)</span>. We find that the real part of the input impedance is given by</p>
 <p>Without proof (refer to <span class="citation" data-cites="Razavi_RFIC Darabi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>; <a href="#/references" role="doc-biblioref" onclick="">Darabi 2020</a>)</span> for a derivation), we state the noise factor of this input stage (with some simplification) as (<span class="math inline">\(\omega_\mathrm{T} \approx g_\mathrm{m}/ C_\mathrm{gs}\)</span> is the transition frequency of the MOSFET)</p>
@@ -760,10 +760,10 @@ F &amp;= 1 + \frac{\gamma R_\mathrm{s} \omega_0^2 C_\mathrm{gs}^2}{g_\mathrm{m}}
 &amp;\approx 1 + \gamma R_\mathrm{s} g_\mathrm{m}\left( \frac{\omega_0}{\omega_\mathrm{T}} \right)^2\\
 &amp;\approx 1 + \gamma \omega_0^2 C_\mathrm{gs} L.
 \end{split}
-\tag{46}\]</span></span></p>
+\tag{48}\]</span></span></p>
 <aside class="notes">
 <p>Finally, we have an LNA input stage configuration that allows us to achieve a noise figure below 3 dB, even with <span class="math inline">\(\gamma &gt; 1\)</span>, by proper choice of a fast transistor with <span class="math inline">\(\omega_\mathrm{T} \gg \omega_0\)</span> (and thus small <span class="math inline">\(C_\mathrm{gs}\)</span>). The inductively-degenerated common-source LNA is a widely used LNA input stage configuration in modern RFICs.</p>
-<p>Note that the noise performance of <a href="#/eq-lna-inductive-degeneration-noise-factor" class="quarto-xref">Equation&nbsp;46</a> cannot be lowered towards <span class="math inline">\(F=1\)</span> because <span class="math inline">\(g_\mathrm{m}\)</span>, <span class="math inline">\(L\)</span>, and <span class="math inline">\(C_\mathrm{gs}\)</span> are tied together by the input matching condition <a href="#/eq-lna-inductive-degeneration-zin-real" class="quarto-xref">Equation&nbsp;45</a>, and we have neglected the induced gate noise of the MOSFET and other effects <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>.</p>
+<p>Note that the noise performance of <a href="#/eq-lna-inductive-degeneration-noise-factor" class="quarto-xref">Equation&nbsp;48</a> cannot be lowered towards <span class="math inline">\(F=1\)</span> because <span class="math inline">\(g_\mathrm{m}\)</span>, <span class="math inline">\(L\)</span>, and <span class="math inline">\(C_\mathrm{gs}\)</span> are tied together by the input matching condition <a href="#/eq-lna-inductive-degeneration-zin-real" class="quarto-xref">Equation&nbsp;47</a>, and we have neglected the induced gate noise of the MOSFET and other effects <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>.</p>
 <p>A bit more detailed schematic is shown in <a href="#/fig-lna-inductive-degeneration-detailed" class="quarto-xref">Figure&nbsp;45</a>. The inductor <span class="math inline">\(L_\mathrm{match}\)</span> is used to match the input impedance to 50 Ω at the desired frequency, <span class="math inline">\(L_\mathrm{deg}\)</span> is used to realize the real part of the input impedance, <span class="math inline">\(R_\mathrm{bias}\)</span> is used to bias the gate of <span class="math inline">\(M_1\)</span>, <span class="math inline">\(M_2\)</span> is a cascode transistor which increases the output impedance and thus the gain of the stage (plus it improves the reverse isolation), and <span class="math inline">\(R_\mathrm{D}\)</span>, <span class="math inline">\(L_\mathrm{D}\)</span>, and <span class="math inline">\(C_\mathrm{D}\)</span> form a load tank which provides high gain at the desired frequency. A dc block is used at the input so that the bias point of <span class="math inline">\(M_1\)</span> is not corrupted by the input signal source. The bias voltage <span class="math inline">\(V_\mathrm{bias2}\)</span> sets the operating point of the cascode transistor <span class="math inline">\(M_2\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -824,7 +824,7 @@ Figure&nbsp;46: A shunt-feedback LNA.
 <h3>Feedback LNA</h3>
 <p><span id="eq-lna-shunt-fb-zin"><span class="math display">\[
 Z_\mathrm{in} = \frac{Z_\mathrm{F} + Z_\mathrm{L}}{1 + g_\mathrm{m}Z_\mathrm{L}}.
-\tag{47}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <aside class="notes">
 <p>The input impedance of the shunt feedback LNA is given by</p>
 <style type="text/css">
@@ -863,7 +863,7 @@ I_x = \frac{V_x - V_d}{Z_\mathrm{F}}.
 \]</span></p>
 </div>
 <div class="fragment">
-<p>Solving for <span class="math inline">\(V_d\)</span> and substituting gives <a href="#/eq-lna-shunt-fb-zin" class="quarto-xref">Equation&nbsp;47</a>:</p>
+<p>Solving for <span class="math inline">\(V_d\)</span> and substituting gives <a href="#/eq-lna-shunt-fb-zin" class="quarto-xref">Equation&nbsp;49</a>:</p>
 </div>
 <div class="fragment">
 <p><span class="math display">\[
@@ -881,7 +881,7 @@ I_x &amp;= \frac{V_x - V_d}{Z_\mathrm{F}}\\
 <p>We apply a test voltage <span class="math inline">\(V_x\)</span> at the gate and find the resulting current <span class="math inline">\(I_x\)</span> (ignoring <span class="math inline">\(g_\mathrm{ds}\)</span> and the gate capacitance for simplicity). Because the only path into the gate is through <span class="math inline">\(Z_\mathrm{F}\)</span>, we have</p>
 <p>Applying KCL at the drain node, where currents leave through <span class="math inline">\(Z_\mathrm{F}\)</span>, through <span class="math inline">\(Z_\mathrm{L}\)</span> to <span class="math inline">\(V_\mathrm{DD}\)</span> (ac ground), and via the transistor current source <span class="math inline">\(g_\mathrm{m}V_x\)</span>:</p>
 <p>Rearranging for <span class="math inline">\(V_d\)</span> and substituting back</p>
-<p>which gives <a href="#/eq-lna-shunt-fb-zin" class="quarto-xref">Equation&nbsp;47</a> directly.</p>
+<p>which gives <a href="#/eq-lna-shunt-fb-zin" class="quarto-xref">Equation&nbsp;49</a> directly.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -898,14 +898,14 @@ I_x &amp;= \frac{V_x - V_d}{Z_\mathrm{F}}\\
 <h3>Feedback LNA</h3>
 <p><span id="eq-lna-shunt-fb-noise-factor"><span class="math display">\[
 F = 1 + \left| \frac{Z_\mathrm{F} + R_\mathrm{s}}{g_\mathrm{m}Z_\mathrm{F} + 1} \right|^2 \cdot \frac{\gamma g_\mathrm{m}+ \Re \{ Y_\mathrm{L} \} }{\Re \{ Z_\mathrm{in} \}},
-\tag{48}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p><span class="math display">\[
 Z_\mathrm{in} = \frac{1}{g_\mathrm{m}}
 \]</span></p>
 <aside class="notes">
 <p>The noise factor of the shunt feedback LNA is given by</p>
 <p>which holds exactly for reactive (noiseless) <span class="math inline">\(Z_\mathrm{F}\)</span> and <span class="math inline">\(Z_\mathrm{L}\)</span> (where <span class="math inline">\(\Re\{Y_F\}=0\)</span>), and for a matched input (<span class="math inline">\(R_\mathrm{s} = \Re\{Z_\mathrm{in}\}\)</span>) <span class="citation" data-cites="Darabi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Darabi 2020</a>)</span>.</p>
-<p>As you can see from <a href="#/eq-lna-shunt-fb-noise-factor" class="quarto-xref">Equation&nbsp;48</a>, by making <span class="math inline">\(g_\mathrm{m}\)</span> large (and spending enough bias current), the noise figure can be made arbitrarily small! Depending on the choice of <span class="math inline">\(Z_\mathrm{F}\)</span> and <span class="math inline">\(Z_\mathrm{L}\)</span>, the input impedance of this LNA can be changed in interesting ways.</p>
+<p>As you can see from <a href="#/eq-lna-shunt-fb-noise-factor" class="quarto-xref">Equation&nbsp;50</a>, by making <span class="math inline">\(g_\mathrm{m}\)</span> large (and spending enough bias current), the noise figure can be made arbitrarily small! Depending on the choice of <span class="math inline">\(Z_\mathrm{F}\)</span> and <span class="math inline">\(Z_\mathrm{L}\)</span>, the input impedance of this LNA can be changed in interesting ways.</p>
 <p>By setting <span class="math inline">\(Z_\mathrm{L} \rightarrow \infty\)</span> (e.g., by biasing with a current source and high-impedance loading), we find that</p>
 <p>which is <em>independent</em> of <span class="math inline">\(Z_\mathrm{F}\)</span> and is a well-known result for a common-source stage. The disadvantage of this configuration is the noise factor, which (given that <span class="math inline">\(Z_\mathrm{F}\)</span> is sufficiently large) tends towards <span class="math inline">\(F = 1 + \gamma\)</span>, which is the same as for the common-gate LNA.</p>
 <p>A bit more interesting is the case when <span class="math inline">\(g_\mathrm{m}Z_\mathrm{L} = A_0\)</span> and <span class="math inline">\(Z_\mathrm{L} \gg Z_\mathrm{F}\)</span>, which results in</p>
@@ -928,11 +928,11 @@ Z_\mathrm{in} = \frac{Z_\mathrm{L}}{1 + A_0}
 \]</span></p>
 <p><span id="eq-lna-shunt-fb-yin"><span class="math display">\[
 Y_\mathrm{in} = \frac{1}{Z_\mathrm{in}} = \frac{g_\mathrm{m}C_\mathrm{F}}{C_\mathrm{L} + C_\mathrm{F}} + s \frac{C_\mathrm{L} C_\mathrm{F}}{C_\mathrm{L} + C_\mathrm{F}}
-\tag{49}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <aside class="notes">
 <p>which is the well-known result that the input impedance of an amplifier with feedback is reduced by the factor <span class="math inline">\(1 + A_0\)</span>, where <span class="math inline">\(A_0\)</span> is the open-loop gain of the amplifier. The noise factor can be made small by making <span class="math inline">\(g_\mathrm{m}\)</span> large, as we have already noted above.</p>
 <p>A very interesting case can be achieved by choosing <span class="math inline">\(Z_\mathrm{L} = (s C_\mathrm{L})^{-1}\)</span> and <span class="math inline">\(Z_\mathrm{F} = (s C_\mathrm{F})^{-1}\)</span>, which results in</p>
-<p>Looking at <a href="#/eq-lna-shunt-fb-yin" class="quarto-xref">Equation&nbsp;49</a>, we see that the input admittance has a <strong>real part</strong>! By proper choice of components, we can achieve an input impedance matched to 50 Ω at the desired frequency. The noise factor can again be made small by making <span class="math inline">\(g_\mathrm{m}\)</span> large.</p>
+<p>Looking at <a href="#/eq-lna-shunt-fb-yin" class="quarto-xref">Equation&nbsp;51</a>, we see that the input admittance has a <strong>real part</strong>! By proper choice of components, we can achieve an input impedance matched to 50 Ω at the desired frequency. The noise factor can again be made small by making <span class="math inline">\(g_\mathrm{m}\)</span> large.</p>
 <p>There is also an option, by proper choice of <span class="math inline">\(Z_\mathrm{F}\)</span> and <span class="math inline">\(Z_\mathrm{L}\)</span>, to achieve an inductive input impedance component, which can be used to resonate out parts of the input capacitance of the LNA, similar to the inductively-degenerated common-source LNA. However, in contrast to the inductively-degenerated common-source LNA, no inductor is required in this case. This configuration is called a reactance-canceling LNA <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {

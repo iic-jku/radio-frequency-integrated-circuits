@@ -172,7 +172,7 @@
 <section class="slide level3 unnumbered">
 <h3>Phase-Locked Loops</h3>
 <ul>
-<li>Good phase noise performance is reached with high to very high <span class="math inline">\(Q\)</span> in the resonator (see <a href="../rfic.html#eq-leeson-equation">Equation&nbsp;56</a>).</li>
+<li>Good phase noise performance is reached with high to very high <span class="math inline">\(Q\)</span> in the resonator (see <a href="../rfic.html#eq-leeson-equation">Equation&nbsp;58</a>).</li>
 <li>Oscillator tunability requires a tunable resonator, which usually results in a low-to-moderate <span class="math inline">\(Q\)</span>, unfortunately.</li>
 <li>Oscillators have inherent frequency stability issues due to temperature variations, device aging, and supply voltage fluctuations. However, for wireless communication systems, precise frequency control and a very stable LO (down to a few ppm of accuracy) are required.</li>
 </ul>
@@ -378,9 +378,9 @@ V_\mathrm{PD}(s) = K_\mathrm{PD} \left[ \varphi_\mathrm{ref}(s) - \frac{\varphi_
 <h3>Basic PLL Architecture</h3>
 <p><span id="eq-pll-transfer-function"><span class="math display">\[
 H(s) = \frac{\varphi_\mathrm{out}(s)}{\varphi_\mathrm{ref}(s)} = N \cdot \frac{K_\mathrm{VCO} \cdot K_\mathrm{PD} \cdot \omega_\mathrm{LP} / N}{s^2 + s \cdot \omega_\mathrm{LP} + K_\mathrm{VCO} \cdot K_\mathrm{PD} \cdot \omega_\mathrm{LP} / N}.
-\tag{62}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <aside class="notes">
-<p>We can use all techniques known from control theory to analyze the stability and dynamic response of the PLL based on <a href="#/eq-pll-transfer-function" class="quarto-xref">Equation&nbsp;62</a>, however, we have to keep the following in mind:</p>
+<p>We can use all techniques known from control theory to analyze the stability and dynamic response of the PLL based on <a href="#/eq-pll-transfer-function" class="quarto-xref">Equation&nbsp;64</a>, however, we have to keep the following in mind:</p>
 <ul>
 <li><span class="math inline">\(H(s)\)</span> is a small-signal model of the PLL around its locked operating point, only valid for small perturbations. Large-signal behavior, such as acquisition and lock range, is not captured by this model.</li>
 <li>A PLL is a sampled system, working at instants of <span class="math inline">\(T_\mathrm{ref}\)</span>. <span class="math inline">\(H(s)\)</span> is a continuous-time approximation, which is valid only if the loop bandwidth is much smaller (typically <span class="math inline">\(1/10\)</span>) than the reference frequency <span class="math inline">\(f_\mathrm{ref}\)</span>. If this approximation is not valid, a discrete-time model of the PLL must be used, deriving the <span class="math inline">\(z\)</span>-domain transfer function <span class="math inline">\(H(z)\)</span>.</li>
@@ -411,10 +411,10 @@ H(s) = N \cdot \frac{\omega_\mathrm{n}^2}{s^2 + s \cdot 2 \zeta \omega_\mathrm{n
 \]</span></p>
 <p><span id="eq-pd-pll-natural-frequency"><span class="math display">\[
 \omega_\mathrm{n} = \sqrt{\frac{K_\mathrm{VCO} \cdot K_\mathrm{PD} \cdot \omega_\mathrm{LP}}{N}}
-\tag{63}\]</span></span></p>
+\tag{65}\]</span></span></p>
 <aside class="notes">
 <p>If we compare the canonical form of a second-order system given by</p>
-<p>with <a href="#/eq-pll-transfer-function" class="quarto-xref">Equation&nbsp;62</a>, we can identify the natural frequency <span class="math inline">\(\omega_n\)</span> and the damping factor <span class="math inline">\(\zeta\)</span> of the PLL as</p>
+<p>with <a href="#/eq-pll-transfer-function" class="quarto-xref">Equation&nbsp;64</a>, we can identify the natural frequency <span class="math inline">\(\omega_n\)</span> and the damping factor <span class="math inline">\(\zeta\)</span> of the PLL as</p>
 <p>and</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -432,7 +432,7 @@ H(s) = N \cdot \frac{\omega_\mathrm{n}^2}{s^2 + s \cdot 2 \zeta \omega_\mathrm{n
 <h3>Basic PLL Architecture</h3>
 <p><span id="eq-pd-pll-damping-factor"><span class="math display">\[
 \zeta = \frac{1}{2} \sqrt{\frac{\omega_\mathrm{LP} \cdot N}{K_\mathrm{VCO} \cdot K_\mathrm{PD}}}.
-\tag{64}\]</span></span></p>
+\tag{66}\]</span></span></p>
 <p><span class="math display">\[
 p_{1,2} = -\omega_\mathrm{n} \left( \zeta \pm \sqrt{\zeta^2 - 1} \right)
 \]</span></p>
@@ -623,16 +623,16 @@ Charge pump consisting of two matched current sources and switches. The resistor
 <h3>Charge-Pump PLL</h3>
 <p><span id="eq-cp-voltage-change"><span class="math display">\[
 \Delta V_\mathrm{LF} = \frac{1}{C_\mathrm{int}} \int_0^{t_\mathrm{on}} I_\mathrm{CP} \cdot dt
-\tag{65}\]</span></span></p>
+\tag{67}\]</span></span></p>
 <p><span id="eq-cp-transfer-function"><span class="math display">\[
 H_\mathrm{CP}(s) = \frac{I_\mathrm{CP}}{2 \pi} \left( \frac{1}{s C_\mathrm{int}} + R_\mathrm{int} \right)
-\tag{66}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <aside class="notes">
 <p>When the UP signal is high, the CP <em>sources</em> a constant current <span class="math inline">\(I_\mathrm{CP}\)</span> into the loop filter capacitor <span class="math inline">\(C_\mathrm{int}\)</span>, increasing its voltage linearly over time according to the phase error. Conversely, when the DOWN signal is high, the CP <em>sinks</em> a constant current <span class="math inline">\(I_\mathrm{CP}\)</span> from the capacitor, decreasing its voltage linearly.</p>
 <p>Note that the top and bottom current sources must be well matched to ensure symmetric operation of the CP and should have a wide operating range. The output impedance of the CP is ideally very high so that the charge pump current does not depend on the voltage across the loop filter capacitor. Further, the switches introduce charge injection and clock feedthrough, which can cause unwanted ripples on the loop filter voltage, leading to spurious signals in the PLL output. Careful design of the switches and careful layout techniques are necessary to minimize these effects.</p>
 <p>The voltage change on the capacitor can be expressed as</p>
 <p>where <span class="math inline">\(t_\mathrm{on}\)</span> is the duration for which the UP or DOWN signal is active, proportional to the phase difference between the reference and feedback signals.</p>
-<p>Taking the Laplace transform of <a href="#/eq-cp-voltage-change" class="quarto-xref">Equation&nbsp;65</a>, we find the transfer function of the CP from the UP/DOWN control signals to the loop filter voltage as</p>
+<p>Taking the Laplace transform of <a href="#/eq-cp-voltage-change" class="quarto-xref">Equation&nbsp;67</a>, we find the transfer function of the CP from the UP/DOWN control signals to the loop filter voltage as</p>
 <p>where we have added a resistor <span class="math inline">\(R_\mathrm{int}\)</span> in series with the capacitor <span class="math inline">\(C_\mathrm{int}\)</span> to introduce a zero in the loop filter transfer function. The need for this zero will become apparent when we analyze the PLL loop dynamics next.</p>
 <p>The resulting PLL using a PFD-CP combination is shown in <a href="#/fig-pll-pfd-cp" class="quarto-xref">Figure&nbsp;91</a>.</p>
 <style type="text/css">
@@ -670,10 +670,10 @@ Diagram of a PFD-CP PLL. Note that the capacitor <span class="math inline">\(C_3
 <h3>Charge-Pump PLL</h3>
 <p><span id="eq-cp-pll-transfer-function"><span class="math display">\[
 H(s) = \frac{\varphi_\mathrm{out}(s)}{\varphi_\mathrm{ref}(s)} = N \cdot \frac{\frac{I_\mathrm{CP} K_\mathrm{VCO}}{2 \pi C_\mathrm{int} N} (1 + s C_\mathrm{int} R_\mathrm{int})}{s^2 + s \frac{I_\mathrm{CP} K_\mathrm{VCO} R_\mathrm{int}}{2 \pi N} + \frac{I_\mathrm{CP} K_\mathrm{VCO}}{2 \pi C_\mathrm{int} N}} = N \cdot \frac{s \cdot 2 \zeta \omega_\mathrm{n} + \omega_\mathrm{n}^2}{s^2 + s \cdot 2 \zeta \omega_\mathrm{n} + \omega_\mathrm{n}^2}
-\tag{67}\]</span></span></p>
+\tag{69}\]</span></span></p>
 <p><span id="eq-cp-pll-natural-frequency"><span class="math display">\[
 \omega_\mathrm{n} = \sqrt{\frac{I_\mathrm{CP} K_\mathrm{VCO}}{2 \pi C_\mathrm{int} N}}
-\tag{68}\]</span></span></p>
+\tag{70}\]</span></span></p>
 <aside class="notes">
 <p>Neglecting <span class="math inline">\(C_3\)</span> for now, we can derive the closed-loop transfer function of the PLL from reference phase <span class="math inline">\(\varphi_\mathrm{ref}(s)\)</span> to output phase <span class="math inline">\(\varphi_\mathrm{out}(s)\)</span> as</p>
 <p>with</p>
@@ -694,11 +694,11 @@ H(s) = \frac{\varphi_\mathrm{out}(s)}{\varphi_\mathrm{ref}(s)} = N \cdot \frac{\
 <h3>Charge-Pump PLL</h3>
 <p><span id="eq-cp-pll-damping-factor"><span class="math display">\[
 \zeta = \frac{R_\mathrm{int}}{2} \sqrt{\frac{I_\mathrm{CP} K_\mathrm{VCO} C_\mathrm{int}}{2 \pi N}}.
-\tag{69}\]</span></span></p>
+\tag{71}\]</span></span></p>
 <aside class="notes">
-<p>Looking at <a href="#/eq-cp-pll-natural-frequency" class="quarto-xref">Equation&nbsp;68</a> and <a href="#/eq-cp-pll-damping-factor" class="quarto-xref">Equation&nbsp;69</a>, we can see that we now have one additional <em>independent</em> parameter (<span class="math inline">\(R_\mathrm{int}\)</span>) to set the natural frequency <span class="math inline">\(\omega_\mathrm{n}\)</span> and the damping factor <span class="math inline">\(\zeta\)</span> of the PLL independently (compare this to <a href="#/eq-pd-pll-natural-frequency" class="quarto-xref">Equation&nbsp;63</a> and <a href="#/eq-pd-pll-damping-factor" class="quarto-xref">Equation&nbsp;64</a>). This allows us to design the loop dynamics more flexibly to achieve the desired performance.</p>
-<p>With <a href="#/eq-cp-pll-damping-factor" class="quarto-xref">Equation&nbsp;69</a>, we can now appreciate the need for the resistor <span class="math inline">\(R_\mathrm{int}\)</span> in series with the capacitor <span class="math inline">\(C_\mathrm{int}\)</span> in the loop filter. Without this resistor, the damping factor <span class="math inline">\(\zeta\)</span> would be zero, leading to an undamped system with oscillatory behavior and poor transient response. The resistor introduces a zero in the loop filter transfer function, providing the necessary damping to stabilize the PLL and improve its dynamic response.</p>
-<p>In <a href="#/fig-pll-lock-explorer" class="quarto-xref">Figure&nbsp;92</a>, we can change the channel of this PLL, follow the lock acquisition edge by edge, and compare it with the linear model of <a href="#/eq-cp-pll-transfer-function" class="quarto-xref">Equation&nbsp;67</a>, for different <span class="math inline">\(\omega_\mathrm{n}\)</span> and <span class="math inline">\(\zeta\)</span> and with either the PFD or the XOR phase detector of <a href="#/sec-pll-basic-architecture" class="quarto-xref">Section&nbsp;7.1</a> driving the charge pump.</p>
+<p>Looking at <a href="#/eq-cp-pll-natural-frequency" class="quarto-xref">Equation&nbsp;70</a> and <a href="#/eq-cp-pll-damping-factor" class="quarto-xref">Equation&nbsp;71</a>, we can see that we now have one additional <em>independent</em> parameter (<span class="math inline">\(R_\mathrm{int}\)</span>) to set the natural frequency <span class="math inline">\(\omega_\mathrm{n}\)</span> and the damping factor <span class="math inline">\(\zeta\)</span> of the PLL independently (compare this to <a href="#/eq-pd-pll-natural-frequency" class="quarto-xref">Equation&nbsp;65</a> and <a href="#/eq-pd-pll-damping-factor" class="quarto-xref">Equation&nbsp;66</a>). This allows us to design the loop dynamics more flexibly to achieve the desired performance.</p>
+<p>With <a href="#/eq-cp-pll-damping-factor" class="quarto-xref">Equation&nbsp;71</a>, we can now appreciate the need for the resistor <span class="math inline">\(R_\mathrm{int}\)</span> in series with the capacitor <span class="math inline">\(C_\mathrm{int}\)</span> in the loop filter. Without this resistor, the damping factor <span class="math inline">\(\zeta\)</span> would be zero, leading to an undamped system with oscillatory behavior and poor transient response. The resistor introduces a zero in the loop filter transfer function, providing the necessary damping to stabilize the PLL and improve its dynamic response.</p>
+<p>In <a href="#/fig-pll-lock-explorer" class="quarto-xref">Figure&nbsp;92</a>, we can change the channel of this PLL, follow the lock acquisition edge by edge, and compare it with the linear model of <a href="#/eq-cp-pll-transfer-function" class="quarto-xref">Equation&nbsp;69</a>, for different <span class="math inline">\(\omega_\mathrm{n}\)</span> and <span class="math inline">\(\zeta\)</span> and with either the PFD or the XOR phase detector of <a href="#/sec-pll-basic-architecture" class="quarto-xref">Section&nbsp;7.1</a> driving the charge pump.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -781,7 +781,7 @@ body.quarto-dark #pll-root .pll-buttons .btn:not(.active) { color: #adb5bd; bord
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pll-lock-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;92: Interactive lock acquisition of the charge-pump PLL of <a href="#/fig-pll-pfd-cp" class="quarto-xref">Figure&nbsp;91</a> after a channel change, simulated edge by edge with <span class="math inline">\(f_\mathrm{ref} = 40\,\text{MHz}\)</span> and a start at <span class="math inline">\(f_\mathrm{out} = 2.4\,\text{GHz}\)</span> as in <a href="#/sec-pll-tdc" class="quarto-xref">Section&nbsp;7.3.1</a> and illustrative loop values: (a) edges at the cursor, (b) divided frequency against the linear model of <a href="#/eq-cp-pll-transfer-function" class="quarto-xref">Equation&nbsp;67</a>.
+Figure&nbsp;92: Interactive lock acquisition of the charge-pump PLL of <a href="#/fig-pll-pfd-cp" class="quarto-xref">Figure&nbsp;91</a> after a channel change, simulated edge by edge with <span class="math inline">\(f_\mathrm{ref} = 40\,\text{MHz}\)</span> and a start at <span class="math inline">\(f_\mathrm{out} = 2.4\,\text{GHz}\)</span> as in <a href="#/sec-pll-tdc" class="quarto-xref">Section&nbsp;7.3.1</a> and illustrative loop values: (a) edges at the cursor, (b) divided frequency against the linear model of <a href="#/eq-cp-pll-transfer-function" class="quarto-xref">Equation&nbsp;69</a>.
 </figcaption>
 </figure>
 </div>
@@ -1168,10 +1168,10 @@ Figure&nbsp;92: Interactive lock acquisition of the charge-pump PLL of <a href="
 })();
 </script>
 <aside class="notes">
-<p>At <span class="math inline">\(t = 0\)</span>, the channel changes from <span class="math inline">\(N = 60\)</span> to <span class="math inline">\(N = 60 + \Delta f_\mathrm{out}/f_\mathrm{ref}\)</span> after the loop was locked. The figure simulates the loop of <a href="#/fig-pll-pfd-cp" class="quarto-xref">Figure&nbsp;91</a> without <span class="math inline">\(C_3\)</span> edge by edge: between two edges, the charge-pump current is constant, so the voltage on <span class="math inline">\(C_\mathrm{int}\)</span> ramps as in <a href="#/eq-cp-voltage-change" class="quarto-xref">Equation&nbsp;65</a>, <span class="math inline">\(R_\mathrm{int}\)</span> adds <span class="math inline">\(R_\mathrm{int} I_\mathrm{CP}\)</span> to the control voltage while a current flows, and the divided phase of the linearly tuned VCO is a quadratic function of time, from which the next edge follows exactly. The PFD resets without delay, <span class="math inline">\(f_\mathrm{ref}\)</span> and <span class="math inline">\(f_\mathrm{fb}\)</span> have a duty cycle of 50 %, and the charge pump and the VCO have no voltage or frequency limits. The sliders set <span class="math inline">\(f_\mathrm{n} = \omega_\mathrm{n}/(2\pi)\)</span> and <span class="math inline">\(\zeta\)</span> for the new <span class="math inline">\(N\)</span>, and <a href="#/eq-cp-pll-natural-frequency" class="quarto-xref">Equation&nbsp;68</a> and <a href="#/eq-cp-pll-damping-factor" class="quarto-xref">Equation&nbsp;69</a> give <span class="math inline">\(C_\mathrm{int}\)</span> and <span class="math inline">\(R_\mathrm{int}\)</span> for the illustrative values <span class="math inline">\(I_\mathrm{CP} = 50\,\mu\text{A}\)</span> and <span class="math inline">\(K_\mathrm{VCO} = 200\,\text{MHz/V}\)</span>, which drop out of the transient.</p>
-<p>With the XOR, the charge pump sources <span class="math inline">\(I_\mathrm{CP}\)</span> while the XOR output is high and sinks it while the output is low. The average current <span class="math inline">\(I_\mathrm{CP} (2 \Delta\varphi/\pi - 1)\)</span> for <span class="math inline">\(0 \le \Delta\varphi \le \pi\)</span> rises with <span class="math inline">\(2 I_\mathrm{CP}/\pi\)</span> instead of the <span class="math inline">\(I_\mathrm{CP}/(2\pi)\)</span> of the PFD in <a href="#/eq-cp-transfer-function" class="quarto-xref">Equation&nbsp;66</a>. The figure puts this gain into both equations, which makes <span class="math inline">\(C_\mathrm{int}\)</span> four times larger and <span class="math inline">\(R_\mathrm{int}\)</span> four times smaller, so both loops share <span class="math inline">\(f_\mathrm{n}\)</span>, <span class="math inline">\(\zeta\)</span>, and the linear model. The average current is zero at <span class="math inline">\(\Delta\varphi = 90^\circ\)</span>, where the XOR loop locks. Unless <span class="math inline">\(f_\mathrm{n}\)</span> is low, a small step locks without a slip. For a larger step, the phase error runs past <span class="math inline">\(270^\circ\)</span>, where the average current turns negative, and the loop slips a cycle, seen as one wobble of <span class="math inline">\(f_\mathrm{fb}\)</span>. With the integrator of the charge pump, this XOR loop is Type-II and eventually pulls in after any step, unlike the Type-I loop with the first-order low-pass of <a href="#/sec-pll-basic-architecture" class="quarto-xref">Section&nbsp;7.1</a>, whose lock range is limited. A large step still takes much longer than in the linear model, often longer than the plotted time. With the PFD, a reference edge that arrives while UP is still high (or a feedback edge while DOWN is high) is lost, and the loop slips a cycle as well, but DOWN does not turn on, and the voltage on <span class="math inline">\(C_\mathrm{int}\)</span> keeps rising. Over the slider ranges, the smallest step that makes the PFD loop slip is at least twice the one that makes the XOR loop slip.</p>
-<p>Panel (a) shows three reference periods around the cursor, triggered on the rising edges of <span class="math inline">\(f_\mathrm{ref}\)</span> (dotted lines), with the UP and DOWN signals that switch the charge pump, which for the XOR are its output and the inverse. Panel (b) shows <span class="math inline">\(f_\mathrm{fb}\)</span> averaged over each of its periods (black), <span class="math inline">\(f_\mathrm{ref}\)</span> (gray), and the response of <a href="#/eq-cp-pll-transfer-function" class="quarto-xref">Equation&nbsp;67</a> to the same step (dashed), with red ticks at the cycle slips (merged where they crowd, the readout gives the count) and triangles at the times after which <span class="math inline">\(f_\mathrm{fb}\)</span> (black) and the linear model (gray) stay within 1 % of the step. Play runs the cursor through the plotted time in 10 s, by itself when the figure first comes into view. The time axis ends at about 1.25 times the later settling time, rounded up, or at about <span class="math inline">\(40/f_\mathrm{n}\)</span>. The linear model assumes <span class="math inline">\(f_\mathrm{n} \ll f_\mathrm{ref}\)</span>. At the top of the <span class="math inline">\(f_\mathrm{n}\)</span> range, the 3 dB bandwidth of the loop lies between <span class="math inline">\(f_\mathrm{ref}/12\)</span> (<span class="math inline">\(\zeta = 0.3\)</span>) and <span class="math inline">\(f_\mathrm{ref}/6\)</span> (<span class="math inline">\(\zeta = 1.5\)</span>), around and past the <span class="math inline">\(f_\mathrm{ref}/10\)</span> of <a href="#/sec-pll-basic-architecture" class="quarto-xref">Section&nbsp;7.1</a>, and the simulation departs visibly from the dashed curve.</p>
-<p>Looking at <a href="#/fig-pll-pfd-cp" class="quarto-xref">Figure&nbsp;91</a> and <a href="#/eq-cp-transfer-function" class="quarto-xref">Equation&nbsp;66</a>, we can also see that the PFD-CP introduces another integrator in the loop. This integrator, together with the integrator from the VCO, makes the PLL a <strong>Type-II PLL</strong>. A Type-II PLL achieves zero steady-state phase error not only for a step in the reference phase (which a Type-I PLL manages as well), but also for a <em>step in the reference frequency</em>, i.e., a ramp in the reference phase. This is the practically important case, as it means the loop settles to exactly <span class="math inline">\(\Delta \varphi = 0\)</span> after a channel change, without the static phase offset that a Type-I PLL would exhibit. Only for a frequency <em>ramp</em> (a parabolic phase input) does a Type-II PLL retain a finite static phase error.</p>
+<p>At <span class="math inline">\(t = 0\)</span>, the channel changes from <span class="math inline">\(N = 60\)</span> to <span class="math inline">\(N = 60 + \Delta f_\mathrm{out}/f_\mathrm{ref}\)</span> after the loop was locked. The figure simulates the loop of <a href="#/fig-pll-pfd-cp" class="quarto-xref">Figure&nbsp;91</a> without <span class="math inline">\(C_3\)</span> edge by edge: between two edges, the charge-pump current is constant, so the voltage on <span class="math inline">\(C_\mathrm{int}\)</span> ramps as in <a href="#/eq-cp-voltage-change" class="quarto-xref">Equation&nbsp;67</a>, <span class="math inline">\(R_\mathrm{int}\)</span> adds <span class="math inline">\(R_\mathrm{int} I_\mathrm{CP}\)</span> to the control voltage while a current flows, and the divided phase of the linearly tuned VCO is a quadratic function of time, from which the next edge follows exactly. The PFD resets without delay, <span class="math inline">\(f_\mathrm{ref}\)</span> and <span class="math inline">\(f_\mathrm{fb}\)</span> have a duty cycle of 50 %, and the charge pump and the VCO have no voltage or frequency limits. The sliders set <span class="math inline">\(f_\mathrm{n} = \omega_\mathrm{n}/(2\pi)\)</span> and <span class="math inline">\(\zeta\)</span> for the new <span class="math inline">\(N\)</span>, and <a href="#/eq-cp-pll-natural-frequency" class="quarto-xref">Equation&nbsp;70</a> and <a href="#/eq-cp-pll-damping-factor" class="quarto-xref">Equation&nbsp;71</a> give <span class="math inline">\(C_\mathrm{int}\)</span> and <span class="math inline">\(R_\mathrm{int}\)</span> for the illustrative values <span class="math inline">\(I_\mathrm{CP} = 50\,\mu\text{A}\)</span> and <span class="math inline">\(K_\mathrm{VCO} = 200\,\text{MHz/V}\)</span>, which drop out of the transient.</p>
+<p>With the XOR, the charge pump sources <span class="math inline">\(I_\mathrm{CP}\)</span> while the XOR output is high and sinks it while the output is low. The average current <span class="math inline">\(I_\mathrm{CP} (2 \Delta\varphi/\pi - 1)\)</span> for <span class="math inline">\(0 \le \Delta\varphi \le \pi\)</span> rises with <span class="math inline">\(2 I_\mathrm{CP}/\pi\)</span> instead of the <span class="math inline">\(I_\mathrm{CP}/(2\pi)\)</span> of the PFD in <a href="#/eq-cp-transfer-function" class="quarto-xref">Equation&nbsp;68</a>. The figure puts this gain into both equations, which makes <span class="math inline">\(C_\mathrm{int}\)</span> four times larger and <span class="math inline">\(R_\mathrm{int}\)</span> four times smaller, so both loops share <span class="math inline">\(f_\mathrm{n}\)</span>, <span class="math inline">\(\zeta\)</span>, and the linear model. The average current is zero at <span class="math inline">\(\Delta\varphi = 90^\circ\)</span>, where the XOR loop locks. Unless <span class="math inline">\(f_\mathrm{n}\)</span> is low, a small step locks without a slip. For a larger step, the phase error runs past <span class="math inline">\(270^\circ\)</span>, where the average current turns negative, and the loop slips a cycle, seen as one wobble of <span class="math inline">\(f_\mathrm{fb}\)</span>. With the integrator of the charge pump, this XOR loop is Type-II and eventually pulls in after any step, unlike the Type-I loop with the first-order low-pass of <a href="#/sec-pll-basic-architecture" class="quarto-xref">Section&nbsp;7.1</a>, whose lock range is limited. A large step still takes much longer than in the linear model, often longer than the plotted time. With the PFD, a reference edge that arrives while UP is still high (or a feedback edge while DOWN is high) is lost, and the loop slips a cycle as well, but DOWN does not turn on, and the voltage on <span class="math inline">\(C_\mathrm{int}\)</span> keeps rising. Over the slider ranges, the smallest step that makes the PFD loop slip is at least twice the one that makes the XOR loop slip.</p>
+<p>Panel (a) shows three reference periods around the cursor, triggered on the rising edges of <span class="math inline">\(f_\mathrm{ref}\)</span> (dotted lines), with the UP and DOWN signals that switch the charge pump, which for the XOR are its output and the inverse. Panel (b) shows <span class="math inline">\(f_\mathrm{fb}\)</span> averaged over each of its periods (black), <span class="math inline">\(f_\mathrm{ref}\)</span> (gray), and the response of <a href="#/eq-cp-pll-transfer-function" class="quarto-xref">Equation&nbsp;69</a> to the same step (dashed), with red ticks at the cycle slips (merged where they crowd, the readout gives the count) and triangles at the times after which <span class="math inline">\(f_\mathrm{fb}\)</span> (black) and the linear model (gray) stay within 1 % of the step. Play runs the cursor through the plotted time in 10 s, by itself when the figure first comes into view. The time axis ends at about 1.25 times the later settling time, rounded up, or at about <span class="math inline">\(40/f_\mathrm{n}\)</span>. The linear model assumes <span class="math inline">\(f_\mathrm{n} \ll f_\mathrm{ref}\)</span>. At the top of the <span class="math inline">\(f_\mathrm{n}\)</span> range, the 3 dB bandwidth of the loop lies between <span class="math inline">\(f_\mathrm{ref}/12\)</span> (<span class="math inline">\(\zeta = 0.3\)</span>) and <span class="math inline">\(f_\mathrm{ref}/6\)</span> (<span class="math inline">\(\zeta = 1.5\)</span>), around and past the <span class="math inline">\(f_\mathrm{ref}/10\)</span> of <a href="#/sec-pll-basic-architecture" class="quarto-xref">Section&nbsp;7.1</a>, and the simulation departs visibly from the dashed curve.</p>
+<p>Looking at <a href="#/fig-pll-pfd-cp" class="quarto-xref">Figure&nbsp;91</a> and <a href="#/eq-cp-transfer-function" class="quarto-xref">Equation&nbsp;68</a>, we can also see that the PFD-CP introduces another integrator in the loop. This integrator, together with the integrator from the VCO, makes the PLL a <strong>Type-II PLL</strong>. A Type-II PLL achieves zero steady-state phase error not only for a step in the reference phase (which a Type-I PLL manages as well), but also for a <em>step in the reference frequency</em>, i.e., a ramp in the reference phase. This is the practically important case, as it means the loop settles to exactly <span class="math inline">\(\Delta \varphi = 0\)</span> after a channel change, without the static phase offset that a Type-I PLL would exhibit. Only for a frequency <em>ramp</em> (a parabolic phase input) does a Type-II PLL retain a finite static phase error.</p>
 <p>In conclusion:</p>
 <ul>
 <li>The PLL regulates the phase of a VCO to match the phase of a reference signal, using feedback control. Even with a steady-state phase error, the frequency error is zero (Type-I PLL). In a Type-II PLL, both phase and frequency errors are zero in steady state.</li>
@@ -1231,11 +1231,403 @@ PLL phase noise contributions at the PLL output showing reference phase noise (i
           display:block!important;
       }</style></aside>
 </section>
+<section class="slide level3 unnumbered">
+<h3>Charge-Pump PLL</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-pll-phase-noise-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-pll-phase-noise-explorer { padding: 0; background: none; }
+#ppn-root { text-align: left; container-type: inline-size; }
+#ppn-root .ppn-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "pn" "sweep" "readout"; }
+#ppn-root .ppn-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(6em, 1fr) 5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#ppn-root .ppn-controls label { margin: 0; }
+#ppn-root .ppn-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#ppn-root .ppn-controls select { grid-column: span 2; padding: 0.1em 0.3em; font: inherit; }
+#ppn-root .ppn-controls .ppn-off { opacity: 0.45; }
+#ppn-root .ppn-pn { grid-area: pn; overflow-x: auto; }
+#ppn-root .ppn-pn svg { min-width: 460px; }
+#ppn-root .ppn-hint { display: none; margin: 0.2em 0 0; font-size: 0.85em; }
+#ppn-root .ppn-sweep { grid-area: sweep; overflow-x: auto; max-width: 460px; }
+#ppn-root .ppn-sweep svg { min-width: 320px; }
+#ppn-root .ppn-readout { grid-area: readout; font-size: 0.9em; }
+#ppn-root .ppn-readout p { margin: 0 0 0.4em; }
+#ppn-root .ppn-reset { padding: 0.1em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#ppn-root .ppn-reset:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#ppn-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#ppn-root .ppn-met { color: #4a7a2c; }
+#ppn-root .ppn-viol { color: #b04a46; }
+body.quarto-dark #ppn-root .ppn-met { color: #93c572; }
+body.quarto-dark #ppn-root .ppn-viol { color: #f08a80; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+#ppn-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#ppn-root i + sub, #ppn-root i + sup, #ppn-root .ppn-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#ppn-root .ppn-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+#ppn-root .ppn-nw { white-space: nowrap; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#ppn-root .ppn-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #ppn-root .ppn-controls { grid-template-columns: 1fr 5em; }
+  #ppn-root .ppn-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+  #ppn-root .ppn-controls select { grid-column: 1 / -1; }
+}
+@container (max-width: 459.98px) {
+  #ppn-root .ppn-hint { display: block; }
+}
+/* The book: controls in two columns above the phase-noise plot, sweep and readout side by side below it */
+@container (min-width: 720px) {
+  #ppn-root .ppn-grid { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); grid-template-areas: "controls controls" "pn pn" "sweep readout"; }
+  #ppn-root .ppn-controls { grid-template-columns: max-content minmax(4em, 1fr) 4.5em max-content minmax(4em, 1fr) 4.5em; }
+}
+/* Wide container (the slide): phase noise and readout left, controls and sweep right */
+@container (min-width: 1000px) {
+  #ppn-root .ppn-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); grid-template-areas: "pn controls" "pn sweep" "readout sweep"; align-items: start; row-gap: 0.4em; }
+  #ppn-root .ppn-controls { grid-template-columns: max-content minmax(4em, 1fr) 4.5em; gap: 0.15em 0.6em; }
+  #ppn-root .ppn-sweep { max-width: none; }
+}
+.reveal #ppn-root { font-size: 17px; }
+.reveal #ppn-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #ppn-root .ppn-readout p { margin-bottom: 0.2em; }
+</style>
+<div id="fig-pll-phase-noise-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-pll-phase-noise-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="ppn-root">
+<div class="ppn-grid">
+<div class="ppn-controls"></div>
+<div class="ppn-pn"></div>
+<div class="ppn-sweep"></div>
+<div class="ppn-readout"><div class="ppn-text"></div><button type="button" class="ppn-reset">Back to the example</button></div>
+</div>
+<p class="ppn-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pll-phase-noise-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;94: Interactive PLL phase noise: (a) reference and VCO phase noise at the PLL output, shaped by the closed loop of the selected type and order, and the total, (b) the phase noise integrated over the shaded offset range as a function of the loop bandwidth, with the resulting rms phase error, jitter, and EVM, starting from the values of <a href="#/fig-pll-phase-noise" class="quarto-xref">Figure&nbsp;93</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Defaults: the values of fig-pll-phase-noise (N = 100, -140 dBc/Hz reference, -90 dBc/Hz VCO at 100 kHz, 10 kHz corner, 100 kHz loop BW)
+  const FMIN = 1e3, FMAX = 1e8;   // Hz, offset range of panel (a), as in fig-pll-phase-noise
+  const BMIN = 1e3, BMAX = 1e7;   // Hz, loop bandwidths of panel (b)
+  // Required Es/N0 for BER 1e-5 from tbl-modulation-snr; SNR ≈ -EVM|dB
+  const MODS = [["BPSK", 9.6], ["QPSK", 12.6], ["16-QAM", 19.5], ["64-QAM", 25.6], ["256-QAM", 31.5], ["1024-QAM", 37.5], ["4096-QAM", 43.4]];
+  const root = document.getElementById("ppn-root");
+  const U = " ", MINUS = "−";
+  const E24 = [1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
+  const series = (lo, hi) => [-1, 0, 1, 2, 3, 4].flatMap(e => E24.map(m => Number((m * Math.pow(10, e)).toPrecision(2)))).filter(v => v >= lo - 1e-9 && v <= hi + 1e-9);
+  const LOOPS = [
+    {v: "1", name: "Type I, 1st order"},
+    {v: "2", name: "Type II, 2nd order"},
+    {v: "3", name: "Type II, 3rd order"}
+  ];
+  const controls = [
+    {k: "lref", label: "Reference phase noise (dBc/Hz)", unit: "dBc/Hz", lo: -170, hi: -120, step: 1, v: -140},
+    {k: "n", label: "Division ratio <i>N</i>", plain: "Division ratio N", unit: "", vals: series(1, 1000), step: 1, v: 100},
+    {k: "fref", label: "Reference frequency <i>f</i><sub>ref</sub> (MHz)", plain: "Reference frequency (MHz)", unit: "MHz", vals: series(1, 200), step: 0.1, v: 24},
+    {k: "lvco", label: "VCO phase noise at 100 kHz (dBc/Hz)", unit: "dBc/Hz", lo: -130, hi: -70, step: 1, v: -90},
+    {k: "fc", label: "VCO <span class=\"ppn-tm\">1/</span><i>f</i><sup>3</sup> corner (kHz)", plain: "VCO 1/f³ corner (kHz)", unit: "kHz", vals: series(1, 1000), step: 0.1, v: 10},
+    {k: "bw", label: "Loop bandwidth <i>f</i><sub>c</sub> (kHz)", plain: "Loop bandwidth (kHz)", unit: "kHz", vals: series(1, 10000), step: 0.1, v: 100},
+    {k: "loop", label: "Loop type and order", type: "select", opts: LOOPS, v: "3"},
+    {k: "pm", label: "Phase margin (°)", unit: "°", lo: 30, hi: 85, step: 1, v: 60},
+    {k: "f1", label: "Integrate from <i>f</i><sub>1</sub> (kHz)", plain: "Integrate from (kHz)", unit: "kHz", vals: series(1, 1000), step: 0.1, v: 1},
+    {k: "f2", label: "Integrate to <i>f</i><sub>2</sub> (MHz)", plain: "Integrate to (MHz)", unit: "MHz", vals: series(0.1, 100), step: 0.01, v: 100}
+  ];
+  for (const c of controls) if (c.vals) { c.lo = c.vals[0]; c.hi = c.vals[c.vals.length - 1]; }
+  const snap = (c, v) => Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step;
+  const fix = (c, v) => Number(v.toFixed(c.step < 0.1 ? 2 : c.step < 1 ? 1 : 0));
+  const pos = (c, v) => !c.vals ? v : c.vals.reduce((b, x, i) => Math.abs(Math.log(x / v)) < Math.abs(Math.log(c.vals[b] / v)) ? i : b, 0);
+  const ctl = k => controls.find(c => c.k === k);
+  const state = Object.fromEntries(controls.map(c => [c.k, c.v]));
 
-<section id="sec-pll-all-digital" class="title-slide slide level2 center" data-number="7.3">
-<h2><span class="header-section-number">7.3</span> All-Digital PLL</h2>
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
+  const db = x => 10 * Math.log10(x);
+  // A frequency in Hz with its unit, three significant digits at most
+  const hz = f => {
+    const [d, u] = f >= 1e9 ? [1e9, "GHz"] : f >= 1e6 ? [1e6, "MHz"] : f >= 1e3 ? [1e3, "kHz"] : [1, "Hz"];
+    return String(Number((f / d).toPrecision(3))) + U + u;
+  };
+  const sec = t => {
+    const [d, u] = t >= 1e-9 ? [1e-9, "ns"] : t >= 1e-12 ? [1e-12, "ps"] : [1e-15, "fs"];
+    return String(Number((t / d).toPrecision(3))) + U + u;
+  };
+
+  // Open loop G(jx) at x = f/f_c, normalized so that |G| = 1 at the crossover f_c (the loop bandwidth):
+  //   type I, 1st order:   G = 1/s                          phase margin 90°
+  //   type II, 2nd order:  G = K (1 + s b) / s^2,           b = tan(PM), zero at f_c/b
+  //   type II, 3rd order:  G = K (1 + s b) / (s^2 (1 + s/b)), b = tan((PM + 90°)/2), zero at f_c/b, pole at b f_c
+  // Reference to output N G/(1+G) (low pass), VCO to output 1/(1+G) (high pass); both are returned as |.|^2.
+  function shaper(loop, pm) {
+    const t = pm * Math.PI / 180;
+    const b = loop === "2" ? Math.tan(t) : loop === "3" ? Math.tan((t + Math.PI / 2) / 2) : 1;
+    const K = loop === "2" ? 1 / Math.hypot(1, b) : 1 / b;
+    return x => {
+      // numerator and denominator of G as complex numbers [re, im]
+      let nr, ni, dr, di;
+      if (loop === "1") { nr = 1; ni = 0; dr = 0; di = x; }
+      else if (loop === "2") { nr = K; ni = K * x * b; dr = -x * x; di = 0; }
+      else { nr = K; ni = K * x * b; dr = -x * x; di = -x * x * x / b; }
+      // 1 + G = (D + Nn)/D, so |G/(1+G)|^2 = |Nn|^2/|D + Nn|^2 and |1/(1+G)|^2 = |D|^2/|D + Nn|^2
+      const sr = dr + nr, si = di + ni, s2 = sr * sr + si * si;
+      return [(nr * nr + ni * ni) / s2, (dr * dr + di * di) / s2];
+    };
+  }
+
+  // Phase noise in linear units (single sideband, 1/Hz)
+  function model(s) {
+    const N = s.n, f0 = N * s.fref * 1e6, fc = s.bw * 1e3;
+    const lref = Math.pow(10, s.lref / 10) * N * N;
+    const l100 = Math.pow(10, s.lvco / 10), fcor = s.fc * 1e3;
+    const vco = f => l100 * Math.pow(1e5 / f, 2) * (1 + fcor / f);
+    const H = shaper(s.loop, s.pm);
+    const parts = (f, bw) => { const [a, b] = H(f / bw); return [lref * a, vco(f) * b]; };
+    // Integral of L(f) over f1 ... f2 on a log grid (trapezoid in ln f), split into reference and VCO
+    const f1 = s.f1 * 1e3, f2 = s.f2 * 1e6, NP = 240;
+    const integ = bw => {
+      let r = 0, v = 0, prev = null;
+      const dl = Math.log(f2 / f1) / NP;
+      for (let i = 0; i <= NP; i++) {
+        const f = f1 * Math.exp(i * dl), [a, b] = parts(f, bw), cur = [a * f, b * f];
+        if (prev) { r += (prev[0] + cur[0]) / 2 * dl; v += (prev[1] + cur[1]) / 2 * dl; }
+        prev = cur;
+      }
+      return [2 * r, 2 * v];   // both sidebands, as in eq-jitter-phase-noise
+    };
+    const m = {N, f0, fc, lref, vco, H, parts};
+    [m.ir, m.iv] = integ(fc);
+    m.it = m.ir + m.iv;
+    m.sig = Math.sqrt(m.it);                          // rad rms
+    m.jit = m.sig / (2 * Math.PI * f0);               // s rms
+    m.evm = Math.sqrt(2 * (1 - Math.exp(-m.it / 2)));  // Gaussian phase error, any constellation
+    m.snr = -20 * Math.log10(m.evm);
+    // Sweep of the loop bandwidth for panel (b), 20 points per decade, and the optimum
+    m.sweep = [];
+    for (let i = 0; i <= 80; i++) { const bw = BMIN * Math.pow(10, i / 20), [r, v] = integ(bw); m.sweep.push([bw, r, v, r + v]); }
+    m.opt = m.sweep.reduce((a, p) => p[3] < a[3] ? p : a);
+    // Peaking of the reference transfer above its in-band value N^2
+    let pk = 0;
+    for (let i = 0; i <= 400; i++) pk = Math.max(pk, H(Math.pow(10, -2 + i / 100))[0]);
+    m.peak = db(pk);
+    return m;
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", RED = "#b85450", GRAY = "#6b6b6b", GRID = "#e6e6e6", GREEN = "#4a7a2c", SHADE = "#eeeeee";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="14"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" aria-hidden="true">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const poly = (pts, col, w, dash) => `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""} stroke-linejoin="round"/>`;
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">​</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria.replace(/ /g, " ")}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  const ctx2d = document.createElement("canvas").getContext("2d");
+  ctx2d.font = "14px Arial, Helvetica, sans-serif";
+  const tw = s => ctx2d.measureText(s.replace(/<[^>]+>/g, "")).width;
+  // Legend entries in rows from x0, wrapping before xmax
+  function legend(items, x0, y0, xmax) {
+    let x = x0, y = y0, g = "";
+    for (const [sw, str] of items) {
+      const w = 26 + tw(str);
+      if (x + w > xmax && x > x0) { x = x0; y += 20; }
+      g += sw(x, y - 5) + text(x + 24, y, str, "start");
+      x += w + 18;
+    }
+    return g;
+  }
+  const decLabel = e => e < 3 ? `${Math.pow(10, e)}` : e < 6 ? `${Math.pow(10, e - 3)}k` : e < 9 ? `${Math.pow(10, e - 6)}M` : `${Math.pow(10, e - 9)}G`;
+
+  const DESC_A = "Single-sideband phase noise in dBc/Hz over the offset frequency from 1 kHz to 100 MHz on a log axis: the reference phase noise times N squared " +
+    "as a dotted blue line and after the low-pass reference transfer of the loop as a dashed blue line, the free-running VCO phase noise with 1/f³ and 1/f² regions as a dotted red line " +
+    "and after the high-pass VCO transfer of the loop as a dashed red line, the total as a thick black line, the loop bandwidth as a vertical dashed line, and the integration range shaded.";
+  const DESC_B = "Integrated phase noise in dBc over the loop bandwidth from 1 kHz to 10 MHz on a log axis: the reference contribution in blue rising with the bandwidth, " +
+    "the VCO contribution in red falling with it, and their sum in black, with a dot at the present loop bandwidth and a green ring at the minimum of the sum.";
+
+  function drawPn(s, m) {
+    const W = 700, X0 = 70, X1 = 688, Y0 = 70, Y1 = 380, H = 438, VMIN = -180, VMAX = -20;
+    const xf = f => X0 + (Math.log10(f) - Math.log10(FMIN)) / Math.log10(FMAX / FMIN) * (X1 - X0);
+    const yv = v => Y0 + (VMAX - v) / (VMAX - VMIN) * (Y1 - Y0);
+    const yc = v => Math.min(Math.max(yv(v), Y0 - 2), Y1 + 2);
+    let g = `<defs><clipPath id="ppn-clip"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    // Integration range
+    const xa = xf(Math.max(s.f1 * 1e3, FMIN)), xb = xf(Math.min(s.f2 * 1e6, FMAX));
+    g += `<rect x="${f1(xa)}" y="${Y0}" width="${f1(xb - xa)}" height="${Y1 - Y0}" fill="${SHADE}"/>`;
+    // Grid and axes
+    for (let v = VMIN; v <= VMAX; v += 20) g += line(X0, yv(v), X1, yv(v), GRID) + line(X0 - 4, yv(v), X0, yv(v), "black") + text(X0 - 7, yv(v) + 5, num(v, 0), "end");
+    for (let e = 3; e <= 8; e++) {
+      const x = xf(Math.pow(10, e));
+      g += line(x, Y0, x, Y1, "#d0d0d0") + line(x, Y1, x, Y1 + 4, "black") + text(e === 8 ? x + 8 : x, Y1 + 19, decLabel(e), e === 8 ? "end" : "middle");
+      if (e < 8) for (let k = 2; k <= 9; k++) g += line(xf(k * Math.pow(10, e)), Y0, xf(k * Math.pow(10, e)), Y1, GRID);
+    }
+    g += `<text transform="translate(18 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="14">phase noise (dBc/Hz)</text>`;
+    g += text((X0 + X1) / 2, Y1 + 46, "offset frequency from the carrier (Hz)", "middle");
+    // Curves
+    const fs = [];
+    for (let x = X0; x <= X1 + 1e-9; x += 2) fs.push(FMIN * Math.pow(FMAX / FMIN, (x - X0) / (X1 - X0)));
+    const pr = [], pv = [], prf = [], pvf = [], pt = [];
+    for (const f of fs) {
+      const [a, b] = m.parts(f, m.fc), x = xf(f);
+      pr.push([x, yc(db(m.lref))]); pv.push([x, yc(db(m.vco(f)))]);
+      prf.push([x, yc(db(a))]); pvf.push([x, yc(db(b))]); pt.push([x, yc(db(a + b))]);
+    }
+    const xl = xf(m.fc);
+    g += `<g clip-path="url(#ppn-clip)">` + poly(pr, BLUE, 2, "2 3") + poly(pv, RED, 2, "2 3") + poly(prf, BLUE, 2, "7 4") + poly(pvf, RED, 2, "7 4") +
+         poly(pt, "black", 3) + line(xl, Y0, xl, Y1, GRAY, 1.5, "4 3") + `</g>`;
+    const lbw = "loop BW " + hz(m.fc), right = xl + 6 + tw(lbw) < X1 - 4;
+    g += text(right ? xl + 6 : xl - 6, Y0 + 18, lbw, right ? "start" : "end", GRAY, true);
+    g += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    g += text(4, 20, "(a)", "start") + legend([
+      [(x, y) => line(x, y, x + 18, y, BLUE, 2, "2 3"), `reference · ${sym("N", "")}²`],
+      [(x, y) => line(x, y, x + 18, y, BLUE, 2, "7 4"), "reference, filtered"],
+      [(x, y) => line(x, y, x + 18, y, RED, 2, "2 3"), "VCO, free-running"],
+      [(x, y) => line(x, y, x + 18, y, RED, 2, "7 4"), "VCO, filtered"],
+      [(x, y) => line(x, y, x + 18, y, "black", 3), "total"],
+      [(x, y) => `<rect x="${x}" y="${y - 6}" width="18" height="12" fill="${SHADE}" stroke="${GRAY}"/>`, "integrated"]
+    ], 34, 20, W - 4);
+    const aria = `PLL output phase noise with ${LOOPS.find(l => l.v === s.loop).name} loop, loop bandwidth ${hz(m.fc)}: ` +
+                 `in-band reference phase noise ${num(db(m.lref), 1)} dBc/Hz, total integrated phase noise ${num(db(m.it), 1)} dBc`;
+    return svg(W, H, aria, DESC_A, g);
+  }
+
+  function drawSweep(s, m) {
+    const W = 460, H = 290, X0 = 62, X1 = 444, Y0 = 62, Y1 = 236;
+    const vals = m.sweep.flatMap(p => [db(p[1]), db(p[2]), db(p[3])]).filter(Number.isFinite);
+    const lo = Math.max(Math.floor((db(m.opt[3]) - 25) / 10) * 10, Math.floor(Math.min(...vals) / 10) * 10);
+    const hi = Math.max(Math.ceil((db(m.opt[3]) + 15) / 10) * 10, lo + 30);
+    const xb = f => X0 + Math.log10(f / BMIN) / Math.log10(BMAX / BMIN) * (X1 - X0);
+    const yv = v => Y0 + (hi - v) / (hi - lo) * (Y1 - Y0);
+    const yc = v => Math.min(Math.max(yv(v), Y0 - 2), Y1 + 2);
+    let g = `<defs><clipPath id="ppn-clip-b"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    const st = (hi - lo) > 60 ? 20 : 10;
+    for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) g += line(X0, yv(v), X1, yv(v), GRID) + line(X0 - 4, yv(v), X0, yv(v), "black") + text(X0 - 7, yv(v) + 5, num(v, 0), "end");
+    for (let e = 3; e <= 7; e++) {
+      const x = xb(Math.pow(10, e));
+      g += line(x, Y0, x, Y1, "#d0d0d0") + line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 19, decLabel(e), "middle");
+    }
+    g += `<text transform="translate(16 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="14">integrated (dBc)</text>`;
+    g += text((X0 + X1) / 2, Y1 + 44, `loop bandwidth ${sym("f", "c")} (Hz)`, "middle");
+    const pts = k => m.sweep.map(p => [xb(p[0]), yc(db(p[k]))]);
+    const xo = xb(m.opt[0]), yo = yv(db(m.opt[3])), xn = xb(m.fc), yn = yc(db(m.it));
+    g += `<g clip-path="url(#ppn-clip-b)">` + poly(pts(1), BLUE, 2) + poly(pts(2), RED, 2) + poly(pts(3), "black", 2.5) + `</g>`;
+    g += `<circle cx="${f1(xo)}" cy="${f1(yo)}" r="8" fill="none" stroke="${GREEN}" stroke-width="2"/>` +
+         `<circle cx="${f1(xn)}" cy="${f1(yn)}" r="4.5" fill="black"/>`;
+    g += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    g += text(4, 18, "(b) integrated phase noise vs. loop BW", "start") + legend([
+      [(x, y) => line(x, y, x + 18, y, BLUE, 2), "reference"],
+      [(x, y) => line(x, y, x + 18, y, RED, 2), "VCO"],
+      [(x, y) => line(x, y, x + 18, y, "black", 2.5), "total"],
+      [(x, y) => `<circle cx="${x + 9}" cy="${y}" r="6" fill="none" stroke="${GREEN}" stroke-width="2"/>`, "minimum"]
+    ], 8, 40, W - 4);
+    const aria = `Integrated phase noise over the loop bandwidth: ${num(db(m.it), 1)} dBc at ${hz(m.fc)}, minimum ${num(db(m.opt[3]), 1)} dBc at about ${hz(m.opt[0])}`;
+    return svg(W, H, aria, DESC_B, g);
+  }
+
+  function readout(s, m) {
+    const nw = x => `<span class="ppn-nw">${x}</span>`;
+    const deg = m.sig * 180 / Math.PI, evm = 100 * m.evm;
+    const best = MODS.filter(d => m.snr >= d[1]).pop();
+    const verdict = best ? `enough for ${best[0]} (${nw(`needs ${best[1]}${U}dB`)})` : `not enough even for BPSK (${nw(`needs ${MODS[0][1]}${U}dB`)})`;
+    const sh = 100 * m.ir / m.it;
+    return `<p><b>Integrated phase noise ${nw(`${num(db(m.it), 1)}${U}dBc`)}</b> from ${hz(s.f1 * 1e3)} to ${hz(s.f2 * 1e6)}: ` +
+      `${nw(`<i>σ</i><sub>φ</sub> = ${num(deg, deg < 1 ? 3 : 2)}°`)} rms, or ${nw(`<i>σ</i><sub>a</sub> = ${sec(m.jit)}`)} rms jitter at ${nw(`<i>f</i><sub>0</sub> = <i>N</i> <i>f</i><sub>ref</sub> = ${hz(m.f0)}`)}.</p>` +
+      `<p class="${best && best[0] !== "BPSK" ? "ppn-met" : "ppn-viol"}"><b>EVM = ${nw(`${num(evm, evm < 1 ? 2 : 1)}${U}%`)}</b> (${nw(`${num(-m.snr, 1)}${U}dB`)}), so ${nw(`SNR ≈ ${num(m.snr, 1)}${U}dB`)}: ${verdict}.</p>` +
+      `<p>Reference ${num(sh, 0)}${U}%, VCO ${num(100 - sh, 0)}${U}% of the integral. Minimum ${nw(`${num(db(m.opt[3]), 1)}${U}dBc`)} at a loop BW of about ${nw(hz(m.opt[0]))}` +
+      `${s.loop === "1" ? "" : `; peaking of the loop ${nw(`${num(m.peak, 1)}${U}dB`)}`}.</p>`;
+  }
+
+  // Controls: a slider and a number box per value (the slider holds the index for value lists), one select for the loop
+  const box = root.querySelector(".ppn-controls");
+  box.innerHTML = controls.map(c => {
+    const plain = c.plain || c.label.replace(/<[^>]+>/g, "");
+    if (c.type === "select")
+      return `<label for="ppn-${c.k}">${c.label}</label><select class="form-select form-select-sm" id="ppn-${c.k}" data-k="${c.k}">` +
+        c.opts.map(o => `<option value="${o.v}"${o.v === c.v ? " selected" : ""}>${o.name}</option>`).join("") + `</select>`;
+    return `<label for="ppn-${c.k}">${c.label}</label>` +
+      `<input type="range" class="form-range" id="ppn-${c.k}" data-k="${c.k}" min="${c.vals ? 0 : c.lo}" max="${c.vals ? c.vals.length - 1 : c.hi}" step="${c.vals ? 1 : c.step}" value="${pos(c, c.v)}">` +
+      `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${plain}">`;
+  }).join("");
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  const show = k => {
+    if (ctl(k).type === "select") { box.querySelector(`select[data-k="${k}"]`).value = state[k]; return; }
+    input(k, "number").value = state[k]; input(k, "range").value = pos(ctl(k), state[k]);
+  };
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
+    let held = false;
+    if (c) {
+      if (c.type === "select") state[c.k] = src.value;
+      else if (src.type === "range") state[c.k] = c.vals ? c.vals[+src.value] : snap(c, +src.value);
+      else if (Number.isFinite(parseFloat(src.value))) state[c.k] = fix(c, snap(c, parseFloat(src.value)));
+      else return;
+      // The integration range spans at least a decade: the control not moved gives way
+      if (state.f2 * 1000 < 10 * state.f1 - 1e-9) {
+        held = true;
+        const other = c.k === "f2" ? "f1" : "f2", oc = ctl(other);
+        state[other] = other === "f1" ? oc.vals.filter(v => v <= state.f2 * 100 + 1e-9).pop() : oc.vals.find(v => v * 1000 >= 10 * state.f1 - 1e-9);
+        show(other);
+      }
+      if (c.type !== "select") {
+        if (src.type === "range") input(c.k, "number").value = state[c.k];
+        input(c.k, "range").value = pos(c, state[c.k]);
+      }
+    }
+    // The phase margin applies to the type-II loops only
+    const pmOff = state.loop === "1";
+    for (const el of box.querySelectorAll('[data-k="pm"]')) el.disabled = pmOff;
+    box.querySelector('label[for="ppn-pm"]').classList.toggle("ppn-off", pmOff);
+    for (const c of controls) if (c.type !== "select") input(c.k, "range").setAttribute("aria-valuetext", `${state[c.k]} ${c.unit}`.trim());
+    const m = model(state);
+    root.querySelector(".ppn-pn").innerHTML = drawPn(state, m) + `<p class="ppn-hint">Scroll the plot sideways for higher offsets.</p>`;
+    root.querySelector(".ppn-sweep").innerHTML = drawSweep(state, m);
+    root.querySelector(".ppn-text").innerHTML = readout(state, m);
+    root.querySelector(".ppn-live").textContent = (`Integrated phase noise ${num(db(m.it), 1)} dBc, ${num(m.sig * 180 / Math.PI, 2)} degrees rms, ` +
+      `jitter ${sec(m.jit)}, EVM ${num(100 * m.evm, 2)} percent; minimum at a loop bandwidth of about ${hz(m.opt[0])}.` +
+      (held ? " The integration range is held at one decade or more." : "")).replace(/ /g, " ");
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k]; });
+  root.querySelector(".ppn-reset").addEventListener("click", () => {
+    for (const c of controls) { state[c.k] = c.v; show(c.k); }
+    update();
+  });
+  // The inputs and the button handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target.tagName;
+    if (((t === "INPUT" || t === "SELECT") && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(ev.key)) ||
+        (t === "BUTTON" && (ev.key === " " || ev.key === "Enter"))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
 <aside class="notes">
 <p>Note that inside the PLL loop bandwidth the reference phase noise is multiplied by <span class="math inline">\(N^2\)</span> in power, i.e., <span class="math inline">\(20 \log_{10}(N)\)</span> in dB, as the PLL output frequency is <span class="math inline">\(N\)</span> times the reference frequency. In <a href="#/fig-pll-phase-noise" class="quarto-xref">Figure&nbsp;93</a>, <span class="math inline">\(N = 100\)</span> and a reference phase noise of -140 dBc/Hz is used. Large values of <span class="math inline">\(N\)</span> can significantly increase the reference phase noise contribution at the PLL output, which is why low phase noise references are essential for high-performance PLLs.</p>
+<p>In <a href="#/fig-pll-phase-noise-explorer" class="quarto-xref">Figure&nbsp;94</a> we can change the reference and VCO phase noise, the division ratio, and the loop bandwidth, and choose between a type-I loop and type-II loops of 2nd and 3rd order with a given phase margin. The figure integrates the resulting output phase noise into the rms phase error and jitter of <a href="../rfic.html#eq-jitter-phase-noise">Equation&nbsp;60</a> and the EVM it causes, and it shows that the integrated phase noise has a minimum at a loop bandwidth close to where the filtered reference and VCO contributions cross.</p>
+<p>Panel (a) shows the single-sideband phase noise at the PLL output as in <a href="#/fig-pll-phase-noise" class="quarto-xref">Figure&nbsp;93</a>: the reference phase noise, raised by <span class="math inline">\(20 \log_{10}(N)\)</span> (dotted blue), the free-running VCO with its <span class="math inline">\(1/f^3\)</span> and <span class="math inline">\(1/f^2\)</span> regions (dotted red), both after the loop (dashed), and their sum (black). The shaded range from <span class="math inline">\(f_1\)</span> to <span class="math inline">\(f_2\)</span> is integrated as in <a href="../rfic.html#eq-jitter-phase-noise">Equation&nbsp;60</a>, which gives the rms phase error <span class="math inline">\(\sigma_\varphi = \sqrt{2 \int_{f_1}^{f_2} \mathcal{L}\left\{f\right\}\, df}\)</span> in radians and the absolute rms jitter <span class="math inline">\(\sigma_\mathrm{a} = \sigma_\varphi / (2 \pi f_0)\)</span> at the output frequency <span class="math inline">\(f_0 = N f_\mathrm{ref}\)</span>. Panel (b) repeats this integral for every loop bandwidth from 1 kHz to 10 MHz, split into the reference part, which grows with the bandwidth, and the VCO part, which shrinks with it. The minimum of the sum (green ring) lies close to the offset where the filtered reference and VCO curves of panel (a) cross.</p>
+<p>Unlike the idealized shapes of <a href="#/fig-pll-phase-noise" class="quarto-xref">Figure&nbsp;93</a>, the loop here is a real feedback loop with the open-loop gain <span class="math inline">\(G(s)\)</span>, normalized so that <span class="math inline">\(|G(j 2 \pi f_\mathrm{c})| = 1\)</span> at the loop bandwidth <span class="math inline">\(f_\mathrm{c}\)</span>. The reference reaches the output through <span class="math inline">\(N\,G/(1+G)\)</span> and the VCO through <span class="math inline">\(1/(1+G)\)</span>, so the two transfer functions add up to one and show the peaking near <span class="math inline">\(f_\mathrm{c}\)</span> that comes with a smaller phase margin <span class="math inline">\(\varphi_\mathrm{PM}\)</span>. Three loops can be selected:</p>
+<ul>
+<li><strong>Type I, 1st order</strong>, <span class="math inline">\(G(s) = \omega_\mathrm{c}/s\)</span>, e.g., a PLL with a multiplier phase detector and no loop filter (<a href="#/sec-pll-basic-architecture" class="quarto-xref">Section&nbsp;7.1</a>): the VCO phase noise is suppressed by only 20 dB/decade inside the loop bandwidth, which cannot hold down its <span class="math inline">\(1/f^3\)</span> region, and the phase margin is 90°.</li>
+<li><strong>Type II, 2nd order</strong>, <span class="math inline">\(G(s) = K (1 + s/\omega_\mathrm{z}) / s^2\)</span>, the charge-pump PLL with <span class="math inline">\(R_\mathrm{int}\)</span> and <span class="math inline">\(C_\mathrm{int}\)</span> of <a href="#/eq-cp-pll-transfer-function" class="quarto-xref">Equation&nbsp;69</a>, with the zero at <span class="math inline">\(\omega_\mathrm{z} = \omega_\mathrm{c} / \tan \varphi_\mathrm{PM}\)</span>: the VCO is suppressed by 40 dB/decade, but the reference rolls off by only 20 dB/decade outside the loop bandwidth.</li>
+<li><strong>Type II, 3rd order</strong>, <span class="math inline">\(G(s) = K (1 + s/\omega_\mathrm{z}) / (s^2 (1 + s/\omega_\mathrm{p}))\)</span>, the usual charge-pump loop filter with an additional capacitor parallel to <span class="math inline">\(R_\mathrm{int}\)</span> and <span class="math inline">\(C_\mathrm{int}\)</span> that smooths the charge-pump pulses, with <span class="math inline">\(\omega_\mathrm{z} = \omega_\mathrm{c}/b\)</span>, <span class="math inline">\(\omega_\mathrm{p} = b\,\omega_\mathrm{c}\)</span> and <span class="math inline">\(b = \tan(\varphi_\mathrm{PM}/2 + 45°)\)</span>, which puts the maximum of the phase at <span class="math inline">\(\omega_\mathrm{c}\)</span>: the reference now rolls off by 40 dB/decade outside the loop bandwidth.</li>
+</ul>
+<p>The EVM follows from a Gaussian phase error, <span class="math inline">\(\text{EVM} = \sqrt{2 (1 - e^{-\sigma_\varphi^2/2})} \approx \sigma_\varphi\)</span>, which holds for any constellation and assumes that the phase noise is slow against the symbol rate and is not tracked by the receiver. With <span class="math inline">\(\text{SNR} \approx -\text{EVM}|_\mathrm{dB}\)</span> it is compared with the <span class="math inline">\(E_\mathrm{s}/N_0\)</span> of <a href="../rfic.html#tbl-modulation-snr">Table&nbsp;3</a>. The defaults are those of <a href="#/fig-pll-phase-noise" class="quarto-xref">Figure&nbsp;93</a> with <span class="math inline">\(f_\mathrm{ref} = 24\,\text{MHz}\)</span>, i.e., <span class="math inline">\(f_0 = 2.4\,\text{GHz}\)</span>, and a phase margin of 60°. The model leaves out the noise of the charge pump, the loop filter, and the divider, the <span class="math inline">\(\Delta\Sigma\)</span> quantization noise of a fractional-N PLL (<a href="#/sec-pll-frac-n" class="quarto-xref">Section&nbsp;7.4</a>), and the phase-noise floor of the VCO and of the reference at large offsets.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1248,13 +1640,18 @@ PLL phase noise contributions at the PLL output showing reference phase noise (i
           display:block!important;
       }</style></aside>
 </section>
+
+<section id="sec-pll-all-digital" class="title-slide slide level2 center" data-number="7.3">
+<h2><span class="header-section-number">7.3</span> All-Digital PLL</h2>
+
+</section>
 <section class="slide level3 unnumbered">
 <h3>All-Digital PLL</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-adpll-block-diagram-output-1.svg" class="r-stretch quarto-figure-center" id="fig-adpll-block-diagram"><p class="caption">
-Figure&nbsp;94: Block diagram of an all-digital PLL.
+Figure&nbsp;95: Block diagram of an all-digital PLL.
 </p><aside class="notes">
-<p>In the PLL implementations discussed so far, we have used analog components such as the VCO, loop filter, and charge pump. While these analog PLLs can achieve excellent performance, they also come with challenges such as component variability, temperature sensitivity, and integration complexity in modern digital processes. The question arises: Can we implement a PLL using only digital components to overcome these challenges? The answer is yes, leading to the concept of the <strong>all-digital phase-locked loop (ADPLL)</strong> <span class="citation" data-cites="Staszewski.2003">(<a href="#/references" role="doc-biblioref" onclick="">Staszewski et al. 2003</a>)</span>, whose block diagram is shown in <a href="#/fig-adpll-block-diagram" class="quarto-xref">Figure&nbsp;94</a>.</p>
+<p>In the PLL implementations discussed so far, we have used analog components such as the VCO, loop filter, and charge pump. While these analog PLLs can achieve excellent performance, they also come with challenges such as component variability, temperature sensitivity, and integration complexity in modern digital processes. The question arises: Can we implement a PLL using only digital components to overcome these challenges? The answer is yes, leading to the concept of the <strong>all-digital phase-locked loop (ADPLL)</strong> <span class="citation" data-cites="Staszewski.2003">(<a href="#/references" role="doc-biblioref" onclick="">Staszewski et al. 2003</a>)</span>, whose block diagram is shown in <a href="#/fig-adpll-block-diagram" class="quarto-xref">Figure&nbsp;95</a>.</p>
 Block diagram of an all-digital PLL. A reference phase signal is compared to the phase of a digitally-controlled oscillator (DCO) output signal in a time-to-digital converter (TDC). The phase error word is digitally low-pass filtered and used to tune the DCO frequency via a frequency control word.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1271,9 +1668,9 @@ Block diagram of an all-digital PLL. A reference phase signal is compared to the
 <section id="sec-pll-tdc" class="slide level3" data-number="7.3.1">
 <h3><span class="header-section-number">7.3.1</span> Time-to-Digital Converter</h3>
 <aside class="notes">
-<p>Conceptually, the ADPLL in <a href="#/fig-adpll-block-diagram" class="quarto-xref">Figure&nbsp;94</a> is similar to the analog PLL in <a href="#/fig-pll-block-diagram" class="quarto-xref">Figure&nbsp;82</a>, with the key difference being that all components are implemented digitally. The phase detector is replaced by a time-to-digital converter (TDC), which measures the time difference between the reference and feedback signal edges and converts it into a digital phase error word. The loop filter is implemented as a digital filter (FIR, IIR, or similar), processing the phase error word to generate a tuning word for the digitally controlled oscillator (DCO). The DCO generates the output frequency based on the tuning word, completing the feedback loop.</p>
+<p>Conceptually, the ADPLL in <a href="#/fig-adpll-block-diagram" class="quarto-xref">Figure&nbsp;95</a> is similar to the analog PLL in <a href="#/fig-pll-block-diagram" class="quarto-xref">Figure&nbsp;82</a>, with the key difference being that all components are implemented digitally. The phase detector is replaced by a time-to-digital converter (TDC), which measures the time difference between the reference and feedback signal edges and converts it into a digital phase error word. The loop filter is implemented as a digital filter (FIR, IIR, or similar), processing the phase error word to generate a tuning word for the digitally controlled oscillator (DCO). The DCO generates the output frequency based on the tuning word, completing the feedback loop.</p>
 <p>The advantages of the ADPLL are that it can be fully integrated in a digital nm CMOS process, benefiting from scalability, low power consumption, small chip area, and immunity to analog component variations. Additionally, the digital nature of the ADPLL allows for easy programmability and adaptability to different applications. However, the ADPLL also faces challenges such as quantization noise from the TDC and DCO, nonlinearity (DNL and INL) of TDC and DCO, as well as coupling of digital switching noise into the oscillator output signal.</p>
-<p>The TDC is a crucial component of the ADPLL, responsible for measuring the time difference between the reference and feedback signal edges and converting it into a digital phase error word. The TDC operates by sampling the time interval between two events (the rising edges of the reference and feedback signals) and quantizing this interval into discrete levels. TDCs can be implemented using various techniques. One popular method is using a digital delay line. An exemplary implementation is shown in <a href="#/fig-pll-tdc" class="quarto-xref">Figure&nbsp;95</a>.</p>
+<p>The TDC is a crucial component of the ADPLL, responsible for measuring the time difference between the reference and feedback signal edges and converting it into a digital phase error word. The TDC operates by sampling the time interval between two events (the rising edges of the reference and feedback signals) and quantizing this interval into discrete levels. TDCs can be implemented using various techniques. One popular method is using a digital delay line. An exemplary implementation is shown in <a href="#/fig-pll-tdc" class="quarto-xref">Figure&nbsp;96</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1290,7 +1687,7 @@ Block diagram of an all-digital PLL. A reference phase signal is compared to the
 <h3>Time-to-Digital Converter</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-pll-tdc-output-1.svg" class="r-stretch quarto-figure-center" id="fig-pll-tdc"><p class="caption">
-Figure&nbsp;95: Basic TDC implementation as a delay line with parallel capture flip-flops.
+Figure&nbsp;96: Basic TDC implementation as a delay line with parallel capture flip-flops.
 </p><aside class="notes">
 Basic TDC implementation as a delay line with parallel capture flip-flops. The TDC delay resolution is limited to two inverter delays.
 <style type="text/css">
@@ -1311,7 +1708,7 @@ Basic TDC implementation as a delay line with parallel capture flip-flops. The T
 \mathcal{L}\left\{f\right\} = 10 \cdot \log \left[ \frac{(2 \pi)^2}{12 f_\mathrm{ref}} \cdot \left(  \frac{\Delta T_\mathrm{TDC}}{T_\mathrm{DCO}} \right)^2 \right]
 \]</span></p>
 <aside class="notes">
-<p>In <a href="#/fig-pll-tdc" class="quarto-xref">Figure&nbsp;95</a>, the reference signal edge runs through a series of buffers (delay elements) connected in a delay line configuration. The feedback signal edge is used to sample the state of the delay line at the moment it arrives. The outputs of the DFFs represent the time difference between the reference and feedback signals, which can be encoded into a digital phase error word. The resolution of the TDC is determined by the delay between each stage in the delay line, with finer delays providing higher resolution. However, increasing the resolution also increases the complexity and power consumption of the TDC.</p>
+<p>In <a href="#/fig-pll-tdc" class="quarto-xref">Figure&nbsp;96</a>, the reference signal edge runs through a series of buffers (delay elements) connected in a delay line configuration. The feedback signal edge is used to sample the state of the delay line at the moment it arrives. The outputs of the DFFs represent the time difference between the reference and feedback signals, which can be encoded into a digital phase error word. The resolution of the TDC is determined by the delay between each stage in the delay line, with finer delays providing higher resolution. However, increasing the resolution also increases the complexity and power consumption of the TDC.</p>
 <p>The phase noise of the TDC (at the output of the ADPLL) arising from this time measurement quantization can be modeled as</p>
 <p>where <span class="math inline">\(\Delta T_\mathrm{TDC}\)</span> is the time resolution of the TDC, <span class="math inline">\(T_\mathrm{DCO}\)</span> is the period of the DCO output frequency, and <span class="math inline">\(f_\mathrm{ref}\)</span> is the reference frequency. This equation shows that improving the TDC resolution (reducing <span class="math inline">\(\Delta T_\mathrm{TDC}\)</span>) and increasing the reference frequency can help reduce the phase noise contribution from the TDC.</p>
 <style type="text/css">
@@ -1351,7 +1748,7 @@ Basic TDC implementation as a delay line with parallel capture flip-flops. The T
 <section id="sec-pll-dco" class="slide level3 scrollable" data-number="7.3.2">
 <h3><span class="header-section-number">7.3.2</span> Digitally Controlled Oscillator</h3>
 <ol type="1">
-<li>An analog-controlled oscillator (e.g., a VCO) is combined with a digital-to-analog converter (DAC) to convert the digital tuning word into an analog control voltage. This approach is shown in <a href="#/fig-pll-dco-dac" class="quarto-xref">Figure&nbsp;96</a>.</li>
+<li>An analog-controlled oscillator (e.g., a VCO) is combined with a digital-to-analog converter (DAC) to convert the digital tuning word into an analog control voltage. This approach is shown in <a href="#/fig-pll-dco-dac" class="quarto-xref">Figure&nbsp;97</a>.</li>
 </ol>
 <aside class="notes">
 <p>With the implementation of the TDC clarified in <a href="#/sec-pll-tdc" class="quarto-xref">Section&nbsp;7.3.1</a>, we now turn our attention to the digitally controlled oscillator (DCO), which generates the output frequency of the ADPLL based on a digital tuning word. The DCO is a digital equivalent of the VCO used in analog PLLs, and its frequency is adjusted by changing the digital input value. Fundamentally, two possible implementations exist:</p>
@@ -1371,19 +1768,19 @@ Basic TDC implementation as a delay line with parallel capture flip-flops. The T
 <h3>Digitally Controlled Oscillator</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-pll-dco-dac-output-1.svg" class="r-stretch quarto-figure-center" id="fig-pll-dco-dac"><p class="caption">
-Figure&nbsp;96: Digitally controlled oscillator using a DAC.
+Figure&nbsp;97: Digitally controlled oscillator using a DAC.
 </p></section>
 <section class="slide level3 unnumbered scrollable">
 <h3>Digitally Controlled Oscillator</h3>
 <ol start="2" type="1">
-<li>A digitally-controlled oscillator uses a large number of small varactors or switched capacitor banks to adjust the oscillation frequency directly based on the digital tuning word. An example implementation of a switched varactor is shown in <a href="#/fig-dco-switched-varactor" class="quarto-xref">Figure&nbsp;97</a>, or a switched capacitor like shown in <a href="../rfic.html#fig-switched-capacitor">Figure&nbsp;80</a> is used.</li>
+<li>A digitally-controlled oscillator uses a large number of small varactors or switched capacitor banks to adjust the oscillation frequency directly based on the digital tuning word. An example implementation of a switched varactor is shown in <a href="#/fig-dco-switched-varactor" class="quarto-xref">Figure&nbsp;98</a>, or a switched capacitor like shown in <a href="../rfic.html#fig-switched-capacitor">Figure&nbsp;80</a> is used.</li>
 </ol>
 </section>
 <section class="slide level3 unnumbered">
 <h3>Digitally Controlled Oscillator</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-dco-switched-varactor-output-1.svg" class="r-stretch quarto-figure-center" id="fig-dco-switched-varactor"><p class="caption">
-Figure&nbsp;97: A switched differential varactor used for fine frequency control in a DCO.
+Figure&nbsp;98: A switched differential varactor used for fine frequency control in a DCO.
 </p></section>
 
 <section id="sec-pll-frac-n" class="title-slide slide level2 center" data-number="7.4">
@@ -1432,7 +1829,7 @@ N = \frac{99 \cdot 61 + 1 \cdot 62}{100} = 61.01
 <section id="sec-pll-delta-sigma" class="slide level3" data-number="7.4.1">
 <h3><span class="header-section-number">7.4.1</span> Delta-Sigma Modulator</h3>
 <aside class="notes">
-<p>For an in-depth understanding of delta-sigma modulation, we refer to <span class="citation" data-cites="Schreier_DSM">(<a href="#/references" role="doc-biblioref" onclick="">Schreier et al. 2017</a>)</span>. Here, we briefly summarize the key concepts relevant to fractional-N PLLs. In a nutshell, a delta-sigma modulator (DSM) is a feedback system that shapes quantization noise to higher frequencies, allowing for high-resolution digital-to-analog conversion or frequency synthesis. The basic structure of a first-order DSM is shown in <a href="#/fig-pll-dsm-first-order" class="quarto-xref">Figure&nbsp;98</a>.</p>
+<p>For an in-depth understanding of delta-sigma modulation, we refer to <span class="citation" data-cites="Schreier_DSM">(<a href="#/references" role="doc-biblioref" onclick="">Schreier et al. 2017</a>)</span>. Here, we briefly summarize the key concepts relevant to fractional-N PLLs. In a nutshell, a delta-sigma modulator (DSM) is a feedback system that shapes quantization noise to higher frequencies, allowing for high-resolution digital-to-analog conversion or frequency synthesis. The basic structure of a first-order DSM is shown in <a href="#/fig-pll-dsm-first-order" class="quarto-xref">Figure&nbsp;99</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1449,7 +1846,7 @@ N = \frac{99 \cdot 61 + 1 \cdot 62}{100} = 61.01
 <h3>Delta-Sigma Modulator</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-pll-dsm-first-order-output-1.svg" class="r-stretch quarto-figure-center" id="fig-pll-dsm-first-order"><p class="caption">
-Figure&nbsp;98: A first-order continuous-time delta-sigma modulator.
+Figure&nbsp;99: A first-order continuous-time delta-sigma modulator.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Delta-Sigma Modulator</h3>
@@ -1460,10 +1857,10 @@ Y(s) = X(s) \cdot \frac{1}{1 + s T} = X(s) \cdot H_\mathrm{LP}(s)
 Y(s) = Q(s) \cdot \frac{s T}{1 + s T} = Q(s) \cdot H_\mathrm{HP}(s)
 \]</span></p>
 <aside class="notes">
-<p>In <a href="#/fig-pll-dsm-first-order" class="quarto-xref">Figure&nbsp;98</a>, the input signal <span class="math inline">\(X(s)\)</span> is transferred to the output <span class="math inline">\(Y(s)\)</span> with the following transfer function (we set <span class="math inline">\(Q = 0\)</span>):</p>
+<p>In <a href="#/fig-pll-dsm-first-order" class="quarto-xref">Figure&nbsp;99</a>, the input signal <span class="math inline">\(X(s)\)</span> is transferred to the output <span class="math inline">\(Y(s)\)</span> with the following transfer function (we set <span class="math inline">\(Q = 0\)</span>):</p>
 <p>The quantization noise <span class="math inline">\(Q(s)\)</span> introduced by the quantizer is shaped by the feedback loop, resulting in the following output contribution:</p>
 <p>We can see that the quantization noise is highpass filtered, pushing it to higher frequencies, where it can be more easily filtered out by a subsequent lowpass filter.</p>
-<p>The digital implementation of a first-order DSM is straightforward and one possible form is shown in <a href="#/fig-pll-dsm-digital-first-order" class="quarto-xref">Figure&nbsp;99</a>. At the point of truncation from <span class="math inline">\(N+2\)</span> bits to 1 bit (the MSB) we imagine quantization noise <span class="math inline">\(q[n]\)</span> being added to the signal.</p>
+<p>The digital implementation of a first-order DSM is straightforward and one possible form is shown in <a href="#/fig-pll-dsm-digital-first-order" class="quarto-xref">Figure&nbsp;100</a>. At the point of truncation from <span class="math inline">\(N+2\)</span> bits to 1 bit (the MSB) we imagine quantization noise <span class="math inline">\(q[n]\)</span> being added to the signal.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1480,7 +1877,7 @@ Y(s) = Q(s) \cdot \frac{s T}{1 + s T} = Q(s) \cdot H_\mathrm{HP}(s)
 <h3>Delta-Sigma Modulator</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-pll-dsm-digital-first-order-output-1.svg" class="r-stretch quarto-figure-center" id="fig-pll-dsm-digital-first-order"><p class="caption">
-Figure&nbsp;99: A first-order digital delta-sigma modulator.
+Figure&nbsp;100: A first-order digital delta-sigma modulator.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Delta-Sigma Modulator</h3>
@@ -1512,7 +1909,7 @@ Figure&nbsp;99: A first-order digital delta-sigma modulator.
 S_\mathrm{y}(f) = S_\mathrm{q}(f) |H(f)|^2 = S_\mathrm{q}(f) \cdot 2 \left| 1 - \cos(2 \pi f T_\mathrm{s}) \right| \implies H(f) = \sqrt{ 2 \left| 1 - \cos(2 \pi f T_\mathrm{s}) \right| }.
 \]</span></p>
 <aside class="notes">
-<p>with <span class="math inline">\(T_\mathrm{s}\)</span> being the sampling period of the DSM. The resulting <span class="math inline">\(H(f)\)</span> is shown in <a href="#/fig-pll-dsm-ntf-plot" class="quarto-xref">Figure&nbsp;100</a>. With the assumed PLL loop bandwidth of 100 kHz and a reference frequency of 40 MHz, we can see that the quantization noise is significantly attenuated inside the PLL loop bandwidth, minimizing its impact on the PLL output phase noise. The general trend is that higher-order DSMs and faster sampling frequencies lead to better noise shaping and lower in-band quantization noise.</p>
+<p>with <span class="math inline">\(T_\mathrm{s}\)</span> being the sampling period of the DSM. The resulting <span class="math inline">\(H(f)\)</span> is shown in <a href="#/fig-pll-dsm-ntf-plot" class="quarto-xref">Figure&nbsp;101</a>. With the assumed PLL loop bandwidth of 100 kHz and a reference frequency of 40 MHz, we can see that the quantization noise is significantly attenuated inside the PLL loop bandwidth, minimizing its impact on the PLL output phase noise. The general trend is that higher-order DSMs and faster sampling frequencies lead to better noise shaping and lower in-band quantization noise.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1535,7 +1932,7 @@ S_\mathrm{y}(f) = S_\mathrm{q}(f) |H(f)|^2 = S_\mathrm{q}(f) \cdot 2 \left| 1 - 
 <img data-src="pll_files/figure-revealjs/fig-pll-dsm-ntf-plot-output-1.png" width="569" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pll-dsm-ntf-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;100: NTF H(f) of a first-order delta-sigma modulator showing the high-pass noise shaping characteristic.
+Figure&nbsp;101: NTF H(f) of a first-order delta-sigma modulator showing the high-pass noise shaping characteristic.
 </figcaption>
 </figure>
 </div>
@@ -1593,8 +1990,8 @@ Table&nbsp;6: DSM output ranges and characteristics for different orders
 </figure>
 </div>
 <aside class="notes">
-<p>If we analyze the signal properties of the number sequence generated by the first-order DSM in <a href="#/fig-pll-dsm-digital-first-order" class="quarto-xref">Figure&nbsp;99</a>, we find that its randomization properties are not ideal, leading to spurs in the PLL output spectrum. To improve the randomization properties, higher-order DSMs are used in fractional-N PLLs, especially 2nd or 3rd order. A consequence of a higher-order DSM is that the produced sequence can take more values than just <span class="math inline">\(N\)</span> and <span class="math inline">\(N+1\)</span>. The range of produced values is shown in <a href="#/tbl-pll-dsm-orders" class="quarto-xref">Table&nbsp;6</a>.</p>
-<p>A standard 3rd-order DSM implementation has issues with stability due to the phase shift of three integrators in the feedback loop. To mitigate this, a well-known architecture called the <strong>MASH (multi-stage noise shaping) DSM</strong> is often used <span class="citation" data-cites="Matsuya.1989">(<a href="#/references" role="doc-biblioref" onclick="">Matsuya et al. 1989</a>)</span>, which consists of multiple first-order DSM stages cascaded together. An example Python implementation of a 3rd-order MASH DSM is shown in <a href="#/fig-mash-nodither" class="quarto-xref">Figure&nbsp;101</a>, showing a snippet of the time-domain output and the resulting frequency spectrum, showing the noise shaping. As can be clearly seen, even using a 3rd-order MASH, there are strong spurious signals showing up in the spectrum. The time series shows that for some static input values (like here 0.125) patterns with a short period can exist.</p>
+<p>If we analyze the signal properties of the number sequence generated by the first-order DSM in <a href="#/fig-pll-dsm-digital-first-order" class="quarto-xref">Figure&nbsp;100</a>, we find that its randomization properties are not ideal, leading to spurs in the PLL output spectrum. To improve the randomization properties, higher-order DSMs are used in fractional-N PLLs, especially 2nd or 3rd order. A consequence of a higher-order DSM is that the produced sequence can take more values than just <span class="math inline">\(N\)</span> and <span class="math inline">\(N+1\)</span>. The range of produced values is shown in <a href="#/tbl-pll-dsm-orders" class="quarto-xref">Table&nbsp;6</a>.</p>
+<p>A standard 3rd-order DSM implementation has issues with stability due to the phase shift of three integrators in the feedback loop. To mitigate this, a well-known architecture called the <strong>MASH (multi-stage noise shaping) DSM</strong> is often used <span class="citation" data-cites="Matsuya.1989">(<a href="#/references" role="doc-biblioref" onclick="">Matsuya et al. 1989</a>)</span>, which consists of multiple first-order DSM stages cascaded together. An example Python implementation of a 3rd-order MASH DSM is shown in <a href="#/fig-mash-nodither" class="quarto-xref">Figure&nbsp;102</a>, showing a snippet of the time-domain output and the resulting frequency spectrum, showing the noise shaping. As can be clearly seen, even using a 3rd-order MASH, there are strong spurious signals showing up in the spectrum. The time series shows that for some static input values (like here 0.125) patterns with a short period can exist.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1618,7 +2015,7 @@ Table&nbsp;6: DSM output ranges and characteristics for different orders
 <img data-src="pll_files/figure-revealjs/-content-pll-delta_sigma_modulator-fig-mash-nodither-output-1.png">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mash-nodither-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;101: Time series and the spectrum of a MASH 3rd-order modulator.
+Figure&nbsp;102: Time series and the spectrum of a MASH 3rd-order modulator.
 </figcaption>
 </figure>
 </div>
@@ -1637,7 +2034,7 @@ Figure&nbsp;101: Time series and the spectrum of a MASH 3rd-order modulator.
 <img data-src="pll_files/figure-revealjs/-content-pll-delta_sigma_modulator-fig-mash-dither-output-1.png">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mash-dither-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;102: Time series and the spectrum of a MASH 3rd-order modulator with added dither.
+Figure&nbsp;103: Time series and the spectrum of a MASH 3rd-order modulator with added dither.
 </figcaption>
 </figure>
 </div>
@@ -1645,7 +2042,7 @@ Figure&nbsp;102: Time series and the spectrum of a MASH 3rd-order modulator with
 </div>
 </div>
 <aside class="notes">
-<p>As a potential solution, we can add a very small dithering signal (i.e., adding a random signal to the input), which breaks these patterns. As shown in <a href="#/fig-mash-dither" class="quarto-xref">Figure&nbsp;102</a>, dithering indeed causes enough randomization so that the noise shaping can be clearly seen without noticeable spurs (this is evident when comparing the time series of <a href="#/fig-mash-nodither" class="quarto-xref">Figure&nbsp;101</a> and <a href="#/fig-mash-dither" class="quarto-xref">Figure&nbsp;102</a>). Care has to be taken that the added random noise is small enough to not cause issues with in-band noise.</p>
+<p>As a potential solution, we can add a very small dithering signal (i.e., adding a random signal to the input), which breaks these patterns. As shown in <a href="#/fig-mash-dither" class="quarto-xref">Figure&nbsp;103</a>, dithering indeed causes enough randomization so that the noise shaping can be clearly seen without noticeable spurs (this is evident when comparing the time series of <a href="#/fig-mash-nodither" class="quarto-xref">Figure&nbsp;102</a> and <a href="#/fig-mash-dither" class="quarto-xref">Figure&nbsp;103</a>). Care has to be taken that the added random noise is small enough to not cause issues with in-band noise.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1662,9 +2059,9 @@ Figure&nbsp;102: Time series and the spectrum of a MASH 3rd-order modulator with
 <h3>Delta-Sigma Modulator</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-mash-third-order-output-1.svg" class="r-stretch quarto-figure-center" id="fig-mash-third-order"><p class="caption">
-Figure&nbsp;103: Block diagram of a 3rd-order MASH 1-1-1 delta-sigma modulator with three cascaded first-order stages and digital noise cancellation logic including dither injection.
+Figure&nbsp;104: Block diagram of a 3rd-order MASH 1-1-1 delta-sigma modulator with three cascaded first-order stages and digital noise cancellation logic including dither injection.
 </p><aside class="notes">
-<p>A block diagram of a 3rd-order <a href="http://www.aholme.co.uk/Frac2/Mash.htm">MASH 1-1-1</a> implementation including dither injection (shown in blue) is depicted in <a href="#/fig-mash-third-order" class="quarto-xref">Figure&nbsp;103</a>. The dither is typically implemented digitally as a pseudo-random bit sequence (PRBS) generator, often in the form of a <a href="https://en.wikipedia.org/wiki/Linear-feedback_shift_register">linear-feedback shift register</a> (LFSR).</p>
+<p>A block diagram of a 3rd-order <a href="http://www.aholme.co.uk/Frac2/Mash.htm">MASH 1-1-1</a> implementation including dither injection (shown in blue) is depicted in <a href="#/fig-mash-third-order" class="quarto-xref">Figure&nbsp;104</a>. The dither is typically implemented digitally as a pseudo-random bit sequence (PRBS) generator, often in the form of a <a href="https://en.wikipedia.org/wiki/Linear-feedback_shift_register">linear-feedback shift register</a> (LFSR).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1680,7 +2077,7 @@ Figure&nbsp;103: Block diagram of a 3rd-order MASH 1-1-1 delta-sigma modulator w
 <section id="sec-pll-frac-n-implementation" class="slide level3" data-number="7.4.2">
 <h3><span class="header-section-number">7.4.2</span> Fractional-N PLL Implementation</h3>
 <aside class="notes">
-<p>A block diagram of a fractional-N PLL using a DSM and a multi-modulus divider (MMD) is shown in <a href="#/fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;104</a>. In order to ease the timing loop of the jittered clock coming from the MMD, the DSM is typically clocked by the MMD’s output.</p>
+<p>A block diagram of a fractional-N PLL using a DSM and a multi-modulus divider (MMD) is shown in <a href="#/fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;105</a>. In order to ease the timing loop of the jittered clock coming from the MMD, the DSM is typically clocked by the MMD’s output.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1697,7 +2094,7 @@ Figure&nbsp;103: Block diagram of a 3rd-order MASH 1-1-1 delta-sigma modulator w
 <h3>Fractional-N PLL Implementation</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-pll-frac-n-block-output-1.svg" class="r-stretch quarto-figure-center" id="fig-pll-frac-n-block"><p class="caption">
-Figure&nbsp;104: Block diagram of a fractional-N PLL.
+Figure&nbsp;105: Block diagram of a fractional-N PLL.
 </p><aside class="notes">
 Block diagram of a fractional-N PLL. The VCO signal is divided by a sequence of integer divider values div[k] whose average value is given by <span class="math inline">\(N.f\)</span>, where <span class="math inline">\(N\)</span> is the integer part of the divider value and <span class="math inline">\(f\)</span> is the fractional part of the divider.
 <style type="text/css">
@@ -1721,7 +2118,7 @@ Block diagram of a fractional-N PLL. The VCO signal is divided by a sequence of 
 <aside class="notes">
 <p>For a practical implementation of a fractional-N PLL, it is of utmost importance that the path from the MMD output to the loop filter output is linear, as only the averaging/lowpass filtering of the noise-shaped quantization noise reduces the noise. Any <em>nonlinearity</em> in this path will lead to distortion of the quantization noise, causing quantization noise to fold back into the PLL loop bandwidth, degrading the PLL output phase noise!</p>
 <p>One prominent source of nonlinearity is the difference between the source and sink currents of the charge pump, as well as any nonlinearity present in the PFD/CP operating point of <span class="math inline">\(\Delta \varphi \approx 0\)</span> (like a deadzone). Since a Type-II PLL ideally operates at exactly this point, with random excursions around it due to the DSM-induced jitter, any nonlinearity here will seriously degrade the PLL performance. There are predominantly two options to mitigate this issue:</p>
-<p>A simple way to introduce a phase offset is to add a fixed current source/sink to the charge pump, as shown in <a href="#/fig-pll-cp-offset" class="quarto-xref">Figure&nbsp;105</a>.</p>
+<p>A simple way to introduce a phase offset is to add a fixed current source/sink to the charge pump, as shown in <a href="#/fig-pll-cp-offset" class="quarto-xref">Figure&nbsp;106</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1738,15 +2135,15 @@ Block diagram of a fractional-N PLL. The VCO signal is divided by a sequence of 
 <h3>Fractional-N PLL Implementation</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-pll-cp-offset-output-1.svg" class="r-stretch quarto-figure-center" id="fig-pll-cp-offset"><p class="caption">
-Figure&nbsp;105: Charge pump with offset current for use in a fractional-N Type-II PLL.
+Figure&nbsp;106: Charge pump with offset current for use in a fractional-N Type-II PLL.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Fractional-N PLL Implementation</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-ref-doubler-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ref-doubler"><p class="caption">
-Figure&nbsp;106: Implementation of reference frequency doubler.
+Figure&nbsp;107: Implementation of reference frequency doubler.
 </p><aside class="notes">
-<p>As we have seen multiple times in the PLL discussion, using a higher <span class="math inline">\(f_\mathrm{ref}\)</span> is beneficial for phase noise performance, loop bandwidth, and TDC resolution (in an ADPLL). However, in many applications the choice of reference frequency is constrained by other factors. One way to achieve a higher reference frequency is by using a <strong>frequency doubler</strong>. As shown in <a href="#/fig-ref-doubler" class="quarto-xref">Figure&nbsp;106</a>, a frequency doubler can be implemented using an XOR gate and a delay line. The delay line is set to a quarter of the period of the reference frequency, i.e., <span class="math inline">\(T_\mathrm{d} = T_\mathrm{ref} / 4\)</span>. The XOR gate then produces an output frequency of <span class="math inline">\(f_\mathrm{double} = 2 \cdot f_\mathrm{ref}\)</span>. For stable operation, this delay line must be designed to be relatively insensitive to process, voltage, and temperature (PVT) variations, or must be adjusted with a control loop.</p>
+<p>As we have seen multiple times in the PLL discussion, using a higher <span class="math inline">\(f_\mathrm{ref}\)</span> is beneficial for phase noise performance, loop bandwidth, and TDC resolution (in an ADPLL). However, in many applications the choice of reference frequency is constrained by other factors. One way to achieve a higher reference frequency is by using a <strong>frequency doubler</strong>. As shown in <a href="#/fig-ref-doubler" class="quarto-xref">Figure&nbsp;107</a>, a frequency doubler can be implemented using an XOR gate and a delay line. The delay line is set to a quarter of the period of the reference frequency, i.e., <span class="math inline">\(T_\mathrm{d} = T_\mathrm{ref} / 4\)</span>. The XOR gate then produces an output frequency of <span class="math inline">\(f_\mathrm{double} = 2 \cdot f_\mathrm{ref}\)</span>. For stable operation, this delay line must be designed to be relatively insensitive to process, voltage, and temperature (PVT) variations, or must be adjusted with a control loop.</p>
 Implementation of reference frequency doubler. Ideally, <span class="math inline">\(T_\mathrm{d}\)</span> should be set to <span class="math inline">\(T_\mathrm{ref} / 4\)</span>.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1764,9 +2161,9 @@ Implementation of reference frequency doubler. Ideally, <span class="math inline
 <h3>Fractional-N PLL Implementation</h3>
 
 <img data-src="pll_files/figure-revealjs/fig-pll-frac-n-block-retiming-output-1.svg" class="r-stretch quarto-figure-center" id="fig-pll-frac-n-block-retiming"><p class="caption">
-Figure&nbsp;107: Block diagram of a fractional-N PLL including a retiming flip-flop to reduce the MMD-related jitter.
+Figure&nbsp;108: Block diagram of a fractional-N PLL including a retiming flip-flop to reduce the MMD-related jitter.
 </p><aside class="notes">
-<p>As a final remark, we note that the output of the MMD in <a href="#/fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;104</a> is a jittered clock due to the changing division ratio and the multiple gates and flip-flops that make up the MMD. This jitter degrades the PLL phase noise performance. Fortunately, there is an easy fix for this issue by using a retiming flip-flop after the MMD, clocked by the oscillator output, as shown in <a href="#/fig-pll-frac-n-block-retiming" class="quarto-xref">Figure&nbsp;107</a>.</p>
+<p>As a final remark, we note that the output of the MMD in <a href="#/fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;105</a> is a jittered clock due to the changing division ratio and the multiple gates and flip-flops that make up the MMD. This jitter degrades the PLL phase noise performance. Fortunately, there is an easy fix for this issue by using a retiming flip-flop after the MMD, clocked by the oscillator output, as shown in <a href="#/fig-pll-frac-n-block-retiming" class="quarto-xref">Figure&nbsp;108</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
