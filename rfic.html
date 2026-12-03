@@ -7184,19 +7184,380 @@ Figure&nbsp;104: Block diagram of a 3rd-order MASH 1-1-1 delta-sigma modulator w
 </div>
 </div>
 </div>
+<p>In <a href="#fig-pll-dsm-explorer" class="quarto-xref">Figure&nbsp;105</a> we can set the fractional input, the accumulator width, and the order of the MASH modulator and switch the dither on and off. The figure simulates the output sequence and compares its spectrum with the shaped white quantization noise, and it shows how short repeating patterns (for simple inputs, a first-order modulator, or narrow accumulators) turn the noise into spurs, which the dither breaks up.</p>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-pll-dsm-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-pll-dsm-explorer { padding: 0; background: none; }
+#dsm-root { text-align: left; container-type: inline-size; }
+#dsm-root .dsm-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "spec" "ts" "readout"; }
+#dsm-root .dsm-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(6em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#dsm-root .dsm-controls label { margin: 0; }
+#dsm-root .dsm-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#dsm-root .dsm-controls select { grid-column: span 2; padding: 0.1em 0.3em; font: inherit; }
+#dsm-root .dsm-spec { grid-area: spec; overflow-x: auto; }
+#dsm-root .dsm-spec svg { min-width: 460px; }
+#dsm-root .dsm-hint { display: none; margin: 0.2em 0 0; font-size: 0.85em; }
+#dsm-root .dsm-ts { grid-area: ts; overflow-x: auto; max-width: 460px; }
+#dsm-root .dsm-ts svg { min-width: 320px; }
+#dsm-root .dsm-readout { grid-area: readout; font-size: 0.9em; }
+#dsm-root .dsm-readout p { margin: 0 0 0.4em; }
+#dsm-root .dsm-reset { padding: 0.1em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#dsm-root .dsm-reset:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#dsm-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#dsm-root .dsm-met { color: #4a7a2c; }
+#dsm-root .dsm-viol { color: #b04a46; }
+body.quarto-dark #dsm-root .dsm-met { color: #93c572; }
+body.quarto-dark #dsm-root .dsm-viol { color: #f08a80; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+#dsm-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#dsm-root i + sub, #dsm-root i + sup { font-family: "Fig TeX Main", serif; line-height: 0; }
+#dsm-root .dsm-nw { white-space: nowrap; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#dsm-root .dsm-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #dsm-root .dsm-controls { grid-template-columns: 1fr 5.5em; }
+  #dsm-root .dsm-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+  #dsm-root .dsm-controls select { grid-column: 1 / -1; }
+}
+@container (max-width: 459.98px) {
+  #dsm-root .dsm-hint { display: block; }
+}
+/* The book: controls in two columns above the spectrum, time series and readout side by side below it */
+@container (min-width: 720px) {
+  #dsm-root .dsm-grid { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); grid-template-areas: "controls controls" "spec spec" "ts readout"; }
+  #dsm-root .dsm-controls { grid-template-columns: max-content minmax(4em, 1fr) 5em max-content minmax(4em, 1fr) 5em; }
+}
+/* Wide container (the slide): spectrum and readout left, controls and time series right */
+@container (min-width: 1000px) {
+  #dsm-root .dsm-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); grid-template-areas: "spec controls" "spec ts" "readout ts"; align-items: start; row-gap: 0.4em; }
+  #dsm-root .dsm-controls { grid-template-columns: max-content minmax(4em, 1fr) 5em; gap: 0.15em 0.6em; }
+  #dsm-root .dsm-ts { max-width: none; }
+}
+.reveal #dsm-root { font-size: 17px; }
+.reveal #dsm-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #dsm-root .dsm-readout p { margin-bottom: 0.2em; }
+</style>
+<div id="fig-pll-dsm-explorer" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pll-dsm-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="dsm-root">
+<div class="dsm-grid">
+<div class="dsm-controls"></div>
+<div class="dsm-spec"></div>
+<div class="dsm-ts"></div>
+<div class="dsm-readout"><div class="dsm-text"></div><button type="button" class="dsm-reset">Back to the example</button></div>
+</div>
+<p class="dsm-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pll-dsm-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;105: Interactive delta-sigma modulator: (a) the spectrum of the output of a MASH modulator of selectable order and accumulator width for a constant fractional input, with and without dither, compared with the shaped white quantization noise, (b) the first 100 output samples, starting from the setting of <a href="#fig-mash-nodither" class="quarto-xref">Figure&nbsp;102</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // MASH 1, 1-1, and 1-1-1 with B-bit accumulators, as in fig-mash-third-order; NS samples are simulated and transformed
+  const NS = 1 << 15, SHOW = 100;
+  const FMIN = 1e-4, FMAX = 0.5;        // normalized frequency range of panel (a), log axis
+  const K0 = 3;                        // the first bins hold the main lobe of the Hann window around DC
+  const FB = 1 / 400;                   // band for the in-band noise: 100 kHz loop BW at 40 MHz, as in fig-pll-dsm-ntf-plot
+  const root = document.getElementById("dsm-root");
+  const U = " ", MINUS = "−";
+  const ORDERS = [
+    {v: "1", name: "1st order (MASH 1)"},
+    {v: "2", name: "2nd order (MASH 1-1)"},
+    {v: "3", name: "3rd order (MASH 1-1-1)"}
+  ];
+  const DITHERS = [{v: "off", name: "off"}, {v: "on", name: "1-bit PRBS at the input LSB"}];
+  const AXES = [{v: "log", name: "logarithmic"}, {v: "lin", name: "linear"}];
+  const DEF = {x: 0.125, bits: 16, order: "3", dither: "off", axis: "log"};
+  const state = {...DEF};
+
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", MINUS);
+  const db = x => 10 * Math.log10(x);
+
+  // The modulator. Stage i adds its input to an accumulator modulo M = 2^B, the carry is its output, and the
+  // accumulator content (the quantization error) feeds the next stage. The noise cancellation forms
+  //   y = y1 + (1 - z^-1) y2 + (1 - z^-1)^2 y3,
+  // so that only the error of the last stage remains, shaped by (1 - z^-1)^L.
+  // The dither is a PRBS (x^23 + x^18 + 1) added to the LSB of the input.
+  function simulate(X, M, L, dither) {
+    const acc = [0, 0, 0], c = [0, 0, 0], y = new Float64Array(NS);
+    let y2p = 0, y3p = 0, y3pp = 0, lfsr = 0x2a5a5a, period = 0, sum = 0;
+    for (let n = 0; n < NS; n++) {
+      let d = 0;
+      if (dither) { d = ((lfsr >> 22) ^ (lfsr >> 17)) & 1; lfsr = ((lfsr << 1) | d) & 0x7fffff; }
+      let inp = X + d;
+      for (let i = 0; i < L; i++) { acc[i] += inp; c[i] = Math.floor(acc[i] / M); acc[i] -= c[i] * M; inp = acc[i]; }
+      let v = c[0];
+      if (L >= 2) v += c[1] - y2p;
+      if (L >= 3) v += c[2] - 2 * y3p + y3pp;
+      y2p = c[1]; y3pp = y3p; y3p = c[2];
+      y[n] = v; sum += v;
+      // Without dither the accumulators return to zero after one period, and so the output repeats
+      if (!dither && !period && acc[0] === 0 && acc[1] === 0 && acc[2] === 0) period = n + 1;
+    }
+    return {y, period, mean: sum / NS};
+  }
+
+  // Radix-2 FFT in place
+  function fft(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const a = -2 * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+      for (let i = 0; i < n; i += len) {
+        let cr = 1, ci = 0;
+        for (let k = 0; k < len / 2; k++) {
+          const p = i + k, q = p + len / 2;
+          const tr = re[q] * cr - im[q] * ci, ti = re[q] * ci + im[q] * cr;
+          re[q] = re[p] - tr; im[q] = im[p] - ti; re[p] += tr; im[p] += ti;
+          const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+        }
+      }
+    }
+  }
+
+  // One-sided PSD per unit of f/fs with a Hann window, mean removed
+  function psd(y, mean) {
+    const re = new Float64Array(NS), im = new Float64Array(NS);
+    let s2 = 0;
+    for (let n = 0; n < NS; n++) { const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * n / NS); re[n] = (y[n] - mean) * w; s2 += w * w; }
+    fft(re, im);
+    const p = new Float64Array(NS / 2 + 1);
+    for (let k = 1; k <= NS / 2; k++) p[k] = 2 * (re[k] * re[k] + im[k] * im[k]) / s2;
+    return p;
+  }
+
+  // Quantization error of the last stage, white with variance 1/12, shaped by |1 - z^-1|^(2L); plus the dither, white with variance 1/4 LSB^2
+  const theory = (f, L, M, dither) => 2 * (Math.pow(2 * Math.sin(Math.PI * f), 2 * L) / 12 + (dither ? 0.25 / (M * M) : 0));
+
+  function model(s) {
+    const L = +s.order, M = Math.pow(2, s.bits), X = Math.round(s.x * M);
+    const dith = s.dither === "on";
+    const m = {L, M, X, dith, ...simulate(X, M, L, dith)};
+    m.p = psd(m.y, m.mean);
+    // Noise in the band f < FB, from the simulation and from theory
+    const kb = Math.floor(FB * NS);
+    let ps = 0, pt = 0;
+    for (let k = K0; k <= kb; k++) { ps += m.p[k] / NS; pt += theory(k / NS, L, M, dith) / NS; }
+    m.inSim = ps; m.inThe = pt;
+    // Levels of the output and how often they occur
+    m.hist = new Map();
+    for (const v of m.y) m.hist.set(v, (m.hist.get(v) || 0) + 1);
+    return m;
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", RED = "#b85450", GRAY = "#6b6b6b", GRID = "#e6e6e6", SHADE = "#eeeeee";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="14"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" aria-hidden="true">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const poly = (pts, col, w, dash) => `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""} stroke-linejoin="round"/>`;
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">​</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria.replace(/ /g, " ")}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  const ctx2d = document.createElement("canvas").getContext("2d");
+  ctx2d.font = "14px Arial, Helvetica, sans-serif";
+  const tw = s => ctx2d.measureText(s.replace(/<[^>]+>/g, "")).width;
+  function legend(items, x0, y0, xmax) {
+    let x = x0, y = y0, g = "";
+    for (const [sw, str] of items) {
+      const w = 26 + tw(str);
+      if (x + w > xmax && x > x0) { x = x0; y += 20; }
+      g += sw(x, y - 5) + text(x + 24, y, str, "start");
+      x += w + 18;
+    }
+    return g;
+  }
+  const SUPS = {"-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹"};
+  const pow10 = e => "10" + String(e).split("").map(ch => SUPS[ch]).join("");
+
+  const DESC_A = "Power spectral density of the modulator output in dB over the normalized frequency f/fs up to 0.5: the simulated spectrum in blue, " +
+    "the shaped white quantization noise of the last stage (plus the dither, if enabled) as a dashed red line rising with 20 dB per decade and order, and the band below fs/400 shaded.";
+  const DESC_B = "The first 100 output samples of the modulator as a step line in blue, with the constant input value as a dashed red line.";
+
+  function drawSpec(s, m) {
+    const W = 700, X0 = 70, X1 = 688, Y0 = 70, Y1 = 380, H = 438, VMIN = -180, VMAX = 20, LOG = s.axis === "log";
+    const flo = LOG ? FMIN : 0;
+    const xf = LOG ? f => X0 + (Math.log10(f) - Math.log10(FMIN)) / Math.log10(FMAX / FMIN) * (X1 - X0) : f => X0 + f / FMAX * (X1 - X0);
+    const fx = LOG ? x => FMIN * Math.pow(FMAX / FMIN, (x - X0) / (X1 - X0)) : x => (x - X0) / (X1 - X0) * FMAX;
+    const yv = v => Y0 + (VMAX - v) / (VMAX - VMIN) * (Y1 - Y0);
+    const yc = v => Math.min(Math.max(yv(v), Y0 - 2), Y1 + 2);
+    let g = `<defs><clipPath id="dsm-clip"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    g += `<rect x="${X0}" y="${Y0}" width="${f1(Math.max(xf(FB) - X0, 1))}" height="${Y1 - Y0}" fill="${SHADE}"/>`;
+    for (let v = VMIN; v <= VMAX; v += 20) g += line(X0, yv(v), X1, yv(v), GRID) + line(X0 - 4, yv(v), X0, yv(v), "black") + text(X0 - 7, yv(v) + 5, num(v, 0), "end");
+    if (LOG) {
+      for (let e = -4; e <= -1; e++) {
+        const x = xf(Math.pow(10, e));
+        g += line(x, Y0, x, Y1, "#d0d0d0") + line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 19, pow10(e), "middle");
+        for (let k = 2; k <= 9 && k * Math.pow(10, e) <= FMAX; k++) g += line(xf(k * Math.pow(10, e)), Y0, xf(k * Math.pow(10, e)), Y1, GRID);
+      }
+      g += line(X1, Y1, X1, Y1 + 4, "black") + text(X1, Y1 + 19, "0.5", "middle");
+    } else {
+      for (let i = 0; i <= 5; i++) { const x = xf(i / 10); g += line(x, Y0, x, Y1, GRID) + line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 19, num(i / 10, 1), "middle"); }
+    }
+    g += `<text transform="translate(18 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="14">PSD (dB re 1/${sym("f", "s")})</text>`;
+    g += text((X0 + X1) / 2, Y1 + 46, `normalized frequency ${mi("f")}/${sym("f", "s")}`, "middle");
+    // Simulated spectrum, reduced to the minimum and maximum per pixel column, so that every tone stays visible
+    const cols = new Map();
+    for (let k = Math.max(K0, Math.ceil(flo * NS)); k <= NS / 2; k++) {
+      const x = Math.round(xf(k / NS)), v = db(m.p[k] + 1e-30);
+      const cmm = cols.get(x);
+      if (!cmm) cols.set(x, [v, v]); else { cmm[0] = Math.min(cmm[0], v); cmm[1] = Math.max(cmm[1], v); }
+    }
+    const ps = [];
+    let up = true;
+    for (const [x, [lo, hi]] of [...cols.entries()].sort((a, b) => a[0] - b[0])) {
+      if (lo === hi) ps.push([x, yc(lo)]);
+      else { ps.push([x, yc(up ? lo : hi)], [x, yc(up ? hi : lo)]); up = !up; }
+    }
+    const pt = [];
+    for (let x = X0; x <= X1 + 1e-9; x += 2) { const f = Math.max(fx(x), 1e-6); pt.push([x, yc(db(theory(f, m.L, m.M, m.dith)))]); }
+    const xb = xf(FB);
+    g += `<g clip-path="url(#dsm-clip)">` + poly(ps, BLUE, 1) + poly(pt, RED, 2.5, "7 4") + line(xb, Y0, xb, Y1, GRAY, 1.5, "4 3") + `</g>`;
+    g += text(xb + 6, Y1 - 10, `${sym("f", "s")}/400`, "start", GRAY, true);
+    g += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    g += text(4, 20, "(a)", "start") + legend([
+      [(x, y) => line(x, y, x + 18, y, BLUE, 1.5), "simulated output"],
+      [(x, y) => line(x, y, x + 18, y, RED, 2.5, "7 4"), `white quantization noise, ${20 * m.L}${U}dB/decade` + (m.dith ? " + dither" : "")],
+      [(x, y) => `<rect x="${x}" y="${y - 6}" width="18" height="12" fill="${SHADE}" stroke="${GRAY}"/>`, "in-band"]
+    ], 34, 20, W - 4);
+    const aria = `Spectrum of the ${ORDERS[m.L - 1].name} modulator output, ${s.bits}-bit, for input ${num(m.X / m.M, 6)}, dither ${s.dither}: ` +
+                 `in-band noise ${m.inSim < 1e-20 ? "none" : num(db(m.inSim), 1) + " dB"}, ${m.period && m.period <= NS ? `periodic with ${m.period} samples` : "no repetition found"}`;
+    return svg(W, H, aria, DESC_A, g);
+  }
+
+  function drawTs(s, m) {
+    const W = 460, H = 290, X0 = 50, X1 = 444, Y0 = 62, Y1 = 236, VMIN = -3.5, VMAX = 4.5;
+    const xn = n => X0 + n / SHOW * (X1 - X0);
+    const yv = v => Y0 + (VMAX - v) / (VMAX - VMIN) * (Y1 - Y0);
+    let g = "";
+    for (let v = -3; v <= 4; v++) g += line(X0, yv(v), X1, yv(v), GRID) + line(X0 - 4, yv(v), X0, yv(v), "black") + text(X0 - 7, yv(v) + 5, num(v, 0), "end");
+    for (let n = 0; n <= SHOW; n += 20) g += line(xn(n), Y0, xn(n), Y1, GRID) + line(xn(n), Y1, xn(n), Y1 + 4, "black") + text(xn(n), Y1 + 19, String(n), "middle");
+    g += `<text transform="translate(16 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="14">output ${mi("y")}[${mi("n")}]</text>`;
+    g += text((X0 + X1) / 2, Y1 + 44, `sample ${mi("n")}`, "middle");
+    const pts = [];
+    for (let n = 0; n < SHOW; n++) pts.push([xn(n), yv(m.y[n])], [xn(n + 1), yv(m.y[n])]);
+    g += poly(pts, BLUE, 1.5) + line(X0, yv(m.X / m.M), X1, yv(m.X / m.M), RED, 2, "7 4");
+    g += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    g += text(4, 18, "(b) time series", "start") + legend([
+      [(x, y) => line(x, y, x + 18, y, BLUE, 1.5), `output ${mi("y")}`],
+      [(x, y) => line(x, y, x + 18, y, RED, 2, "7 4"), `input ${mi("x")}`]
+    ], 8, 40, W - 4);
+    const vals = Array.from(m.y.slice(0, SHOW));
+    const aria = `First ${SHOW} output samples, between ${num(Math.min(...vals), 0)} and ${num(Math.max(...vals), 0)}, around the input ${num(m.X / m.M, 4)}`;
+    return svg(W, H, aria, DESC_B, g);
+  }
+
+  function readout(s, m) {
+    const nw = x => `<span class="dsm-nw">${x}</span>`;
+    const xq = m.X / m.M;
+    const lv = [...m.hist.keys()].sort((a, b) => a - b);
+    const pct = v => { const q = 100 * m.hist.get(v) / NS; return q < 0.05 ? `<${U}0.1` : num(q, 1); };
+    const levels = lv.map(v => nw(`${num(v, 0)}${U}(${pct(v)}${U}%)`)).join(", ");
+    let pat;
+    if (m.dith) pat = `<p class="dsm-met">The LSB dither breaks up the patterns; it adds white noise at ${nw(`${num(db(0.5 / (m.M * m.M)), 0)}${U}dB`)}, which can set the floor at low frequencies, and it raises the mean by half an LSB.</p>`;
+    else if (m.period === 1) pat = `<p>The output is constant: there is no quantization error to shape.</p>`;
+    else if (m.period > 0 && m.period <= NS) pat = `<p class="dsm-viol"><b>The sequence repeats every ${nw(`${m.period} samples`)}</b>: instead of noise, the spectrum consists of tones at multiples of ${nw(`<i>f</i><sub>s</sub>/${m.period}`)} (fractional spurs).</p>`;
+    else pat = `<p>The sequence does not repeat within ${nw(`${NS} samples`)}, but tones can still stand out of the noise.</p>`;
+    return `<p><b>Input <i>x</i> = ${nw(`${m.X}/2<sup>${s.bits}</sup> = ${num(xq, 6)}`)}</b>, a resolution of ${nw(`2<sup>${MINUS}${s.bits}</sup> = ${Number((1 / m.M).toPrecision(3))}`)}` +
+      `${Math.abs(xq - s.x) > 1e-12 ? ` (requested ${num(s.x, 4)})` : ""}; output mean over ${NS} samples ${nw(num(m.mean, 6))}.</p>` +
+      `<p>Output levels: ${levels}.</p>` + pat +
+      `<p>Noise below ${nw(`<i>f</i><sub>s</sub>/400`)}: ` + (m.inSim < 1e-20 ? `practically none simulated, as all tones lie above` : `${nw(`${num(db(m.inSim), 1)}${U}dB`)} simulated`) +
+      `, ${nw(`${num(db(m.inThe), 1)}${U}dB`)} for white quantization noise.</p>`;
+  }
+
+  // Controls
+  const box = root.querySelector(".dsm-controls");
+  const selHtml = (k, label, opts) => `<label for="dsm-${k}">${label}</label><select class="form-select form-select-sm" id="dsm-${k}" data-k="${k}">` +
+    opts.map(o => `<option value="${o.v}"${o.v === DEF[k] ? " selected" : ""}>${o.name}</option>`).join("") + `</select>`;
+  box.innerHTML =
+    `<label for="dsm-x">Fractional input <i>x</i></label>` +
+    `<input type="range" class="form-range" id="dsm-x" data-k="x" min="0" max="1" step="0.001" value="${DEF.x}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="x" min="0" max="1" step="0.0001" value="${DEF.x}" aria-label="Fractional input x">` +
+    `<label for="dsm-bits">Accumulator width <i>B</i> (bit)</label>` +
+    `<input type="range" class="form-range" id="dsm-bits" data-k="bits" min="4" max="24" step="1" value="${DEF.bits}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="bits" min="4" max="24" step="1" value="${DEF.bits}" aria-label="Accumulator width in bits">` +
+    selHtml("order", "Modulator order", ORDERS) +
+    selHtml("dither", "Dither", DITHERS) +
+    selHtml("axis", "Frequency axis", AXES);
+  const rng = k => box.querySelector(`input[type=range][data-k="${k}"]`), nbx = k => box.querySelector(`input[type=number][data-k="${k}"]`);
+  const LIM = {x: [0, 1], bits: [4, 24]};
+  const clamp = (k, v) => { const r = Math.min(Math.max(v, LIM[k][0]), LIM[k][1]); return k === "bits" ? Math.round(r) : r; };
+  function update(ev) {
+    const src = ev && ev.target, k = src && src.dataset && src.dataset.k;
+    if (k) {
+      if (src.type === "range") { state[k] = clamp(k, +src.value); nbx(k).value = state[k]; }
+      else if (src.type === "number") { const v = parseFloat(src.value); if (!Number.isFinite(v)) return; state[k] = clamp(k, v); rng(k).value = state[k]; }
+      else state[k] = src.value;
+    }
+    rng("x").setAttribute("aria-valuetext", String(state.x));
+    rng("bits").setAttribute("aria-valuetext", `${state.bits} bit`);
+    const m = model(state);
+    root.querySelector(".dsm-spec").innerHTML = drawSpec(state, m) + `<p class="dsm-hint">Scroll the plot sideways for higher frequencies.</p>`;
+    root.querySelector(".dsm-ts").innerHTML = drawTs(state, m);
+    root.querySelector(".dsm-text").innerHTML = readout(state, m);
+    root.querySelector(".dsm-live").textContent = (`Input ${num(m.X / m.M, 6)}, ${state.bits} bit, ${ORDERS[m.L - 1].name}, dither ${state.dither}: ` +
+      (m.inSim < 1e-20 ? "no in-band noise" : `in-band noise ${num(db(m.inSim), 1)} dB`) + (!m.dith && m.period > 1 && m.period <= NS ? `, output repeats every ${m.period} samples.` : ".")).replace(/ /g, " ");
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k]; });
+  root.querySelector(".dsm-reset").addEventListener("click", () => {
+    Object.assign(state, DEF);
+    for (const k of ["x", "bits"]) rng(k).value = nbx(k).value = DEF[k];
+    box.querySelector("#dsm-order").value = DEF.order; box.querySelector("#dsm-axis").value = DEF.axis;
+    box.querySelector("#dsm-dither").value = DEF.dither;
+    update();
+  });
+  // The inputs and the button handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target.tagName;
+    if (((t === "INPUT" || t === "SELECT") && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(ev.key)) ||
+        (t === "BUTTON" && (ev.key === " " || ev.key === "Enter"))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+<p>The modulator is a MASH of one, two, or three cascaded first-order stages as in <a href="#fig-mash-third-order" class="quarto-xref">Figure&nbsp;104</a>, each a <span class="math inline">\(B\)</span>-bit accumulator whose carry is its output and whose content, the quantization error, drives the next stage. The input is quantized to <span class="math inline">\(x = X / 2^B\)</span> with an integer <span class="math inline">\(X\)</span>, so <span class="math inline">\(B\)</span> sets the frequency resolution of the fractional-N PLL, <span class="math inline">\(f_\mathrm{ref} / 2^B\)</span>. The noise cancellation logic combines the carries to <span class="math inline">\(y = y_1 + (1 - z^{-1})\, y_2 + (1 - z^{-1})^2\, y_3\)</span>, so that the input passes unchanged and only the quantization error <span class="math inline">\(e_L\)</span> of the last stage remains, shaped by <span class="math inline">\((1 - z^{-1})^L\)</span>. Treating <span class="math inline">\(e_L\)</span> as white noise with a variance of <span class="math inline">\(1/12\)</span> gives the dashed line in panel (a), <span class="math inline">\(S_y(f) = 2 \cdot \frac{1}{12} \left| 2 \sin(\pi f / f_\mathrm{s}) \right|^{2L}\)</span> per unit of <span class="math inline">\(f/f_\mathrm{s}\)</span>, which rises by <span class="math inline">\(20 L\)</span> dB/decade. The simulated spectrum of <span class="math inline">\(2^{15}\)</span> output samples (Hann window, mean removed) follows it only where the sequence is busy enough: for a simple input such as <span class="math inline">\(x = 0.125\)</span>, for a first-order modulator, or for a narrow accumulator, the accumulators return to their start after a short period, and the noise collapses into discrete tones, the fractional spurs of <a href="#sec-pll-frac-n" class="quarto-xref">Section&nbsp;7.4</a>. A 1-bit pseudo-random sequence added to the LSB of the input breaks up these patterns at the cost of a white noise floor of <span class="math inline">\(2^{-2B}/2\)</span> per unit of <span class="math inline">\(f/f_\mathrm{s}\)</span> and an offset of half an LSB, which shows up at low frequencies for the 3rd-order modulator and a small <span class="math inline">\(B\)</span>. The shaded band below <span class="math inline">\(f_\mathrm{s}/400\)</span> corresponds to a loop bandwidth of 100 kHz at a 40 MHz reference, as in <a href="#fig-pll-dsm-ntf-plot" class="quarto-xref">Figure&nbsp;101</a>; the readout compares the noise in this band with the white-noise model. Panel (b) shows the first output samples, which spread over more levels the higher the order, as listed in <a href="#tbl-pll-dsm-orders" class="quarto-xref">Table&nbsp;6</a>, while their mean equals the input <span class="math inline">\(x\)</span>.</p>
 </section>
 <section id="sec-pll-frac-n-implementation" class="level3" data-number="7.4.2">
 <h3 data-number="7.4.2" class="anchored" data-anchor-id="sec-pll-frac-n-implementation"><span class="header-section-number">7.4.2</span> Fractional-N PLL Implementation</h3>
-<p>A block diagram of a fractional-N PLL using a DSM and a multi-modulus divider (MMD) is shown in <a href="#fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;105</a>. In order to ease the timing loop of the jittered clock coming from the MMD, the DSM is typically clocked by the MMD’s output.</p>
+<p>A block diagram of a fractional-N PLL using a DSM and a multi-modulus divider (MMD) is shown in <a href="#fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;106</a>. In order to ease the timing loop of the jittered clock coming from the MMD, the DSM is typically clocked by the MMD’s output.</p>
 <div id="cell-fig-pll-frac-n-block" class="cell" data-execution_count="93">
 <div class="cell-output cell-output-display">
 <div id="fig-pll-frac-n-block" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pll-frac-n-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-pll-frac-n-block-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-98" title="Figure&nbsp;105: Block diagram of a fractional-N PLL. The VCO signal is divided by a sequence of integer divider values div[k] whose average value is given by N.f, where N is the integer part of the divider value and f is the fractional part of the divider."><img src="rfic_files/figure-html/fig-pll-frac-n-block-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-pll-frac-n-block-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-98" title="Figure&nbsp;106: Block diagram of a fractional-N PLL. The VCO signal is divided by a sequence of integer divider values div[k] whose average value is given by N.f, where N is the integer part of the divider value and f is the fractional part of the divider."><img src="rfic_files/figure-html/fig-pll-frac-n-block-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pll-frac-n-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;105: Block diagram of a fractional-N PLL. The VCO signal is divided by a sequence of integer divider values div[k] whose average value is given by <span class="math inline">\(N.f\)</span>, where <span class="math inline">\(N\)</span> is the integer part of the divider value and <span class="math inline">\(f\)</span> is the fractional part of the divider.
+Figure&nbsp;106: Block diagram of a fractional-N PLL. The VCO signal is divided by a sequence of integer divider values div[k] whose average value is given by <span class="math inline">\(N.f\)</span>, where <span class="math inline">\(N\)</span> is the integer part of the divider value and <span class="math inline">\(f\)</span> is the fractional part of the divider.
 </figcaption>
 </figure>
 </div>
@@ -7208,46 +7569,46 @@ Figure&nbsp;105: Block diagram of a fractional-N PLL. The VCO signal is divided 
 <li>Use a Type-I PLL architecture with <span class="math inline">\(\Delta \varphi \neq 0\)</span>.</li>
 <li>Introduce a phase offset in a Type-II PLL to operate away from <span class="math inline">\(\Delta \varphi = 0\)</span>.</li>
 </ol>
-<p>A simple way to introduce a phase offset is to add a fixed current source/sink to the charge pump, as shown in <a href="#fig-pll-cp-offset" class="quarto-xref">Figure&nbsp;106</a>.</p>
+<p>A simple way to introduce a phase offset is to add a fixed current source/sink to the charge pump, as shown in <a href="#fig-pll-cp-offset" class="quarto-xref">Figure&nbsp;107</a>.</p>
 <div id="cell-fig-pll-cp-offset" class="cell" data-execution_count="94">
 <div class="cell-output cell-output-display">
 <div id="fig-pll-cp-offset" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pll-cp-offset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-pll-cp-offset-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-99" title="Figure&nbsp;106: Charge pump with offset current for use in a fractional-N Type-II PLL."><img src="rfic_files/figure-html/fig-pll-cp-offset-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-pll-cp-offset-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-99" title="Figure&nbsp;107: Charge pump with offset current for use in a fractional-N Type-II PLL."><img src="rfic_files/figure-html/fig-pll-cp-offset-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pll-cp-offset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;106: Charge pump with offset current for use in a fractional-N Type-II PLL.
+Figure&nbsp;107: Charge pump with offset current for use in a fractional-N Type-II PLL.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>As we have seen multiple times in the PLL discussion, using a higher <span class="math inline">\(f_\mathrm{ref}\)</span> is beneficial for phase noise performance, loop bandwidth, and TDC resolution (in an ADPLL). However, in many applications the choice of reference frequency is constrained by other factors. One way to achieve a higher reference frequency is by using a <strong>frequency doubler</strong>. As shown in <a href="#fig-ref-doubler" class="quarto-xref">Figure&nbsp;107</a>, a frequency doubler can be implemented using an XOR gate and a delay line. The delay line is set to a quarter of the period of the reference frequency, i.e., <span class="math inline">\(T_\mathrm{d} = T_\mathrm{ref} / 4\)</span>. The XOR gate then produces an output frequency of <span class="math inline">\(f_\mathrm{double} = 2 \cdot f_\mathrm{ref}\)</span>. For stable operation, this delay line must be designed to be relatively insensitive to process, voltage, and temperature (PVT) variations, or must be adjusted with a control loop.</p>
+<p>As we have seen multiple times in the PLL discussion, using a higher <span class="math inline">\(f_\mathrm{ref}\)</span> is beneficial for phase noise performance, loop bandwidth, and TDC resolution (in an ADPLL). However, in many applications the choice of reference frequency is constrained by other factors. One way to achieve a higher reference frequency is by using a <strong>frequency doubler</strong>. As shown in <a href="#fig-ref-doubler" class="quarto-xref">Figure&nbsp;108</a>, a frequency doubler can be implemented using an XOR gate and a delay line. The delay line is set to a quarter of the period of the reference frequency, i.e., <span class="math inline">\(T_\mathrm{d} = T_\mathrm{ref} / 4\)</span>. The XOR gate then produces an output frequency of <span class="math inline">\(f_\mathrm{double} = 2 \cdot f_\mathrm{ref}\)</span>. For stable operation, this delay line must be designed to be relatively insensitive to process, voltage, and temperature (PVT) variations, or must be adjusted with a control loop.</p>
 <div id="cell-fig-ref-doubler" class="cell" data-execution_count="95">
 <div class="cell-output cell-output-display">
 <div id="fig-ref-doubler" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ref-doubler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-ref-doubler-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-100" title="Figure&nbsp;107: Implementation of reference frequency doubler. Ideally, T_\mathrm{d} should be set to T_\mathrm{ref} / 4."><img src="rfic_files/figure-html/fig-ref-doubler-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-ref-doubler-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-100" title="Figure&nbsp;108: Implementation of reference frequency doubler. Ideally, T_\mathrm{d} should be set to T_\mathrm{ref} / 4."><img src="rfic_files/figure-html/fig-ref-doubler-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ref-doubler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;107: Implementation of reference frequency doubler. Ideally, <span class="math inline">\(T_\mathrm{d}\)</span> should be set to <span class="math inline">\(T_\mathrm{ref} / 4\)</span>.
+Figure&nbsp;108: Implementation of reference frequency doubler. Ideally, <span class="math inline">\(T_\mathrm{d}\)</span> should be set to <span class="math inline">\(T_\mathrm{ref} / 4\)</span>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>As a final remark, we note that the output of the MMD in <a href="#fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;105</a> is a jittered clock due to the changing division ratio and the multiple gates and flip-flops that make up the MMD. This jitter degrades the PLL phase noise performance. Fortunately, there is an easy fix for this issue by using a retiming flip-flop after the MMD, clocked by the oscillator output, as shown in <a href="#fig-pll-frac-n-block-retiming" class="quarto-xref">Figure&nbsp;108</a>.</p>
+<p>As a final remark, we note that the output of the MMD in <a href="#fig-pll-frac-n-block" class="quarto-xref">Figure&nbsp;106</a> is a jittered clock due to the changing division ratio and the multiple gates and flip-flops that make up the MMD. This jitter degrades the PLL phase noise performance. Fortunately, there is an easy fix for this issue by using a retiming flip-flop after the MMD, clocked by the oscillator output, as shown in <a href="#fig-pll-frac-n-block-retiming" class="quarto-xref">Figure&nbsp;109</a>.</p>
 <div id="cell-fig-pll-frac-n-block-retiming" class="cell" data-execution_count="96">
 <div class="cell-output cell-output-display">
 <div id="fig-pll-frac-n-block-retiming" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pll-frac-n-block-retiming-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-pll-frac-n-block-retiming-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-101" title="Figure&nbsp;108: Block diagram of a fractional-N PLL including a retiming flip-flop to reduce the MMD-related jitter."><img src="rfic_files/figure-html/fig-pll-frac-n-block-retiming-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-pll-frac-n-block-retiming-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-101" title="Figure&nbsp;109: Block diagram of a fractional-N PLL including a retiming flip-flop to reduce the MMD-related jitter."><img src="rfic_files/figure-html/fig-pll-frac-n-block-retiming-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pll-frac-n-block-retiming-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;108: Block diagram of a fractional-N PLL including a retiming flip-flop to reduce the MMD-related jitter.
+Figure&nbsp;109: Block diagram of a fractional-N PLL including a retiming flip-flop to reduce the MMD-related jitter.
 </figcaption>
 </figure>
 </div>
@@ -7260,16 +7621,16 @@ Figure&nbsp;108: Block diagram of a fractional-N PLL including a retiming flip-f
 <section id="sec-poweramp" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Power Amplifiers</h1>
 <p>Power amplifiers (PAs) are essential components in wireless communication systems, as they boost the signal power from (usually) a few milliwatts up to several watts to ensure reliable transmission over the air. While PAs are simple in concept, their design and operation involve several trade-offs between efficiency, linearity, bandwidth, and cost.</p>
-<p>A basic PA based on a single common-source stage is shown in <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;109</a>. The input signal is applied to the gate of the transistor via an input matching network. The transistor amplifies the signal at the drain terminal, and the output matching network transforms the <span class="math inline">\(50\,\Omega\)</span> load to the optimal load impedance for the desired output power under linearity and efficiency constraints.</p>
+<p>A basic PA based on a single common-source stage is shown in <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;110</a>. The input signal is applied to the gate of the transistor via an input matching network. The transistor amplifies the signal at the drain terminal, and the output matching network transforms the <span class="math inline">\(50\,\Omega\)</span> load to the optimal load impedance for the desired output power under linearity and efficiency constraints.</p>
 <div id="cell-fig-poweramp-basic" class="cell" data-execution_count="97">
 <div class="cell-output cell-output-display">
 <div id="fig-poweramp-basic" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-poweramp-basic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-poweramp-basic-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-102" title="Figure&nbsp;109: A basic single stage single-ended common-source power amplifier with input and output matching."><img src="rfic_files/figure-html/fig-poweramp-basic-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-poweramp-basic-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-102" title="Figure&nbsp;110: A basic single stage single-ended common-source power amplifier with input and output matching."><img src="rfic_files/figure-html/fig-poweramp-basic-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poweramp-basic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;109: A basic single stage single-ended common-source power amplifier with input and output matching.
+Figure&nbsp;110: A basic single stage single-ended common-source power amplifier with input and output matching.
 </figcaption>
 </figure>
 </div>
@@ -7281,16 +7642,16 @@ Figure&nbsp;109: A basic single stage single-ended common-source power amplifier
 P_\mathrm{out,max} = \frac{V_\mathrm{DD}^2}{2 R_\mathrm{L}}.
 \]</span></p>
 <p>For a typical supply voltage of <span class="math inline">\(V_\mathrm{DD} = 3\,\mathrm{V}\)</span> and a load of <span class="math inline">\(R_\mathrm{L} = 50\,\Omega\)</span>, this results in a maximum output power of <span class="math inline">\(P_\mathrm{out,max} = 90\,\mathrm{mW}\)</span> or <span class="math inline">\(19.5\,\mathrm{dBm}\)</span>. Higher output powers require either higher supply voltages (which may not be available in battery-powered systems) or lower load impedances. The output matching network is thus designed in such a way as to present a lower impedance to the PA, e.g., <span class="math inline">\(R_\mathrm{L} = 5\,\Omega\)</span>, which increases the maximum output power to <span class="math inline">\(P_\mathrm{out,max} = 900\,\mathrm{mW}\)</span> or <span class="math inline">\(29.5\,\mathrm{dBm}\)</span>. The matching networks are usually implemented as LC networks or transmission line sections, often using transformers to achieve the required impedance transformation.</p>
-<p>In order to drive the large output transistor <span class="math inline">\(M_1\)</span> in <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;109</a>, a driver stage is often required. This driver stage provides the necessary voltage and current gain to ensure that the PA operates in its optimal region. If needed, even another pre-driver stage can be added, but higher gain might cause stability issues and increased output noise. A two-stage power amplifier is shown in <a href="#fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;110</a>.</p>
+<p>In order to drive the large output transistor <span class="math inline">\(M_1\)</span> in <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;110</a>, a driver stage is often required. This driver stage provides the necessary voltage and current gain to ensure that the PA operates in its optimal region. If needed, even another pre-driver stage can be added, but higher gain might cause stability issues and increased output noise. A two-stage power amplifier is shown in <a href="#fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;111</a>.</p>
 <div id="cell-fig-poweramp-twostage" class="cell" data-execution_count="98">
 <div class="cell-output cell-output-display">
 <div id="fig-poweramp-twostage" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-poweramp-twostage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-poweramp-twostage-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-103" title="Figure&nbsp;110: A basic two-stage single-ended common-source power amplifier with input and output matching."><img src="rfic_files/figure-html/fig-poweramp-twostage-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-poweramp-twostage-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-103" title="Figure&nbsp;111: A basic two-stage single-ended common-source power amplifier with input and output matching."><img src="rfic_files/figure-html/fig-poweramp-twostage-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poweramp-twostage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;110: A basic two-stage single-ended common-source power amplifier with input and output matching.
+Figure&nbsp;111: A basic two-stage single-ended common-source power amplifier with input and output matching.
 </figcaption>
 </figure>
 </div>
@@ -7319,16 +7680,16 @@ y(t) = A[r(t)] \cos\{ \omega_0 t + \psi(t) + \varphi[r(t)] \}
 A(r) = \frac{\alpha_1 r}{1 + \beta_1 r^2} \quad \text{and} \quad \varphi(r) = \frac{\alpha_2 r^2}{1 + \beta_2 r^2}
 \]</span></p>
 <p>where <span class="math inline">\(\alpha_1\)</span>, <span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\alpha_2\)</span>, and <span class="math inline">\(\beta_2\)</span> are the Saleh model parameters that define the PA characteristics. The AM/AM conversion <span class="math inline">\(A(r)\)</span> describes how the output amplitude saturates with increasing input amplitude, while the AM/PM conversion <span class="math inline">\(\varphi(r)\)</span> describes the phase distortion introduced by the PA. While this simple model does not capture memory effects or frequency-dependent behavior, it provides a good starting point for understanding PA nonlinearity.</p>
-<p>Note that most discrete PAs are implemented similarly to <a href="#fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;110</a>. For RFIC-integrated PAs, a single-ended implementation is problematic due to power supply parasitics and coupling issues. Therefore, integrated PAs are very often implemented in a differential configuration, which improves power supply rejection and reduces even-order harmonics <span class="citation" data-cites="Moreira.2015 Fuhrmann.2017">(<a href="#ref-Moreira.2015" role="doc-biblioref">Moreira et al. 2015</a>; <a href="#ref-Fuhrmann.2017" role="doc-biblioref">Fuhrmann et al. 2017</a>)</span>. A generic differential PA implementation is shown in <a href="#fig-poweramp-differential" class="quarto-xref">Figure&nbsp;111</a>.</p>
+<p>Note that most discrete PAs are implemented similarly to <a href="#fig-poweramp-twostage" class="quarto-xref">Figure&nbsp;111</a>. For RFIC-integrated PAs, a single-ended implementation is problematic due to power supply parasitics and coupling issues. Therefore, integrated PAs are very often implemented in a differential configuration, which improves power supply rejection and reduces even-order harmonics <span class="citation" data-cites="Moreira.2015 Fuhrmann.2017">(<a href="#ref-Moreira.2015" role="doc-biblioref">Moreira et al. 2015</a>; <a href="#ref-Fuhrmann.2017" role="doc-biblioref">Fuhrmann et al. 2017</a>)</span>. A generic differential PA implementation is shown in <a href="#fig-poweramp-differential" class="quarto-xref">Figure&nbsp;112</a>.</p>
 <div id="cell-fig-poweramp-differential" class="cell" data-execution_count="99">
 <div class="cell-output cell-output-display">
 <div id="fig-poweramp-differential" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-poweramp-differential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-poweramp-differential-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-104" title="Figure&nbsp;111: A generic differential power amplifier with cascode stages for peak voltage handling. Inductors L_1, L_2, and L_3 are implemented as a transformer, and form the load and output matching network together with C_1 and C_2. Note that the load transformer allows a differential to single-ended conversion, as well as a dc block."><img src="rfic_files/figure-html/fig-poweramp-differential-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-poweramp-differential-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-104" title="Figure&nbsp;112: A generic differential power amplifier with cascode stages for peak voltage handling. Inductors L_1, L_2, and L_3 are implemented as a transformer, and form the load and output matching network together with C_1 and C_2. Note that the load transformer allows a differential to single-ended conversion, as well as a dc block."><img src="rfic_files/figure-html/fig-poweramp-differential-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poweramp-differential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;111: A generic differential power amplifier with cascode stages for peak voltage handling. Inductors <span class="math inline">\(L_1\)</span>, <span class="math inline">\(L_2\)</span>, and <span class="math inline">\(L_3\)</span> are implemented as a transformer, and form the load and output matching network together with <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span>. Note that the load transformer allows a differential to single-ended conversion, as well as a dc block.
+Figure&nbsp;112: A generic differential power amplifier with cascode stages for peak voltage handling. Inductors <span class="math inline">\(L_1\)</span>, <span class="math inline">\(L_2\)</span>, and <span class="math inline">\(L_3\)</span> are implemented as a transformer, and form the load and output matching network together with <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span>. Note that the load transformer allows a differential to single-ended conversion, as well as a dc block.
 </figcaption>
 </figure>
 </div>
@@ -7441,7 +7802,7 @@ Table&nbsp;7: Amplifier Classes
 <li><strong>Class D, E, and F</strong> amplifiers are switching amplifiers that achieve very high efficiencies by operating the transistor as a switch, either fully on or fully off. They use various techniques such as pulse-width modulation (PWM), tuned loads, and harmonic tuning to optimize efficiency. These classes are commonly used in high-power applications, such as audio amplifiers and RF transmitters.</li>
 <li><strong>Class G and H</strong> amplifiers use multiple supply voltages or adaptive supply voltages to improve efficiency, and can be combined with the other classes. They are often used in applications where power consumption is a concern, such as battery-powered devices. Class AB combined with Class G or H techniques is state-of-the-art in mobile device PAs. Class G and H are sometimes also referred to as “<strong>envelope tracking</strong>” techniques.</li>
 </ul>
-<p>In <a href="#fig-poweramp-class-explorer" class="quarto-xref">Figure&nbsp;112</a>, the gate bias relative to <span class="math inline">\(V_\mathrm{th}\)</span> and the drive amplitude of an idealized PA set the conduction angle, so Class A, AB, B, and C appear as one continuum. Lowering the bias raises the drain efficiency, and below Class B the output power for a given peak current falls. Lowering the drive at a fixed bias shows the efficiency falling in back-off and the gain of Class AB and C changing with the amplitude.</p>
+<p>In <a href="#fig-poweramp-class-explorer" class="quarto-xref">Figure&nbsp;113</a>, the gate bias relative to <span class="math inline">\(V_\mathrm{th}\)</span> and the drive amplitude of an idealized PA set the conduction angle, so Class A, AB, B, and C appear as one continuum. Lowering the bias raises the drain efficiency, and below Class B the output power for a given peak current falls. Lowering the drive at a fixed bias shows the efficiency falling in back-off and the gain of Class AB and C changing with the amplitude.</p>
 <!--| quarto-html-table-processing: none -->
 <style>
 /* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
@@ -7520,7 +7881,7 @@ Table&nbsp;7: Amplifier Classes
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poweramp-class-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;112: Interactive Class A, AB, B, and C operation of the PA of <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;109</a> as one continuum of the conduction angle, for an ideal transconductance and an ideal tuned load in normalized units: (a) waveforms, (b) drain efficiency and output power versus conduction angle, (c) readout, and (d) drain swing versus drive.
+Figure&nbsp;113: Interactive Class A, AB, B, and C operation of the PA of <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;110</a> as one continuum of the conduction angle, for an ideal transconductance and an ideal tuned load in normalized units: (a) waveforms, (b) drain efficiency and output power versus conduction angle, (c) readout, and (d) drain swing versus drive.
 </figcaption>
 </figure>
 </div>
@@ -7779,7 +8140,7 @@ Figure&nbsp;112: Interactive Class A, AB, B, and C operation of the PA of <a hre
   update();
 })();
 </script>
-<p>The figure models <span class="math inline">\(M_1\)</span> of <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;109</a> as an ideal transconductance, <span class="math inline">\(i_\mathrm{D} = g_\mathrm{m}(v_\mathrm{GS} - V_\mathrm{th})\)</span> above the threshold and zero below, with <span class="math inline">\(v_\mathrm{GS} = V_\mathrm{GS}+ V_\mathrm{in} \sin \omega t\)</span>. The RF choke carries the dc current, and an ideal tuned load <span class="math inline">\(R_\mathrm{L}\)</span> shorts every harmonic, so <span class="math inline">\(v_\mathrm{DS} = V_\mathrm{DD}- V_1 \sin \omega t\)</span> with <span class="math inline">\(V_1 = I_1 R_\mathrm{L}\)</span>, and with no knee voltage <span class="math inline">\(v_\mathrm{DS}\)</span> may swing down to zero. All values are normalized with <span class="math inline">\(V_\mathrm{DD}= g_\mathrm{m}= V_\mathrm{in,max} = 1\)</span>. For each gate bias, <span class="math inline">\(R_\mathrm{L} = V_\mathrm{DD}/ I_1\)</span> at full drive, so the swing reaches <span class="math inline">\(V_\mathrm{DD}\)</span> at <span class="math inline">\(V_\mathrm{in,max}\)</span> and stays below it at a lower drive (back-off).</p>
+<p>The figure models <span class="math inline">\(M_1\)</span> of <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;110</a> as an ideal transconductance, <span class="math inline">\(i_\mathrm{D} = g_\mathrm{m}(v_\mathrm{GS} - V_\mathrm{th})\)</span> above the threshold and zero below, with <span class="math inline">\(v_\mathrm{GS} = V_\mathrm{GS}+ V_\mathrm{in} \sin \omega t\)</span>. The RF choke carries the dc current, and an ideal tuned load <span class="math inline">\(R_\mathrm{L}\)</span> shorts every harmonic, so <span class="math inline">\(v_\mathrm{DS} = V_\mathrm{DD}- V_1 \sin \omega t\)</span> with <span class="math inline">\(V_1 = I_1 R_\mathrm{L}\)</span>, and with no knee voltage <span class="math inline">\(v_\mathrm{DS}\)</span> may swing down to zero. All values are normalized with <span class="math inline">\(V_\mathrm{DD}= g_\mathrm{m}= V_\mathrm{in,max} = 1\)</span>. For each gate bias, <span class="math inline">\(R_\mathrm{L} = V_\mathrm{DD}/ I_1\)</span> at full drive, so the swing reaches <span class="math inline">\(V_\mathrm{DD}\)</span> at <span class="math inline">\(V_\mathrm{in,max}\)</span> and stays below it at a lower drive (back-off).</p>
 <p>The gate voltage exceeds <span class="math inline">\(V_\mathrm{th}\)</span> during the conduction angle <span class="math inline">\(\alpha = 2 \arccos[-(V_\mathrm{GS}- V_\mathrm{th})/V_\mathrm{in}]\)</span>, or <span class="math inline">\(360^\circ\)</span> for <span class="math inline">\(V_\mathrm{GS}- V_\mathrm{th}\geq V_\mathrm{in}\)</span> (Class A). Below Class A, the truncated sine has <span class="math inline">\(I_\mathrm{dc} = g_\mathrm{m}V_\mathrm{in} [\sin(\alpha/2) - (\alpha/2) \cos(\alpha/2)] / \pi\)</span>, <span class="math inline">\(I_1 = g_\mathrm{m}V_\mathrm{in} (\alpha - \sin\alpha) / (2\pi)\)</span>, and the peak <span class="math inline">\(I_\mathrm{pk} = g_\mathrm{m}(V_\mathrm{GS}- V_\mathrm{th}+ V_\mathrm{in})\)</span>. With <span class="math inline">\(P_\mathrm{out} = V_1 I_1 / 2\)</span> and <span class="math inline">\(P_\mathrm{dc} = V_\mathrm{DD}I_\mathrm{dc}\)</span>, the drain efficiency at full swing is <span class="math inline">\(\eta = (\alpha - \sin\alpha) / (4 [\sin(\alpha/2) - (\alpha/2) \cos(\alpha/2)])\)</span>, which gives <span class="math inline">\(50\,\%\)</span> at <span class="math inline">\(360^\circ\)</span>, <span class="math inline">\(\pi/4 = 78.5\,\%\)</span> at <span class="math inline">\(180^\circ\)</span>, and <span class="math inline">\(100\,\%\)</span> for <span class="math inline">\(\alpha \to 0\)</span>.</p>
 <p>Panel (a) shows two RF periods of <span class="math inline">\(v_\mathrm{GS} - V_\mathrm{th}\)</span> with the threshold dashed, of <span class="math inline">\(i_\mathrm{D}\)</span> (blue) with <span class="math inline">\(I_\mathrm{dc}\)</span> (dotted) and the fundamental <span class="math inline">\(I_\mathrm{dc} + I_1 \sin \omega t\)</span> (orange, dashed), and of <span class="math inline">\(v_\mathrm{DS}\)</span> (green) around <span class="math inline">\(V_\mathrm{DD}\)</span> (dashed). The shading marks where the transistor conducts, the arrow on the second pulse marks <span class="math inline">\(\alpha\)</span>, and the current axis scales with the peak current at full drive of the present bias.</p>
 <p>Panel (b) shows <span class="math inline">\(\eta\)</span> (blue) and <span class="math inline">\(P_\mathrm{out}\)</span> (orange) at full swing against <span class="math inline">\(\alpha\)</span>, the latter relative to a Class-A PA with the same peak current, <span class="math inline">\(P_\mathrm{A} = V_\mathrm{DD}I_\mathrm{pk} / 4\)</span>, so that <span class="math inline">\(P_\mathrm{out}/P_\mathrm{A} = (\alpha - \sin\alpha) / (\pi [1 - \cos(\alpha/2)])\)</span>. At the same drive, Class B gives half the <span class="math inline">\(P_\mathrm{out}\)</span> of Class A into twice the load, and for the same peak current it gives the same <span class="math inline">\(P_\mathrm{out}\)</span>. The dots mark the present setting, whose class is set in bold above the plot, with <span class="math inline">\(P_\mathrm{A}\)</span> taken at the peak current of full drive, and the dotted paths show where they move as the drive goes from zero to full. At full drive, the dots sit on the curves, in Class A only at <span class="math inline">\(V_\mathrm{GS}- V_\mathrm{th}= V_\mathrm{in,max}\)</span>. In back-off, the power dot falls with <span class="math inline">\((V_1/V_\mathrm{DD})^2\)</span>, and in Class B the efficiency dot falls with <span class="math inline">\(V_1/V_\mathrm{DD}\)</span>.</p>
@@ -7787,16 +8148,16 @@ Figure&nbsp;112: Interactive Class A, AB, B, and C operation of the PA of <a hre
 </section>
 <section id="sec-poweramp-stability" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="sec-poweramp-stability"><span class="header-section-number">8.4</span> PA Stability and Neutralization</h2>
-<p>Looking at the basic PA circuit in <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;109</a>, it becomes apparent that a PA can easily become unstable due to the high gain and large signal swings involved. The Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between the gate and drain of the transistor creates a feedback path that can lead to oscillations, as shown in <a href="#fig-poweramp-miller" class="quarto-xref">Figure&nbsp;113</a>. Additionally, parasitic capacitances and inductances in the layout and packaging can exacerbate the problem.</p>
+<p>Looking at the basic PA circuit in <a href="#fig-poweramp-basic" class="quarto-xref">Figure&nbsp;110</a>, it becomes apparent that a PA can easily become unstable due to the high gain and large signal swings involved. The Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between the gate and drain of the transistor creates a feedback path that can lead to oscillations, as shown in <a href="#fig-poweramp-miller" class="quarto-xref">Figure&nbsp;114</a>. Additionally, parasitic capacitances and inductances in the layout and packaging can exacerbate the problem.</p>
 <div id="cell-fig-poweramp-miller" class="cell" data-execution_count="100">
 <div class="cell-output cell-output-display">
 <div id="fig-poweramp-miller" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-poweramp-miller-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-poweramp-miller-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-105" title="Figure&nbsp;113: A basic single stage single-ended common-source power amplifier showing the Miller capacitance C_\mathrm{m} between input and output (in blue)."><img src="rfic_files/figure-html/fig-poweramp-miller-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-poweramp-miller-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-105" title="Figure&nbsp;114: A basic single stage single-ended common-source power amplifier showing the Miller capacitance C_\mathrm{m} between input and output (in blue)."><img src="rfic_files/figure-html/fig-poweramp-miller-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poweramp-miller-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;113: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue).
+Figure&nbsp;114: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue).
 </figcaption>
 </figure>
 </div>
@@ -7804,34 +8165,34 @@ Figure&nbsp;113: A basic single stage single-ended common-source power amplifier
 </div>
 <p>The Miller capacitance effectively creates a feedback loop from the output to the input, which can lead to instability, as also shown in <a href="#sec-amp-stability" class="quarto-xref">Section&nbsp;4.2</a>. Lowering <span class="math inline">\(S_{12}\)</span> (and thus getting rid of the Miller effect due to <span class="math inline">\(C_\mathrm{m}\)</span>) is crucial for PA stability. This can be mainly achieved in two ways:</p>
 <ul>
-<li>Adding a cascode stage, which isolates the input from the output and reduces the effect of <span class="math inline">\(C_\mathrm{m}\)</span> significantly (see <a href="#fig-poweramp-differential" class="quarto-xref">Figure&nbsp;111</a>).</li>
+<li>Adding a cascode stage, which isolates the input from the output and reduces the effect of <span class="math inline">\(C_\mathrm{m}\)</span> significantly (see <a href="#fig-poweramp-differential" class="quarto-xref">Figure&nbsp;112</a>).</li>
 <li>Adding a <strong>neutralization</strong> capacitor between the gate and drain, which cancels out the effect of <span class="math inline">\(C_\mathrm{m}\)</span>. Alternatively, feedback networks or additional circuitry can be used to stabilize the PA.</li>
 </ul>
-<p>In order to implement neutralization, we add in parallel to the (intrinsic) Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> a capacitor <span class="math inline">\(C_\mathrm{n}\)</span>, driven by an inverted version of the output signal. The neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span> is chosen such that it cancels out the effect of <span class="math inline">\(C_\mathrm{m}\)</span>, i.e., <span class="math inline">\(C_\mathrm{n} = C_\mathrm{m}\)</span>. This effectively eliminates the feedback path from the output to the input, improving stability. However, implementing neutralization requires careful design and tuning, as any mismatch between <span class="math inline">\(C_\mathrm{m}\)</span> and <span class="math inline">\(C_\mathrm{n}\)</span> can lead to residual feedback and potential instability. This arrangement is shown in <a href="#fig-poweramp-neutralization" class="quarto-xref">Figure&nbsp;114</a>.</p>
+<p>In order to implement neutralization, we add in parallel to the (intrinsic) Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> a capacitor <span class="math inline">\(C_\mathrm{n}\)</span>, driven by an inverted version of the output signal. The neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span> is chosen such that it cancels out the effect of <span class="math inline">\(C_\mathrm{m}\)</span>, i.e., <span class="math inline">\(C_\mathrm{n} = C_\mathrm{m}\)</span>. This effectively eliminates the feedback path from the output to the input, improving stability. However, implementing neutralization requires careful design and tuning, as any mismatch between <span class="math inline">\(C_\mathrm{m}\)</span> and <span class="math inline">\(C_\mathrm{n}\)</span> can lead to residual feedback and potential instability. This arrangement is shown in <a href="#fig-poweramp-neutralization" class="quarto-xref">Figure&nbsp;115</a>.</p>
 <div id="cell-fig-poweramp-neutralization" class="cell" data-execution_count="101">
 <div class="cell-output cell-output-display">
 <div id="fig-poweramp-neutralization" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-poweramp-neutralization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-poweramp-neutralization-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-106" title="Figure&nbsp;114: A basic single stage single-ended common-source power amplifier showing the Miller capacitance C_\mathrm{m} between input and output (in blue) and the neutralization capacitor C_\mathrm{n}."><img src="rfic_files/figure-html/fig-poweramp-neutralization-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-poweramp-neutralization-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-106" title="Figure&nbsp;115: A basic single stage single-ended common-source power amplifier showing the Miller capacitance C_\mathrm{m} between input and output (in blue) and the neutralization capacitor C_\mathrm{n}."><img src="rfic_files/figure-html/fig-poweramp-neutralization-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poweramp-neutralization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;114: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue) and the neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span>.
+Figure&nbsp;115: A basic single stage single-ended common-source power amplifier showing the Miller capacitance <span class="math inline">\(C_\mathrm{m}\)</span> between input and output (in blue) and the neutralization capacitor <span class="math inline">\(C_\mathrm{n}\)</span>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>In a differential PA implementation, the neutralization capacitors can be connected cross-coupled between the drains and gates of the two transistors, further improving stability, as shown in <a href="#fig-poweramp-differential-neutralization" class="quarto-xref">Figure&nbsp;115</a>. The cancellation of the Miller effect also leads to improved bandwidth, which is beneficial for wideband applications.</p>
+<p>In a differential PA implementation, the neutralization capacitors can be connected cross-coupled between the drains and gates of the two transistors, further improving stability, as shown in <a href="#fig-poweramp-differential-neutralization" class="quarto-xref">Figure&nbsp;116</a>. The cancellation of the Miller effect also leads to improved bandwidth, which is beneficial for wideband applications.</p>
 <div id="cell-fig-poweramp-differential-neutralization" class="cell" data-execution_count="102">
 <div class="cell-output cell-output-display">
 <div id="fig-poweramp-differential-neutralization" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-poweramp-differential-neutralization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-poweramp-differential-neutralization-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-107" title="Figure&nbsp;115: A generic differential power amplifier with neutralization for wideband operation and improved stability."><img src="rfic_files/figure-html/fig-poweramp-differential-neutralization-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-poweramp-differential-neutralization-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-107" title="Figure&nbsp;116: A generic differential power amplifier with neutralization for wideband operation and improved stability."><img src="rfic_files/figure-html/fig-poweramp-differential-neutralization-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poweramp-differential-neutralization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;115: A generic differential power amplifier with neutralization for wideband operation and improved stability.
+Figure&nbsp;116: A generic differential power amplifier with neutralization for wideband operation and improved stability.
 </figcaption>
 </figure>
 </div>
@@ -7863,16 +8224,16 @@ L_\mathrm{spur} = 20 \log_{10} \left( \frac{V_\mathrm{spur}}{V_\mathrm{carrier}}
 <p>showing that coupling tends to worsen at higher frequency and higher victim impedance. In high-performance RFICs, crosstalk and spur levels on the order of <span class="math inline">\(-80\)</span> dBc or lower are often required to meet system-level specifications.</p>
 <section id="sec-spurs-mechanisms" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="sec-spurs-mechanisms"><span class="header-section-number">9.1</span> Coupling Paths</h2>
-<p><a href="#fig-trx-coupling" class="quarto-xref">Figure&nbsp;116</a> shows the main on-chip coupling paths in a typical TRX architecture. The following discussion uses the crosstalk nomenclature introduced in <span class="citation" data-cites="Sadjina.2020">(<a href="#ref-Sadjina.2020" role="doc-biblioref">Sadjina et al. 2020</a>)</span>.</p>
+<p><a href="#fig-trx-coupling" class="quarto-xref">Figure&nbsp;117</a> shows the main on-chip coupling paths in a typical TRX architecture. The following discussion uses the crosstalk nomenclature introduced in <span class="citation" data-cites="Sadjina.2020">(<a href="#ref-Sadjina.2020" role="doc-biblioref">Sadjina et al. 2020</a>)</span>.</p>
 <div id="cell-fig-trx-coupling" class="cell" data-execution_count="103">
 <div class="cell-output cell-output-display">
 <div id="fig-trx-coupling" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-trx-coupling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-trx-coupling-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-108" title="Figure&nbsp;116: Block diagram of a typical transceiver (TRX) showing the main coupling paths."><img src="rfic_files/figure-html/fig-trx-coupling-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-trx-coupling-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-108" title="Figure&nbsp;117: Block diagram of a typical transceiver (TRX) showing the main coupling paths."><img src="rfic_files/figure-html/fig-trx-coupling-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trx-coupling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;116: Block diagram of a typical transceiver (TRX) showing the main coupling paths.
+Figure&nbsp;117: Block diagram of a typical transceiver (TRX) showing the main coupling paths.
 </figcaption>
 </figure>
 </div>
@@ -7914,16 +8275,16 @@ Figure&nbsp;116: Block diagram of a typical transceiver (TRX) showing the main c
 <li><strong>High-Q resonators and oscillators.</strong> High-Q circuits take many periods to settle, and an oscillator has no stable dc operating point at all. Its frequency and phase noise are results of the large-signal operation.</li>
 </ul>
 <p>These challenges led to a set of <strong>advanced RF analyses</strong>: transient noise, periodic steady-state analysis by shooting (PSS) and by harmonic balance (HB), and the small-signal (PAC, HBAC) and noise (PNOISE, HBNOISE) analyses built on top of a periodic steady state <span class="citation" data-cites="Kundert.1999">(<a href="#ref-Kundert.1999" role="doc-biblioref">Kundert 1999</a>)</span>. For a long time, the complete set was only available in commercial simulators, while open-source simulators offered parts of it (e.g., harmonic balance in Xyce, and transient-noise sources and an experimental oscillator PSS in ngspice). Since September 2026, the development version of the open-source simulator VACASK <span class="citation" data-cites="Buermen.2025">(<a href="#ref-Buermen.2025" role="doc-biblioref">Bűrmen 2025</a>)</span> supports all of them. The <a href="https://github.com/iic-jku/IIC-OSIC-TOOLS">IIC-OSIC-TOOLS</a> container ships them from its release 2026.10 on, so that the complete RF verification flow of this appendix can be run with open-source tools. The analysis names used in this appendix follow VACASK, which largely uses the names of Cadence Spectre (Spectre calls the operating point <code>dc</code>, the small-signal analysis <code>ac</code> and the S-parameter analysis <code>sp</code>, where VACASK uses <code>op</code>, <code>ac</code> and <code>acsp</code>). <a href="#sec-simulation-tools" class="quarto-xref">Section&nbsp;10.4</a> lists the corresponding ngspice commands.</p>
-<p><a href="#fig-sim-analysis-overview" class="quarto-xref">Figure&nbsp;117</a> shows how the analyses build on each other. All of them start from the dc operating point. The small-signal analyses linearize the circuit either around this constant operating point, which gives a linear time-invariant (LTI) system, or around a periodic steady state, which gives a linear periodically time-varying (LPTV) system.</p>
+<p><a href="#fig-sim-analysis-overview" class="quarto-xref">Figure&nbsp;118</a> shows how the analyses build on each other. All of them start from the dc operating point. The small-signal analyses linearize the circuit either around this constant operating point, which gives a linear time-invariant (LTI) system, or around a periodic steady state, which gives a linear periodically time-varying (LPTV) system.</p>
 <div id="cell-fig-sim-analysis-overview" class="cell" data-execution_count="104">
 <div class="cell-output cell-output-display">
 <div id="fig-sim-analysis-overview" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sim-analysis-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-sim-analysis-overview-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-109" title="Figure&nbsp;117: Family tree of circuit simulation analyses. Every analysis starts from the dc operating point. The small-signal analyses linearize around a constant operating point (LTI) or around a periodic steady state (LPTV). The periodic steady state is found either in the time domain (shooting PSS) or in the frequency domain (harmonic balance, HB). The fundamental analyses are shown in blue, the advanced RF analyses in orange."><img src="rfic_files/figure-html/fig-sim-analysis-overview-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-sim-analysis-overview-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-109" title="Figure&nbsp;118: Family tree of circuit simulation analyses. Every analysis starts from the dc operating point. The small-signal analyses linearize around a constant operating point (LTI) or around a periodic steady state (LPTV). The periodic steady state is found either in the time domain (shooting PSS) or in the frequency domain (harmonic balance, HB). The fundamental analyses are shown in blue, the advanced RF analyses in orange."><img src="rfic_files/figure-html/fig-sim-analysis-overview-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-analysis-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;117: Family tree of circuit simulation analyses. Every analysis starts from the dc operating point. The small-signal analyses linearize around a constant operating point (LTI) or around a periodic steady state (LPTV). The periodic steady state is found either in the time domain (shooting PSS) or in the frequency domain (harmonic balance, HB). The fundamental analyses are shown in blue, the advanced RF analyses in orange.
+Figure&nbsp;118: Family tree of circuit simulation analyses. Every analysis starts from the dc operating point. The small-signal analyses linearize around a constant operating point (LTI) or around a periodic steady state (LPTV). The periodic steady state is found either in the time domain (shooting PSS) or in the frequency domain (harmonic balance, HB). The fundamental analyses are shown in blue, the advanced RF analyses in orange.
 </figcaption>
 </figure>
 </div>
@@ -8119,16 +8480,16 @@ Table&nbsp;8: Comparison of the fundamental analyses.
 \left( \mathbf{\Phi}_T - \mathbf{I} \right) \Delta \mathbf{x}_0 = \mathbf{x}_0 - \boldsymbol{\phi}_T(\mathbf{x}_0), \qquad \mathbf{\Phi}_T = \frac{\partial \boldsymbol{\phi}_T}{\partial \mathbf{x}_0},
 \tag{79}\]</span></span></p>
 <p>where the sensitivity matrix <span class="math inline">\(\mathbf{\Phi}_T\)</span> (the <em>monodromy matrix</em>) is computed alongside the transient integration over one period. Every Newton iteration therefore costs one period of transient simulation. For a linear circuit, the method converges in a single iteration, and a mildly nonlinear circuit needs a few. Usually, a short stabilization transient precedes the Newton loop to provide a good initial guess. In large circuits, the dense matrix <span class="math inline">\(\mathbf{\Phi}_T\)</span> would be prohibitive, and matrix-free iterative (Krylov subspace) solvers made shooting practical for circuits with thousands of nodes <span class="citation" data-cites="Telichevesky.1995">(<a href="#ref-Telichevesky.1995" role="doc-biblioref">Telichevesky et al. 1995</a>)</span>. VACASK currently integrates the full matrix <span class="math inline">\(\mathbf{\Phi}_T\)</span>, which is fine for circuit blocks but becomes expensive for large (e.g., post-layout) netlists.</p>
-<p>The main advantage is illustrated in <a href="#fig-sim-tran-vs-pss" class="quarto-xref">Figure&nbsp;118</a>: a high-Q circuit that needs many periods to settle in a transient analysis (about 110 for <span class="math inline">\(Q = 50\)</span>) is solved with one or a few shooting iterations of one period each, because Newton’s method jumps directly to the steady state.</p>
+<p>The main advantage is illustrated in <a href="#fig-sim-tran-vs-pss" class="quarto-xref">Figure&nbsp;119</a>: a high-Q circuit that needs many periods to settle in a transient analysis (about 110 for <span class="math inline">\(Q = 50\)</span>) is solved with one or a few shooting iterations of one period each, because Newton’s method jumps directly to the steady state.</p>
 <div id="cell-fig-sim-tran-vs-pss" class="cell" data-execution_count="105">
 <div class="cell-output cell-output-display">
 <div id="fig-sim-tran-vs-pss" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sim-tran-vs-pss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-sim-tran-vs-pss-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-110" title="Figure&nbsp;118: Transient response of a resonator with Q = 50 that is driven at its resonance frequency from t = 0. A transient analysis has to integrate about 110 periods until the amplitude is within 0.1 % of its final value. A PSS analysis solves for the single steady-state period (red) directly, and for this linear tank a single shooting iteration over one period suffices."><img src="rfic_files/figure-html/fig-sim-tran-vs-pss-output-1.png" width="755" height="329" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-sim-tran-vs-pss-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-110" title="Figure&nbsp;119: Transient response of a resonator with Q = 50 that is driven at its resonance frequency from t = 0. A transient analysis has to integrate about 110 periods until the amplitude is within 0.1 % of its final value. A PSS analysis solves for the single steady-state period (red) directly, and for this linear tank a single shooting iteration over one period suffices."><img src="rfic_files/figure-html/fig-sim-tran-vs-pss-output-1.png" width="755" height="329" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-tran-vs-pss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;118: Transient response of a resonator with <span class="math inline">\(Q = 50\)</span> that is driven at its resonance frequency from <span class="math inline">\(t = 0\)</span>. A transient analysis has to integrate about 110 periods until the amplitude is within 0.1 % of its final value. A PSS analysis solves for the single steady-state period (red) directly, and for this linear tank a single shooting iteration over one period suffices.
+Figure&nbsp;119: Transient response of a resonator with <span class="math inline">\(Q = 50\)</span> that is driven at its resonance frequency from <span class="math inline">\(t = 0\)</span>. A transient analysis has to integrate about 110 periods until the amplitude is within 0.1 % of its final value. A PSS analysis solves for the single steady-state period (red) directly, and for this linear tank a single shooting iteration over one period suffices.
 </figcaption>
 </figure>
 </div>
@@ -8168,7 +8529,7 @@ Figure&nbsp;118: Transient response of a resonator with <span class="math inline
 <li><strong>Linear and distributed elements</strong> are described exactly in the frequency domain, including transmission lines and, in simulators that accept them, frequency-domain data like S-parameter files from EM simulations. Such data, or a lumped model fitted to them, must be valid and passive from dc up to the highest harmonic and mixing product, not only in the band of interest.</li>
 <li><strong>High-Q circuits</strong> pose no settling problem, as no transient is simulated.</li>
 <li><strong>Mildly nonlinear circuits</strong> (LNAs, linear PAs, baseband amplifiers) are described accurately with a few harmonics, which makes HB very efficient for compression, IP3, and blocker simulations.</li>
-<li><strong>Strongly nonlinear circuits with sharp edges</strong> need many harmonics, as the spectrum of a square wave decays only as <span class="math inline">\(1/k\)</span> (see <a href="#fig-sim-hb-truncation" class="quarto-xref">Figure&nbsp;119</a>). Every additional harmonic enlarges the nonlinear system, which also becomes increasingly ill-conditioned, so accuracy has to be traded against convergence and run time, and a truncated spectrum shows Gibbs ringing. For hard-switching circuits (SC circuits, switching mixers with square-wave LO, dividers), HB may not converge at all, and PSS is the better choice.</li>
+<li><strong>Strongly nonlinear circuits with sharp edges</strong> need many harmonics, as the spectrum of a square wave decays only as <span class="math inline">\(1/k\)</span> (see <a href="#fig-sim-hb-truncation" class="quarto-xref">Figure&nbsp;120</a>). Every additional harmonic enlarges the nonlinear system, which also becomes increasingly ill-conditioned, so accuracy has to be traded against convergence and run time, and a truncated spectrum shows Gibbs ringing. For hard-switching circuits (SC circuits, switching mixers with square-wave LO, dividers), HB may not converge at all, and PSS is the better choice.</li>
 <li><strong>Convergence</strong> can be difficult at high drive levels. Simulators ramp the source amplitudes (source stepping), and it often helps to sweep the drive level up and use each solution as the starting point of the next one.</li>
 </ul>
 <div id="cell-fig-sim-hb-truncation" class="cell" data-execution_count="106">
@@ -8176,10 +8537,10 @@ Figure&nbsp;118: Transient response of a resonator with <span class="math inline
 <div id="fig-sim-hb-truncation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sim-hb-truncation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-sim-hb-truncation-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-111" title="Figure&nbsp;119: Harmonic content of a mildly nonlinear and of a hard-switching waveform, both modeled as \tanh(a \sin \omega_0 t) (left: a = 0.8 and a = 30). The harmonics of the mildly nonlinear waveform fall off very quickly, so a few harmonics describe it well. Those of the switching waveform decay only roughly as 1/k (right, one-sided amplitudes 2|X_k|), and a harmonic-balance spectrum truncated at K harmonics shows Gibbs ringing at the edges (center)."><img src="rfic_files/figure-html/fig-sim-hb-truncation-output-1.png" width="755" height="272" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-sim-hb-truncation-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-111" title="Figure&nbsp;120: Harmonic content of a mildly nonlinear and of a hard-switching waveform, both modeled as \tanh(a \sin \omega_0 t) (left: a = 0.8 and a = 30). The harmonics of the mildly nonlinear waveform fall off very quickly, so a few harmonics describe it well. Those of the switching waveform decay only roughly as 1/k (right, one-sided amplitudes 2|X_k|), and a harmonic-balance spectrum truncated at K harmonics shows Gibbs ringing at the edges (center)."><img src="rfic_files/figure-html/fig-sim-hb-truncation-output-1.png" width="755" height="272" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-hb-truncation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;119: Harmonic content of a mildly nonlinear and of a hard-switching waveform, both modeled as <span class="math inline">\(\tanh(a \sin \omega_0 t)\)</span> (left: <span class="math inline">\(a = 0.8\)</span> and <span class="math inline">\(a = 30\)</span>). The harmonics of the mildly nonlinear waveform fall off very quickly, so a few harmonics describe it well. Those of the switching waveform decay only roughly as <span class="math inline">\(1/k\)</span> (right, one-sided amplitudes <span class="math inline">\(2|X_k|\)</span>), and a harmonic-balance spectrum truncated at <span class="math inline">\(K\)</span> harmonics shows Gibbs ringing at the edges (center).
+Figure&nbsp;120: Harmonic content of a mildly nonlinear and of a hard-switching waveform, both modeled as <span class="math inline">\(\tanh(a \sin \omega_0 t)\)</span> (left: <span class="math inline">\(a = 0.8\)</span> and <span class="math inline">\(a = 30\)</span>). The harmonics of the mildly nonlinear waveform fall off very quickly, so a few harmonics describe it well. Those of the switching waveform decay only roughly as <span class="math inline">\(1/k\)</span> (right, one-sided amplitudes <span class="math inline">\(2|X_k|\)</span>), and a harmonic-balance spectrum truncated at <span class="math inline">\(K\)</span> harmonics shows Gibbs ringing at the edges (center).
 </figcaption>
 </figure>
 </div>
@@ -8273,16 +8634,16 @@ Table&nbsp;9: Comparison of shooting (PSS) and harmonic balance (HB)
 <div id="fig-sim-pac-sidebands" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sim-pac-sidebands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-sim-pac-sidebands-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-112" title="Figure&nbsp;120: Frequency grid of a periodic small-signal analysis (PAC or HBAC) of a downconversion mixer. The large-signal LO and its harmonics k f_\mathrm{LO} (gray) are computed by PSS or HB. The small signal lives on the sidebands |f + k f_\mathrm{LO}| of the swept offset frequency f. The conversion gain is the transfer from the RF input at sideband k = +1 to the IF output at sideband k = 0. The image (k = -1) and the third-harmonic sidebands (k = \pm 3) convert to the same IF."><img src="rfic_files/figure-html/fig-sim-pac-sidebands-output-1.png" width="753" height="368" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-sim-pac-sidebands-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-112" title="Figure&nbsp;121: Frequency grid of a periodic small-signal analysis (PAC or HBAC) of a downconversion mixer. The large-signal LO and its harmonics k f_\mathrm{LO} (gray) are computed by PSS or HB. The small signal lives on the sidebands |f + k f_\mathrm{LO}| of the swept offset frequency f. The conversion gain is the transfer from the RF input at sideband k = +1 to the IF output at sideband k = 0. The image (k = -1) and the third-harmonic sidebands (k = \pm 3) convert to the same IF."><img src="rfic_files/figure-html/fig-sim-pac-sidebands-output-1.png" width="753" height="368" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-pac-sidebands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;120: Frequency grid of a periodic small-signal analysis (PAC or HBAC) of a downconversion mixer. The large-signal LO and its harmonics <span class="math inline">\(k f_\mathrm{LO}\)</span> (gray) are computed by PSS or HB. The small signal lives on the sidebands <span class="math inline">\(|f + k f_\mathrm{LO}|\)</span> of the swept offset frequency <span class="math inline">\(f\)</span>. The conversion gain is the transfer from the RF input at sideband <span class="math inline">\(k = +1\)</span> to the IF output at sideband <span class="math inline">\(k = 0\)</span>. The image (<span class="math inline">\(k = -1\)</span>) and the third-harmonic sidebands (<span class="math inline">\(k = \pm 3\)</span>) convert to the same IF.
+Figure&nbsp;121: Frequency grid of a periodic small-signal analysis (PAC or HBAC) of a downconversion mixer. The large-signal LO and its harmonics <span class="math inline">\(k f_\mathrm{LO}\)</span> (gray) are computed by PSS or HB. The small signal lives on the sidebands <span class="math inline">\(|f + k f_\mathrm{LO}|\)</span> of the swept offset frequency <span class="math inline">\(f\)</span>. The conversion gain is the transfer from the RF input at sideband <span class="math inline">\(k = +1\)</span> to the IF output at sideband <span class="math inline">\(k = 0\)</span>. The image (<span class="math inline">\(k = -1\)</span>) and the third-harmonic sidebands (<span class="math inline">\(k = \pm 3\)</span>) convert to the same IF.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-sim-pac-sidebands" class="quarto-xref">Figure&nbsp;120</a> shows the frequency grid for a downconversion mixer. The LO is the large signal, the RF and IF are small signals:</p>
+<p><a href="#fig-sim-pac-sidebands" class="quarto-xref">Figure&nbsp;121</a> shows the frequency grid for a downconversion mixer. The LO is the large signal, the RF and IF are small signals:</p>
 <ul>
 <li>The <strong>conversion gain</strong> is the transfer from the RF at <span class="math inline">\(f_\mathrm{LO} + f\)</span> (input sideband <span class="math inline">\(+1\)</span>) to the IF at <span class="math inline">\(f\)</span> (output sideband <span class="math inline">\(0\)</span>), i.e., <span class="math inline">\(H_{0,+1}(f)\)</span>, swept over the IF band in a single analysis.</li>
 <li>The <strong>image response</strong> is <span class="math inline">\(H_{0,-1}(f)\)</span> from <span class="math inline">\(f_\mathrm{LO} - f\)</span>. A single mixer converts both sidebands with equal magnitude. In an I/Q (image-reject) receiver, the ratio of the two, evaluated after the I and Q paths are combined, gives the image rejection.</li>
@@ -8344,7 +8705,7 @@ S_\mathrm{out} = S_\mathrm{n} \sum_{k} |c_k|^2 = S_\mathrm{n}.
 <p><span class="math display">\[
 F_\mathrm{SSB} = \frac{S_\mathrm{out}}{|c_1|^2 S_\mathrm{n}} = \frac{\pi^2}{4} \approx 3.9\,\text{dB}.
 \]</span></p>
-<p>If the signal occupies both sidebands <span class="math inline">\(\pm 1\)</span> (as in a direct-conversion receiver), the source noise of both counts as input noise, and the double-sideband (DSB) noise factor is <span class="math inline">\(F_\mathrm{DSB} = \pi^2/8 \approx 0.9\,\text{dB}\)</span>, i.e., 3 dB lower. An analysis that keeps only the sidebands <span class="math inline">\(\pm 1\)</span> (<span class="math inline">\(K = 1\)</span>) would miss the 19 % of the noise folded from around <span class="math inline">\(3 f_\mathrm{LO}\)</span>, <span class="math inline">\(5 f_\mathrm{LO}\)</span>, and so on, and underestimate the SSB noise figure by 0.9 dB (3.0 dB instead of 3.9 dB, see <a href="#fig-sim-noise-folding" class="quarto-xref">Figure&nbsp;121</a>).</p>
+<p>If the signal occupies both sidebands <span class="math inline">\(\pm 1\)</span> (as in a direct-conversion receiver), the source noise of both counts as input noise, and the double-sideband (DSB) noise factor is <span class="math inline">\(F_\mathrm{DSB} = \pi^2/8 \approx 0.9\,\text{dB}\)</span>, i.e., 3 dB lower. An analysis that keeps only the sidebands <span class="math inline">\(\pm 1\)</span> (<span class="math inline">\(K = 1\)</span>) would miss the 19 % of the noise folded from around <span class="math inline">\(3 f_\mathrm{LO}\)</span>, <span class="math inline">\(5 f_\mathrm{LO}\)</span>, and so on, and underestimate the SSB noise figure by 0.9 dB (3.0 dB instead of 3.9 dB, see <a href="#fig-sim-noise-folding" class="quarto-xref">Figure&nbsp;122</a>).</p>
 </div>
 </div>
 <div id="cell-fig-sim-noise-folding" class="cell" data-execution_count="108">
@@ -8352,10 +8713,10 @@ F_\mathrm{SSB} = \frac{S_\mathrm{out}}{|c_1|^2 S_\mathrm{n}} = \frac{\pi^2}{4} \
 <div id="fig-sim-noise-folding" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sim-noise-folding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-sim-noise-folding-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-113" title="Figure&nbsp;121: Noise folding in an ideal double-balanced switching mixer driven by a square-wave LO with 50 % duty cycle. Left: share of the white source noise that each sideband k contributes to the IF output, |c_k|^2 = (2/(\pi k))^2 for odd k, and the shares add up to one. Right: single-sideband noise figure obtained when the analysis keeps only the sidebands up to |k| \leq K. Keeping only the first harmonic (K = 1) underestimates the noise figure by 0.9 dB."><img src="rfic_files/figure-html/fig-sim-noise-folding-output-1.png" width="850" height="330" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-sim-noise-folding-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-113" title="Figure&nbsp;122: Noise folding in an ideal double-balanced switching mixer driven by a square-wave LO with 50 % duty cycle. Left: share of the white source noise that each sideband k contributes to the IF output, |c_k|^2 = (2/(\pi k))^2 for odd k, and the shares add up to one. Right: single-sideband noise figure obtained when the analysis keeps only the sidebands up to |k| \leq K. Keeping only the first harmonic (K = 1) underestimates the noise figure by 0.9 dB."><img src="rfic_files/figure-html/fig-sim-noise-folding-output-1.png" width="754" height="330" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-noise-folding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;121: Noise folding in an ideal double-balanced switching mixer driven by a square-wave LO with 50 % duty cycle. Left: share of the white source noise that each sideband <span class="math inline">\(k\)</span> contributes to the IF output, <span class="math inline">\(|c_k|^2 = (2/(\pi k))^2\)</span> for odd <span class="math inline">\(k\)</span>, and the shares add up to one. Right: single-sideband noise figure obtained when the analysis keeps only the sidebands up to <span class="math inline">\(|k| \leq K\)</span>. Keeping only the first harmonic (<span class="math inline">\(K = 1\)</span>) underestimates the noise figure by 0.9 dB.
+Figure&nbsp;122: Noise folding in an ideal double-balanced switching mixer driven by a square-wave LO with 50 % duty cycle. Left: share of the white source noise that each sideband <span class="math inline">\(k\)</span> contributes to the IF output, <span class="math inline">\(|c_k|^2 = (2/(\pi k))^2\)</span> for odd <span class="math inline">\(k\)</span>, and the shares add up to one. Right: single-sideband noise figure obtained when the analysis keeps only the sidebands up to <span class="math inline">\(|k| \leq K\)</span>. Keeping only the first harmonic (<span class="math inline">\(K = 1\)</span>) underestimates the noise figure by 0.9 dB.
 </figcaption>
 </figure>
 </div>
@@ -8388,7 +8749,7 @@ Note&nbsp;11: Example: Phase Noise of an LC Oscillator in VACASK
 </section>
 <section id="sec-simulation-selection" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="sec-simulation-selection"><span class="header-section-number">10.3</span> Choosing the Right Analysis</h2>
-<p><a href="#tbl-sim-advanced" class="quarto-xref">Table&nbsp;10</a> summarizes the advanced analyses, and <a href="#fig-sim-decision" class="quarto-xref">Figure&nbsp;122</a> condenses the selection into two questions: is there a large periodic signal that sets the operating point, and how sharp are the resulting waveforms?</p>
+<p><a href="#tbl-sim-advanced" class="quarto-xref">Table&nbsp;10</a> summarizes the advanced analyses, and <a href="#fig-sim-decision" class="quarto-xref">Figure&nbsp;123</a> condenses the selection into two questions: is there a large periodic signal that sets the operating point, and how sharp are the resulting waveforms?</p>
 <div id="tbl-sim-advanced" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sim-advanced-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -8458,10 +8819,10 @@ Table&nbsp;10: Comparison of the advanced RF analyses
 <div id="fig-sim-decision" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sim-decision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-sim-decision-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-114" title="Figure&nbsp;122: Choosing an analysis. The first question is whether a large periodic signal (LO, clock, carrier, or the oscillation itself) sets the operating point, the second is how sharp the resulting waveforms are. Transient (noise) simulation remains the reference that every other analysis should be cross-checked against."><img src="rfic_files/figure-html/fig-sim-decision-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-sim-decision-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-114" title="Figure&nbsp;123: Choosing an analysis. The first question is whether a large periodic signal (LO, clock, carrier, or the oscillation itself) sets the operating point, the second is how sharp the resulting waveforms are. Transient (noise) simulation remains the reference that every other analysis should be cross-checked against."><img src="rfic_files/figure-html/fig-sim-decision-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-decision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;122: Choosing an analysis. The first question is whether a large periodic signal (LO, clock, carrier, or the oscillation itself) sets the operating point, the second is how sharp the resulting waveforms are. Transient (noise) simulation remains the reference that every other analysis should be cross-checked against.
+Figure&nbsp;123: Choosing an analysis. The first question is whether a large periodic signal (LO, clock, carrier, or the oscillation itself) sets the operating point, the second is how sharp the resulting waveforms are. Transient (noise) simulation remains the reference that every other analysis should be cross-checked against.
 </figcaption>
 </figure>
 </div>
@@ -8711,16 +9072,16 @@ Important
 </div>
 <section id="sec-fp6-architecture" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="sec-fp6-architecture"><span class="header-section-number">11.1</span> Radio Architecture</h2>
-<p>The Fairphone (Gen.&nbsp;6) supports 2G (GSM), 3G (UMTS), 4G (LTE), and 5G NR (in frequency range 1, below 7.125 GHz), Wi-Fi 6E with 2×2 MIMO in the 2.4 GHz, 5 GHz, and 6 GHz bands, Bluetooth 5.4, satellite navigation (GPS, GLONASS, Galileo, and BeiDou) in the L1 and L5 bands, and NFC <span class="citation" data-cites="Fairphone.2025">(<a href="#ref-Fairphone.2025" role="doc-biblioref">Fairphone B.V. 2025</a>)</span>. <a href="#fig-fp6-system" class="quarto-xref">Figure&nbsp;123</a> shows how the radio is partitioned.</p>
+<p>The Fairphone (Gen.&nbsp;6) supports 2G (GSM), 3G (UMTS), 4G (LTE), and 5G NR (in frequency range 1, below 7.125 GHz), Wi-Fi 6E with 2×2 MIMO in the 2.4 GHz, 5 GHz, and 6 GHz bands, Bluetooth 5.4, satellite navigation (GPS, GLONASS, Galileo, and BeiDou) in the L1 and L5 bands, and NFC <span class="citation" data-cites="Fairphone.2025">(<a href="#ref-Fairphone.2025" role="doc-biblioref">Fairphone B.V. 2025</a>)</span>. <a href="#fig-fp6-system" class="quarto-xref">Figure&nbsp;124</a> shows how the radio is partitioned.</p>
 <div id="cell-fig-fp6-system" class="cell" data-execution_count="110">
 <div class="cell-output cell-output-display">
 <div id="fig-fp6-system" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fp6-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-fp6-system-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-115" title="Figure&nbsp;123: Radio architecture of the Fairphone (Gen.&nbsp;6), simplified from the published schematics. RF signals are drawn in black, digital data interfaces in blue, control buses in green, and PA supplies in red."><img src="rfic_files/figure-html/fig-fp6-system-output-1.png" width="750" height="465" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-fp6-system-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-115" title="Figure&nbsp;124: Radio architecture of the Fairphone (Gen.&nbsp;6), simplified from the published schematics. RF signals are drawn in black, digital data interfaces in blue, control buses in green, and PA supplies in red."><img src="rfic_files/figure-html/fig-fp6-system-output-1.png" width="750" height="465" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;123: Radio architecture of the Fairphone (Gen.&nbsp;6), simplified from the published schematics. RF signals are drawn in black, digital data interfaces in blue, control buses in green, and PA supplies in red.
+Figure&nbsp;124: Radio architecture of the Fairphone (Gen.&nbsp;6), simplified from the published schematics. RF signals are drawn in black, digital data interfaces in blue, control buses in green, and PA supplies in red.
 </figcaption>
 </figure>
 </div>
@@ -8732,7 +9093,7 @@ Figure&nbsp;123: Radio architecture of the Fairphone (Gen.&nbsp;6), simplified f
 </section>
 <section id="sec-fp6-bands" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="sec-fp6-bands"><span class="header-section-number">11.2</span> Frequency Bands</h2>
-<p>A phone sold worldwide has to support a large number of frequency bands, as different regions use different parts of the spectrum for cellular communication. <a href="#tbl-fp6-bands" class="quarto-xref">Table&nbsp;13</a> lists the cellular bands of the Fairphone (Gen.&nbsp;6), and <a href="#fig-fp6-bands" class="quarto-xref">Figure&nbsp;124</a> shows their location in the spectrum.</p>
+<p>A phone sold worldwide has to support a large number of frequency bands, as different regions use different parts of the spectrum for cellular communication. <a href="#tbl-fp6-bands" class="quarto-xref">Table&nbsp;13</a> lists the cellular bands of the Fairphone (Gen.&nbsp;6), and <a href="#fig-fp6-bands" class="quarto-xref">Figure&nbsp;125</a> shows their location in the spectrum.</p>
 <div id="tbl-fp6-bands" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fp6-bands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -8940,10 +9301,10 @@ Table&nbsp;13: Cellular bands of the Fairphone (Gen.&nbsp;6) according to the RF
 <div id="fig-fp6-bands" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fp6-bands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-fp6-bands-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-116" title="Figure&nbsp;124: Frequency bands received and transmitted by the Fairphone (Gen.&nbsp;6), with band edges according to 3GPP. FDD bands show uplink (UL, phone transmits) and downlink (DL, phone receives) separately; TDD bands use the same frequencies for both. The shaded areas are the band groups LB, MB, HB, and UHB used in this appendix. Note the logarithmic frequency axis."><img src="rfic_files/figure-html/fig-fp6-bands-output-1.png" width="748" height="560" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-fp6-bands-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-116" title="Figure&nbsp;125: Frequency bands received and transmitted by the Fairphone (Gen.&nbsp;6), with band edges according to 3GPP. FDD bands show uplink (UL, phone transmits) and downlink (DL, phone receives) separately; TDD bands use the same frequencies for both. The shaded areas are the band groups LB, MB, HB, and UHB used in this appendix. Note the logarithmic frequency axis."><img src="rfic_files/figure-html/fig-fp6-bands-output-1.png" width="748" height="560" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-bands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;124: Frequency bands received and transmitted by the Fairphone (Gen.&nbsp;6), with band edges according to 3GPP. FDD bands show uplink (UL, phone transmits) and downlink (DL, phone receives) separately; TDD bands use the same frequencies for both. The shaded areas are the band groups LB, MB, HB, and UHB used in this appendix. Note the logarithmic frequency axis.
+Figure&nbsp;125: Frequency bands received and transmitted by the Fairphone (Gen.&nbsp;6), with band edges according to 3GPP. FDD bands show uplink (UL, phone transmits) and downlink (DL, phone receives) separately; TDD bands use the same frequencies for both. The shaded areas are the band groups LB, MB, HB, and UHB used in this appendix. Note the logarithmic frequency axis.
 </figcaption>
 </figure>
 </div>
@@ -8954,16 +9315,16 @@ Figure&nbsp;124: Frequency bands received and transmitted by the Fairphone (Gen.
 <p><span id="eq-fp6-qmin"><span class="math display">\[
 Q_\mathrm{min} = \frac{f_\mathrm{c}}{f_\mathrm{gap}},
 \tag{85}\]</span></span></p>
-<p>which is evaluated for all FDD bands of the phone in <a href="#fig-fp6-duplex-q" class="quarto-xref">Figure&nbsp;125</a>. Many bands have a duplex gap of only 10 MHz to 20 MHz, so that <span class="math inline">\(Q_\mathrm{min}\)</span> is close to 100, while a realistic filter needs resonators with a <span class="math inline">\(Q\)</span> that is an order of magnitude higher to achieve a steep transition with low insertion loss. On-chip <span class="math inline">\(LC\)</span> filters with a <span class="math inline">\(Q\)</span> of 10 to 20 are hopeless here, which is why every FDD band needs its own acoustic (SAW or BAW) duplexer. Only bands 4 and 66, whose uplink and downlink are separated by more than 300 MHz, would be uncritical.</p>
+<p>which is evaluated for all FDD bands of the phone in <a href="#fig-fp6-duplex-q" class="quarto-xref">Figure&nbsp;126</a>. Many bands have a duplex gap of only 10 MHz to 20 MHz, so that <span class="math inline">\(Q_\mathrm{min}\)</span> is close to 100, while a realistic filter needs resonators with a <span class="math inline">\(Q\)</span> that is an order of magnitude higher to achieve a steep transition with low insertion loss. On-chip <span class="math inline">\(LC\)</span> filters with a <span class="math inline">\(Q\)</span> of 10 to 20 are hopeless here, which is why every FDD band needs its own acoustic (SAW or BAW) duplexer. Only bands 4 and 66, whose uplink and downlink are separated by more than 300 MHz, would be uncritical.</p>
 <div id="cell-fig-fp6-duplex-q" class="cell" data-execution_count="112">
 <div class="cell-output cell-output-display">
 <div id="fig-fp6-duplex-q" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fp6-duplex-q-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-fp6-duplex-q-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-117" title="Figure&nbsp;125: Duplex gap f_\mathrm{gap} between uplink and downlink (left) and the resulting lower bound Q_\mathrm{min} = f_\mathrm{c} / f_\mathrm{gap} of the filter quality factor (right) for the FDD bands of the Fairphone (Gen.&nbsp;6). The shaded areas mark the Q of on-chip LC filters (10 to 20) and of acoustic SAW/BAW resonators (thousands, see Section&nbsp;3)."><img src="rfic_files/figure-html/fig-fp6-duplex-q-output-1.png" width="745" height="406" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-fp6-duplex-q-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-117" title="Figure&nbsp;126: Duplex gap f_\mathrm{gap} between uplink and downlink (left) and the resulting lower bound Q_\mathrm{min} = f_\mathrm{c} / f_\mathrm{gap} of the filter quality factor (right) for the FDD bands of the Fairphone (Gen.&nbsp;6). The shaded areas mark the Q of on-chip LC filters (10 to 20) and of acoustic SAW/BAW resonators (thousands, see Section&nbsp;3)."><img src="rfic_files/figure-html/fig-fp6-duplex-q-output-1.png" width="745" height="406" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-duplex-q-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;125: Duplex gap <span class="math inline">\(f_\mathrm{gap}\)</span> between uplink and downlink (left) and the resulting lower bound <span class="math inline">\(Q_\mathrm{min} = f_\mathrm{c} / f_\mathrm{gap}\)</span> of the filter quality factor (right) for the FDD bands of the Fairphone (Gen.&nbsp;6). The shaded areas mark the <span class="math inline">\(Q\)</span> of on-chip <span class="math inline">\(LC\)</span> filters (10 to 20) and of acoustic SAW/BAW resonators (thousands, see <a href="#sec-trx" class="quarto-xref">Section&nbsp;3</a>).
+Figure&nbsp;126: Duplex gap <span class="math inline">\(f_\mathrm{gap}\)</span> between uplink and downlink (left) and the resulting lower bound <span class="math inline">\(Q_\mathrm{min} = f_\mathrm{c} / f_\mathrm{gap}\)</span> of the filter quality factor (right) for the FDD bands of the Fairphone (Gen.&nbsp;6). The shaded areas mark the <span class="math inline">\(Q\)</span> of on-chip <span class="math inline">\(LC\)</span> filters (10 to 20) and of acoustic SAW/BAW resonators (thousands, see <a href="#sec-trx" class="quarto-xref">Section&nbsp;3</a>).
 </figcaption>
 </figure>
 </div>
@@ -9005,16 +9366,16 @@ Figure&nbsp;125: Duplex gap <span class="math inline">\(f_\mathrm{gap}\)</span> 
 <li><strong>Digital interfaces</strong>: the QLink interface to the SoC and the RFFE buses and GPIOs that control the front-end.</li>
 <li><strong>Unused features</strong>: outputs for envelope-tracking DACs (ETDAC0, ETDAC1), which are not connected in the Fairphone (see <a href="#sec-fp6-apt" class="quarto-xref">Section&nbsp;11.6.1</a>).</li>
 </ul>
-<p>There are no IF filters between the front-end and the RFIC in the schematics; the RF inputs and outputs of the RFIC connect directly to the front-end modules. This is consistent with the <strong>direct-conversion architecture</strong> of <a href="#sec-trx-direct-conversion" class="quarto-xref">Section&nbsp;3.1</a>, where the channel selection is done by analog low-pass filters and digital filters on the RFIC. A simplified receive path from antenna to digital I/Q interface is shown in <a href="#fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;126</a>.</p>
+<p>There are no IF filters between the front-end and the RFIC in the schematics; the RF inputs and outputs of the RFIC connect directly to the front-end modules. This is consistent with the <strong>direct-conversion architecture</strong> of <a href="#sec-trx-direct-conversion" class="quarto-xref">Section&nbsp;3.1</a>, where the channel selection is done by analog low-pass filters and digital filters on the RFIC. A simplified receive path from antenna to digital I/Q interface is shown in <a href="#fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;127</a>.</p>
 <div id="cell-fig-fp6-rx-chain" class="cell" data-execution_count="113">
 <div class="cell-output cell-output-display">
 <div id="fig-fp6-rx-chain" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fp6-rx-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-fp6-rx-chain-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-118" title="Figure&nbsp;126: Simplified primary receive path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3, from the antenna to the digital I/Q interface. The I and Q paths of the direct-conversion receiver are drawn as one; the Q path uses a second mixer driven by the LO shifted by 90°."><img src="rfic_files/figure-html/fig-fp6-rx-chain-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-fp6-rx-chain-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-118" title="Figure&nbsp;127: Simplified primary receive path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3, from the antenna to the digital I/Q interface. The I and Q paths of the direct-conversion receiver are drawn as one; the Q path uses a second mixer driven by the LO shifted by 90°."><img src="rfic_files/figure-html/fig-fp6-rx-chain-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-rx-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;126: Simplified primary receive path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3, from the antenna to the digital I/Q interface. The I and Q paths of the direct-conversion receiver are drawn as one; the Q path uses a second mixer driven by the LO shifted by 90°.
+Figure&nbsp;127: Simplified primary receive path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3, from the antenna to the digital I/Q interface. The I and Q paths of the direct-conversion receiver are drawn as one; the Q path uses a second mixer driven by the LO shifted by 90°.
 </figcaption>
 </figure>
 </div>
@@ -9029,7 +9390,7 @@ N_\mathrm{VCO} \geq \frac{\ln 2}{\ln \left( \frac{1 + \mathrm{TR}}{1 - \mathrm{T
 </section>
 <section id="sec-fp6-rx" class="level2" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="sec-fp6-rx"><span class="header-section-number">11.5</span> Receive Path</h2>
-<p>In the Fairphone, the LNAs are not placed in the RFIC but in separate <strong>LNA modules</strong>: one for the LB primary receivers (QLN5020), one for the MB and HB primary receivers (QLN5040), and one for the LB, MB, and HB diversity receivers (QLN5030). The n77/n78 receivers use separate modules that combine LNAs with the PA (QPM2980) or with the diversity receivers (QDM3980). Each LNA module contains several LNAs, each with an input switch (SPnT) that selects one of several band filters, and an output multiplexer that routes the amplified signals to the RFIC inputs (see <a href="#fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;126</a>); this reduces the routing complexity on the PCB.</p>
+<p>In the Fairphone, the LNAs are not placed in the RFIC but in separate <strong>LNA modules</strong>: one for the LB primary receivers (QLN5020), one for the MB and HB primary receivers (QLN5040), and one for the LB, MB, and HB diversity receivers (QLN5030). The n77/n78 receivers use separate modules that combine LNAs with the PA (QPM2980) or with the diversity receivers (QDM3980). Each LNA module contains several LNAs, each with an input switch (SPnT) that selects one of several band filters, and an output multiplexer that routes the amplified signals to the RFIC inputs (see <a href="#fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;127</a>); this reduces the routing complexity on the PCB.</p>
 <p>External LNAs improve the noise figure of the receiver. All losses between the antenna and the first amplifier add directly to the noise figure of the receiver (a passive component with loss <span class="math inline">\(L\)</span> has a noise factor <span class="math inline">\(F = L\)</span>, see <a href="#sec-noise-figure" class="quarto-xref">Section&nbsp;2.3.3</a>), and in the Fairphone the signal passes through a diplexer, an antenna switch, and a filter before it reaches the LNA module. An LNA directly after the filter fixes the noise figure early in the chain, so that the noise of the RFIC matters less, as the example in <a href="#nte-fp6-nf" class="quarto-xref">Note&nbsp;13</a> shows.</p>
 <div id="nte-fp6-nf" class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -9052,16 +9413,16 @@ F = L \left( F_\mathrm{LNA} + \frac{F_\mathrm{RFIC} - 1}{G} \right) = 1.82 \cdot
 </section>
 <section id="sec-fp6-tx" class="level2" data-number="11.6">
 <h2 data-number="11.6" class="anchored" data-anchor-id="sec-fp6-tx"><span class="header-section-number">11.6</span> Transmit Path</h2>
-<p>The transmit path is shown in <a href="#fig-fp6-tx-chain" class="quarto-xref">Figure&nbsp;127</a>. The RFIC generates the modulated RF signal with a direct-conversion transmitter. This signal is amplified to the required output power by one of two <strong>multimode PA modules (MMPA)</strong> for the LB, MB, and HB bands, which contain PAs for the three band groups together with band switches. A dedicated PA module (QPA2625) is used for GSM, and the n77/n78 band has its own PA in the QPM2980 module. The PA output passes through the duplexer of the active band, an antenna switch, and a directional coupler to the antenna.</p>
+<p>The transmit path is shown in <a href="#fig-fp6-tx-chain" class="quarto-xref">Figure&nbsp;128</a>. The RFIC generates the modulated RF signal with a direct-conversion transmitter. This signal is amplified to the required output power by one of two <strong>multimode PA modules (MMPA)</strong> for the LB, MB, and HB bands, which contain PAs for the three band groups together with band switches. A dedicated PA module (QPA2625) is used for GSM, and the n77/n78 band has its own PA in the QPM2980 module. The PA output passes through the duplexer of the active band, an antenna switch, and a directional coupler to the antenna.</p>
 <div id="cell-fig-fp6-tx-chain" class="cell" data-execution_count="114">
 <div class="cell-output cell-output-display">
 <div id="fig-fp6-tx-chain" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fp6-tx-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-fp6-tx-chain-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-119" title="Figure&nbsp;127: Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3. The supply of the PA comes from an average power tracker; a directional coupler between the antenna switch and the antenna feeds a sample of the TX signal back to the feedback receiver (FBRX) of the RFIC. The I and Q paths of the direct-conversion transmitter are drawn as one."><img src="rfic_files/figure-html/fig-fp6-tx-chain-output-1.svg" class="img-fluid figure-img"></a>
+<a href="rfic_files/figure-html/fig-fp6-tx-chain-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-119" title="Figure&nbsp;128: Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3. The supply of the PA comes from an average power tracker; a directional coupler between the antenna switch and the antenna feeds a sample of the TX signal back to the feedback receiver (FBRX) of the RFIC. The I and Q paths of the direct-conversion transmitter are drawn as one."><img src="rfic_files/figure-html/fig-fp6-tx-chain-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-tx-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;127: Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3. The supply of the PA comes from an average power tracker; a directional coupler between the antenna switch and the antenna feeds a sample of the TX signal back to the feedback receiver (FBRX) of the RFIC. The I and Q paths of the direct-conversion transmitter are drawn as one.
+Figure&nbsp;128: Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3. The supply of the PA comes from an average power tracker; a directional coupler between the antenna switch and the antenna feeds a sample of the TX signal back to the feedback receiver (FBRX) of the RFIC. The I and Q paths of the direct-conversion transmitter are drawn as one.
 </figcaption>
 </figure>
 </div>
@@ -9079,16 +9440,16 @@ Figure&nbsp;127: Simplified transmit path of the Fairphone (Gen.&nbsp;6) for ban
 <p><span id="eq-fp6-eta-apt"><span class="math display">\[
 \eta_\mathrm{APT} = \frac{\sqrt{\pi}}{2 \sqrt{\text{PAPR}}},
 \tag{88}\]</span></span></p>
-<p>independent of the output power. For a PAPR of 8 dB, this gives 35 %. With a fixed supply, the supply is set by the peak at maximum output power, and the efficiency falls by 10 dB for every 10 dB of output power back-off, while APT keeps the efficiency constant as long as the dc-dc converter can lower its output voltage. <a href="#fig-fp6-apt" class="quarto-xref">Figure&nbsp;128</a> compares fixed supply, APT, and envelope tracking (ET), where the supply follows the envelope instantaneously.</p>
+<p>independent of the output power. For a PAPR of 8 dB, this gives 35 %. With a fixed supply, the supply is set by the peak at maximum output power, and the efficiency falls by 10 dB for every 10 dB of output power back-off, while APT keeps the efficiency constant as long as the dc-dc converter can lower its output voltage. <a href="#fig-fp6-apt" class="quarto-xref">Figure&nbsp;129</a> compares fixed supply, APT, and envelope tracking (ET), where the supply follows the envelope instantaneously.</p>
 <div id="cell-fig-fp6-apt" class="cell" data-execution_count="115">
 <div class="cell-output cell-output-display">
 <div id="fig-fp6-apt" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fp6-apt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-fp6-apt-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-120" title="Figure&nbsp;128: Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayleigh-distributed envelope, supply sized for a PAPR of 8 dB) versus average output power, for a fixed supply, average power tracking (APT), and envelope tracking (ET). The fixed supply is sized for the maximum output power of 23 dBm (power class 3); the tracking supply cannot go below 0.5 V for a 3.8 V battery. The losses of the dc-dc converter are not included."><img src="rfic_files/figure-html/fig-fp6-apt-output-1.png" width="706" height="369" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-fp6-apt-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-120" title="Figure&nbsp;129: Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayleigh-distributed envelope, supply sized for a PAPR of 8 dB) versus average output power, for a fixed supply, average power tracking (APT), and envelope tracking (ET). The fixed supply is sized for the maximum output power of 23 dBm (power class 3); the tracking supply cannot go below 0.5 V for a 3.8 V battery. The losses of the dc-dc converter are not included."><img src="rfic_files/figure-html/fig-fp6-apt-output-1.png" width="706" height="369" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-apt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;128: Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayleigh-distributed envelope, supply sized for a PAPR of 8 dB) versus average output power, for a fixed supply, average power tracking (APT), and envelope tracking (ET). The fixed supply is sized for the maximum output power of 23 dBm (power class 3); the tracking supply cannot go below 0.5 V for a 3.8 V battery. The losses of the dc-dc converter are not included.
+Figure&nbsp;129: Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayleigh-distributed envelope, supply sized for a PAPR of 8 dB) versus average output power, for a fixed supply, average power tracking (APT), and envelope tracking (ET). The fixed supply is sized for the maximum output power of 23 dBm (power class 3); the tracking supply cannot go below 0.5 V for a 3.8 V battery. The losses of the dc-dc converter are not included.
 </figcaption>
 </figure>
 </div>
@@ -9102,16 +9463,16 @@ Figure&nbsp;128: Average drain efficiency of an ideal class-B PA amplifying an O
 </section>
 <section id="sec-fp6-dual-uplink" class="level3" data-number="11.6.3">
 <h3 data-number="11.6.3" class="anchored" data-anchor-id="sec-fp6-dual-uplink"><span class="header-section-number">11.6.3</span> Dual Uplink and Self-Interference</h3>
-<p>For bands 1 and 3, the Fairphone uses a <strong>quadplexer</strong> instead of two separate duplexers <span class="citation" data-cites="Fairphone.2025">(<a href="#ref-Fairphone.2025" role="doc-biblioref">Fairphone B.V. 2025</a>)</span>: a filter with one antenna port and four ports for B1 TX, B1 RX, B3 TX, and B3 RX. A quadplexer allows both bands to be connected to the same antenna at the same time, as needed for carrier aggregation of B1 and B3, possibly with an uplink in both bands (dual uplink). When two transmit signals pass through a nonlinear component (the PA output stages, the antenna switch, or the quadplexer itself), they generate harmonics and intermodulation products (see <a href="#sec-linearity" class="quarto-xref">Section&nbsp;2.2</a>). In the classification of self-interference mechanisms of <span class="citation" data-cites="Sadjina.2020">(<a href="#ref-Sadjina.2020" role="doc-biblioref">Sadjina et al. 2020</a>)</span>, this is TX-to-RX crosstalk: the interferer is generated from the phone’s own transmit signals and reaches its receivers through the shared front-end, where the TX-to-RX isolation of the quadplexer and of the antenna switch is finite (see also <a href="#sec-spurs-mechanisms" class="quarto-xref">Section&nbsp;9.1</a>). <a href="#fig-fp6-imd" class="quarto-xref">Figure&nbsp;129</a> shows where these products of B1 and B3 fall.</p>
+<p>For bands 1 and 3, the Fairphone uses a <strong>quadplexer</strong> instead of two separate duplexers <span class="citation" data-cites="Fairphone.2025">(<a href="#ref-Fairphone.2025" role="doc-biblioref">Fairphone B.V. 2025</a>)</span>: a filter with one antenna port and four ports for B1 TX, B1 RX, B3 TX, and B3 RX. A quadplexer allows both bands to be connected to the same antenna at the same time, as needed for carrier aggregation of B1 and B3, possibly with an uplink in both bands (dual uplink). When two transmit signals pass through a nonlinear component (the PA output stages, the antenna switch, or the quadplexer itself), they generate harmonics and intermodulation products (see <a href="#sec-linearity" class="quarto-xref">Section&nbsp;2.2</a>). In the classification of self-interference mechanisms of <span class="citation" data-cites="Sadjina.2020">(<a href="#ref-Sadjina.2020" role="doc-biblioref">Sadjina et al. 2020</a>)</span>, this is TX-to-RX crosstalk: the interferer is generated from the phone’s own transmit signals and reaches its receivers through the shared front-end, where the TX-to-RX isolation of the quadplexer and of the antenna switch is finite (see also <a href="#sec-spurs-mechanisms" class="quarto-xref">Section&nbsp;9.1</a>). <a href="#fig-fp6-imd" class="quarto-xref">Figure&nbsp;130</a> shows where these products of B1 and B3 fall.</p>
 <div id="cell-fig-fp6-imd" class="cell" data-execution_count="116">
 <div class="cell-output cell-output-display">
 <div id="fig-fp6-imd" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fp6-imd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="rfic_files/figure-html/fig-fp6-imd-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-121" title="Figure&nbsp;129: Harmonics and intermodulation products |m f_\mathrm{B3} + n f_\mathrm{B1}| of a dual uplink in bands 1 and 3 (f_\mathrm{B1} = 1920 MHz to 1980 MHz, f_\mathrm{B3} = 1710 MHz to 1785 MHz). The shaded columns are the receive bands of the phone; the parts of a product that fall into a receive band are drawn in red, and the affected receive bands are listed next to each product."><img src="rfic_files/figure-html/fig-fp6-imd-output-1.png" width="746" height="422" class="figure-img"></a>
+<a href="rfic_files/figure-html/fig-fp6-imd-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-121" title="Figure&nbsp;130: Harmonics and intermodulation products |m f_\mathrm{B3} + n f_\mathrm{B1}| of a dual uplink in bands 1 and 3 (f_\mathrm{B1} = 1920 MHz to 1980 MHz, f_\mathrm{B3} = 1710 MHz to 1785 MHz). The shaded columns are the receive bands of the phone; the parts of a product that fall into a receive band are drawn in red, and the affected receive bands are listed next to each product."><img src="rfic_files/figure-html/fig-fp6-imd-output-1.png" width="746" height="422" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-imd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;129: Harmonics and intermodulation products <span class="math inline">\(|m f_\mathrm{B3} + n f_\mathrm{B1}|\)</span> of a dual uplink in bands 1 and 3 (<span class="math inline">\(f_\mathrm{B1}\)</span> = 1920 MHz to 1980 MHz, <span class="math inline">\(f_\mathrm{B3}\)</span> = 1710 MHz to 1785 MHz). The shaded columns are the receive bands of the phone; the parts of a product that fall into a receive band are drawn in red, and the affected receive bands are listed next to each product.
+Figure&nbsp;130: Harmonics and intermodulation products <span class="math inline">\(|m f_\mathrm{B3} + n f_\mathrm{B1}|\)</span> of a dual uplink in bands 1 and 3 (<span class="math inline">\(f_\mathrm{B1}\)</span> = 1920 MHz to 1980 MHz, <span class="math inline">\(f_\mathrm{B3}\)</span> = 1710 MHz to 1785 MHz). The shaded columns are the receive bands of the phone; the parts of a product that fall into a receive band are drawn in red, and the affected receive bands are listed next to each product.
 </figcaption>
 </figure>
 </div>
@@ -9353,7 +9714,7 @@ Table&nbsp;14: Mapping of the components of the Fairphone (Gen.&nbsp;6) radio to
 <h2 data-number="12.12" class="anchored" data-anchor-id="sec-exam-simulation"><span class="header-section-number">12.12</span> RF Circuit Simulation (Optional)</h2>
 <p>These questions refer to the appendix on RF circuit simulation (<a href="#sec-simulation" class="quarto-xref">Section&nbsp;10</a>) and are optional.</p>
 <ol start="81" type="1">
-<li><p>Which assumptions about the circuit waveforms do the analyses op, ac, noise, tran, PSS, and HB make? Sketch how the analyses build on each other (<a href="#fig-sim-analysis-overview" class="quarto-xref">Figure&nbsp;117</a>).</p></li>
+<li><p>Which assumptions about the circuit waveforms do the analyses op, ac, noise, tran, PSS, and HB make? Sketch how the analyses build on each other (<a href="#fig-sim-analysis-overview" class="quarto-xref">Figure&nbsp;118</a>).</p></li>
 <li><p>Why does a small-signal ac analysis of a mixer show no conversion gain? Which analysis do you use instead, and why?</p></li>
 <li><p>Explain the shooting method (<a href="#eq-sim-shooting" class="quarto-xref">Equation&nbsp;78</a>). Why does a PSS analysis of a high-Q circuit converge much faster than a transient analysis? What are the limitations of PSS, and why does a converged PSS not prove that an oscillator starts up?</p></li>
 <li><p>Explain the principle of harmonic balance (<a href="#eq-sim-hb" class="quarto-xref">Equation&nbsp;81</a>). For which circuits is HB efficient, and for which circuits is PSS the better choice? Why can HB fail to converge for a hard-switching mixer, while a PSS-based PAC analysis of the same circuit works?</p></li>

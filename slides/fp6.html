@@ -212,14 +212,14 @@
 <img data-src="fp6_files/figure-revealjs/fig-fp6-system-output-1.png" width="756" height="470">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;123: Radio architecture of the Fairphone (Gen.&nbsp;6), simplified from the published schematics.
+Figure&nbsp;124: Radio architecture of the Fairphone (Gen.&nbsp;6), simplified from the published schematics.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>The Fairphone (Gen.&nbsp;6) supports 2G (GSM), 3G (UMTS), 4G (LTE), and 5G NR (in frequency range 1, below 7.125 GHz), Wi-Fi 6E with 2×2 MIMO in the 2.4 GHz, 5 GHz, and 6 GHz bands, Bluetooth 5.4, satellite navigation (GPS, GLONASS, Galileo, and BeiDou) in the L1 and L5 bands, and NFC <span class="citation" data-cites="Fairphone.2025">(<a href="#/references" role="doc-biblioref" onclick="">Fairphone B.V. 2025</a>)</span>. <a href="#/fig-fp6-system" class="quarto-xref">Figure&nbsp;123</a> shows how the radio is partitioned.</p>
+<p>The Fairphone (Gen.&nbsp;6) supports 2G (GSM), 3G (UMTS), 4G (LTE), and 5G NR (in frequency range 1, below 7.125 GHz), Wi-Fi 6E with 2×2 MIMO in the 2.4 GHz, 5 GHz, and 6 GHz bands, Bluetooth 5.4, satellite navigation (GPS, GLONASS, Galileo, and BeiDou) in the L1 and L5 bands, and NFC <span class="citation" data-cites="Fairphone.2025">(<a href="#/references" role="doc-biblioref" onclick="">Fairphone B.V. 2025</a>)</span>. <a href="#/fig-fp6-system" class="quarto-xref">Figure&nbsp;124</a> shows how the radio is partitioned.</p>
 Radio architecture of the Fairphone (Gen.&nbsp;6), simplified from the published schematics. RF signals are drawn in black, digital data interfaces in blue, control buses in green, and PA supplies in red.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -369,7 +369,7 @@ Table&nbsp;13: Cellular bands of the Fairphone (Gen.&nbsp;6) according to the RF
 </figure>
 </div>
 <aside class="notes">
-<p>A phone sold worldwide has to support a large number of frequency bands, as different regions use different parts of the spectrum for cellular communication. <a href="#/tbl-fp6-bands" class="quarto-xref">Table&nbsp;13</a> lists the cellular bands of the Fairphone (Gen.&nbsp;6), and <a href="#/fig-fp6-bands" class="quarto-xref">Figure&nbsp;124</a> shows their location in the spectrum.</p>
+<p>A phone sold worldwide has to support a large number of frequency bands, as different regions use different parts of the spectrum for cellular communication. <a href="#/tbl-fp6-bands" class="quarto-xref">Table&nbsp;13</a> lists the cellular bands of the Fairphone (Gen.&nbsp;6), and <a href="#/fig-fp6-bands" class="quarto-xref">Figure&nbsp;125</a> shows their location in the spectrum.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -500,7 +500,7 @@ Table&nbsp;13: Cellular bands of the Fairphone (Gen.&nbsp;6) according to the RF
 <img data-src="fp6_files/figure-revealjs/fig-fp6-bands-output-1.png" width="754" height="565">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-bands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;124: Frequency bands received and transmitted by the Fairphone (Gen.&nbsp;6), with band edges according to 3GPP.
+Figure&nbsp;125: Frequency bands received and transmitted by the Fairphone (Gen.&nbsp;6), with band edges according to 3GPP.
 </figcaption>
 </figure>
 </div>
@@ -528,7 +528,7 @@ Q_\mathrm{min} = \frac{f_\mathrm{c}}{f_\mathrm{gap}},
 <aside class="notes">
 <p>In the RF front-end, the bands are sorted into <strong>band groups</strong>; in this appendix we use low band (LB, 617 MHz to 960 MHz), mid band (MB, 1452 MHz to 2200 MHz), high band (HB, 2300 MHz to 2690 MHz), and ultra-high band (UHB, 3300 MHz to 5000 MHz). Within a band group, LNAs, PAs, and antennas can be shared, as their relative bandwidth is moderate (e.g., 44 % for LB and 41 % for MB). A single amplifier covering all bands from 617 MHz to 5 GHz would be much harder to match (see the Bode-Fano limit in <a href="../rfic.html#sec-impedance-matching">Section&nbsp;4.1</a>) and would let all out-of-band signals pass.</p>
 <p>Below 2.7 GHz, most bands are FDD, while the TDD bands (B38 to B42, n77, n78) are located at higher frequencies, as already noted in <a href="../rfic.html#tbl-duplexing-standards">Table&nbsp;4</a>. In FDD, the receiver has to be protected from the strong TX signal of the same phone by a duplexer (see <a href="../rfic.html#sec-trx-duplexing">Section&nbsp;3.5</a>). The difficulty of building this duplexer is set by the <strong>duplex gap</strong> <span class="math inline">\(f_\mathrm{gap}\)</span> between the upper edge of the uplink and the lower edge of the downlink (or vice versa). Within the gap, the filter has to transition from its passband to a high attenuation. Using the definition of the filter quality factor <span class="math inline">\(Q = f_\mathrm{c} / \Delta f\)</span> from <a href="../rfic.html#sec-trx">Section&nbsp;3</a>, the resonators of the duplexer need a quality factor of at least</p>
-<p>which is evaluated for all FDD bands of the phone in <a href="#/fig-fp6-duplex-q" class="quarto-xref">Figure&nbsp;125</a>. Many bands have a duplex gap of only 10 MHz to 20 MHz, so that <span class="math inline">\(Q_\mathrm{min}\)</span> is close to 100, while a realistic filter needs resonators with a <span class="math inline">\(Q\)</span> that is an order of magnitude higher to achieve a steep transition with low insertion loss. On-chip <span class="math inline">\(LC\)</span> filters with a <span class="math inline">\(Q\)</span> of 10 to 20 are hopeless here, which is why every FDD band needs its own acoustic (SAW or BAW) duplexer. Only bands 4 and 66, whose uplink and downlink are separated by more than 300 MHz, would be uncritical.</p>
+<p>which is evaluated for all FDD bands of the phone in <a href="#/fig-fp6-duplex-q" class="quarto-xref">Figure&nbsp;126</a>. Many bands have a duplex gap of only 10 MHz to 20 MHz, so that <span class="math inline">\(Q_\mathrm{min}\)</span> is close to 100, while a realistic filter needs resonators with a <span class="math inline">\(Q\)</span> that is an order of magnitude higher to achieve a steep transition with low insertion loss. On-chip <span class="math inline">\(LC\)</span> filters with a <span class="math inline">\(Q\)</span> of 10 to 20 are hopeless here, which is why every FDD band needs its own acoustic (SAW or BAW) duplexer. Only bands 4 and 66, whose uplink and downlink are separated by more than 300 MHz, would be uncritical.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -551,7 +551,7 @@ Q_\mathrm{min} = \frac{f_\mathrm{c}}{f_\mathrm{gap}},
 <img data-src="fp6_files/figure-revealjs/fig-fp6-duplex-q-output-1.png" width="751" height="412">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-duplex-q-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;125: Duplex gap <span class="math inline">\(f_\mathrm{gap}\)</span> between uplink and downlink (left) and the resulting lower bound <span class="math inline">\(Q_\mathrm{min} = f_\mathrm{c} / f_\mathrm{gap}\)</span> of the filter quality factor (right) for the FDD bands of the Fairphone (Gen.&nbsp;6).
+Figure&nbsp;126: Duplex gap <span class="math inline">\(f_\mathrm{gap}\)</span> between uplink and downlink (left) and the resulting lower bound <span class="math inline">\(Q_\mathrm{min} = f_\mathrm{c} / f_\mathrm{gap}\)</span> of the filter quality factor (right) for the FDD bands of the Fairphone (Gen.&nbsp;6).
 </figcaption>
 </figure>
 </div>
@@ -671,9 +671,9 @@ Duplex gap <span class="math inline">\(f_\mathrm{gap}\)</span> between uplink an
 <h3>Cellular Transceiver SDR735</h3>
 
 <img data-src="fp6_files/figure-revealjs/fig-fp6-rx-chain-output-1.svg" class="r-stretch quarto-figure-center" id="fig-fp6-rx-chain"><p class="caption">
-Figure&nbsp;126: Simplified primary receive path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3, from the antenna to the digital I/Q interface.
+Figure&nbsp;127: Simplified primary receive path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3, from the antenna to the digital I/Q interface.
 </p><aside class="notes">
-<p>There are no IF filters between the front-end and the RFIC in the schematics; the RF inputs and outputs of the RFIC connect directly to the front-end modules. This is consistent with the <strong>direct-conversion architecture</strong> of <a href="../rfic.html#sec-trx-direct-conversion">Section&nbsp;3.1</a>, where the channel selection is done by analog low-pass filters and digital filters on the RFIC. A simplified receive path from antenna to digital I/Q interface is shown in <a href="#/fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;126</a>.</p>
+<p>There are no IF filters between the front-end and the RFIC in the schematics; the RF inputs and outputs of the RFIC connect directly to the front-end modules. This is consistent with the <strong>direct-conversion architecture</strong> of <a href="../rfic.html#sec-trx-direct-conversion">Section&nbsp;3.1</a>, where the channel selection is done by analog low-pass filters and digital filters on the RFIC. A simplified receive path from antenna to digital I/Q interface is shown in <a href="#/fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;127</a>.</p>
 Simplified primary receive path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3, from the antenna to the digital I/Q interface. The I and Q paths of the direct-conversion receiver are drawn as one; the Q path uses a second mixer driven by the LO shifted by 90°.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -732,7 +732,7 @@ F = L \left( F_\mathrm{LNA} + \frac{F_\mathrm{RFIC} - 1}{G} \right) = 1.82 \cdot
 </div>
 </div>
 <aside class="notes">
-<p>In the Fairphone, the LNAs are not placed in the RFIC but in separate <strong>LNA modules</strong>: one for the LB primary receivers (QLN5020), one for the MB and HB primary receivers (QLN5040), and one for the LB, MB, and HB diversity receivers (QLN5030). The n77/n78 receivers use separate modules that combine LNAs with the PA (QPM2980) or with the diversity receivers (QDM3980). Each LNA module contains several LNAs, each with an input switch (SPnT) that selects one of several band filters, and an output multiplexer that routes the amplified signals to the RFIC inputs (see <a href="#/fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;126</a>); this reduces the routing complexity on the PCB.</p>
+<p>In the Fairphone, the LNAs are not placed in the RFIC but in separate <strong>LNA modules</strong>: one for the LB primary receivers (QLN5020), one for the MB and HB primary receivers (QLN5040), and one for the LB, MB, and HB diversity receivers (QLN5030). The n77/n78 receivers use separate modules that combine LNAs with the PA (QPM2980) or with the diversity receivers (QDM3980). Each LNA module contains several LNAs, each with an input switch (SPnT) that selects one of several band filters, and an output multiplexer that routes the amplified signals to the RFIC inputs (see <a href="#/fig-fp6-rx-chain" class="quarto-xref">Figure&nbsp;127</a>); this reduces the routing complexity on the PCB.</p>
 <p>External LNAs improve the noise figure of the receiver. All losses between the antenna and the first amplifier add directly to the noise figure of the receiver (a passive component with loss <span class="math inline">\(L\)</span> has a noise factor <span class="math inline">\(F = L\)</span>, see <a href="../rfic.html#sec-noise-figure">Section&nbsp;2.3.3</a>), and in the Fairphone the signal passes through a diplexer, an antenna switch, and a filter before it reaches the LNA module. An LNA directly after the filter fixes the noise figure early in the chain, so that the noise of the RFIC matters less, as the example in <a href="#/nte-fp6-nf" class="quarto-xref">Note&nbsp;13</a> shows.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -783,9 +783,9 @@ F = L \left( F_\mathrm{LNA} + \frac{F_\mathrm{RFIC} - 1}{G} \right) = 1.82 \cdot
 <h3>Transmit Path</h3>
 
 <img data-src="fp6_files/figure-revealjs/fig-fp6-tx-chain-output-1.svg" class="r-stretch quarto-figure-center" id="fig-fp6-tx-chain"><p class="caption">
-Figure&nbsp;127: Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3.
+Figure&nbsp;128: Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3.
 </p><aside class="notes">
-<p>The transmit path is shown in <a href="#/fig-fp6-tx-chain" class="quarto-xref">Figure&nbsp;127</a>. The RFIC generates the modulated RF signal with a direct-conversion transmitter. This signal is amplified to the required output power by one of two <strong>multimode PA modules (MMPA)</strong> for the LB, MB, and HB bands, which contain PAs for the three band groups together with band switches. A dedicated PA module (QPA2625) is used for GSM, and the n77/n78 band has its own PA in the QPM2980 module. The PA output passes through the duplexer of the active band, an antenna switch, and a directional coupler to the antenna.</p>
+<p>The transmit path is shown in <a href="#/fig-fp6-tx-chain" class="quarto-xref">Figure&nbsp;128</a>. The RFIC generates the modulated RF signal with a direct-conversion transmitter. This signal is amplified to the required output power by one of two <strong>multimode PA modules (MMPA)</strong> for the LB, MB, and HB bands, which contain PAs for the three band groups together with band switches. A dedicated PA module (QPA2625) is used for GSM, and the n77/n78 band has its own PA in the QPM2980 module. The PA output passes through the duplexer of the active band, an antenna switch, and a directional coupler to the antenna.</p>
 Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3. The supply of the PA comes from an average power tracker; a directional coupler between the antenna switch and the antenna feeds a sample of the TX signal back to the feedback receiver (FBRX) of the RFIC. The I and Q paths of the direct-conversion transmitter are drawn as one.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -812,7 +812,7 @@ Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3. Th
 <p>A phone transmits at full power only at the cell edge; closer to the base station, the output power is reduced by the power control. With a fixed supply voltage, the efficiency of a linear PA drops quickly at reduced output power (see <a href="../rfic.html#sec-poweramp-efficiency">Section&nbsp;8.1</a>). The Fairphone therefore supplies each of the two MMPAs from its own dc-dc converter (QET3930), whose outputs are labeled as APT supplies (VPA0_APT and VPA1_APT) in the schematics <span class="citation" data-cites="Fairphone.2025">(<a href="#/references" role="doc-biblioref" onclick="">Fairphone B.V. 2025</a>)</span>. With APT, the PA supply voltage is adjusted to the average output power of the current transmission slot. This <strong>average power tracking (APT)</strong> is a simple form of the supply modulation discussed with Class G and Class H in <a href="../rfic.html#sec-poweramp-classes">Section&nbsp;8.3</a>.</p>
 <p>To quantify the benefit, we model an ideal class-B PA. For an RF amplitude <span class="math inline">\(a\)</span> at the drain and a load resistance <span class="math inline">\(R\)</span>, the output power is <span class="math inline">\(P_\mathrm{out} = a^2 / (2R)\)</span> and the dc power drawn from the supply <span class="math inline">\(V_\mathrm{DD}\)</span> is <span class="math inline">\(P_\mathrm{dc} = 2 V_\mathrm{DD} a / (\pi R)\)</span>. For a modulated signal with a varying envelope <span class="math inline">\(a(t)\)</span>, the average drain efficiency becomes</p>
 <p>which reaches the class-B limit <span class="math inline">\(\pi / 4\)</span> only if <span class="math inline">\(V_\mathrm{DD}\)</span> follows the envelope <span class="math inline">\(a(t)\)</span> at every instant. For an OFDM signal, the I and Q components are approximately Gaussian, so the envelope is <a href="https://en.wikipedia.org/wiki/Rayleigh_distribution">Rayleigh distributed</a>, with <span class="math inline">\(\mathrm{E}\{a^2\} = 2 \sigma^2\)</span> and <span class="math inline">\(\mathrm{E}\{a\} = \sigma \sqrt{\pi / 2}\)</span>. If the supply is set to the envelope peak <span class="math inline">\(a_\mathrm{pk} = \sigma \sqrt{2\,\text{PAPR}}\)</span>, <a href="#/eq-fp6-eta-classb" class="quarto-xref">Equation&nbsp;87</a> yields</p>
-<p>independent of the output power. For a PAPR of 8 dB, this gives 35 %. With a fixed supply, the supply is set by the peak at maximum output power, and the efficiency falls by 10 dB for every 10 dB of output power back-off, while APT keeps the efficiency constant as long as the dc-dc converter can lower its output voltage. <a href="#/fig-fp6-apt" class="quarto-xref">Figure&nbsp;128</a> compares fixed supply, APT, and envelope tracking (ET), where the supply follows the envelope instantaneously.</p>
+<p>independent of the output power. For a PAPR of 8 dB, this gives 35 %. With a fixed supply, the supply is set by the peak at maximum output power, and the efficiency falls by 10 dB for every 10 dB of output power back-off, while APT keeps the efficiency constant as long as the dc-dc converter can lower its output voltage. <a href="#/fig-fp6-apt" class="quarto-xref">Figure&nbsp;129</a> compares fixed supply, APT, and envelope tracking (ET), where the supply follows the envelope instantaneously.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -835,7 +835,7 @@ Simplified transmit path of the Fairphone (Gen.&nbsp;6) for band 1 or band 3. Th
 <img data-src="fp6_files/figure-revealjs/fig-fp6-apt-output-1.png" width="711" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-apt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;128: Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayleigh-distributed envelope, supply sized for a PAPR of 8 dB) versus average output power, for a fixed supply, average power tracking (APT), and envelope tracking (ET).
+Figure&nbsp;129: Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayleigh-distributed envelope, supply sized for a PAPR of 8 dB) versus average output power, for a fixed supply, average power tracking (APT), and envelope tracking (ET).
 </figcaption>
 </figure>
 </div>
@@ -875,7 +875,7 @@ Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayle
 <section id="sec-fp6-dual-uplink" class="slide level3" data-number="11.6.3">
 <h3><span class="header-section-number">11.6.3</span> Dual Uplink and Self-Interference</h3>
 <aside class="notes">
-<p>For bands 1 and 3, the Fairphone uses a <strong>quadplexer</strong> instead of two separate duplexers <span class="citation" data-cites="Fairphone.2025">(<a href="#/references" role="doc-biblioref" onclick="">Fairphone B.V. 2025</a>)</span>: a filter with one antenna port and four ports for B1 TX, B1 RX, B3 TX, and B3 RX. A quadplexer allows both bands to be connected to the same antenna at the same time, as needed for carrier aggregation of B1 and B3, possibly with an uplink in both bands (dual uplink). When two transmit signals pass through a nonlinear component (the PA output stages, the antenna switch, or the quadplexer itself), they generate harmonics and intermodulation products (see <a href="../rfic.html#sec-linearity">Section&nbsp;2.2</a>). In the classification of self-interference mechanisms of <span class="citation" data-cites="Sadjina.2020">(<a href="#/references" role="doc-biblioref" onclick="">Sadjina et al. 2020</a>)</span>, this is TX-to-RX crosstalk: the interferer is generated from the phone’s own transmit signals and reaches its receivers through the shared front-end, where the TX-to-RX isolation of the quadplexer and of the antenna switch is finite (see also <a href="../rfic.html#sec-spurs-mechanisms">Section&nbsp;9.1</a>). <a href="#/fig-fp6-imd" class="quarto-xref">Figure&nbsp;129</a> shows where these products of B1 and B3 fall.</p>
+<p>For bands 1 and 3, the Fairphone uses a <strong>quadplexer</strong> instead of two separate duplexers <span class="citation" data-cites="Fairphone.2025">(<a href="#/references" role="doc-biblioref" onclick="">Fairphone B.V. 2025</a>)</span>: a filter with one antenna port and four ports for B1 TX, B1 RX, B3 TX, and B3 RX. A quadplexer allows both bands to be connected to the same antenna at the same time, as needed for carrier aggregation of B1 and B3, possibly with an uplink in both bands (dual uplink). When two transmit signals pass through a nonlinear component (the PA output stages, the antenna switch, or the quadplexer itself), they generate harmonics and intermodulation products (see <a href="../rfic.html#sec-linearity">Section&nbsp;2.2</a>). In the classification of self-interference mechanisms of <span class="citation" data-cites="Sadjina.2020">(<a href="#/references" role="doc-biblioref" onclick="">Sadjina et al. 2020</a>)</span>, this is TX-to-RX crosstalk: the interferer is generated from the phone’s own transmit signals and reaches its receivers through the shared front-end, where the TX-to-RX isolation of the quadplexer and of the antenna switch is finite (see also <a href="../rfic.html#sec-spurs-mechanisms">Section&nbsp;9.1</a>). <a href="#/fig-fp6-imd" class="quarto-xref">Figure&nbsp;130</a> shows where these products of B1 and B3 fall.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -898,7 +898,7 @@ Average drain efficiency of an ideal class-B PA amplifying an OFDM signal (Rayle
 <img data-src="fp6_files/figure-revealjs/fig-fp6-imd-output-1.png" width="751" height="428">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp6-imd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;129: Harmonics and intermodulation products <span class="math inline">\(|m f_\mathrm{B3} + n f_\mathrm{B1}|\)</span> of a dual uplink in bands 1 and 3 (<span class="math inline">\(f_\mathrm{B1}\)</span> = 1920 MHz to 1980 MHz, <span class="math inline">\(f_\mathrm{B3}\)</span> = 1710 MHz to 1785 MHz).
+Figure&nbsp;130: Harmonics and intermodulation products <span class="math inline">\(|m f_\mathrm{B3} + n f_\mathrm{B1}|\)</span> of a dual uplink in bands 1 and 3 (<span class="math inline">\(f_\mathrm{B1}\)</span> = 1920 MHz to 1980 MHz, <span class="math inline">\(f_\mathrm{B3}\)</span> = 1710 MHz to 1785 MHz).
 </figcaption>
 </figure>
 </div>
