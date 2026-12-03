@@ -314,6 +314,18 @@ Another method to achieve FD operation is to use a circulator, which is a three-
 
 {{< include /content/trx/_fig_trx_fd_circulator.qmd >}}
 
+Numbering the ports of the circulator in @fig-trx-fd-circulator as TX = 1, antenna = 2, and RX = 3, an ideal circulator is described by the S-parameter matrix
+$$
+\mathbf{S}_\mathrm{circ} = \begin{bmatrix} S_{11} & S_{12} & S_{13} \\ S_{21} & S_{22} & S_{23} \\ S_{31} & S_{32} & S_{33} \end{bmatrix} = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}.
+$$ {#eq-trx-circulator-sparam}
+All ports are perfectly matched ($S_{ii} = 0$), power entering at port 1 (TX) leaves completely at port 2 (antenna) ($S_{21} = 1$), power from the antenna goes completely to port 3 (RX) ($S_{32} = 1$), and power entering the RX port is passed on to the TX port ($S_{13} = 1$). The TX-to-RX path is perfectly isolated ($S_{31} = 0$). Since $\mathbf{S}_\mathrm{circ} \neq \mathbf{S}_\mathrm{circ}^T$, the circulator is a **non-reciprocal** device (realized, e.g., with magnetically biased ferrites); since $\mathbf{S}_\mathrm{circ}^H \mathbf{S}_\mathrm{circ} = \mathbf{I}$, it is lossless.
+
+Terminating one port of a circulator with a matched load turns it into a two-port **isolator**, which passes signals in the forward direction only. An ideal isolator has the S-parameter matrix
+$$
+\mathbf{S}_\mathrm{iso} = \begin{bmatrix} S_{11} & S_{12} \\ S_{21} & S_{22} \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix},
+$$ {#eq-trx-isolator-sparam}
+i.e., both ports are matched, the forward transmission is lossless ($S_{21} = 1$), and the reverse transmission is completely suppressed ($S_{12} = 0$). Note that the isolator is no longer lossless: the power entering at port 2 is dissipated in the internal termination. Real circulators and isolators show insertion loss, finite return loss, and finite isolation, so that $|S_{21}| < 1$ and $S_{ii}, S_{12} \neq 0$.
+
 Regardless of whether two antennas or a circulator are used, the isolation between the TX and RX paths is always finite (typically only in the range of 15 dB to 20 dB for a circulator). As a consequence, a large fraction of the own (and strong) TX signal leaks directly into the sensitive RX port. Practical FD systems therefore require additional **self-interference cancellation** (also called leakage cancellation), performed in the RF/analog and/or digital domain, to suppress this residual TX leakage below the RX noise floor [@Sadjina.2020].
 
 ## Specialty Architectures
