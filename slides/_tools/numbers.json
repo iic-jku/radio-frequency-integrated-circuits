@@ -8,47 +8,47 @@
   },
   "eq-bode-fano-criterion": {
    "chapter": 4,
-   "number": "33",
+   "number": "35",
    "type": "eq"
   },
   "eq-branch-line-coupler-sparams": {
    "chapter": 5,
-   "number": "54",
+   "number": "56",
    "type": "eq"
   },
   "eq-cp-pll-damping-factor": {
    "chapter": 7,
-   "number": "69",
+   "number": "71",
    "type": "eq"
   },
   "eq-cp-pll-natural-frequency": {
    "chapter": 7,
-   "number": "68",
+   "number": "70",
    "type": "eq"
   },
   "eq-cp-pll-transfer-function": {
    "chapter": 7,
-   "number": "67",
+   "number": "69",
    "type": "eq"
   },
   "eq-cp-transfer-function": {
    "chapter": 7,
-   "number": "66",
+   "number": "68",
    "type": "eq"
   },
   "eq-cp-voltage-change": {
    "chapter": 7,
-   "number": "65",
+   "number": "67",
    "type": "eq"
   },
   "eq-crystal-pulling": {
    "chapter": 6,
-   "number": "61",
+   "number": "63",
    "type": "eq"
   },
   "eq-crystal-series-resonance": {
    "chapter": 6,
-   "number": "60",
+   "number": "62",
    "type": "eq"
   },
   "eq-dbm": {
@@ -58,7 +58,7 @@
   },
   "eq-definition-q": {
    "chapter": 6,
-   "number": "55",
+   "number": "57",
    "type": "eq"
   },
   "eq-demodulation": {
@@ -73,27 +73,27 @@
   },
   "eq-evm-definition": {
    "chapter": 3,
-   "number": "30",
+   "number": "32",
    "type": "eq"
   },
   "eq-fp6-eta-apt": {
    "chapter": 11,
-   "number": "86",
+   "number": "88",
    "type": "eq"
   },
   "eq-fp6-eta-classb": {
    "chapter": 11,
-   "number": "85",
+   "number": "87",
    "type": "eq"
   },
   "eq-fp6-nvco": {
    "chapter": 11,
-   "number": "84",
+   "number": "86",
    "type": "eq"
   },
   "eq-fp6-qmin": {
    "chapter": 11,
-   "number": "83",
+   "number": "85",
    "type": "eq"
   },
   "eq-friis": {
@@ -138,22 +138,22 @@
   },
   "eq-irr-definition": {
    "chapter": 3,
-   "number": "29",
+   "number": "31",
    "type": "eq"
   },
   "eq-jitter-phase-noise": {
    "chapter": 6,
-   "number": "58",
+   "number": "60",
    "type": "eq"
   },
   "eq-leeson-equation": {
    "chapter": 6,
-   "number": "56",
+   "number": "58",
    "type": "eq"
   },
   "eq-leeson-equation-rp": {
    "chapter": 6,
-   "number": "57",
+   "number": "59",
    "type": "eq"
   },
   "eq-linearity-double": {
@@ -188,82 +188,82 @@
   },
   "eq-lna-cg-noise-factor": {
    "chapter": 4,
-   "number": "43",
+   "number": "45",
    "type": "eq"
   },
   "eq-lna-cg-noise-source": {
    "chapter": 4,
-   "number": "42",
+   "number": "44",
    "type": "eq"
   },
   "eq-lna-cg-noise-total": {
    "chapter": 4,
-   "number": "41",
+   "number": "43",
    "type": "eq"
   },
   "eq-lna-inductive-degeneration-noise-factor": {
    "chapter": 4,
-   "number": "46",
+   "number": "48",
    "type": "eq"
   },
   "eq-lna-inductive-degeneration-zin": {
    "chapter": 4,
-   "number": "44",
+   "number": "46",
    "type": "eq"
   },
   "eq-lna-inductive-degeneration-zin-real": {
    "chapter": 4,
-   "number": "45",
+   "number": "47",
    "type": "eq"
   },
   "eq-lna-naive-noise-factor": {
    "chapter": 4,
-   "number": "40",
+   "number": "42",
    "type": "eq"
   },
   "eq-lna-naive-noise-input": {
    "chapter": 4,
-   "number": "39",
+   "number": "41",
    "type": "eq"
   },
   "eq-lna-naive-noise-total": {
    "chapter": 4,
-   "number": "38",
+   "number": "40",
    "type": "eq"
   },
   "eq-lna-noise-factor": {
    "chapter": 4,
-   "number": "37",
+   "number": "39",
    "type": "eq"
   },
   "eq-lna-shunt-fb-noise-factor": {
    "chapter": 4,
-   "number": "48",
+   "number": "50",
    "type": "eq"
   },
   "eq-lna-shunt-fb-yin": {
    "chapter": 4,
-   "number": "49",
+   "number": "51",
    "type": "eq"
   },
   "eq-lna-shunt-fb-zin": {
    "chapter": 4,
-   "number": "47",
+   "number": "49",
    "type": "eq"
   },
   "eq-mixer-double-output": {
    "chapter": 5,
-   "number": "52",
+   "number": "54",
    "type": "eq"
   },
   "eq-mixer-single-output": {
    "chapter": 5,
-   "number": "51",
+   "number": "53",
    "type": "eq"
   },
   "eq-mixer-square-output": {
    "chapter": 5,
-   "number": "50",
+   "number": "52",
    "type": "eq"
   },
   "eq-modulation": {
@@ -273,7 +273,7 @@
   },
   "eq-mu-stability-factor": {
    "chapter": 4,
-   "number": "36",
+   "number": "38",
    "type": "eq"
   },
   "eq-noise-figure": {
@@ -293,7 +293,7 @@
   },
   "eq-npath-impedance": {
    "chapter": 5,
-   "number": "53",
+   "number": "55",
    "type": "eq"
   },
   "eq-p1db-amplitude": {
@@ -303,22 +303,22 @@
   },
   "eq-pd-pll-damping-factor": {
    "chapter": 7,
-   "number": "64",
+   "number": "66",
    "type": "eq"
   },
   "eq-pd-pll-natural-frequency": {
    "chapter": 7,
-   "number": "63",
+   "number": "65",
    "type": "eq"
   },
   "eq-pll-transfer-function": {
    "chapter": 7,
-   "number": "62",
+   "number": "64",
    "type": "eq"
   },
   "eq-reciprocal-mixing-noise": {
    "chapter": 6,
-   "number": "59",
+   "number": "61",
    "type": "eq"
   },
   "eq-rect-pulse-spectrum": {
@@ -328,22 +328,22 @@
   },
   "eq-reflection-coefficient": {
    "chapter": 4,
-   "number": "31",
+   "number": "33",
    "type": "eq"
   },
   "eq-return-loss": {
    "chapter": 4,
-   "number": "32",
+   "number": "34",
    "type": "eq"
   },
   "eq-rollet-stability-factor": {
    "chapter": 4,
-   "number": "34",
+   "number": "36",
    "type": "eq"
   },
   "eq-rollet-stability-factor-delta": {
    "chapter": 4,
-   "number": "35",
+   "number": "37",
    "type": "eq"
   },
   "eq-sensitivity": {
@@ -363,72 +363,82 @@
   },
   "eq-sim-ac": {
    "chapter": 10,
-   "number": "72",
+   "number": "74",
    "type": "eq"
   },
   "eq-sim-backward-euler": {
    "chapter": 10,
-   "number": "75",
+   "number": "77",
    "type": "eq"
   },
   "eq-sim-circuit-equations": {
    "chapter": 10,
-   "number": "70",
+   "number": "72",
    "type": "eq"
   },
   "eq-sim-conversion-matrix": {
    "chapter": 10,
-   "number": "81",
+   "number": "83",
    "type": "eq"
   },
   "eq-sim-hb": {
    "chapter": 10,
-   "number": "79",
+   "number": "81",
    "type": "eq"
   },
   "eq-sim-hb-fourier": {
    "chapter": 10,
-   "number": "78",
+   "number": "80",
    "type": "eq"
   },
   "eq-sim-lptv": {
    "chapter": 10,
-   "number": "80",
+   "number": "82",
    "type": "eq"
   },
   "eq-sim-newton": {
    "chapter": 10,
-   "number": "71",
+   "number": "73",
    "type": "eq"
   },
   "eq-sim-noise": {
    "chapter": 10,
-   "number": "74",
+   "number": "76",
    "type": "eq"
   },
   "eq-sim-pnoise": {
    "chapter": 10,
-   "number": "82",
+   "number": "84",
    "type": "eq"
   },
   "eq-sim-shooting": {
    "chapter": 10,
-   "number": "76",
+   "number": "78",
    "type": "eq"
   },
   "eq-sim-shooting-newton": {
    "chapter": 10,
-   "number": "77",
+   "number": "79",
    "type": "eq"
   },
   "eq-sim-sparam": {
    "chapter": 10,
-   "number": "73",
+   "number": "75",
    "type": "eq"
   },
   "eq-thermal-noise-impedance": {
    "chapter": 2,
    "number": "20",
+   "type": "eq"
+  },
+  "eq-trx-circulator-sparam": {
+   "chapter": 3,
+   "number": "29",
+   "type": "eq"
+  },
+  "eq-trx-isolator-sparam": {
+   "chapter": 3,
+   "number": "30",
    "type": "eq"
   },
   "fig-16qam-constellation": {
@@ -443,7 +453,7 @@
   },
   "fig-adpll-block-diagram": {
    "chapter": 7,
-   "number": "94",
+   "number": "95",
    "type": "fig"
   },
   "fig-branch-line-coupler": {
@@ -488,7 +498,7 @@
   },
   "fig-dco-switched-varactor": {
    "chapter": 7,
-   "number": "97",
+   "number": "98",
    "type": "fig"
   },
   "fig-diode-mixer": {
@@ -508,37 +518,37 @@
   },
   "fig-fp6-apt": {
    "chapter": 11,
-   "number": "127",
+   "number": "128",
    "type": "fig"
   },
   "fig-fp6-bands": {
    "chapter": 11,
-   "number": "123",
+   "number": "124",
    "type": "fig"
   },
   "fig-fp6-duplex-q": {
    "chapter": 11,
-   "number": "124",
+   "number": "125",
    "type": "fig"
   },
   "fig-fp6-imd": {
    "chapter": 11,
-   "number": "128",
+   "number": "129",
    "type": "fig"
   },
   "fig-fp6-rx-chain": {
    "chapter": 11,
-   "number": "125",
+   "number": "126",
    "type": "fig"
   },
   "fig-fp6-system": {
    "chapter": 11,
-   "number": "122",
+   "number": "123",
    "type": "fig"
   },
   "fig-fp6-tx-chain": {
    "chapter": 11,
-   "number": "126",
+   "number": "127",
    "type": "fig"
   },
   "fig-free-space-path-loss": {
@@ -658,17 +668,17 @@
   },
   "fig-mash-dither": {
    "chapter": 7,
-   "number": "102",
+   "number": "103",
    "type": "fig"
   },
   "fig-mash-nodither": {
    "chapter": 7,
-   "number": "101",
+   "number": "102",
    "type": "fig"
   },
   "fig-mash-third-order": {
    "chapter": 7,
-   "number": "103",
+   "number": "104",
    "type": "fig"
   },
   "fig-mixer-block": {
@@ -788,37 +798,37 @@
   },
   "fig-pll-cp-offset": {
    "chapter": 7,
-   "number": "105",
+   "number": "106",
    "type": "fig"
   },
   "fig-pll-dco-dac": {
    "chapter": 7,
-   "number": "96",
+   "number": "97",
    "type": "fig"
   },
   "fig-pll-dsm-digital-first-order": {
    "chapter": 7,
-   "number": "99",
+   "number": "100",
    "type": "fig"
   },
   "fig-pll-dsm-first-order": {
    "chapter": 7,
-   "number": "98",
+   "number": "99",
    "type": "fig"
   },
   "fig-pll-dsm-ntf-plot": {
    "chapter": 7,
-   "number": "100",
+   "number": "101",
    "type": "fig"
   },
   "fig-pll-frac-n-block": {
    "chapter": 7,
-   "number": "104",
+   "number": "105",
    "type": "fig"
   },
   "fig-pll-frac-n-block-retiming": {
    "chapter": 7,
-   "number": "107",
+   "number": "108",
    "type": "fig"
   },
   "fig-pll-lock-explorer": {
@@ -836,9 +846,14 @@
    "number": "93",
    "type": "fig"
   },
+  "fig-pll-phase-noise-explorer": {
+   "chapter": 7,
+   "number": "94",
+   "type": "fig"
+  },
   "fig-pll-tdc": {
    "chapter": 7,
-   "number": "95",
+   "number": "96",
    "type": "fig"
   },
   "fig-polyphase-filter": {
@@ -848,37 +863,37 @@
   },
   "fig-poweramp-basic": {
    "chapter": 8,
-   "number": "108",
+   "number": "109",
    "type": "fig"
   },
   "fig-poweramp-class-explorer": {
    "chapter": 8,
-   "number": "111",
+   "number": "112",
    "type": "fig"
   },
   "fig-poweramp-differential": {
    "chapter": 8,
-   "number": "110",
+   "number": "111",
    "type": "fig"
   },
   "fig-poweramp-differential-neutralization": {
    "chapter": 8,
-   "number": "114",
+   "number": "115",
    "type": "fig"
   },
   "fig-poweramp-miller": {
    "chapter": 8,
-   "number": "112",
+   "number": "113",
    "type": "fig"
   },
   "fig-poweramp-neutralization": {
    "chapter": 8,
-   "number": "113",
+   "number": "114",
    "type": "fig"
   },
   "fig-poweramp-twostage": {
    "chapter": 8,
-   "number": "109",
+   "number": "110",
    "type": "fig"
   },
   "fig-raised-cosine-pulse": {
@@ -908,7 +923,7 @@
   },
   "fig-ref-doubler": {
    "chapter": 7,
-   "number": "106",
+   "number": "107",
    "type": "fig"
   },
   "fig-rf-design-considerations": {
@@ -938,32 +953,32 @@
   },
   "fig-sim-analysis-overview": {
    "chapter": 10,
-   "number": "116",
+   "number": "117",
    "type": "fig"
   },
   "fig-sim-decision": {
    "chapter": 10,
-   "number": "121",
+   "number": "122",
    "type": "fig"
   },
   "fig-sim-hb-truncation": {
    "chapter": 10,
-   "number": "118",
+   "number": "119",
    "type": "fig"
   },
   "fig-sim-noise-folding": {
    "chapter": 10,
-   "number": "120",
+   "number": "121",
    "type": "fig"
   },
   "fig-sim-pac-sidebands": {
    "chapter": 10,
-   "number": "119",
+   "number": "120",
    "type": "fig"
   },
   "fig-sim-tran-vs-pss": {
    "chapter": 10,
-   "number": "117",
+   "number": "118",
    "type": "fig"
   },
   "fig-simple-wireless-system": {
@@ -1008,7 +1023,7 @@
   },
   "fig-trx-coupling": {
    "chapter": 9,
-   "number": "115",
+   "number": "116",
    "type": "fig"
   },
   "fig-trx-evm-explorer": {
