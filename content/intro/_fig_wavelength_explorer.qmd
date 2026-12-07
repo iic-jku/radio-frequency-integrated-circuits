@@ -1,0 +1,298 @@
+::: {.content-hidden}
+Copyright (C) 2025-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-wavelength-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-wavelength-explorer { padding: 0; background: none; }
+#wl-root { text-align: left; container-type: inline-size; }
+#wl-root .wl-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 6em 5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; margin-bottom: 0.5em; }
+#wl-root .wl-controls label { margin: 0; }
+#wl-root .wl-controls input[type=number], #wl-root .wl-controls select { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#wl-root .wl-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#wl-root .wl-buttons .btn { padding: 0.1em 0.6em; }
+#wl-root .wl-buttons button[aria-pressed="true"], body.quarto-dark #wl-root .wl-buttons button[aria-pressed="true"] { color: #fff; background: #2f5f9e; border: 1px solid #2f5f9e; }
+body.quarto-dark #wl-root .btn-outline-secondary { color: #adb5bd; border-color: #adb5bd; }
+#wl-root .wl-panels { display: grid; gap: 0.6em; grid-template-columns: minmax(0, 1fr); }
+#wl-root .wl-axis, #wl-root .wl-scale { overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
+#wl-root .wl-axis svg, #wl-root .wl-scale svg { min-width: 480px; }
+#wl-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#wl-root .wl-readout { display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; margin-top: 0.5em; }
+#wl-root .wl-readout > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#wl-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#wl-root i + sub, #wl-root .wl-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#wl-root .wl-tm { font-weight: normal; font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#wl-root .wl-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { #wl-root .btn { transition: none; } }
+@container (max-width: 575.98px) {
+  #wl-root .wl-controls { grid-template-columns: 1fr 6em 5em; }
+  #wl-root .wl-controls label { grid-column: 1 / -1; }
+}
+/* Wide container (the slide): both panels side by side */
+@container (min-width: 960px) {
+  #wl-root .wl-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #wl-root .wl-axis, #wl-root .wl-scale { max-width: none; }
+  #wl-root .wl-readout { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+}
+.reveal #wl-root { font-size: 18px; }
+.reveal #wl-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #wl-root .wl-controls { margin-bottom: 0.2em; row-gap: 0.15em; }
+.reveal #wl-root .wl-axis svg, .reveal #wl-root .wl-scale svg { min-width: 0; }
+.reveal #wl-root input, .reveal #wl-root button, .reveal #wl-root select { font-size: 16px; }
+</style>
+```
+
+::: {#fig-wavelength-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="wl-root">
+<div class="wl-controls">
+<label for="wl-f">Frequency <i>f</i></label>
+<input type="range" class="form-range" id="wl-f" min="7" max="11.4771" step="0.0005" value="9.3802">
+<input type="number" class="form-control form-control-sm" id="wl-f-n" min="0" step="any" value="2.4" aria-label="Frequency, in the unit next to it">
+<select class="form-select form-select-sm" id="wl-f-u" aria-label="Unit of the frequency"><option value="1000000">MHz</option><option value="1000000000" selected>GHz</option></select>
+<div class="wl-buttons" role="group" aria-label="Example frequencies"></div>
+</div>
+<div class="wl-panels">
+<div class="wl-axis"></div>
+<div class="wl-scale"></div>
+</div>
+<div class="wl-readout"></div>
+<p class="wl-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive wavelength explorer: (a) the selected frequency on a logarithmic axis with the applications of @tbl-rf-applications, a few bands from the rest of this chapter, and the wavelength $\lambda = c/f$ on top, (b) one wavelength, a $\lambda/2$ dipole, and a $\lambda/4$ monopole to scale with the length of a smartphone.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const C = 299792458;                       // speed of light (m/s)
+  const PHONE = 0.15;                         // length of a typical smartphone (m)
+  const DIST = 10e3;                          // distance of nte-wireless-attenuation (m)
+  const FMIN = 10e6, FMAX = 300e9;            // slider and axis: 10 MHz to 300 GHz
+  const LOGLO = Math.log10(FMIN), LOGHI = Math.log10(FMAX);
+  // The applications of tbl-rf-applications, 5G FR2 of tbl-wireless-standards and the SPARX receiver of sec-intro-sparx,
+  // [name, lowest and highest frequency, row in panel (a)]
+  const APPS = [
+    ["FM radio", 88e6, 108e6, 0], ["cellular", 0.6e9, 5e9, 0], ["5G FR2", 24.25e9, 52.6e9, 0], ["SPARX", 160e9, 160e9, 0],
+    ["GNSS", 1.575e9, 1.575e9, 1], ["Wi-Fi 5 GHz", 5.15e9, 5.85e9, 1],
+    ["Bluetooth, Wi-Fi 2.4 GHz", 2.4e9, 2.4835e9, 2]
+  ];
+  const PRESETS = [["FM radio", 100e6], ["GNSS", 1.575e9], ["Bluetooth", 2.4e9], ["Wi-Fi", 5.5e9], ["5G FR2", 28e9], ["SPARX", 160e9]];
+  const UNITS = [[1e6, "MHz"], [1e9, "GHz"]];
+  const unitOf = f => UNITS.slice().reverse().find(([u]) => f >= 0.9995 * u) || UNITS[0];
+  const root = document.getElementById("wl-root");
+
+  // Printing: three significant digits with trailing zeros, in a unit that puts the value between 1 and 1000, a narrow space before the unit
+  const U = "\u202f";
+  const sig = (x, n) => x.toPrecision(n).replace("-", "−");
+  const trim = (x, n) => Number(x.toPrecision(n)).toString();
+  const fix = (x, d) => x.toFixed(d).replace("-", "−");
+  function len(m) {
+    for (const [u, n] of [[1, "m"], [1e-2, "cm"], [1e-3, "mm"]]) if (m / u >= 0.9995) return sig(m / u, 3) + U + n;
+    return sig(m / 1e-6, 3) + U + "µm";
+  }
+  // Areas from 0.1 m² up in m², down to 0.1 cm² in cm², below in mm², so that no value has more than three digits before the point
+  function area(m2) {
+    for (const [lo, u, n] of [[0.09995, 1, "m²"], [0.9995e-5, 1e-4, "cm²"]]) if (m2 >= lo) return sig(m2 / u, 3) + U + n;
+    return sig(m2 / 1e-6, 3) + U + "mm²";
+  }
+  // Frequencies with up to four significant digits, without trailing zeros: 1.575 GHz, 2.4 GHz
+  const freq = f => { const [u, n] = unitOf(f); return trim(f / u, 4) + U + n; };
+
+  function calc(f) {
+    const lam = C / f;
+    const aIso = lam * lam / (4 * Math.PI), aDip = 0.13 * lam * lam;   // effective areas below eq-antenna-gain-area
+    const fspl = 20 * Math.log10(4 * Math.PI * DIST * f / C);         // eq-fspl, isotropic antennas
+    const lDip = -20 * Math.log10(0.13 * lam / DIST);                // eq-friis-transmission with two lambda/2 dipoles
+    const used = APPS.filter(a => f >= a[1] * 0.999 && f <= a[2] * 1.001).map(a => a[0]);
+    return {f, lam, half: lam / 2, quarter: lam / 4, aIso, aDip, fspl, lDip, used};
+  }
+
+  // SVG helpers
+  const FS = 14, FT = 13, BLUE = "#3c5f92", ORANGE = "#b35900", DARK = "#595959", GRID = "#e6e6e6", BAND = "#c9d3e3";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  // Text widths for keeping labels inside the frame, about 0.55 em per character of Arial
+  const tw = (s, size) => 0.55 * (size || FS) * s.length;
+
+  const DESC_AXIS = "Logarithmic frequency axis from 10 MHz to 300 GHz with a wavelength axis on top running from 30 m to 1 mm, " +
+    "bars for FM radio, cellular, 5G FR2, SPARX, GNSS, Wi-Fi and Bluetooth, and a vertical line at the selected frequency.";
+  const DESC_SCALE = "Four horizontal objects drawn to the same scale from a common left edge: one period of a sine wave of one wavelength, " +
+    "a half-wave dipole, a quarter-wave monopole, and a smartphone 15 cm long, with a scale bar below.";
+
+  function drawAxis(c) {
+    const W = 640, H = 224, X0 = 28, X1 = 612, YT = 48, YB = 176;
+    const xf = f => X0 + (Math.log10(f) - LOGLO) / (LOGHI - LOGLO) * (X1 - X0);
+    let s = text(4, 18, `(a) frequency ${mi("f")} and wavelength ${mi("λ")}`, "start", "black", FS);
+    // Frequency decades at the bottom, round wavelengths at the top: the two scales run in opposite directions
+    for (let e = 7; e <= 11; e++) {
+      const x = xf(Math.pow(10, e));
+      s += line(x, YT, x, YB, GRID) + line(x, YB, x, YB + 4, "black") + text(x, YB + 19, freq(Math.pow(10, e)), "middle", "black", FT);
+    }
+    for (const l of [10, 1, 0.1, 0.01, 0.001]) {
+      const x = xf(C / l);
+      s += line(x, YT - 4, x, YT, "black") + text(Math.min(x, X1 - 16), YT - 9, len(l).replace(/\.0+(?=\D)/, ""), "middle", DARK, FT);
+    }
+    s += text((X0 + X1) / 2, YB + 38, `frequency ${mi("f")} (bottom), wavelength ${mi("λ")} = ${mi("c")}${mr("/")}${mi("f")} (top)`, "middle", "black", FS);
+    // The cursor first, so that the labels with their white halo stay readable on top of it
+    const x = xf(c.f);
+    s += line(x, YT, x, YB, ORANGE, 2) + `<circle cx="${f1(x)}" cy="${f1(YT)}" r="4" fill="${ORANGE}"/>` + `<circle cx="${f1(x)}" cy="${f1(YB)}" r="4" fill="${ORANGE}"/>`;
+    // Applications as bars, a single frequency as a short bar; the bar under the cursor in orange
+    const rows = [YT + 36, YT + 72, YT + 106];
+    for (const [name, lo, hi, row] of APPS) {
+      const xa = xf(lo), xb = Math.max(xf(hi), xa + 4), y = rows[row], on = c.used.includes(name);
+      s += `<rect x="${f1(xa)}" y="${f1(y)}" width="${f1(xb - xa)}" height="9" fill="${on ? ORANGE : BAND}" stroke="${on ? ORANGE : BLUE}" stroke-width="0.8"/>`;
+      const xm = Math.min(Math.max((xa + xb) / 2, X0 + tw(name, FT) / 2), X1 - tw(name, FT) / 2);
+      s += text(xm, y - 5, name, "middle", on ? ORANGE : DARK, FT, true);
+    }
+    s += `<rect x="${X0}" y="${YT}" width="${X1 - X0}" height="${YB - YT}" fill="none" stroke="black"/>`;
+    return svg(W, H, `Frequency axis with the cursor at ${freq(c.f)}, a wavelength of ${len(c.lam)}` + (c.used.length ? `, used by ${c.used.join(", ")}` : ""), DESC_AXIS, s);
+  }
+
+  // Scale bar: the largest 1-2-5 length that fits into a third of the drawing width
+  function niceLen(maxM) {
+    const e = Math.pow(10, Math.floor(Math.log10(maxM)));
+    return [5, 2, 1].map(k => k * e).find(v => v <= maxM) || e;
+  }
+
+  function drawScale(c) {
+    const W = 640, H = 252, X0 = 28, X1 = 612, k = (X1 - X0) / Math.max(c.lam, PHONE);   // px per m
+    const L = m => Math.max(m * k, 1.5);
+    let s = text(4, 18, "(b) to scale", "start", "black", FS);
+    // One wavelength as one period of a sine wave
+    const yw = 62, lw = L(c.lam), pts = [];
+    for (let i = 0; i <= 200; i++) pts.push(`${f1(X0 + lw * i / 200)},${f1(yw - 11 * Math.sin(2 * Math.PI * i / 200))}`);
+    s += text(X0, 40, `one wavelength ${mi("λ")} = ${len(c.lam)}`, "start", BLUE, FS) +
+         `<polyline points="${pts.join(" ")}" fill="none" stroke="${BLUE}" stroke-width="2"/>` + line(X0, yw + 16, X0 + lw, yw + 16, BLUE, 1, "3 2");
+    // Half-wave dipole: two arms with the feed in the middle
+    const yd = 112, ld = L(c.half), g = Math.min(4, ld / 4);
+    s += text(X0, yd - 14, `${mr("λ/2")} dipole = ${len(c.half)}`, "start", ORANGE, FS) +
+         `<rect x="${f1(X0)}" y="${yd - 3}" width="${f1(ld / 2 - g / 2)}" height="6" fill="${ORANGE}"/>` +
+         `<rect x="${f1(X0 + ld / 2 + g / 2)}" y="${yd - 3}" width="${f1(ld / 2 - g / 2)}" height="6" fill="${ORANGE}"/>`;
+    // Quarter-wave monopole
+    const ym = 156, lm = L(c.quarter);
+    s += text(X0, ym - 14, `${mr("λ/4")} monopole = ${len(c.quarter)}`, "start", ORANGE, FS) +
+         `<rect x="${f1(X0)}" y="${ym - 3}" width="${f1(lm)}" height="6" fill="${ORANGE}"/>`;
+    // Smartphone, its length to scale
+    const yp = 200, lp = L(PHONE);
+    s += text(X0, yp - 14, `smartphone, 15${U}cm long`, "start", DARK, FS) +
+         `<rect x="${f1(X0)}" y="${yp - 8}" width="${f1(lp)}" height="16" rx="${f1(Math.min(5, lp / 4))}" fill="#eeeeee" stroke="${DARK}" stroke-width="1.2"/>`;
+    // Scale bar
+    const sb = niceLen((X1 - X0) / 3 / k), yb = 236;
+    s += line(X1 - sb * k, yb, X1, yb, "black", 2) + line(X1 - sb * k, yb - 5, X1 - sb * k, yb + 5, "black", 1.5) + line(X1, yb - 5, X1, yb + 5, "black", 1.5);
+    s += text(X1 - sb * k - 8, yb + 5, len(sb).replace(/\.0+(?=\D)/, ""), "end", "black", FT);
+    s += line(X0, 28, X0, H - 30, GRID);
+    return svg(W, H, `To scale: one wavelength ${len(c.lam)}, half-wave dipole ${len(c.half)}, quarter-wave monopole ${len(c.quarter)}, smartphone ${len(PHONE)}`, DESC_SCALE, s);
+  }
+
+  function readout(c) {
+    const lam = `<i>λ</i>`, rows = [
+      [`Wavelength ${lam} = <i>c</i><span class="wl-tm">/</span><i>f</i>`, len(c.lam)],
+      [`<span class="wl-tm">λ/2</span> dipole, <span class="wl-tm">λ/4</span> monopole`, `${len(c.half)}, ${len(c.quarter)}`],
+      [`<span class="wl-tm">λ/4</span> against a 15${U}cm phone`, c.quarter <= PHONE ? `${c.quarter >= 0.01 * PHONE ? fix(100 * c.quarter / PHONE, 0) : sig(100 * c.quarter / PHONE, 2)}${U}% of its length` : `${sig(c.quarter / PHONE, 3)} times its length`],
+      [`Effective area <i>A</i>`, `isotropic ${area(c.aIso)}, <span class="wl-tm">λ/2</span> dipole ${area(c.aDip)}`],
+      [`Path loss over ${fix(DIST / 1e3, 0)}${U}km`, `FSPL ${fix(c.fspl, 1)}${U}dB (isotropic), ${fix(c.lDip, 1)}${U}dB with two <span class="wl-tm">λ/2</span> dipoles`],
+      [`Used by`, c.used.length ? c.used.join(", ") : "none of the examples"]
+    ];
+    return rows.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  }
+
+  // The range input holds log10(f/Hz), the number input f in the unit of the select. The slider and the buttons pick the unit
+  // that puts the number between 1 and 1000; a new unit from the select keeps the number and changes f. f has four significant digits.
+  const range = root.querySelector("#wl-f"), box = root.querySelector("#wl-f-n"), sel = root.querySelector("#wl-f-u"), btns = root.querySelector(".wl-buttons");
+  const clampF = f => Number(Math.min(Math.max(f, FMIN), FMAX).toPrecision(4));
+  const show = () => { box.value = String(Number((f / parseFloat(sel.value)).toPrecision(4))); };
+  btns.innerHTML = PRESETS.map(([n, f]) => `<button type="button" class="btn btn-sm btn-outline-secondary" data-f="${f}" aria-pressed="false">${n}, ${freq(f)}</button>`).join("");
+  let f = clampF(parseFloat(box.value) * parseFloat(sel.value));
+  function update(ev) {
+    const src = ev && ev.target;
+    if (src === range) f = clampF(Math.pow(10, parseFloat(range.value)));
+    else if (src === box || src === sel) {
+      const v = parseFloat(box.value);
+      if (!Number.isFinite(v) || v <= 0) return;
+      f = clampF(v * parseFloat(sel.value));
+    } else if (src && src.dataset && src.dataset.f) f = parseFloat(src.dataset.f);
+    if (src !== range) range.value = Math.log10(f).toFixed(4);
+    if (src !== box && src !== sel) sel.value = String(unitOf(f)[0]);
+    if (src !== box) show();
+    range.setAttribute("aria-valuetext", freq(f));
+    for (const b of btns.querySelectorAll("button")) b.setAttribute("aria-pressed", String(parseFloat(b.dataset.f) === f));
+    const c = calc(f);
+    root.querySelector(".wl-axis").innerHTML = drawAxis(c);
+    root.querySelector(".wl-scale").innerHTML = drawScale(c);
+    root.querySelector(".wl-readout").innerHTML = readout(c);
+    root.querySelector(".wl-live").textContent = `${freq(f)}: wavelength ${len(c.lam)}, half-wave dipole ${len(c.half)}, quarter-wave monopole ${len(c.quarter)}, ` +
+      `free-space path loss over 10 km ${fix(c.fspl, 1)} dB.`;
+  }
+  range.addEventListener("input", update);
+  box.addEventListener("input", update);
+  sel.addEventListener("change", update);
+  box.addEventListener("change", show);
+  btns.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) update({target: b}); });
+  // The inputs handle their keys themselves, but in the reveal.js deck the keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && ["INPUT", "BUTTON", "SELECT"].includes(ev.target.tagName) &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"].includes(ev.key)) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+The slider moves the frequency $f$ on a logarithmic scale from $10\,\text{MHz}$ to $300\,\text{GHz}$, the number field with its unit sets it directly, and the buttons jump to the examples. Panel (a) shows the frequency axis with the wavelength $\lambda = c/f$ on top. The two scales run in opposite directions: one decade up in frequency is one decade down in wavelength. The bars mark the applications of @tbl-rf-applications, the 5G FR2 range of @tbl-wireless-standards, and the $160\,\text{GHz}$ of the SPARX receiver in @sec-intro-sparx, and the bar under the cursor turns orange.
+
+Panel (b) draws one wavelength, a $\lambda/2$ dipole, and a $\lambda/4$ monopole to scale, next to a smartphone $15\,\text{cm}$ long. Below about $500\,\text{MHz}$ even the monopole is longer than the phone, which is why such devices use electrically small antennas. In the GHz range a monopole fits easily, and at the $160\,\text{GHz}$ of SPARX a quarter wavelength is less than half a millimeter, small enough to be drawn on the chip itself.
+
+The readout also gives the effective areas $\lambda^2/(4\pi)$ and $0.13\,\lambda^2$ of an isotropic antenna and a $\lambda/2$ dipole, and the path loss over the $10\,\text{km}$ of @nte-wireless-attenuation. The FSPL of @eq-fspl assumes isotropic antennas, while @nte-wireless-attenuation uses two $\lambda/2$ dipoles, whose larger effective areas save about $4.3\,\text{dB}$ at every frequency. Both losses grow by $20\,\text{dB}$ per decade of frequency, because the effective area of an antenna of a given type shrinks with $\lambda^2$.
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-wavelength-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#fig-wavelength-explorer>.
+
+Interactive wavelength explorer, with a slider for the frequency from $10\,\text{MHz}$ to $300\,\text{GHz}$, the applications of @tbl-rf-applications on a logarithmic frequency axis with the wavelength on top, and one wavelength, a $\lambda/2$ dipole, and a $\lambda/4$ monopole drawn to scale with a smartphone.
+:::
+:::

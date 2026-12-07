@@ -181,6 +181,10 @@ $$\lambda = \frac{c}{f} = \frac{3 \times 10^8\,\text{m/s}}{2.4 \times 10^9\,\tex
 This means that a quarter-wavelength monopole antenna for 2.4 GHz Bluetooth would be approximately 3.1 cm long, which easily fits into most mobile devices.
 :::
 
+In @fig-wavelength-explorer you can repeat this calculation for any frequency from $10\,\text{MHz}$ to $300\,\text{GHz}$ and compare the wavelength and the length of typical antennas with the size of a smartphone.
+
+{{< include /content/intro/_fig_wavelength_explorer.qmd >}}
+
 In order to get a feeling for the attenuation experienced in wireless communication, we now calculate the following example transmission. We will use the unit of dBm which is often used in RF design and is defined as
 
 $$
