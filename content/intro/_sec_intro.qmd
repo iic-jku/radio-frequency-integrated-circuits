@@ -181,6 +181,10 @@ $$\lambda = \frac{c}{f} = \frac{3 \times 10^8\,\text{m/s}}{2.4 \times 10^9\,\tex
 This means that a quarter-wavelength monopole antenna for 2.4 GHz Bluetooth would be approximately 3.1 cm long, which easily fits into most mobile devices.
 :::
 
+In @fig-wavelength-explorer you can repeat this calculation for any frequency from $10\,\text{MHz}$ to $300\,\text{GHz}$ and compare the wavelength and the length of typical antennas with the size of a smartphone.
+
+{{< include /content/intro/_fig_wavelength_explorer.qmd >}}
+
 In order to get a feeling for the attenuation experienced in wireless communication, we now calculate the following example transmission. We will use the unit of dBm which is often used in RF design and is defined as
 
 $$
@@ -214,7 +218,7 @@ $$
 \text{FSPL} = 20 \cdot \log_{10}(d / \text{m}) + 20 \cdot \log_{10}(f / \text{Hz}) + 20 \cdot \log_{10} \left( \frac{4\pi}{c} \text{m/s} \right).
 $$ {#eq-fspl}
 
-@eq-fspl can be readily derived from @eq-friis-transmission and @eq-dbm assuming isotropic antennas at transmitter and receiver. Using @eq-fspl we can calculate the FSPL for different distances $d$ and frequencies $f$. The results are shown in @fig-free-space-path-loss. It should be noted that the FSPL increases by 20 dB per decade of distance and 20 dB per decade of frequency, making the use of higher frequencies and longer distances very challenging.
+@eq-fspl can be readily derived from @eq-friis-transmission and @eq-dbm assuming isotropic antennas at transmitter and receiver. Using @eq-fspl we can calculate the FSPL for different distances $d$ and frequencies $f$. The results are shown in @fig-free-space-path-loss. It should be noted that the FSPL increases by 20 dB per decade of distance and 20 dB per decade of frequency, making the use of higher frequencies and longer distances very challenging. With the distance slider of @fig-wavelength-explorer you can check these numbers for any frequency and distance.
 
 {{< include /content/intro/_fig_free_space_path_loss.qmd >}}
 
