@@ -345,7 +345,7 @@ Figure&nbsp;2: Layout (left) and die photo (right) of the 160 GHz SPARX receiver
 <li><strong>Transmission lines.</strong> All RF connections and passive structures are microstrip lines in the topmost metal layer (TopMetal2) above a ground plane in a lower metal layer (Metal5), which also shields the signals from the lossy silicon substrate. The width of a line sets its characteristic impedance (7.2 µm for <span class="math inline">\(50\,\Omega\)</span>), and its length sets the phase shift. Besides these structures, the die is covered by metal fill, small metal squares that the fabrication process requires for a uniform metal density, visible as the fine grid in the photo.</li>
 <li><strong>Band-pass filter (BPF).</strong> The folded lines between the LO pad and the center form a third-order hairpin coupled-line filter with a Butterworth response. Its three half-wavelength resonators are the three inner U shapes (hairpins), folded to save area. The two outer U shapes, each with one shorter arm, tap the LO in and out. Neighboring U shapes couple to each other through the narrow gaps between their parallel lines. The filter passes the LO and rejects signals outside its passband. Hairpin filters are covered in <span class="citation" data-cites="Cristal.1972 Hong_Microstrip_Filters">(<a href="#/references" role="doc-biblioref" onclick="">Cristal and Frankel 1972</a>; <a href="#/references" role="doc-biblioref" onclick="">Hong and Lancaster 2001</a>)</span>.</li>
 <li><strong>Wilkinson power divider (WPD).</strong> In the center, two quarter-wavelength lines with an impedance of <span class="math inline">\(\sqrt{2} Z_0 = 70.7\,\Omega\)</span> (2.5 µm wide) split the LO into two in-phase halves <span class="citation" data-cites="Wilkinson.1960">(<a href="#/references" role="doc-biblioref" onclick="">Wilkinson 1960</a>)</span>. The usual isolation resistor between the two outputs is left out. Both outputs see matched, symmetric loads, so it would carry no current, and at 160 GHz a resistor with its connections is no longer small compared to the wavelength.</li>
-<li><strong>Branch-line couplers (BLC).</strong> The three large squares are 90° hybrid couplers as in <a href="../rfic.html#fig-branch-line-coupler">Figure&nbsp;64</a>. Each side is a quarter wavelength long, two opposite sides have <span class="math inline">\(Z_0/\sqrt{2} = 35.4\,\Omega\)</span> (12.5 µm wide) and the other two <span class="math inline">\(Z_0 = 50\,\Omega\)</span> <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>. At 160 GHz the free-space wavelength is 1.9 mm, and in the oxide of the metal stack it is about half of that, so a quarter wavelength is only about 0.24 mm (see also <a href="#/nte-wavelength-calculation" class="quarto-xref">Note&nbsp;1</a>). This is why such couplers fit on a chip at all. The three couplers sit corner to corner to keep the connections between them short.</li>
+<li><strong>Branch-line couplers (BLC).</strong> The three large squares are 90° hybrid couplers as in <a href="../rfic.html#fig-branch-line-coupler">Figure&nbsp;65</a>. Each side is a quarter wavelength long, two opposite sides have <span class="math inline">\(Z_0/\sqrt{2} = 35.4\,\Omega\)</span> (12.5 µm wide) and the other two <span class="math inline">\(Z_0 = 50\,\Omega\)</span> <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>. At 160 GHz the free-space wavelength is 1.9 mm, and in the oxide of the metal stack it is about half of that, so a quarter wavelength is only about 0.24 mm (see also <a href="#/nte-wavelength-calculation" class="quarto-xref">Note&nbsp;1</a>). This is why such couplers fit on a chip at all. The three couplers sit corner to corner to keep the connections between them short.</li>
 <li><strong>Termination.</strong> The polysilicon resistor <span class="math inline">\(R_4 = 52\,\Omega\)</span> terminates the unused fourth port of the RF coupler.</li>
 <li><strong>Power detectors (PD).</strong> The four small blocks at the outer corners of the top and bottom BLCs are the only circuits with transistors. In each, a Schottky barrier diode rectifies the RF signal, and a transimpedance amplifier (a CMOS inverter with a feedback resistor) converts the diode current into the output voltage OUT. A replica of this circuit without RF input delivers REF, so the difference OUT <span class="math inline">\(-\)</span> REF removes the dc offset and tracks temperature drift. Metal-insulator-metal (MIM) capacitors next to each detector decouple its supply and bias voltages. Compared with the passive structures, the detectors are tiny.</li>
 <li><strong>Logos and seal ring.</strong> The logos and author names are drawn in metal. The seal ring along the edge of the die protects the circuit from moisture and from cracks when the wafer is sawn into dies.</li>
@@ -588,11 +588,347 @@ Table&nbsp;1: Typical RF applications with their operating frequencies and corre
 </section>
 <section class="slide level3 unnumbered">
 <h3>Wireless Transmission</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-wavelength-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-wavelength-explorer { padding: 0; background: none; }
+#wl-root { text-align: left; container-type: inline-size; }
+#wl-root .wl-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 6em 5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; margin-bottom: 0.5em; }
+#wl-root .wl-controls label { margin: 0; }
+#wl-root .wl-controls input[type=number], #wl-root .wl-controls select { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#wl-root .wl-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#wl-root .wl-buttons .btn { padding: 0.1em 0.6em; }
+#wl-root .wl-buttons button[aria-pressed="true"], body.quarto-dark #wl-root .wl-buttons button[aria-pressed="true"] { color: #fff; background: #2f5f9e; border: 1px solid #2f5f9e; }
+body.quarto-dark #wl-root .btn-outline-secondary { color: #adb5bd; border-color: #adb5bd; }
+#wl-root .wl-panels { display: grid; gap: 0.6em; grid-template-columns: minmax(0, 1fr); }
+#wl-root .wl-axis, #wl-root .wl-scale { overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
+#wl-root .wl-axis svg, #wl-root .wl-scale svg { min-width: 480px; }
+#wl-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#wl-root .wl-readout { display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; margin-top: 0.5em; }
+#wl-root .wl-readout > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#wl-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#wl-root i + sub, #wl-root .wl-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#wl-root .wl-tm { font-weight: normal; font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#wl-root .wl-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { #wl-root .btn { transition: none; } }
+@container (max-width: 575.98px) {
+  #wl-root .wl-controls { grid-template-columns: 1fr 6em 5em; }
+  #wl-root .wl-controls label { grid-column: 1 / -1; }
+}
+/* Wide container (the slide): both panels side by side */
+@container (min-width: 960px) {
+  #wl-root .wl-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #wl-root .wl-axis, #wl-root .wl-scale { max-width: none; }
+  #wl-root .wl-readout { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+}
+.reveal #wl-root { font-size: 18px; }
+.reveal #wl-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #wl-root .wl-controls { margin-bottom: 0.2em; row-gap: 0.15em; }
+.reveal #wl-root .wl-axis svg, .reveal #wl-root .wl-scale svg { min-width: 0; }
+.reveal #wl-root input, .reveal #wl-root button, .reveal #wl-root select { font-size: 16px; }
+</style>
+<div id="fig-wavelength-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-wavelength-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="wl-root">
+<div class="wl-controls">
+<label for="wl-d">Distance <i>d</i></label>
+<input type="range" class="form-range" id="wl-d" min="3" max="5" step="0.0005" value="4">
+<input type="number" class="form-control form-control-sm" id="wl-d-n" min="0" step="any" value="10" aria-label="Distance, in the unit next to it">
+<select class="form-select form-select-sm" id="wl-d-u" aria-label="Unit of the distance"><option value="1">m</option><option value="1000" selected="">km</option></select>
+<label for="wl-f">Frequency <i>f</i></label>
+<input type="range" class="form-range" id="wl-f" min="7" max="11.4771" step="0.0005" value="9.3802">
+<input type="number" class="form-control form-control-sm" id="wl-f-n" min="0" step="any" value="2.4" aria-label="Frequency, in the unit next to it">
+<select class="form-select form-select-sm" id="wl-f-u" aria-label="Unit of the frequency"><option value="1000000">MHz</option><option value="1000000000" selected="">GHz</option></select>
+<div class="wl-buttons" role="group" aria-label="Example frequencies"></div>
+</div>
+<div class="wl-panels">
+<div class="wl-axis"></div>
+<div class="wl-scale"></div>
+</div>
+<div class="wl-readout"></div>
+<p class="wl-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wavelength-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Interactive wavelength explorer: (a) the selected frequency on a logarithmic axis with the applications of <a href="#/tbl-rf-applications" class="quarto-xref">Table&nbsp;1</a>, a few bands from the rest of this chapter, and the wavelength <span class="math inline">\(\lambda = c/f\)</span> on top, (b) one wavelength, a <span class="math inline">\(\lambda/2\)</span> dipole, and a <span class="math inline">\(\lambda/4\)</span> monopole to scale with the length of a smartphone.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const C = 299792458;                       // speed of light (m/s)
+  const PHONE = 0.15;                         // length of a typical smartphone (m)
+  const DMIN = 1e3, DMAX = 100e3;             // distance slider: 1 km to 100 km as in fig-free-space-path-loss, starting at the 10 km of nte-wireless-attenuation
+  const FMIN = 10e6, FMAX = 300e9;            // slider and axis: 10 MHz to 300 GHz
+  const LOGLO = Math.log10(FMIN), LOGHI = Math.log10(FMAX);
+  // The applications of tbl-rf-applications, 5G FR2 as in the text below tbl-wireless-standards and the SPARX receiver of sec-intro-sparx,
+  // [name, lowest and highest frequency, row in panel (a)]
+  const APPS = [
+    ["FM radio", 88e6, 108e6, 0], ["cellular", 0.6e9, 5e9, 0], ["5G FR2", 24.25e9, 52.6e9, 0], ["SPARX", 160e9, 160e9, 0],
+    ["GNSS", 1.575e9, 1.575e9, 1], ["Wi-Fi 5 GHz", 5e9, 5e9, 1],
+    ["Bluetooth, Wi-Fi 2.4 GHz", 2.4e9, 2.4e9, 2]
+  ];
+  const PRESETS = [["FM radio", 100e6], ["GNSS", 1.575e9], ["Bluetooth", 2.4e9], ["Wi-Fi", 5e9], ["5G FR2", 28e9], ["SPARX", 160e9]];
+  const UNITS = [[1e6, "MHz"], [1e9, "GHz"]];
+  const unitOf = f => UNITS.slice().reverse().find(([u]) => f >= 0.9995 * u) || UNITS[0];
+  const root = document.getElementById("wl-root");
+
+  // Printing: three significant digits with trailing zeros, in a unit that puts the value between 1 and 1000, a narrow space before the unit
+  const U = "\u202f";
+  const sig = (x, n) => x.toPrecision(n).replace("-", "−");
+  const trim = (x, n) => Number(x.toPrecision(n)).toString();
+  const fix = (x, d) => x.toFixed(d).replace("-", "−");
+  function len(m) {
+    for (const [u, n] of [[1, "m"], [1e-2, "cm"], [1e-3, "mm"]]) if (m / u >= 0.9995) return sig(m / u, 3) + U + n;
+    return sig(m / 1e-6, 3) + U + "µm";
+  }
+  // Areas from 0.1 m² up in m², down to 0.1 cm² in cm², below in mm², so that no value has more than three digits before the point
+  function area(m2) {
+    for (const [lo, u, n] of [[0.09995, 1, "m²"], [0.9995e-5, 1e-4, "cm²"]]) if (m2 >= lo) return sig(m2 / u, 3) + U + n;
+    return sig(m2 / 1e-6, 3) + U + "mm²";
+  }
+  // Frequencies with up to four significant digits, without trailing zeros: 1.575 GHz, 2.4 GHz
+  const freq = f => { const [u, n] = unitOf(f); return trim(f / u, 4) + U + n; };
+  const dunitOf = d => d >= 999.5 ? [1e3, "km"] : [1, "m"];
+  const dist = d => { const [u, n] = dunitOf(d); return trim(d / u, 4) + U + n; };
+
+  function calc(f, d) {
+    const lam = C / f;
+    const aIso = lam * lam / (4 * Math.PI), aDip = 0.13 * lam * lam;   // effective areas below eq-antenna-gain-area
+    const fspl = 20 * Math.log10(4 * Math.PI * d * f / C);            // eq-fspl, isotropic antennas
+    const lDip = -20 * Math.log10(0.13 * lam / d);                   // eq-friis-transmission with two lambda/2 dipoles
+    const used = APPS.filter(a => f >= a[1] * 0.999 && f <= a[2] * 1.001).map(a => a[0]);
+    return {f, d, lam, half: lam / 2, quarter: lam / 4, aIso, aDip, fspl, lDip, used};
+  }
+
+  // SVG helpers
+  const FS = 14, FT = 13, BLUE = "#3c5f92", ORANGE = "#b35900", DARK = "#595959", GRID = "#e6e6e6", BAND = "#c9d3e3";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  // Text widths for keeping labels inside the frame, about 0.55 em per character of Arial
+  const tw = (s, size) => 0.55 * (size || FS) * s.length;
+
+  const DESC_AXIS = "Logarithmic frequency axis from 10 MHz to 300 GHz with a wavelength axis on top running from 30 m to 1 mm, " +
+    "bars for FM radio, cellular, 5G FR2, SPARX, GNSS, Wi-Fi and Bluetooth, and a vertical line at the selected frequency.";
+  const DESC_SCALE = "Four horizontal objects drawn to the same scale from a common left edge: one period of a sine wave of one wavelength, " +
+    "a half-wave dipole, a quarter-wave monopole, and a smartphone 15 cm long, with a scale bar below.";
+
+  // The span of the frequency axis in viewBox units; align() moves it under the travel of the frequency slider
+  const AXIS = [28, 612];
+  let axisX = AXIS, lastC = null;
+  function drawAxis(c) {
+    const W = 640, H = 224, [X0, X1] = axisX, YT = 48, YB = 176;
+    const xf = f => X0 + (Math.log10(f) - LOGLO) / (LOGHI - LOGLO) * (X1 - X0);
+    let s = text(4, 18, `(a) frequency ${mi("f")} and wavelength ${mi("λ")}`, "start", "black", FS);
+    // Frequency decades at the bottom, round wavelengths at the top: the two scales run in opposite directions
+    for (let e = 7; e <= 11; e++) {
+      const x = xf(Math.pow(10, e));
+      const lab = freq(Math.pow(10, e)), xl = Math.min(Math.max(x, 3 + tw(lab, FT) / 2), W - 3 - tw(lab, FT) / 2);
+      s += line(x, YT, x, YB, GRID) + line(x, YB, x, YB + 4, "black") + text(xl, YB + 19, lab, "middle", "black", FT);
+    }
+    for (const l of [10, 1, 0.1, 0.01, 0.001]) {
+      const x = xf(C / l);
+      const lab = len(l).replace(/\.0+(?=\D)/, ""), xl = Math.min(Math.max(x, 3 + tw(lab, FT) / 2), W - 3 - tw(lab, FT) / 2);
+      s += line(x, YT - 4, x, YT, "black") + text(xl, YT - 9, lab, "middle", DARK, FT);
+    }
+    s += text((X0 + X1) / 2, YB + 38, `frequency ${mi("f")} (bottom), wavelength ${mi("λ")} = ${mi("c")}${mr("/")}${mi("f")} (top)`, "middle", "black", FS);
+    // The cursor first, so that the labels with their white halo stay readable on top of it
+    const x = xf(c.f);
+    s += line(x, YT, x, YB, ORANGE, 2) + `<circle cx="${f1(x)}" cy="${f1(YT)}" r="4" fill="${ORANGE}"/>` + `<circle cx="${f1(x)}" cy="${f1(YB)}" r="4" fill="${ORANGE}"/>`;
+    // Applications as bars, a single frequency as a short bar; the bar under the cursor in orange
+    const rows = [YT + 36, YT + 72, YT + 106];
+    for (const [name, lo, hi, row] of APPS) {
+      const xa = xf(lo), xb = Math.max(xf(hi), xa + 4), y = rows[row], on = c.used.includes(name);
+      s += `<rect x="${f1(xa)}" y="${f1(y)}" width="${f1(xb - xa)}" height="9" fill="${on ? ORANGE : BAND}" stroke="${on ? ORANGE : BLUE}" stroke-width="0.8"/>`;
+      const xm = Math.min(Math.max((xa + xb) / 2, X0 + tw(name, FT) / 2), X1 - tw(name, FT) / 2);
+      s += text(xm, y - 5, name, "middle", on ? ORANGE : DARK, FT, true);
+    }
+    s += `<rect x="${X0}" y="${YT}" width="${X1 - X0}" height="${YB - YT}" fill="none" stroke="black"/>`;
+    return svg(W, H, `Frequency axis with the cursor at ${freq(c.f)}, a wavelength of ${len(c.lam)}` + (c.used.length ? `, used by ${c.used.join(", ")}` : ""), DESC_AXIS, s);
+  }
+
+  // Scale bar: the largest 1-2-5 length that fits into a third of the drawing width
+  function niceLen(maxM) {
+    const e = Math.pow(10, Math.floor(Math.log10(maxM)));
+    return [5, 2, 1].map(k => k * e).find(v => v <= maxM) || e;
+  }
+
+  function drawScale(c) {
+    const W = 640, H = 252, X0 = 28, X1 = 612, k = (X1 - X0) / Math.max(c.lam, PHONE);   // px per m
+    const L = m => Math.max(m * k, 1.5);
+    let s = text(4, 18, "(b) to scale", "start", "black", FS);
+    // One wavelength as one period of a sine wave
+    const yw = 62, lw = L(c.lam), pts = [];
+    for (let i = 0; i <= 200; i++) pts.push(`${f1(X0 + lw * i / 200)},${f1(yw - 11 * Math.sin(2 * Math.PI * i / 200))}`);
+    s += text(X0, 40, `one wavelength ${mi("λ")} = ${len(c.lam)}`, "start", BLUE, FS) +
+         `<polyline points="${pts.join(" ")}" fill="none" stroke="${BLUE}" stroke-width="2"/>` + line(X0, yw + 16, X0 + lw, yw + 16, BLUE, 1, "3 2");
+    // Half-wave dipole: two arms with the feed in the middle
+    const yd = 112, ld = L(c.half), g = Math.min(4, ld / 4);
+    s += text(X0, yd - 14, `${mr("λ/2")} dipole = ${len(c.half)}`, "start", ORANGE, FS) +
+         `<rect x="${f1(X0)}" y="${yd - 3}" width="${f1(ld / 2 - g / 2)}" height="6" fill="${ORANGE}"/>` +
+         `<rect x="${f1(X0 + ld / 2 + g / 2)}" y="${yd - 3}" width="${f1(ld / 2 - g / 2)}" height="6" fill="${ORANGE}"/>`;
+    // Quarter-wave monopole
+    const ym = 156, lm = L(c.quarter);
+    s += text(X0, ym - 14, `${mr("λ/4")} monopole = ${len(c.quarter)}`, "start", ORANGE, FS) +
+         `<rect x="${f1(X0)}" y="${ym - 3}" width="${f1(lm)}" height="6" fill="${ORANGE}"/>`;
+    // Smartphone, its length to scale
+    const yp = 200, lp = L(PHONE);
+    s += text(X0, yp - 14, `smartphone, 15${U}cm long`, "start", DARK, FS) +
+         `<rect x="${f1(X0)}" y="${yp - 8}" width="${f1(lp)}" height="16" rx="${f1(Math.min(5, lp / 4))}" fill="#eeeeee" stroke="${DARK}" stroke-width="1.2"/>`;
+    // Scale bar
+    const sb = niceLen((X1 - X0) / 3 / k), yb = 236;
+    s += line(X1 - sb * k, yb, X1, yb, "black", 2) + line(X1 - sb * k, yb - 5, X1 - sb * k, yb + 5, "black", 1.5) + line(X1, yb - 5, X1, yb + 5, "black", 1.5);
+    s += text(X1 - sb * k - 8, yb + 5, len(sb).replace(/\.0+(?=\D)/, ""), "end", "black", FT);
+    s += line(X0, 28, X0, H - 30, GRID);
+    return svg(W, H, `To scale: one wavelength ${len(c.lam)}, half-wave dipole ${len(c.half)}, quarter-wave monopole ${len(c.quarter)}, smartphone ${len(PHONE)}`, DESC_SCALE, s);
+  }
+
+  function readout(c) {
+    const lam = `<i>λ</i>`, rows = [
+      [`Wavelength ${lam} = <i>c</i><span class="wl-tm">/</span><i>f</i>`, len(c.lam)],
+      [`<span class="wl-tm">λ/2</span> dipole, <span class="wl-tm">λ/4</span> monopole`, `${len(c.half)}, ${len(c.quarter)}`],
+      [`<span class="wl-tm">λ/4</span> against a 15${U}cm phone`, c.quarter <= PHONE ? `${c.quarter >= 0.01 * PHONE ? fix(100 * c.quarter / PHONE, 0) : sig(100 * c.quarter / PHONE, 2)}${U}% of its length` : `${sig(c.quarter / PHONE, 3)} times its length`],
+      [`Effective area <i>A</i>`, `isotropic ${area(c.aIso)}, <span class="wl-tm">λ/2</span> dipole ${area(c.aDip)}`],
+      [`Path loss over <i>d</i> = ${dist(c.d)}`, `FSPL ${fix(c.fspl, 1)}${U}dB (isotropic), ${fix(c.lDip, 1)}${U}dB with two <span class="wl-tm">λ/2</span> dipoles`],
+      [`Used by`, c.used.length ? c.used.join(", ") : "none of the examples"]
+    ];
+    return rows.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("");
+  }
+
+  // The range input holds log10(f/Hz), the number input f in the unit of the select. The slider and the buttons pick the unit
+  // that puts the number between 1 and 1000; a new unit from the select keeps the number and changes f. f has four significant digits.
+  const range = root.querySelector("#wl-f"), box = root.querySelector("#wl-f-n"), sel = root.querySelector("#wl-f-u"), btns = root.querySelector(".wl-buttons");
+  // The distance works the same way, in m or km
+  const dRange = root.querySelector("#wl-d"), dBox = root.querySelector("#wl-d-n"), dSel = root.querySelector("#wl-d-u");
+  const clampD = d => Number(Math.min(Math.max(d, DMIN), DMAX).toPrecision(4));
+  const showD = () => { dBox.value = String(Number((d / parseFloat(dSel.value)).toPrecision(4))); };
+  const clampF = f => Number(Math.min(Math.max(f, FMIN), FMAX).toPrecision(4));
+  const show = () => { box.value = String(Number((f / parseFloat(sel.value)).toPrecision(4))); };
+  btns.innerHTML = PRESETS.map(([n, f]) => `<button type="button" class="btn btn-sm btn-outline-secondary" data-f="${f}" aria-pressed="false">${n}, ${freq(f)}</button>`).join("");
+  let f = clampF(parseFloat(box.value) * parseFloat(sel.value)), d = clampD(parseFloat(dBox.value) * parseFloat(dSel.value));
+  function update(ev) {
+    const src = ev && ev.target;
+    // Only the controls of the quantity that changed are rewritten, so that a unit chosen for the other one stays
+    const isD = [dRange, dBox, dSel].includes(src), isF = !src || !isD;
+    if (src === range) f = clampF(Math.pow(10, parseFloat(range.value)));
+    else if (src === box || src === sel) {
+      const v = parseFloat(box.value);
+      if (!Number.isFinite(v) || v <= 0) return;
+      f = clampF(v * parseFloat(sel.value));
+    } else if (src === dRange) d = clampD(Math.pow(10, parseFloat(dRange.value)));
+    else if (src === dBox || src === dSel) {
+      const v = parseFloat(dBox.value);
+      if (!Number.isFinite(v) || v <= 0) return;
+      d = clampD(v * parseFloat(dSel.value));
+    } else if (src && src.dataset && src.dataset.f) f = parseFloat(src.dataset.f);
+    if (isF) {
+      if (src !== range) range.value = Math.log10(f).toFixed(4);
+      if (src !== box && src !== sel) sel.value = String(unitOf(f)[0]);
+      if (src !== box) show();
+    }
+    if (!src || isD) {
+      if (src !== dRange) dRange.value = Math.log10(d).toFixed(4);
+      if (src !== dBox && src !== dSel) dSel.value = String(dunitOf(d)[0]);
+      if (src !== dBox) showD();
+    }
+    range.setAttribute("aria-valuetext", freq(f));
+    dRange.setAttribute("aria-valuetext", dist(d));
+    for (const b of btns.querySelectorAll("button")) b.setAttribute("aria-pressed", String(parseFloat(b.dataset.f) === f));
+    const c = lastC = calc(f, d);
+    root.querySelector(".wl-axis").innerHTML = drawAxis(c);
+    root.querySelector(".wl-scale").innerHTML = drawScale(c);
+    root.querySelector(".wl-readout").innerHTML = readout(c);
+    align();
+    root.querySelector(".wl-live").textContent = `${freq(f)}: wavelength ${len(c.lam)}, half-wave dipole ${len(c.half)}, quarter-wave monopole ${len(c.quarter)}, ` +
+      `free-space path loss over ${dist(d)} ${fix(c.fspl, 1)} dB.`;
+  }
+  // Panel (a) lies below the frequency slider, so its axis runs from the center of the thumb at the left end of the slider to its
+  // center at the right end, and the thumb and the cursor line up. The thumb of Bootstrap's form-range is 1rem wide. Where the
+  // panel is not below the slider (side by side on a slide) or scrolls (narrow screens), the axis keeps its default span.
+  function align() {
+    const box = root.querySelector(".wl-axis"), el = box.querySelector("svg");
+    if (!el || !lastC) return;
+    const sr = el.getBoundingClientRect(), rr = range.getBoundingClientRect();
+    let span = AXIS;
+    if (sr.width > 0 && box.scrollWidth <= box.clientWidth + 1) {
+      const k = 640 / sr.width, th = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const a = (rr.left + th / 2 - sr.left) * k, b = (rr.right - th / 2 - sr.left) * k;
+      if (a >= 6 && b <= 634 && b - a >= 240) span = [a, b];
+    }
+    if (Math.abs(span[0] - axisX[0]) > 0.3 || Math.abs(span[1] - axisX[1]) > 0.3) {
+      axisX = span;
+      box.innerHTML = drawAxis(lastC);
+    }
+  }
+  // Measured again when the figure or the slider changes size, also when the TeX font of the labels arrives and widens their column
+  if (window.ResizeObserver) { const ro = new ResizeObserver(align); ro.observe(root); ro.observe(range); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  range.addEventListener("input", update);
+  box.addEventListener("input", update);
+  sel.addEventListener("change", update);
+  box.addEventListener("change", show);
+  dRange.addEventListener("input", update);
+  dBox.addEventListener("input", update);
+  dSel.addEventListener("change", update);
+  dBox.addEventListener("change", showD);
+  btns.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) update({target: b}); });
+  // The inputs handle their keys themselves, but in the reveal.js deck the keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && ["INPUT", "BUTTON", "SELECT"].includes(ev.target.tagName) &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"].includes(ev.key)) ev.stopPropagation();
+  });
+  update();
+  align();
+})();
+</script>
+<aside class="notes">
+<p>In <a href="#/fig-wavelength-explorer" class="quarto-xref">Figure&nbsp;4</a> you can repeat this calculation for any frequency from <span class="math inline">\(10\,\text{MHz}\)</span> to <span class="math inline">\(300\,\text{GHz}\)</span> and compare the wavelength and the length of typical antennas with the size of a smartphone.</p>
+<p>The lower slider moves the frequency <span class="math inline">\(f\)</span> on a logarithmic scale from <span class="math inline">\(10\,\text{MHz}\)</span> to <span class="math inline">\(300\,\text{GHz}\)</span>, the number field with its unit sets it directly, and the buttons jump to the examples. Panel (a) shows the frequency axis with the wavelength <span class="math inline">\(\lambda = c/f\)</span> on top. The bars mark the applications of <a href="#/tbl-rf-applications" class="quarto-xref">Table&nbsp;1</a> with the addition of 5G FR2 from <span class="math inline">\(24.25\,\text{GHz}\)</span> to <span class="math inline">\(52.6\,\text{GHz}\)</span> as in <a href="#/sec-intro-standards" class="quarto-xref">Section&nbsp;1.3</a>, and the <span class="math inline">\(160\,\text{GHz}\)</span> of the SPARX receiver in <a href="#/sec-intro-sparx" class="quarto-xref">Section&nbsp;1.1</a>.</p>
+<p>Panel (b) draws one wavelength, a <span class="math inline">\(\lambda/2\)</span> dipole, and a <span class="math inline">\(\lambda/4\)</span> monopole to scale, next to a smartphone <span class="math inline">\(15\,\text{cm}\)</span> long. As discussed for <a href="#/tbl-rf-applications" class="quarto-xref">Table&nbsp;1</a>, many of these antennas would not fit into a typical device, so electrically small antennas are often used.</p>
+<p>The readout also gives the effective areas <span class="math inline">\(\lambda^2/(4\pi)\)</span> and <span class="math inline">\(0.13\,\lambda^2\)</span> of an isotropic antenna and a <span class="math inline">\(\lambda/2\)</span> dipole, and the path loss over the distance <span class="math inline">\(d\)</span>, which the upper slider sets from <span class="math inline">\(1\,\text{km}\)</span> to <span class="math inline">\(100\,\text{km}\)</span> as in <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;5</a>, starting at the <span class="math inline">\(10\,\text{km}\)</span> of <a href="#/nte-wireless-attenuation" class="quarto-xref">Note&nbsp;2</a>. At <span class="math inline">\(1\)</span>, <span class="math inline">\(10\)</span>, and <span class="math inline">\(100\,\text{GHz}\)</span> the FSPL follows the curves of that figure. The FSPL of <a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> assumes isotropic antennas, while <a href="#/nte-wireless-attenuation" class="quarto-xref">Note&nbsp;2</a> uses two <span class="math inline">\(\lambda/2\)</span> dipoles, so the readout gives both. As stated for <a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a>, the FSPL increases by <span class="math inline">\(20\,\text{dB}\)</span> per decade of distance and <span class="math inline">\(20\,\text{dB}\)</span> per decade of frequency.</p>
+<p>In order to get a feeling for the attenuation experienced in wireless communication, we now calculate the following example transmission. We will use the unit of dBm which is often used in RF design and is defined as</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Wireless Transmission</h3>
 <p><span id="eq-dbm"><span class="math display">\[
 P|_\text{dBm} = 10 \cdot \log_{10} \left( \frac{P|_\text{W}}{1\,\text{mW}} \right)
 \tag{3}\]</span></span></p>
 <aside class="notes">
-<p>In order to get a feeling for the attenuation experienced in wireless communication, we now calculate the following example transmission. We will use the unit of dBm which is often used in RF design and is defined as</p>
 <p>which is a logarithmic measure of power relative to 1 milliwatt. For example, 1 W = 30 dBm, 100 mW = 20 dBm, and 1 mW = 0 dBm.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -642,7 +978,7 @@ P_\mathrm{R} = P_\mathrm{T} \cdot \frac{0.13 \lambda^2 \cdot 0.13 \lambda^2}{d^2
 \tag{4}\]</span></span></p>
 <aside class="notes">
 <p>The loss we calculated in <a href="#/nte-wireless-attenuation" class="quarto-xref">Note&nbsp;2</a> is called the <strong>free-space path loss (FSPL)</strong>. It is the minimum loss we can expect in a wireless communication system. In reality, the situation is often even worse. The FSPL (in dB) can be calculated as</p>
-<p><a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> can be readily derived from <a href="#/eq-friis-transmission" class="quarto-xref">Equation&nbsp;1</a> and <a href="#/eq-dbm" class="quarto-xref">Equation&nbsp;3</a> assuming isotropic antennas at transmitter and receiver. Using <a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> we can calculate the FSPL for different distances <span class="math inline">\(d\)</span> and frequencies <span class="math inline">\(f\)</span>. The results are shown in <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;4</a>. It should be noted that the FSPL increases by 20 dB per decade of distance and 20 dB per decade of frequency, making the use of higher frequencies and longer distances very challenging.</p>
+<p><a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> can be readily derived from <a href="#/eq-friis-transmission" class="quarto-xref">Equation&nbsp;1</a> and <a href="#/eq-dbm" class="quarto-xref">Equation&nbsp;3</a> assuming isotropic antennas at transmitter and receiver. Using <a href="#/eq-fspl" class="quarto-xref">Equation&nbsp;4</a> we can calculate the FSPL for different distances <span class="math inline">\(d\)</span> and frequencies <span class="math inline">\(f\)</span>. The results are shown in <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;5</a>. It should be noted that the FSPL increases by 20 dB per decade of distance and 20 dB per decade of frequency, making the use of higher frequencies and longer distances very challenging. With the distance slider of <a href="#/fig-wavelength-explorer" class="quarto-xref">Figure&nbsp;4</a> you can check these numbers for any frequency and distance.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -665,7 +1001,7 @@ P_\mathrm{R} = P_\mathrm{T} \cdot \frac{0.13 \lambda^2 \cdot 0.13 \lambda^2}{d^2
 <img data-src="intro_files/figure-revealjs/fig-free-space-path-loss-output-1.png" width="539" height="362">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-free-space-path-loss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Free space path loss vs.&nbsp;distance for different frequencies (1 GHz, 10 GHz, and 100 GHz).
+Figure&nbsp;5: Free space path loss vs.&nbsp;distance for different frequencies (1 GHz, 10 GHz, and 100 GHz).
 </figcaption>
 </figure>
 </div>
@@ -679,7 +1015,7 @@ Figure&nbsp;4: Free space path loss vs.&nbsp;distance for different frequencies 
 <li>In the absence of a direct line-of-sight path, the EM wave is redirected by reflections, causing additional attenuation and potential destructive interference due to multi-path reception.</li>
 </ul>
 <aside class="notes">
-<p>As dire as the situation of <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;4</a> already looks, these are not even all the factors to consider:</p>
+<p>As dire as the situation of <a href="#/fig-free-space-path-loss" class="quarto-xref">Figure&nbsp;5</a> already looks, these are not even all the factors to consider:</p>
 <p>The consequences of this are (among others):</p>
 <ul>
 <li>The transmitter needs to generate enough <strong>transmit power</strong> to overcome the transmission loss; this has to be done with high <strong>efficiency</strong>, as the transmit device is battery operated or limited by cooling.</li>
@@ -931,7 +1267,7 @@ Table&nbsp;2: Comparison of wireless communication standards
 <aside class="notes">
 <p>During this course, we will learn what these terms mean and how they impact the design of RF integrated circuits.</p>
 <p>As you can see in <a href="#/tbl-wireless-standards" class="quarto-xref">Table&nbsp;2</a>, since LTE (4G) and 5G NR, many additional bands have been defined in the sub-6 GHz range (FR1) and also in the mm-wave range (FR2, 24.25 to 52.6 GHz). This means that modern wireless devices have to support many different frequency bands, which makes the design of RF front ends even more challenging. A good overview of the different frequency bands is given here for <a href="https://www.sqimway.com/lte_band.php">LTE</a> and <a href="https://www.sqimway.com/nr_band.php">5G NR</a>.</p>
-<p>RFIC design is a multidisciplinary field, requiring knowledge from various engineering domains, as shown in <a href="#/fig-rf-design-multidisciplinary" class="quarto-xref">Figure&nbsp;5</a>. This makes RFIC design challenging, but also very interesting!</p>
+<p>RFIC design is a multidisciplinary field, requiring knowledge from various engineering domains, as shown in <a href="#/fig-rf-design-multidisciplinary" class="quarto-xref">Figure&nbsp;6</a>. This makes RFIC design challenging, but also very interesting!</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -954,7 +1290,7 @@ Table&nbsp;2: Comparison of wireless communication standards
 <img data-src="intro_files/figure-revealjs/fig-rf-design-multidisciplinary-output-1.png" width="463" height="463">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rf-design-multidisciplinary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: RF design as a multidisciplinary field requiring knowledge from various engineering domains (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
+Figure&nbsp;6: RF design as a multidisciplinary field requiring knowledge from various engineering domains (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
 </figcaption>
 </figure>
 </div>
@@ -971,14 +1307,14 @@ Figure&nbsp;5: RF design as a multidisciplinary field requiring knowledge from v
 <img data-src="intro_files/figure-revealjs/fig-rf-design-considerations-output-1.png" width="389" height="389">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rf-design-considerations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: RFICs require careful design considerations and trade-offs (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
+Figure&nbsp;7: RFICs require careful design considerations and trade-offs (adapted from <span class="citation" data-cites="Razavi_RFIC">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2011</a>)</span>).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>Further, RFIC design requires careful consideration of many different aspects, as shown in <a href="#/fig-rf-design-considerations" class="quarto-xref">Figure&nbsp;6</a>. Many parameters are often tightly coupled, requiring careful trade-offs during the design process.</p>
+<p>Further, RFIC design requires careful consideration of many different aspects, as shown in <a href="#/fig-rf-design-considerations" class="quarto-xref">Figure&nbsp;7</a>. Many parameters are often tightly coupled, requiring careful trade-offs during the design process.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

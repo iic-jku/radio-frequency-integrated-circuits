@@ -173,9 +173,9 @@
 <h3>Mixers</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-mixer-block-output-1.svg" class="r-stretch quarto-figure-center" id="fig-mixer-block"><p class="caption">
-Figure&nbsp;47: Mixer block diagram.
+Figure&nbsp;48: Mixer block diagram.
 </p><aside class="notes">
-<p>As we have seen in <a href="../rfic.html#sec-trx-mod-demod">Section&nbsp;3.2</a>, we are using mixers to “upconvert” and “downconvert” signals, i.e., we shift the frequency of a signal to a higher or lower frequency with the help of an auxiliary signal, called the “<strong>local oscillator</strong>” (LO) signal. The block diagram of a mixer is shown in <a href="#/fig-mixer-block" class="quarto-xref">Figure&nbsp;47</a>.</p>
+<p>As we have seen in <a href="../rfic.html#sec-trx-mod-demod">Section&nbsp;3.2</a>, we are using mixers to “upconvert” and “downconvert” signals, i.e., we shift the frequency of a signal to a higher or lower frequency with the help of an auxiliary signal, called the “<strong>local oscillator</strong>” (LO) signal. The block diagram of a mixer is shown in <a href="#/fig-mixer-block" class="quarto-xref">Figure&nbsp;48</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -237,9 +237,9 @@ Figure&nbsp;47: Mixer block diagram.
 <h3>Non-Linear Mixer</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-mixer-square-output-1.svg" class="r-stretch quarto-figure-center" id="fig-mixer-square"><p class="caption">
-Figure&nbsp;48: A squarer as a nonlinear mixer.
+Figure&nbsp;49: A squarer as a nonlinear mixer.
 </p><aside class="notes">
-<p>Generally speaking, we can use any nonlinear device to implement a mixer (often, this generation of new frequency components in a nonlinear system is highly undesired; in a mixer, we want this effect). As a simple example we look at the case of a square function, shown in <a href="#/fig-mixer-square" class="quarto-xref">Figure&nbsp;48</a>.</p>
+<p>Generally speaking, we can use any nonlinear device to implement a mixer (often, this generation of new frequency components in a nonlinear system is highly undesired; in a mixer, we want this effect). As a simple example we look at the case of a square function, shown in <a href="#/fig-mixer-square" class="quarto-xref">Figure&nbsp;49</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -263,7 +263,7 @@ s_\mathrm{out}(t) = [ s_\mathrm{in}(t) + s_\mathrm{LO}(t) ]^2 &amp;= \cos(\omega
 <aside class="notes">
 <p>When we apply the sum of the signals <span class="math inline">\(s_\mathrm{in}(t) = \cos( \omega_\mathrm{in} t)\)</span> and <span class="math inline">\(s_\mathrm{LO}(t) = \cos(\omega_\mathrm{LO} t)\)</span> to the input of a squarer, we get the output signal</p>
 <p>We see that the output signal contains the desired frequency components at <span class="math inline">\(\omega_\mathrm{in} \pm \omega_\mathrm{LO}\)</span>, but also additional components at dc (0 Hz), <span class="math inline">\(2 \omega_\mathrm{in}\)</span>, and <span class="math inline">\(2 \omega_\mathrm{LO}\)</span>. These additional components are usually unwanted and have to be filtered out in a subsequent filtering stage. As a side-note, in some circuits a <strong>frequency doubler</strong> is desired, which can be implemented by simply filtering out the other frequency components. In a doubler no LO signal is required, as the input signal is simply squared.</p>
-<p>A simple example circuit is a diode, which has a non-linear current-voltage characteristic. The block diagram of a simple diode mixer is shown in <a href="#/fig-diode-mixer" class="quarto-xref">Figure&nbsp;49</a>.</p>
+<p>A simple example circuit is a diode, which has a non-linear current-voltage characteristic. The block diagram of a simple diode mixer is shown in <a href="#/fig-diode-mixer" class="quarto-xref">Figure&nbsp;50</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -280,7 +280,7 @@ s_\mathrm{out}(t) = [ s_\mathrm{in}(t) + s_\mathrm{LO}(t) ]^2 &amp;= \cos(\omega
 <h3>Non-Linear Mixer</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-diode-mixer-output-1.svg" class="r-stretch quarto-figure-center" id="fig-diode-mixer"><p class="caption">
-Figure&nbsp;49: A diode mixer.
+Figure&nbsp;50: A diode mixer.
 </p></section>
 
 <section id="sec-mixer-time-variant" class="title-slide slide level2 center" data-number="5.2">
@@ -303,9 +303,9 @@ Figure&nbsp;49: A diode mixer.
 <h3>Time-Variant Mixer</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-switch-mixer-output-1.svg" class="r-stretch quarto-figure-center" id="fig-switch-mixer"><p class="caption">
-Figure&nbsp;50: A switch as a time-variant mixer.
+Figure&nbsp;51: A switch as a time-variant mixer.
 </p><aside class="notes">
-<p>In contrast to the non-linear mixer, a time-variant mixer uses an ideally <strong>linear</strong> device, but changes its properties over time. A simple example is a switch, which is opened and closed at the LO frequency. The block diagram of such a mixer is shown in <a href="#/fig-switch-mixer" class="quarto-xref">Figure&nbsp;50</a>. This system is ideally linear from input to output, but very nonlinear when considering the LO input.</p>
+<p>In contrast to the non-linear mixer, a time-variant mixer uses an ideally <strong>linear</strong> device, but changes its properties over time. A simple example is a switch, which is opened and closed at the LO frequency. The block diagram of such a mixer is shown in <a href="#/fig-switch-mixer" class="quarto-xref">Figure&nbsp;51</a>. This system is ideally linear from input to output, but very nonlinear when considering the LO input.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -347,7 +347,7 @@ s_\mathrm{out}(t) &amp;= s_\mathrm{in}(t) \cdot \underbrace{\frac{1}{2} \left\{ 
 s_\mathrm{out}(t) = \frac{1}{\pi} \cos(\omega_\mathrm{in} t \pm \omega_\mathrm{LO} t) + \ldots
 \tag{53}\]</span></span></p>
 <aside class="notes">
-<p>Again, we see that the output signal contains the desired frequency components at <span class="math inline">\(\omega_\mathrm{in} \pm \omega_\mathrm{LO}\)</span>, but also additional components at <span class="math inline">\(3 \omega_\mathrm{LO}\)</span>, <span class="math inline">\(5 \omega_\mathrm{LO}\)</span>, and so on. These additional components are usually unwanted and have to be filtered out in a subsequent filtering stage. The advantage of a time-variant mixer is that it can be implemented readily in CMOS, as shown in <a href="#/fig-cmos-single-mixer" class="quarto-xref">Figure&nbsp;51</a>.</p>
+<p>Again, we see that the output signal contains the desired frequency components at <span class="math inline">\(\omega_\mathrm{in} \pm \omega_\mathrm{LO}\)</span>, but also additional components at <span class="math inline">\(3 \omega_\mathrm{LO}\)</span>, <span class="math inline">\(5 \omega_\mathrm{LO}\)</span>, and so on. These additional components are usually unwanted and have to be filtered out in a subsequent filtering stage. The advantage of a time-variant mixer is that it can be implemented readily in CMOS, as shown in <a href="#/fig-cmos-single-mixer" class="quarto-xref">Figure&nbsp;52</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -364,16 +364,16 @@ s_\mathrm{out}(t) = \frac{1}{\pi} \cos(\omega_\mathrm{in} t \pm \omega_\mathrm{L
 <h3>Time-Variant Mixer</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-cmos-single-mixer-output-1.svg" class="r-stretch quarto-figure-center" id="fig-cmos-single-mixer"><p class="caption">
-Figure&nbsp;51: A MOSFET switch used as a mixer with an ac-coupled LO signal.
+Figure&nbsp;52: A MOSFET switch used as a mixer with an ac-coupled LO signal.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Time-Variant Mixer</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-cmos-double-mixer-output-1.svg" class="r-stretch quarto-figure-center" id="fig-cmos-double-mixer"><p class="caption">
-Figure&nbsp;52: A fully-differential double-balanced MOSFET mixer.
+Figure&nbsp;53: A fully-differential double-balanced MOSFET mixer.
 </p><aside class="notes">
-<p>The implementation in <a href="#/fig-cmos-single-mixer" class="quarto-xref">Figure&nbsp;51</a> uses a single NMOS transistor as a switch. The LO signal is ac-coupled to the gate of the transistor, so that the dc operating point is set by the bias voltage <span class="math inline">\(V_\mathrm{bias}\)</span>. When the LO signal is high enough, the transistor is switched on and the input signal <span class="math inline">\(v_\mathrm{in}(t)\)</span> is passed to the output; when the LO signal is low, the transistor is switched off and no signal is passed. Note that with the MOSFET we can switch voltages as well as currents, so the mixer can work in both modes, voltage mode or current mode.</p>
-<p>A big disadvantage of this simple, <strong>unbalanced</strong> implementation is that the input signal is “lost” for half of the cycle when the MOSFET switch is open. A fully differential implementation (having differential ports at input, output and LO input) can alleviate this problem, as the input signal is always connected to one of the two output ports. This configuration is called a “<strong>double-balanced mixer</strong>” and is widely used in practice. It is shown in <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;52</a>.</p>
+<p>The implementation in <a href="#/fig-cmos-single-mixer" class="quarto-xref">Figure&nbsp;52</a> uses a single NMOS transistor as a switch. The LO signal is ac-coupled to the gate of the transistor, so that the dc operating point is set by the bias voltage <span class="math inline">\(V_\mathrm{bias}\)</span>. When the LO signal is high enough, the transistor is switched on and the input signal <span class="math inline">\(v_\mathrm{in}(t)\)</span> is passed to the output; when the LO signal is low, the transistor is switched off and no signal is passed. Note that with the MOSFET we can switch voltages as well as currents, so the mixer can work in both modes, voltage mode or current mode.</p>
+<p>A big disadvantage of this simple, <strong>unbalanced</strong> implementation is that the input signal is “lost” for half of the cycle when the MOSFET switch is open. A fully differential implementation (having differential ports at input, output and LO input) can alleviate this problem, as the input signal is always connected to one of the two output ports. This configuration is called a “<strong>double-balanced mixer</strong>” and is widely used in practice. It is shown in <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;53</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -393,7 +393,7 @@ s_\mathrm{out}(t) = \frac{2}{\pi} \cos(\omega_\mathrm{in} t \pm \omega_\mathrm{L
 \tag{54}\]</span></span></p>
 <aside class="notes">
 <p>The balanced structure changes the switching function from one toggling between 0 and 1 into one toggling between <span class="math inline">\(-1\)</span> and <span class="math inline">\(+1\)</span>. The Fourier series of the latter has twice the fundamental amplitude, so the conversion gain doubles from <span class="math inline">\(1/\pi\)</span> to <span class="math inline">\(2/\pi\)</span>, i.e., we gain 6 dB compared to the unbalanced mixer of <a href="#/eq-mixer-single-output" class="quarto-xref">Equation&nbsp;53</a>:</p>
-<p>The factor <span class="math inline">\(2/\pi\)</span> corresponds to a conversion loss of 3.9 dB, which is the best an ideal balanced passive mixer can do with a 50 % duty-cycle LO driving a resistive load. A four-phase passive mixer with 25 % duty-cycle LO signals (see <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;62</a>) driving a capacitive (sampling) baseband load can do better and reaches <span class="math inline">\(2\sqrt{2}/\pi\)</span>, i.e., a conversion loss of only 0.9 dB.</p>
+<p>The factor <span class="math inline">\(2/\pi\)</span> corresponds to a conversion loss of 3.9 dB, which is the best an ideal balanced passive mixer can do with a 50 % duty-cycle LO driving a resistive load. A four-phase passive mixer with 25 % duty-cycle LO signals (see <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;63</a>) driving a capacitive (sampling) baseband load can do better and reaches <span class="math inline">\(2\sqrt{2}/\pi\)</span>, i.e., a conversion loss of only 0.9 dB.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -417,12 +417,12 @@ s_\mathrm{out}(t) = \frac{2}{\pi} \cos(\omega_\mathrm{in} t \pm \omega_\mathrm{L
 <p><strong>Single-Balanced vs.&nbsp;Double-Balanced</strong></p>
 </div>
 <div class="callout-content">
-<p>The 6 dB are <em>not</em> due to double balancing: a <strong>single-balanced</strong> mixer already realizes the <span class="math inline">\(\pm 1\)</span> switching function and the <span class="math inline">\(2/\pi\)</span> conversion gain. Double balancing adds <em>port-to-port isolation</em>: LO and RF feedthrough in <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;52</a> are common-mode at the output and thus suppressed.</p>
+<p>The 6 dB are <em>not</em> due to double balancing: a <strong>single-balanced</strong> mixer already realizes the <span class="math inline">\(\pm 1\)</span> switching function and the <span class="math inline">\(2/\pi\)</span> conversion gain. Double balancing adds <em>port-to-port isolation</em>: LO and RF feedthrough in <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;53</a> are common-mode at the output and thus suppressed.</p>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>Take care not to attribute these 6 dB to the <em>double</em>-balancing itself. A <strong>single-balanced</strong> mixer (a single-ended input driving a differential pair of switches with a differential output) already realizes the <span class="math inline">\(\pm 1\)</span> switching function, and therefore already achieves the <span class="math inline">\(2/\pi\)</span> conversion gain. What the second level of balancing buys is <em>port-to-port isolation</em>: in the double-balanced mixer of <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;52</a> both the LO feedthrough and the RF feedthrough appear as common-mode signals at the differential output and are thus suppressed. This is why the double-balanced structure is the workhorse in practice, not because of any additional conversion gain.</p>
+<p>Take care not to attribute these 6 dB to the <em>double</em>-balancing itself. A <strong>single-balanced</strong> mixer (a single-ended input driving a differential pair of switches with a differential output) already realizes the <span class="math inline">\(\pm 1\)</span> switching function, and therefore already achieves the <span class="math inline">\(2/\pi\)</span> conversion gain. What the second level of balancing buys is <em>port-to-port isolation</em>: in the double-balanced mixer of <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;53</a> both the LO feedthrough and the RF feedthrough appear as common-mode signals at the differential output and are thus suppressed. This is why the double-balanced structure is the workhorse in practice, not because of any additional conversion gain.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -439,11 +439,11 @@ s_\mathrm{out}(t) = \frac{2}{\pi} \cos(\omega_\mathrm{in} t \pm \omega_\mathrm{L
 <h3>Time-Variant Mixer</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-rx-mixer-simplified-output-1.svg" class="r-stretch quarto-figure-center" id="fig-rx-mixer-simplified"><p class="caption">
-Figure&nbsp;53: An RX front-end using a current-mode (passive) mixer.
+Figure&nbsp;54: An RX front-end using a current-mode (passive) mixer.
 </p><aside class="notes">
-<p>Note that no dc current needs to flow through the mixer structures shown in <a href="#/fig-cmos-single-mixer" class="quarto-xref">Figure&nbsp;51</a> and <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;52</a>, which is a huge advantage when thinking of flicker noise. Careful, though: this is <em>not</em> because the flicker noise of a MOSFET disappears without dc current. The gate-referred flicker noise <span class="math inline">\(K_f / (C'_\mathrm{ox}W L f)\)</span> of <a href="../rfic.html#sec-noise-types">Section&nbsp;2.3.1</a> is independent of the bias current. What matters is that this gate-referred voltage noise is converted into a <em>drain current</em> noise, <span class="math inline">\(\overline{I_\mathrm{n,1/f}^2} = g_\mathrm{m}^2 K_f / (C'_\mathrm{ox}W L f)\)</span>, and it is this current that is translated to the mixer output. In a passive mixer the switches are driven hard on and off, and with (ideally) zero dc current through them there is no bias current for the flicker noise to modulate, so the contribution at the output is drastically reduced <span class="citation" data-cites="RedmanWhite.2001">(<a href="#/references" role="doc-biblioref" onclick="">Redman-White and Leenaerts 2001</a>)</span>. This is in stark contrast to an active (Gilbert-type) mixer, where the switching pair carries the transconductor’s bias current at all times.</p>
+<p>Note that no dc current needs to flow through the mixer structures shown in <a href="#/fig-cmos-single-mixer" class="quarto-xref">Figure&nbsp;52</a> and <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;53</a>, which is a huge advantage when thinking of flicker noise. Careful, though: this is <em>not</em> because the flicker noise of a MOSFET disappears without dc current. The gate-referred flicker noise <span class="math inline">\(K_f / (C'_\mathrm{ox}W L f)\)</span> of <a href="../rfic.html#sec-noise-types">Section&nbsp;2.3.1</a> is independent of the bias current. What matters is that this gate-referred voltage noise is converted into a <em>drain current</em> noise, <span class="math inline">\(\overline{I_\mathrm{n,1/f}^2} = g_\mathrm{m}^2 K_f / (C'_\mathrm{ox}W L f)\)</span>, and it is this current that is translated to the mixer output. In a passive mixer the switches are driven hard on and off, and with (ideally) zero dc current through them there is no bias current for the flicker noise to modulate, so the contribution at the output is drastically reduced <span class="citation" data-cites="RedmanWhite.2001">(<a href="#/references" role="doc-biblioref" onclick="">Redman-White and Leenaerts 2001</a>)</span>. This is in stark contrast to an active (Gilbert-type) mixer, where the switching pair carries the transconductor’s bias current at all times.</p>
 <p>Passive mixers are therefore the architecture of choice for zero-IF receivers, where the downconverted signal sits right at dc and is thus maximally exposed to 1/f noise.</p>
-<p>In order to look at the full picture, we embed the mixer of <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;52</a> in a complete RX front-end, as shown in <a href="#/fig-rx-mixer-simplified" class="quarto-xref">Figure&nbsp;53</a>. An LNA (essentially a <span class="math inline">\(g_\mathrm{m}\)</span> cell) creates a current signal from the received voltage signal at the antenna. This current signal is then fed to the mixer in the current domain, and further sunk into a transimpedance amplifier (TIA), which also implements a lowpass pole. The simplified circuit is shown in <a href="#/fig-rx-mixer-simplified" class="quarto-xref">Figure&nbsp;53</a>.</p>
+<p>In order to look at the full picture, we embed the mixer of <a href="#/fig-cmos-double-mixer" class="quarto-xref">Figure&nbsp;53</a> in a complete RX front-end, as shown in <a href="#/fig-rx-mixer-simplified" class="quarto-xref">Figure&nbsp;54</a>. An LNA (essentially a <span class="math inline">\(g_\mathrm{m}\)</span> cell) creates a current signal from the received voltage signal at the antenna. This current signal is then fed to the mixer in the current domain, and further sunk into a transimpedance amplifier (TIA), which also implements a lowpass pole. The simplified circuit is shown in <a href="#/fig-rx-mixer-simplified" class="quarto-xref">Figure&nbsp;54</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -477,9 +477,9 @@ Figure&nbsp;53: An RX front-end using a current-mode (passive) mixer.
 <h3>Gilbert Cell Mixer</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-gilbert-mixer-output-1.svg" class="r-stretch quarto-figure-center" id="fig-gilbert-mixer"><p class="caption">
-Figure&nbsp;54: A Gilbert mixer based on bipolar differential pairs.
+Figure&nbsp;55: A Gilbert mixer based on bipolar differential pairs.
 </p><aside class="notes">
-<p>As we have seen in <a href="#/sec-mixer-time-variant" class="quarto-xref">Section&nbsp;5.2</a>, in CMOS we have quite a few options to implement a mixer as the MOSFET is a good current and voltage switch. This is in stark contrast to the BJT, as the bipolar transistor can only be used as an (excellent) current switch in the differential pair configuration. Hence, we need to implement a current-mode mixer in bipolar technology. The most widely used structure is the so-called “<strong>Gilbert cell</strong>”, shown in <a href="#/fig-gilbert-mixer" class="quarto-xref">Figure&nbsp;54</a>.</p>
+<p>As we have seen in <a href="#/sec-mixer-time-variant" class="quarto-xref">Section&nbsp;5.2</a>, in CMOS we have quite a few options to implement a mixer as the MOSFET is a good current and voltage switch. This is in stark contrast to the BJT, as the bipolar transistor can only be used as an (excellent) current switch in the differential pair configuration. Hence, we need to implement a current-mode mixer in bipolar technology. The most widely used structure is the so-called “<strong>Gilbert cell</strong>”, shown in <a href="#/fig-gilbert-mixer" class="quarto-xref">Figure&nbsp;55</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -513,9 +513,9 @@ Figure&nbsp;54: A Gilbert mixer based on bipolar differential pairs.
 <h3>N-Path Filter</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-npath-filter-output-1.svg" class="r-stretch quarto-figure-center" id="fig-npath-filter"><p class="caption">
-Figure&nbsp;55: A 4-phase N-path filter.
+Figure&nbsp;56: A 4-phase N-path filter.
 </p><aside class="notes">
-<p>Without much deliberation or diving into the background, it has to be stated that passive mixers (based on MOSFET switches) have a few very interesting properties. One of them is that they can be used to implement very high-quality bandpass filters, called “<strong>N-path filters</strong>” <span class="citation" data-cites="Lepage.1953">(<a href="#/references" role="doc-biblioref" onclick="">Lepage et al. 1953</a>)</span>. The basic idea is shown in <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;55</a>. We use four phases of an LO signal to switch the four capacitors to ground in a round-robin fashion. The duty cycle of each LO phase is 25% to have a non-overlapping clock.</p>
+<p>Without much deliberation or diving into the background, it has to be stated that passive mixers (based on MOSFET switches) have a few very interesting properties. One of them is that they can be used to implement very high-quality bandpass filters, called “<strong>N-path filters</strong>” <span class="citation" data-cites="Lepage.1953">(<a href="#/references" role="doc-biblioref" onclick="">Lepage et al. 1953</a>)</span>. The basic idea is shown in <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;56</a>. We use four phases of an LO signal to switch the four capacitors to ground in a round-robin fashion. The duty cycle of each LO phase is 25% to have a non-overlapping clock.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -536,8 +536,8 @@ Z_\mathrm{in}(\omega_\mathrm{LO} + \Delta \omega) \approx R_\mathrm{sw} + Z_\mat
 <aside class="notes">
 <p>The key observation to make is that a switch that is opened and closed at a certain frequency (the LO frequency) can be seen as a time-variant resistor. This time-variant resistor converts impedance seen at one end to the other end, and also changes the frequency of this apparent impedance. In other words, if we connect grounded capacitors at one end of the mixer switches and look into the other end, we see a <strong>bandpass filter centered at the LO</strong> frequency! In this way we can build bandpass filters (and also bandstop filters <span class="citation" data-cites="Vazny.2010">(<a href="#/references" role="doc-biblioref" onclick="">Vazny et al. 2010</a>)</span>) at very high frequencies which are precisely centered (without component variations) around <span class="math inline">\(\omega_\mathrm{LO}\)</span>.</p>
 <p>The reason this works is the <strong>transparency</strong> of the passive mixer: the impedance connected to the baseband side of the switches appears at the RF port, frequency-shifted to <span class="math inline">\(\pm \omega_\mathrm{LO}\)</span>. If the baseband load is a first-order <span class="math inline">\(RC\)</span> section with impedance <span class="math inline">\(Z_\mathrm{BB}(\Delta \omega)\)</span>, then the RF-port impedance around the LO is simply</p>
-<p>i.e., a <em>first-order</em> bandpass centered exactly at <span class="math inline">\(\omega_\mathrm{LO}\)</span>, sitting on top of the series switch resistance <span class="math inline">\(R_\mathrm{sw}\)</span>. This is shown in <a href="#/fig-tank-bandpass" class="quarto-xref">Figure&nbsp;56</a>.</p>
-<p>For the circuit of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;55</a>, with only capacitors behind the switches, <span class="math inline">\(R_\mathrm{BB}\)</span> is not a component. The switching puts harmonics of the LO frequency on the RF port, which drive current through the closed switch into the resistance <span class="math inline">\(R_\mathrm{s}\)</span> of the source, and this loss acts as the shunt resistance <span class="math inline">\(R_\mathrm{BB} = 8 (R_\mathrm{s} + R_\mathrm{sw})/(\pi^2 - 8) \approx 4.3 (R_\mathrm{s} + R_\mathrm{sw})\)</span>. The four path capacitors <span class="math inline">\(C\)</span> act as the baseband capacitance <span class="math inline">\(C_\mathrm{BB} = \pi^2 C/2 \approx 4.9\,C\)</span>, so the <span class="math inline">\(-3\,\text{dB}\)</span> bandwidth of <span class="math inline">\(|Z_\mathrm{in}|\)</span> is <span class="math inline">\(\mathrm{BW} = 1/(\pi R_\mathrm{BB} C_\mathrm{BB})\)</span>. Two properties follow directly from <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a> and make the N-path filter so attractive:</p>
+<p>i.e., a <em>first-order</em> bandpass centered exactly at <span class="math inline">\(\omega_\mathrm{LO}\)</span>, sitting on top of the series switch resistance <span class="math inline">\(R_\mathrm{sw}\)</span>. This is shown in <a href="#/fig-tank-bandpass" class="quarto-xref">Figure&nbsp;57</a>.</p>
+<p>For the circuit of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;56</a>, with only capacitors behind the switches, <span class="math inline">\(R_\mathrm{BB}\)</span> is not a component. The switching puts harmonics of the LO frequency on the RF port, which drive current through the closed switch into the resistance <span class="math inline">\(R_\mathrm{s}\)</span> of the source, and this loss acts as the shunt resistance <span class="math inline">\(R_\mathrm{BB} = 8 (R_\mathrm{s} + R_\mathrm{sw})/(\pi^2 - 8) \approx 4.3 (R_\mathrm{s} + R_\mathrm{sw})\)</span>. The four path capacitors <span class="math inline">\(C\)</span> act as the baseband capacitance <span class="math inline">\(C_\mathrm{BB} = \pi^2 C/2 \approx 4.9\,C\)</span>, so the <span class="math inline">\(-3\,\text{dB}\)</span> bandwidth of <span class="math inline">\(|Z_\mathrm{in}|\)</span> is <span class="math inline">\(\mathrm{BW} = 1/(\pi R_\mathrm{BB} C_\mathrm{BB})\)</span>. Two properties follow directly from <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a> and make the N-path filter so attractive:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -580,7 +580,7 @@ Z_\mathrm{in}(\omega_\mathrm{LO} + \Delta \omega) \approx R_\mathrm{sw} + Z_\mat
 <img data-src="mixer_files/figure-revealjs/fig-tank-bandpass-output-1.png" width="568" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tank-bandpass-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;56: Input impedance of an N-path filter, obtained by frequency-translating the first-order baseband <span class="math inline">\(RC\)</span> impedance to <span class="math inline">\(\pm f_\mathrm{LO}\)</span> and adding the series switch resistance.
+Figure&nbsp;57: Input impedance of an N-path filter, obtained by frequency-translating the first-order baseband <span class="math inline">\(RC\)</span> impedance to <span class="math inline">\(\pm f_\mathrm{LO}\)</span> and adding the series switch resistance.
 </figcaption>
 </figure>
 </div>
@@ -669,7 +669,7 @@ body.quarto-dark #npf-root .btn-outline-secondary { color: #adb5bd; border-color
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-npath-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;57: Interactive four-path filter of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;55</a> with illustrative values: (a) switches and capacitor voltages, (b) waveforms from rest, and (c) response around <span class="math inline">\(f_\mathrm{LO}\)</span>, computed exactly and with <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a>.
+Figure&nbsp;58: Interactive four-path filter of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;56</a> with illustrative values: (a) switches and capacitor voltages, (b) waveforms from rest, and (c) response around <span class="math inline">\(f_\mathrm{LO}\)</span>, computed exactly and with <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a>.
 </figcaption>
 </figure>
 </div>
@@ -1056,7 +1056,7 @@ Figure&nbsp;57: Interactive four-path filter of <a href="#/fig-npath-filter" cla
 })();
 </script>
 <aside class="notes">
-<p>In <a href="#/fig-npath-explorer" class="quarto-xref">Figure&nbsp;57</a>, you can watch the four capacitors of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;55</a> charge up in slow motion while the LO closes one switch after the other, move the input frequency around <span class="math inline">\(f_\mathrm{LO}\)</span>, and change <span class="math inline">\(C\)</span> to see the bandwidth follow <span class="math inline">\(1/C\)</span> while the center stays at <span class="math inline">\(f_\mathrm{LO}\)</span>. The figure also compares the exact response of the switched circuit with <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a>.</p>
+<p>In <a href="#/fig-npath-explorer" class="quarto-xref">Figure&nbsp;58</a>, you can watch the four capacitors of <a href="#/fig-npath-filter" class="quarto-xref">Figure&nbsp;56</a> charge up in slow motion while the LO closes one switch after the other, move the input frequency around <span class="math inline">\(f_\mathrm{LO}\)</span>, and change <span class="math inline">\(C\)</span> to see the bandwidth follow <span class="math inline">\(1/C\)</span> while the center stays at <span class="math inline">\(f_\mathrm{LO}\)</span>. The figure also compares the exact response of the switched circuit with <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a>.</p>
 <p>The values are illustrative, since the chapter gives none: <span class="math inline">\(f_\mathrm{LO} = 1\,\text{GHz}\)</span>, so that one LO period takes <span class="math inline">\(1\,\text{ns}\)</span>, <span class="math inline">\(R_\mathrm{s} = 50\,\Omega\)</span>, and the input <span class="math inline">\(v_\mathrm{in} = 1\,\text{V} \cdot \cos(2 \pi f t - \pi/8)\)</span>, whose phase lets the four capacitors settle at four different voltages. The four LO phases are ideal and non-overlapping with a duty cycle of 25%, so exactly one switch is on at any time, as the resistance <span class="math inline">\(R_\mathrm{sw}\)</span>, and the other three are open. During its quarter of the LO period, a capacitor charges through <span class="math inline">\(R_\mathrm{s} + R_\mathrm{sw}\)</span>, and the RF node sits at <span class="math inline">\(v_\mathrm{RF} = (R_\mathrm{sw} v_\mathrm{in} + R_\mathrm{s} v_\mathrm{C})/(R_\mathrm{s} + R_\mathrm{sw})\)</span>. Each quarter period is therefore a closed-form <span class="math inline">\(RC\)</span> charge, from which the figure computes the waveforms from rest and, from the periodic steady state of one LO period, the response at the input frequency, both exactly for this ideal circuit.</p>
 <p>Panel (a) shows the circuit at the time <span class="math inline">\(t\)</span> of the slider, with the closed switch in the color of its path and a bar with the present voltage of each capacitor. Panel (b) shows <span class="math inline">\(v_\mathrm{in}\)</span> (gray) and <span class="math inline">\(v_\mathrm{RF}\)</span> (black) on top, a band in the color of the switch that is on, and the four capacitor voltages below, from rest up to the red cursor at <span class="math inline">\(t\)</span>, with the labels at the values after <span class="math inline">\(20\,\text{ns}\)</span>. The dotted line marks the time constant <span class="math inline">\(4 (R_\mathrm{s} + R_\mathrm{sw}) C\)</span>, with which the capacitors charge, if it falls inside the window. Play runs <span class="math inline">\(1\,\text{ns}\)</span> per second. Panel (c) shows the magnitude of the RF-port impedance <span class="math inline">\(Z_\mathrm{in}\)</span>, the ratio of voltage and current at the input frequency, and of the voltage transfer <span class="math inline">\(V_\mathrm{RF}/V_\mathrm{in}\)</span> against the offset <span class="math inline">\(\Delta f\)</span> of the input from <span class="math inline">\(f_\mathrm{LO}\)</span>, exact (black) and from <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a> (blue, dashed), with the dotted line at the peak <span class="math inline">\(R_\mathrm{sw} + R_\mathrm{BB}\)</span> and the red line and dots at the input of (b). The approximate bandwidth of <span class="math inline">\(|V_\mathrm{RF}/V_\mathrm{in}|\)</span> in the readout is the <span class="math inline">\(-3\,\text{dB}\)</span> width of <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a> loaded by <span class="math inline">\(R_\mathrm{s}\)</span>.</p>
 <p>With <span class="math inline">\(R_\mathrm{BB}\)</span> and <span class="math inline">\(C_\mathrm{BB}\)</span> of the text, the dashed curves of <a href="#/eq-npath-impedance" class="quarto-xref">Equation&nbsp;55</a> match the exact ones around <span class="math inline">\(f_\mathrm{LO}\)</span>. For small <span class="math inline">\(R_\mathrm{sw}\)</span>, the voltage transfer is about <span class="math inline">\(\pi^2/(\pi^2 - 8) \approx 5.3\)</span> times wider than <span class="math inline">\(|Z_\mathrm{in}|\)</span>, both widths scale with <span class="math inline">\(1/C\)</span>, and for small <span class="math inline">\(C\)</span> the exact curves lean toward higher frequencies.</p>
@@ -1082,7 +1082,7 @@ Figure&nbsp;57: Interactive four-path filter of <a href="#/fig-npath-filter" cla
 <h3><span class="header-section-number">5.5.1</span> RC/CR Phase Shift Network</h3>
 <aside class="notes">
 <p>As you have seen in <a href="../rfic.html#sec-trx-mod-demod">Section&nbsp;3.2</a>, for complex-valued modulation schemes (like QPSK, QAM, OFDM, and so on) we need to generate quadrature LO signals (i.e., two LO signals with a 90° phase shift). There are many ways to generate such signals, and we will now study a few of them.</p>
-<p>Probably the simplest way to generate quadrature LO signals is to use a simple RC/CR phase shift network, as shown in <a href="#/fig-rc-cr-phase-shift" class="quarto-xref">Figure&nbsp;58</a>. The RC network (a first-order lowpass) generates a phase shift between 0° and -90°, while the CR network (a first-order highpass) generates a phase shift between 0° and +90°. By operating the network at <span class="math inline">\(\omega_0 = 1/RC\)</span>, we can achieve a 90° phase shift between the two outputs.</p>
+<p>Probably the simplest way to generate quadrature LO signals is to use a simple RC/CR phase shift network, as shown in <a href="#/fig-rc-cr-phase-shift" class="quarto-xref">Figure&nbsp;59</a>. The RC network (a first-order lowpass) generates a phase shift between 0° and -90°, while the CR network (a first-order highpass) generates a phase shift between 0° and +90°. By operating the network at <span class="math inline">\(\omega_0 = 1/RC\)</span>, we can achieve a 90° phase shift between the two outputs.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1099,13 +1099,13 @@ Figure&nbsp;57: Interactive four-path filter of <a href="#/fig-npath-filter" cla
 <h3>RC/CR Phase Shift Network</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-rc-cr-phase-shift-output-1.svg" class="r-stretch quarto-figure-center" id="fig-rc-cr-phase-shift"><p class="caption">
-Figure&nbsp;58: An RC/CR IQ generation network.
+Figure&nbsp;59: An RC/CR IQ generation network.
 </p></section>
 <section id="sec-lo-polyphase" class="slide level3" data-number="5.5.2">
 <h3><span class="header-section-number">5.5.2</span> Polyphase Filter</h3>
 <aside class="notes">
 <p>The advantage of this network is its simplicity, as it only requires a few passive components, and it can generate I and Q phases from an incoming signal at the target frequency. The disadvantage is that both the phase shift <em>and</em> the amplitude are frequency-dependent: exactly at <span class="math inline">\(\omega_0 = 1/RC\)</span> the two outputs are perfectly in quadrature <em>and</em> have equal magnitude (<span class="math inline">\(1/\sqrt{2}\)</span> each), but as soon as we move away from <span class="math inline">\(\omega_0\)</span> the lowpass output rolls off while the highpass output rises, so we accumulate both a phase error and an amplitude imbalance. Since the resulting I/Q mismatch directly limits the image rejection (see <a href="../rfic.html#eq-irr-definition">Equation&nbsp;31</a>), this network is only usable over a narrow frequency range, and typically requires additional amplitude-limiting or gain stages. Additionally, this passive network has a 3 dB loss at <span class="math inline">\(\omega_0\)</span>, which also has to be made up by subsequent gain stages.</p>
-<p>We can create a more advanced phase shift network (following the idea of <a href="#/sec-lo-rc" class="quarto-xref">Section&nbsp;5.5.1</a>) by using a so-called “<strong>polyphase filter</strong>” <span class="citation" data-cites="Kaukovuori.2008">(<a href="#/references" role="doc-biblioref" onclick="">Kaukovuori et al. 2008</a>)</span>. The idea is to use multiple RC sections to create a more ideal phase shift network. An example is shown in <a href="#/fig-polyphase-filter" class="quarto-xref">Figure&nbsp;59</a>.</p>
+<p>We can create a more advanced phase shift network (following the idea of <a href="#/sec-lo-rc" class="quarto-xref">Section&nbsp;5.5.1</a>) by using a so-called “<strong>polyphase filter</strong>” <span class="citation" data-cites="Kaukovuori.2008">(<a href="#/references" role="doc-biblioref" onclick="">Kaukovuori et al. 2008</a>)</span>. The idea is to use multiple RC sections to create a more ideal phase shift network. An example is shown in <a href="#/fig-polyphase-filter" class="quarto-xref">Figure&nbsp;60</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1122,14 +1122,14 @@ Figure&nbsp;58: An RC/CR IQ generation network.
 <h3>Polyphase Filter</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-polyphase-filter-output-1.svg" class="r-stretch quarto-figure-center" id="fig-polyphase-filter"><p class="caption">
-Figure&nbsp;59: A two-stage polyphase network.
+Figure&nbsp;60: A two-stage polyphase network.
 </p></section>
 <section id="sec-lo-ff" class="slide level3" data-number="5.5.3">
 <h3><span class="header-section-number">5.5.3</span> Flip-Flop Based Phase Generation</h3>
 <aside class="notes">
 <p>As shown in the figure above, we can use multiple stages (with <span class="math inline">\(R_1 C_1 \ne R_2 C_2\)</span>) in cascade to broaden the frequency range over which we have a good 90° phase shift between the four outputs. The more stages we use, the better the performance, but also the more components are required. Note that this network is still passive, so it has an inherent loss, which also increases with the number of stages. The idea behind this network is that the network is transparent for positive frequencies, and blocks negative frequencies (or vice versa). We enter the network with real signals (having positive and negative frequency components), and at the output we get complex signals (having only positive or negative frequency components). In this sense this network is a complex filter.</p>
 <p>Note that polyphase filters are popular when we have to create complex signals from real signals. We can use the polyphase filter in the LO path, or also in the signal path (e.g., in a receiver). The benefit is that we can work with a signal where the input frequency is equal to the output frequency. This is in strong contrast to the approach we will discuss next.</p>
-<p>The most widely used approach to generate quadrature LO signals is to use digital circuits, as shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;60</a>. The idea is to use a flip-flop (or a latch) to divide the frequency of an incoming clock signal by two. If we drive the two flip-flops (which are connected as toggle flip-flops) by inverted clocks, then the resulting output signals are 90° phase-shifted, as shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;61</a>.</p>
+<p>The most widely used approach to generate quadrature LO signals is to use digital circuits, as shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;61</a>. The idea is to use a flip-flop (or a latch) to divide the frequency of an incoming clock signal by two. If we drive the two flip-flops (which are connected as toggle flip-flops) by inverted clocks, then the resulting output signals are 90° phase-shifted, as shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;62</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1146,23 +1146,23 @@ Figure&nbsp;59: A two-stage polyphase network.
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-iq-divider-output-1.svg" class="r-stretch quarto-figure-center" id="fig-iq-divider"><p class="caption">
-Figure&nbsp;60: I/Q generation with a divide-by-2.
+Figure&nbsp;61: I/Q generation with a divide-by-2.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-ff-phase-diagram-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ff-phase-diagram"><p class="caption">
-Figure&nbsp;61: Input and output waveforms of I/Q generation with a divide-by-2.
+Figure&nbsp;62: Input and output waveforms of I/Q generation with a divide-by-2.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-logen-25-output-1.svg" class="r-stretch quarto-figure-center" id="fig-logen-25"><p class="caption">
-Figure&nbsp;62: I/Q generation with a divide-by-2 and 25% duty cycle generation.
+Figure&nbsp;63: I/Q generation with a divide-by-2 and 25% duty cycle generation.
 </p><aside class="notes">
-<p>It is important to note that the circuit shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;60</a> has to be implemented in a way so that there is no phase ambiguity, i.e., the Q-phase is lagging the I-phase by exactly 90° (as drawn in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;61</a>). This can be achieved by using a reset signal to set the flip-flops to a known state at startup, or by implementing flip-flops using a differential clock input.</p>
+<p>It is important to note that the circuit shown in <a href="#/fig-iq-divider" class="quarto-xref">Figure&nbsp;61</a> has to be implemented in a way so that there is no phase ambiguity, i.e., the Q-phase is lagging the I-phase by exactly 90° (as drawn in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;62</a>). This can be achieved by using a reset signal to set the flip-flops to a known state at startup, or by implementing flip-flops using a differential clock input.</p>
 <p>If the input clock is not 2x the target frequency but higher (e.g., 4x), then we can use a frequency divider approach to generate more than four phases. This could be useful in an N-path filter, where we could need more than four phases (see <a href="#/sec-mixer-npath" class="quarto-xref">Section&nbsp;5.4</a>).</p>
-<p>Often, we need four-phase LO signals with 25% duty cycle (instead of the 50% duty cycle shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;61</a>). This can be achieved by using additional logic gates to combine the outputs of the flip-flops, as shown in <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;62</a>. The resulting LO waveforms are shown in <a href="#/fig-logen-25-waveforms" class="quarto-xref">Figure&nbsp;63</a>.</p>
+<p>Often, we need four-phase LO signals with 25% duty cycle (instead of the 50% duty cycle shown in <a href="#/fig-ff-phase-diagram" class="quarto-xref">Figure&nbsp;62</a>). This can be achieved by using additional logic gates to combine the outputs of the flip-flops, as shown in <a href="#/fig-logen-25" class="quarto-xref">Figure&nbsp;63</a>. The resulting LO waveforms are shown in <a href="#/fig-logen-25-waveforms" class="quarto-xref">Figure&nbsp;64</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1179,13 +1179,13 @@ Figure&nbsp;62: I/Q generation with a divide-by-2 and 25% duty cycle generation.
 <h3>Flip-Flop Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-logen-25-waveforms-output-1.svg" class="r-stretch quarto-figure-center" id="fig-logen-25-waveforms"><p class="caption">
-Figure&nbsp;63: Input and output waveforms of I/Q generation with a divide-by-2 and 25% duty cycle generation.
+Figure&nbsp;64: Input and output waveforms of I/Q generation with a divide-by-2 and 25% duty cycle generation.
 </p></section>
 <section id="sec-lo-delay" class="slide level3" data-number="5.5.4">
 <h3><span class="header-section-number">5.5.4</span> Delay-Based Phase Generation</h3>
 <aside class="notes">
 <p>The advantage of using flip-flops to generate multi-phase LO signals is that very precise phase shifts can be achieved, which can be produced over a very wide frequency range. They can be implemented in different logic styles, like CMOS, ECL, CML, and so on. The disadvantage is that we need a high-frequency clock signal above the target frequency, which might be difficult to generate. Still, I/Q generation with flip-flops is the de-facto standard approach in modern RFICs.</p>
-<p>The final approach we want to mention is to use a delay line (or multiple ones) to generate phase shifts. Using transmission lines, this approach is widely used at very high frequencies, where other approaches (like the ones shown in <a href="#/sec-lo-polyphase" class="quarto-xref">Section&nbsp;5.5.2</a> or <a href="#/sec-lo-ff" class="quarto-xref">Section&nbsp;5.5.3</a>) are difficult to implement. One well-known approach is the 90° hybrid coupler, realized with <span class="math inline">\(\lambda/4\)</span> transmission lines <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>. When the frequencies are high enough (and the resulting wavelengths short enough), this approach can even be implemented on-chip. The disadvantage is that the phase shift is frequency-dependent, so the quadrature signals are only perfectly in quadrature at one frequency. Furthermore, this passive network has a 3 dB loss, so we need additional gain stages to compensate for this loss. A branch-line hybrid coupler is shown in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;64</a>.</p>
+<p>The final approach we want to mention is to use a delay line (or multiple ones) to generate phase shifts. Using transmission lines, this approach is widely used at very high frequencies, where other approaches (like the ones shown in <a href="#/sec-lo-polyphase" class="quarto-xref">Section&nbsp;5.5.2</a> or <a href="#/sec-lo-ff" class="quarto-xref">Section&nbsp;5.5.3</a>) are difficult to implement. One well-known approach is the 90° hybrid coupler, realized with <span class="math inline">\(\lambda/4\)</span> transmission lines <span class="citation" data-cites="Pozar_RF">(<a href="#/references" role="doc-biblioref" onclick="">Pozar 2011</a>)</span>. When the frequencies are high enough (and the resulting wavelengths short enough), this approach can even be implemented on-chip. The disadvantage is that the phase shift is frequency-dependent, so the quadrature signals are only perfectly in quadrature at one frequency. Furthermore, this passive network has a 3 dB loss, so we need additional gain stages to compensate for this loss. A branch-line hybrid coupler is shown in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;65</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1208,7 +1208,7 @@ Figure&nbsp;63: Input and output waveforms of I/Q generation with a divide-by-2 
 <img data-src="mixer_files/figure-revealjs/fig-branch-line-coupler-output-1.png" width="588" height="470">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-branch-line-coupler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;64: Branch-line hybrid coupler schematic showing the transmission line structure with characteristic impedances and λ/4 length sections.
+Figure&nbsp;65: Branch-line hybrid coupler schematic showing the transmission line structure with characteristic impedances and λ/4 length sections.
 </figcaption>
 </figure>
 </div>
@@ -1226,8 +1226,8 @@ S = \frac{1}{\sqrt{2}} \begin{bmatrix}
 \tag{56}\]</span></span></p>
 <aside class="notes">
 <p>The 3-port S-parameter matrix of an ideal branch-line coupler (assuming port 4 is properly terminated with <span class="math inline">\(Z_0\)</span>) is given by</p>
-<p>A feature of the coupler in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;64</a> is that it is single-ended; a differential implementation needs either two couplers or a coupler with subsequent baluns. An alternative implementation of a 90° hybrid coupler is the Lange coupler, which uses interdigitated fingers to achieve the required coupling. The Lange coupler can be implemented in a single-ended or differential way, and it can achieve very good performance over a wide frequency range. The disadvantage is that it requires a large number of fingers, which can take up a lot of area on-chip <span class="citation" data-cites="Lange.1969">(<a href="#/references" role="doc-biblioref" onclick="">Lange 1969</a>)</span>.</p>
-<p>Another approach, which is similar to the flip-flop based approach, is to use a delay line to generate the required phase shifts. This can be done with a single delay line and multiple taps, or with multiple delay lines. The idea is that we delay the input clock signal by a certain amount of time, which corresponds to a 90° phase shift at the target frequency. This approach is shown in <a href="#/fig-logen-dll" class="quarto-xref">Figure&nbsp;65</a>. Since the delay of a delay line is frequency dependent, and the delay will change with process, voltage, and temperature (PVT) variations, we have to implement a tuning mechanism to adjust the delay. This implementation is called a delay-locked loop (DLL), which is similar to a phase-locked loop (PLL, see <a href="../rfic.html#sec-pll">Section&nbsp;7</a>).</p>
+<p>A feature of the coupler in <a href="#/fig-branch-line-coupler" class="quarto-xref">Figure&nbsp;65</a> is that it is single-ended; a differential implementation needs either two couplers or a coupler with subsequent baluns. An alternative implementation of a 90° hybrid coupler is the Lange coupler, which uses interdigitated fingers to achieve the required coupling. The Lange coupler can be implemented in a single-ended or differential way, and it can achieve very good performance over a wide frequency range. The disadvantage is that it requires a large number of fingers, which can take up a lot of area on-chip <span class="citation" data-cites="Lange.1969">(<a href="#/references" role="doc-biblioref" onclick="">Lange 1969</a>)</span>.</p>
+<p>Another approach, which is similar to the flip-flop based approach, is to use a delay line to generate the required phase shifts. This can be done with a single delay line and multiple taps, or with multiple delay lines. The idea is that we delay the input clock signal by a certain amount of time, which corresponds to a 90° phase shift at the target frequency. This approach is shown in <a href="#/fig-logen-dll" class="quarto-xref">Figure&nbsp;66</a>. Since the delay of a delay line is frequency dependent, and the delay will change with process, voltage, and temperature (PVT) variations, we have to implement a tuning mechanism to adjust the delay. This implementation is called a delay-locked loop (DLL), which is similar to a phase-locked loop (PLL, see <a href="../rfic.html#sec-pll">Section&nbsp;7</a>).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1244,7 +1244,7 @@ S = \frac{1}{\sqrt{2}} \begin{bmatrix}
 <h3>Delay-Based Phase Generation</h3>
 
 <img data-src="mixer_files/figure-revealjs/fig-logen-dll-output-1.svg" class="r-stretch quarto-figure-center" id="fig-logen-dll"><p class="caption">
-Figure&nbsp;65: LO multiphase generation by delay-locked loop (DLL).
+Figure&nbsp;66: LO multiphase generation by delay-locked loop (DLL).
 </p><aside class="notes">
 LO multiphase generation by delay-locked loop (DLL). An extension to more than four phases is straightforward.
 <style type="text/css">
